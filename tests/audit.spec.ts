@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Locator } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -8,146 +8,156 @@ const output = 'reports/final-production-audit/functional';
 test.setTimeout(120_000);
 
 for (const route of pages) {
-  for (const device of ['desktop', 'mobile']) {
-    test(`complete controls ${device} ${route.path}`, async ({ page, request }) => {
-      await page.setViewportSize(device === 'mobile' ? { width: 375, height: 812 } : { width: 1440, height: 900 });
-      await page.goto(route.path);
-      await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
-      const inventory: Record<string, unknown>[] = [];
-      const summaries = page.locator('summary');
-      for (let index = 0; index < await summaries.count(); index++) {
-        const control = summaries.nth(index);
-        if (!await control.isVisible()) continue;
-        const previous = await control.evaluate(element => (element.parentElement as HTMLDetailsElement).open);
-        await control.click();
-        expect(await control.evaluate(element => (element.parentElement as HTMLDetailsElement).open)).toBe(!previous);
-        inventory.push({ type: 'summary', name: await control.innerText(), expected: 'Toggle content', actual: 'Content state toggled', result: 'pass' });
-        await control.evaluate(element => { (element.parentElement as HTMLDetailsElement).open = true; });
-      }
+  for (const device of ['desktop', 'mobile', 'keyboard']) {
+    test.describe(() => {
+      test.use({ hasTouch: device === 'mobile' });
+      test(`complete controls ${device} ${route.path}`, async ({ page, request }) => {
+        await page.setViewportSize(device === 'mobile' ? { width: 375, height: 812 } : { width: 1440, height: 900 });
+        await page.goto(route.path);
+        await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
+        async function activate(control: Locator) {
+          if (device === 'mobile') await control.tap();
+          else if (device === 'keyboard') { await control.focus(); await control.press('Enter'); }
+          else await control.click();
+        }
+        const inventory: Record<string, unknown>[] = [];
+        const summaries = page.locator('summary');
+        for (let index = 0; index < await summaries.count(); index++) {
+          const control = summaries.nth(index);
+          if (!await control.isVisible()) continue;
+          const previous = await control.evaluate(element => (element.parentElement as HTMLDetailsElement).open);
+          await activate(control);
+          expect(await control.evaluate(element => (element.parentElement as HTMLDetailsElement).open)).toBe(!previous);
+          inventory.push({ type: 'summary', name: await control.innerText(), expected: 'Toggle content', actual: 'Content state toggled', result: 'pass' });
+          await control.evaluate(element => { (element.parentElement as HTMLDetailsElement).open = true; });
+        }
 
-      // Verify every rendered anchor activation without sending requests to third parties.
-      await page.evaluate(() => {
-        document.addEventListener('click', event => {
-          const anchor = (event.target as Element).closest('a');
-          if (!anchor) return;
-          event.preventDefault();
-          document.documentElement.dataset.auditHref = anchor.getAttribute('href') || '';
-        }, true);
-      });
-      const anchors = page.locator('a[href]');
-      const checked = new Map<string, { status: number; html: string }>();
-      for (let index = 0; index < await anchors.count(); index++) {
-        const anchor = anchors.nth(index);
-        await anchor.evaluate(element => {
-          let ancestor = element.parentElement;
-          while (ancestor) {
-            if (ancestor instanceof HTMLDetailsElement) ancestor.open = true;
-            ancestor = ancestor.parentElement;
-          }
+        // Verify every rendered anchor activation without sending requests to third parties.
+        await page.evaluate(() => {
+          document.addEventListener('click', event => {
+            const anchor = (event.target as Element).closest('a');
+            if (!anchor) return;
+            event.preventDefault();
+            document.documentElement.dataset.auditHref = anchor.getAttribute('href') || '';
+          }, true);
         });
-        if (!await anchor.isVisible()) continue;
-        const href = await anchor.getAttribute('href');
-        expect(href).toBeTruthy();
-        expect(href).not.toBe('#');
-        const name = (await anchor.innerText()).replace(/\s+/g, ' ').trim() || await anchor.getAttribute('aria-label');
-        await anchor.focus();
-        await anchor.click({ timeout: 5000 });
-        expect(await page.locator('html').getAttribute('data-audit-href')).toBe(href);
-        const destination = new URL(href!, page.url());
-        let actual = 'Activated correct destination';
-        if (destination.origin === new URL(page.url()).origin) {
-          const key = destination.pathname + destination.search;
-          if (!checked.has(key)) {
-            const response = await request.get(key);
-            checked.set(key, { status: response.status(), html: await response.text() });
+        const anchors = page.locator('a[href]');
+        const checked = new Map<string, { status: number; html: string }>();
+        for (let index = 0; index < await anchors.count(); index++) {
+          const anchor = anchors.nth(index);
+          await anchor.evaluate(element => {
+            let ancestor = element.parentElement;
+            while (ancestor) {
+              if (ancestor instanceof HTMLDetailsElement) ancestor.open = true;
+              ancestor = ancestor.parentElement;
+            }
+          });
+          if (!await anchor.isVisible()) continue;
+          const href = await anchor.getAttribute('href');
+          expect(href).toBeTruthy();
+          expect(href).not.toBe('#');
+          const name = (await anchor.innerText()).replace(/\s+/g, ' ').trim() || await anchor.getAttribute('aria-label');
+          await anchor.focus();
+          await activate(anchor);
+          expect(await page.locator('html').getAttribute('data-audit-href')).toBe(href);
+          const destination = new URL(href!, page.url());
+          let actual = 'Activated correct destination';
+          if (destination.origin === new URL(page.url()).origin) {
+            const key = destination.pathname + destination.search;
+            if (!checked.has(key)) {
+              const response = await request.get(key);
+              checked.set(key, { status: response.status(), html: await response.text() });
+            }
+            const response = checked.get(key)!;
+            expect(response.status, href!).toBe(200);
+            if (destination.hash && destination.hash !== '#inquiry') {
+              expect(response.html, href!).toContain(`id="${decodeURIComponent(destination.hash.slice(1))}"`);
+            }
+            actual += ', internal route returned 200';
           }
-          const response = checked.get(key)!;
-          expect(response.status, href!).toBe(200);
-          if (destination.hash && destination.hash !== '#inquiry') {
-            expect(response.html, href!).toContain(`id="${decodeURIComponent(destination.hash.slice(1))}"`);
-          }
-          actual += ', internal route returned 200';
+          inventory.push({ type: 'link', name, href, expected: 'Activate destination and resolve internal target', actual, result: 'pass' });
         }
-        inventory.push({ type: 'link', name, href, expected: 'Activate destination and resolve internal target', actual, result: 'pass' });
-      }
 
-      const initialPhotos = page.locator('.photo-trigger');
-      for (let index = 0; index < await initialPhotos.count(); index++) {
-        const photo = initialPhotos.nth(index);
-        if (!await photo.isVisible()) continue;
-        await photo.click();
-        await expect(page.locator('dialog[open]')).toBeVisible();
-        await page.keyboard.press('Escape');
-        inventory.push({ type: 'photo button', name: await photo.getAttribute('aria-label'), expected: 'Open photo', actual: 'Opened and closed modal', result: 'pass' });
-      }
-
-      const buttons = page.locator('button');
-      for (let index = 0; index < await buttons.count(); index++) {
-        const button = buttons.nth(index);
-        if (!await button.isVisible()) continue;
-        const name = await button.getAttribute('aria-label') || (await button.innerText()).replace(/\s+/g, ' ').trim();
-        if (await button.isDisabled()) {
-          inventory.push({ type: 'button', name, expected: 'Disabled at component boundary', actual: 'Disabled', result: 'pass' });
-          continue;
-        }
-        if ((await button.getAttribute('class'))?.includes('photo-trigger')) {
-          await button.click();
+        const initialPhotos = page.locator('.photo-trigger');
+        for (let index = 0; index < await initialPhotos.count(); index++) {
+          const photo = initialPhotos.nth(index);
+          if (!await photo.isVisible()) continue;
+          await activate(photo);
           await expect(page.locator('dialog[open]')).toBeVisible();
           await page.keyboard.press('Escape');
-          await expect(page.locator('dialog[open]')).toHaveCount(0);
-        } else if (name === 'Expand map') {
-          await button.click();
-          await expect(page.locator('.route-map-dialog')).toBeVisible();
-          await page.keyboard.press('Escape');
-          await expect(page.locator('.route-map-dialog')).not.toBeVisible();
-        } else if (name === 'Fit route') {
-          await button.click();
-          await expect(page.locator('.route-map .leaflet-popup')).toHaveCount(0);
-        } else if (name === 'Zoom in' || name === 'Zoom out') {
-          const canvas = page.locator('.route-map > .route-map-canvas');
-          const zoom = Number(await canvas.getAttribute('data-zoom'));
-          await button.click();
-          await expect.poll(async () => Number(await canvas.getAttribute('data-zoom'))).toBe(zoom + (name === 'Zoom in' ? 1 : -1));
-        } else if (name === 'Close stop') {
-          await button.click();
-          await expect(page.locator('.route-map .leaflet-popup')).toHaveCount(0);
-        } else if (await button.getAttribute('aria-pressed') !== null) {
-          await button.click();
-          await expect(button).toHaveAttribute('aria-pressed', 'true');
-          if (route.path === '/' && name === 'Cultural') {
-            const empty = page.getByRole('status');
-            await expect(empty).toContainText('There are no featured trips in this category.');
-            const browse = empty.getByRole('link', { name: 'View all safaris' });
-            await expect(browse).toHaveAttribute('href', '/safaris');
-            await browse.click();
-            await expect(page.locator('html')).toHaveAttribute('data-audit-href', '/safaris');
-            inventory.push({ type: 'link', name: 'View all safaris (featured empty state)', href: '/safaris', expected: 'Open safari catalog', actual: 'Correct destination activated; same route verified 200 in inventory', result: 'pass' });
-          }
-        } else if (/^Page \d+$/.test(name)) {
-          await button.click();
-          await expect(button).toHaveAttribute('aria-current', 'page');
-        } else if (name === 'Search') {
-          await button.click();
-          await expect(page.getByRole('status')).toContainText('Showing');
-        } else if (name === 'Clear filters') {
-          await button.click();
-          await expect(page.getByRole('status')).toHaveText('Showing 43 itineraries');
-        } else if (name === 'Collapse all days') {
-          await button.click();
-          await expect(page.locator('details.trip-day[open]')).toHaveCount(0);
-          await button.click();
-          await expect(page.locator('details.trip-day[open]')).toHaveCount(7);
-        } else if (name === 'Next slide' || name === 'Previous slide') {
-          await button.click();
-          await expect(page.locator('.carousel-viewport').first()).toBeVisible();
-        } else {
-          throw new Error(`Unverified button on ${route.path}: ${name}`);
+          inventory.push({ type: 'photo button', name: await photo.getAttribute('aria-label'), expected: 'Open photo', actual: 'Opened and closed modal', result: 'pass' });
         }
-        inventory.push({ type: 'button', name, expected: 'Operate its component', actual: 'Component action verified', result: 'pass' });
-      }
-      await fs.mkdir(output, { recursive: true });
-      await page.screenshot({ path: path.join(output, `${device}-${route.path.replaceAll('/', '_') || 'home'}-states.png`), fullPage: true });
-      await fs.writeFile(path.join(output, `${device}-${route.path.replaceAll('/', '_') || 'home'}.json`), JSON.stringify(inventory, null, 2));
+
+        const buttons = page.locator('button');
+        for (let index = 0; index < await buttons.count(); index++) {
+          const button = buttons.nth(index);
+          if (!await button.isVisible()) continue;
+          const name = await button.getAttribute('aria-label') || (await button.innerText()).replace(/\s+/g, ' ').trim();
+          if (await button.isDisabled()) {
+            inventory.push({ type: 'button', name, expected: 'Disabled at component boundary', actual: 'Disabled', result: 'pass' });
+            continue;
+          }
+          if ((await button.getAttribute('class'))?.includes('photo-trigger')) {
+            await activate(button);
+            await expect(page.locator('dialog[open]')).toBeVisible();
+            await page.keyboard.press('Escape');
+            await expect(page.locator('dialog[open]')).toHaveCount(0);
+          } else if (name === 'Expand map') {
+            await activate(button);
+            await expect(page.locator('.route-map-dialog')).toBeVisible();
+            await page.keyboard.press('Escape');
+            await expect(page.locator('.route-map-dialog')).not.toBeVisible();
+          } else if (name === 'Fit route') {
+            await activate(button);
+            await expect(page.locator('.route-map .leaflet-popup')).toHaveCount(0);
+          } else if (name === 'Zoom in' || name === 'Zoom out') {
+            const canvas = page.locator('.route-map > .route-map-canvas');
+            const zoom = Number(await canvas.getAttribute('data-zoom'));
+            await activate(button);
+            await expect.poll(async () => Number(await canvas.getAttribute('data-zoom'))).toBe(zoom + (name === 'Zoom in' ? 1 : -1));
+          } else if (name === 'Close stop') {
+            await activate(button);
+            await expect(page.locator('.route-map .leaflet-popup')).toHaveCount(0);
+          } else if (await button.getAttribute('aria-pressed') !== null) {
+            await activate(button);
+            await expect(button).toHaveAttribute('aria-pressed', 'true');
+            if (route.path === '/' && name === 'Cultural') {
+              const empty = page.getByRole('status');
+              await expect(empty).toContainText('There are no featured trips in this category.');
+              const browse = empty.getByRole('link', { name: 'View all safaris' });
+              await expect(browse).toHaveAttribute('href', '/safaris');
+              await activate(browse);
+              await expect(page.locator('html')).toHaveAttribute('data-audit-href', '/safaris');
+              inventory.push({ type: 'link', name: 'View all safaris (featured empty state)', href: '/safaris', expected: 'Open safari catalog', actual: 'Correct destination activated; same route verified 200 in inventory', result: 'pass' });
+            }
+          } else if (/^Page \d+$/.test(name)) {
+            await activate(button);
+            await expect(button).toHaveAttribute('aria-current', 'page');
+          } else if (name === 'Search') {
+            await activate(button);
+            await expect(page.getByRole('status')).toContainText('Showing');
+          } else if (name === 'Clear filters') {
+            await activate(button);
+            await expect(page.getByRole('status')).toHaveText('Showing 43 itineraries');
+          } else if (name === 'Collapse all days') {
+            await activate(button);
+            await expect(page.locator('details.trip-day[open]')).toHaveCount(0);
+            await activate(button);
+            await expect(page.locator('details.trip-day[open]')).toHaveCount(7);
+          } else if (name === 'Next slide' || name === 'Previous slide') {
+            const viewport = button.locator('xpath=ancestor::section[1]').locator('.carousel-viewport').first();
+            const previousPosition = await viewport.evaluate(element => element.scrollLeft);
+            await activate(button);
+            await expect.poll(() => viewport.evaluate(element => element.scrollLeft)).not.toBe(previousPosition);
+          } else {
+            throw new Error(`Unverified button on ${route.path}: ${name}`);
+          }
+          inventory.push({ type: 'button', name, expected: 'Operate its component', actual: 'Component action verified', result: 'pass' });
+        }
+        await fs.mkdir(output, { recursive: true });
+        await page.screenshot({ path: path.join(output, `${device}-${route.path.replaceAll('/', '_') || 'home'}-states.png`), fullPage: true });
+        await fs.writeFile(path.join(output, `${device}-${route.path.replaceAll('/', '_') || 'home'}.json`), JSON.stringify(inventory, null, 2));
+      });
     });
   }
 }

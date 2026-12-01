@@ -55,21 +55,17 @@ export default function SectionPageFinish() {
               A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.
             </p>
             <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0" data-node-id="122:482" data-name="Socials">
-              <div className="bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.2)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="122:483" data-name="Social/Facebook" role="img" aria-label="Facebook profile unavailable">
+              <a href="https://www.facebook.com/profile.php?id=61567020954113" className="bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.2)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="122:483" data-name="Social/Facebook" aria-label="Ekarua Wild Safaris on Facebook">
                 <div className="relative shrink-0 size-[20px]" data-node-id="122:484" data-name="Frame">
                   <Image src={"/figma/frame2-069d239c4a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={20} height={20} unoptimized  />
                 </div>
-              </div>
+              </a>
               <a href="https://www.instagram.com/ekaruawildsafaris/" aria-label="Ekarua Wild Safaris on Instagram" className="bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.2)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-name="Social/Instagram">
                 <div className="relative shrink-0 size-[20px]" data-node-id="122:487" data-name="Frame">
                   <Image src={"/figma/frame3-d5e6dd52d0.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={20} height={20} unoptimized  />
                 </div>
               </a>
-              <div className="bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.2)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="122:491" data-name="Social/YouTube" role="img" aria-label="YouTube profile unavailable">
-                <div className="relative shrink-0 size-[20px]" data-node-id="122:492" data-name="Frame">
-                  <Image src={"/figma/frame4-c7e65edc1b.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={20} height={20} unoptimized  />
-                </div>
-              </div>
+
             </div>
           </div>
           <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0" data-node-id="122:495" data-name="Col/Top destinations">
@@ -86,7 +82,7 @@ export default function SectionPageFinish() {
             <a href={"/safaris?destination=Tarangire"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Tarangire National Park
             </a>
-            <a href={"/?trip=Lake%20Manyara%20National%20Park#inquiry"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?destination=Lake+Manyara"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Lake Manyara National Park
             </a>
             <a href={"https://ekaruawildsafaris.com/destination/arusha-national-park/"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
@@ -107,7 +103,7 @@ export default function SectionPageFinish() {
             <a href={"/safaris?type=Great+Migration"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Great Migration
             </a>
-            <a href={"https://ekaruawildsafaris.com/contact/"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?type=Southern+Circuit"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Southern Circuit
             </a>
             <a href={"/safaris?type=Honeymoon"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >

@@ -19,3 +19,6 @@ reports/final-production-audit/components/
 reports/final-production-audit/final/
 reports/final-production-audit/preflight/
 reports/section-visual-audit/[0-9][0-9]-*/
+
+# Reproducible browser evidence for the color and interaction audit
+reports/color-interaction-audit/evidence/

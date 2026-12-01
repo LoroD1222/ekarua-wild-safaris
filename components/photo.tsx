@@ -15,6 +15,7 @@ export function Photo({ children, className, src, label, gallery }: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [opened, setOpened] = useState(false);
   const [index, setIndex] = useState(0);
   const images = gallery || [{ src, label }];
@@ -38,7 +39,22 @@ export function Photo({ children, className, src, label, gallery }: {
         if (event.key === 'ArrowLeft') move(-1);
       }}>
         <button type="button" onClick={() => dialog.current?.close()}>Close photo</button>
-        {opened && <Image src={current.src} alt={current.label} width={1400} height={900} sizes="96vw" />}
+        {opened && <Image src={current.src} alt={current.label} width={1400} height={900} sizes="96vw"
+          style={{ touchAction: 'pan-y pinch-zoom' }}
+          onTouchStart={event => {
+            const point = event.touches[0];
+            touchStart.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
+          }}
+          onTouchCancel={() => { touchStart.current = null; }}
+          onTouchEnd={event => {
+            const start = touchStart.current;
+            touchStart.current = null;
+            if (!start || event.touches.length || images.length < 2) return;
+            const point = event.changedTouches[0];
+            const dx = point.clientX - start.x;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(point.clientY - start.y)) move(dx < 0 ? 1 : -1);
+          }}
+        />}
         {images.length > 1 && <div className="gallery-controls">
           <button type="button" onClick={() => move(-1)}>Previous photo</button>
           <p aria-live="polite">{index + 1} of {images.length}</p>

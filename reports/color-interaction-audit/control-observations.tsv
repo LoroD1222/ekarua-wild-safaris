@@ -1,0 +1,260 @@
+Page	Input	Type	Label	Expected	Observed	Result
+/	desktop	summary	Safaris	Toggle content	Content state toggled	pass
+/	desktop	summary	Do I need a visa?	Toggle content	Content state toggled	pass
+/	desktop	summary	Is Tanzania safe to visit?	Toggle content	Content state toggled	pass
+/	desktop	summary	When is the best time to go on safari?	Toggle content	Content state toggled	pass
+/	desktop	summary	What's included in the price?	Toggle content	Content state toggled	pass
+/	desktop	summary	What should I pack?	Toggle content	Content state toggled	pass
+/	desktop	summary	How do I book and pay?	Toggle content	Content state toggled	pass
+/	desktop	button	Previous slide	Operate its component	Component action verified	pass
+/	desktop	button	Next slide	Operate its component	Component action verified	pass
+/	desktop	button	All trips	Operate its component	Component action verified	pass
+/	desktop	button	Great Migration	Operate its component	Component action verified	pass
+/	desktop	button	Wildlife	Operate its component	Component action verified	pass
+/	desktop	button	Honeymoon	Operate its component	Component action verified	pass
+/	desktop	button	Previous slide	Disabled at component boundary	Disabled	pass
+/	desktop	button	Next slide	Disabled at component boundary	Disabled	pass
+/about	desktop	summary	Safaris	Toggle content	Content state toggled	pass
+/climbing	desktop	summary	Safaris	Toggle content	Content state toggled	pass
+/reviews	desktop	summary	Safaris	Toggle content	Content state toggled	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	desktop	button	All reviews	Operate its component	Component action verified	pass
+/reviews	desktop	button	Safaris	Operate its component	Component action verified	pass
+/reviews	desktop	button	Kilimanjaro & Meru	Operate its component	Component action verified	pass
+/reviews	desktop	button	Honeymoon	Operate its component	Component action verified	pass
+/reviews	desktop	button	Family	Operate its component	Component action verified	pass
+/reviews	desktop	button	Zanzibar	Operate its component	Component action verified	pass
+/reviews	desktop	button	View all photos, enlarge Tanzania safari photo	Operate its component	Component action verified	pass
+/reviews	desktop	button	View all photos, enlarge Tanzania safari photo	Operate its component	Component action verified	pass
+/safaris	desktop	summary	Safaris	Toggle content	Content state toggled	pass
+/safaris	desktop	button	Search	Operate its component	Component action verified	pass
+/safaris	desktop	button	All	Operate its component	Component action verified	pass
+/safaris	desktop	button	Wildlife	Operate its component	Component action verified	pass
+/safaris	desktop	button	Great Migration	Operate its component	Component action verified	pass
+/safaris	desktop	button	Kilimanjaro	Operate its component	Component action verified	pass
+/safaris	desktop	button	Honeymoon	Operate its component	Component action verified	pass
+/safaris	desktop	button	Cultural	Operate its component	Component action verified	pass
+/safaris	desktop	button	Day trips	Operate its component	Component action verified	pass
+/safaris	desktop	button	Clear filters	Operate its component	Component action verified	pass
+/safaris	desktop	button	Page 2	Operate its component	Component action verified	pass
+/safaris	desktop	button	Page 3	Operate its component	Component action verified	pass
+/safaris	desktop	button	Page 4	Operate its component	Component action verified	pass
+/safaris	desktop	button	Page 5	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	Safaris	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	Day 1. Arrival in Arusha Arusha B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	Day 2. Arusha to Central Serengeti Serengeti National Park B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	Day 3. Central to Northern Serengeti Kogatende B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	Day 4. Full day at the Mara River Northern Serengeti B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	Day 5. Northern Serengeti exploration Northern Serengeti B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	Day 6. Northern Serengeti to Ngorongoro Ngorongoro Conservation Area B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	Day 7. Ngorongoro Crater & departure Ngorongoro → Arusha B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	Do I need a visa?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	Is Tanzania safe to visit?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	When is the best time to go on safari?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	What's included in the price?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	What should I pack?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	summary	How do I book and pay?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	photo button	View all photos, enlarge Serengeti itinerary photo	Open photo	Opened and closed modal	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	photo button	View all photos, enlarge Serengeti itinerary photo	Open photo	Opened and closed modal	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	photo button	View all photos, enlarge Serengeti itinerary photo	Open photo	Opened and closed modal	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	button	View all photos, enlarge Serengeti itinerary photo	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	button	View all photos, enlarge Serengeti itinerary photo	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	button	View all photos, enlarge Serengeti itinerary photo	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	button	Close stop	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	button	Zoom out	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	button	Expand map	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	button	Fit route	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	desktop	button	Collapse all days	Operate its component	Component action verified	pass
+/zanzibar	desktop	summary	Safaris	Toggle content	Content state toggled	pass
+/	keyboard	summary	Safaris	Toggle content	Content state toggled	pass
+/	keyboard	summary	Do I need a visa?	Toggle content	Content state toggled	pass
+/	keyboard	summary	Is Tanzania safe to visit?	Toggle content	Content state toggled	pass
+/	keyboard	summary	When is the best time to go on safari?	Toggle content	Content state toggled	pass
+/	keyboard	summary	What's included in the price?	Toggle content	Content state toggled	pass
+/	keyboard	summary	What should I pack?	Toggle content	Content state toggled	pass
+/	keyboard	summary	How do I book and pay?	Toggle content	Content state toggled	pass
+/	keyboard	button	Previous slide	Operate its component	Component action verified	pass
+/	keyboard	button	Next slide	Operate its component	Component action verified	pass
+/	keyboard	button	All trips	Operate its component	Component action verified	pass
+/	keyboard	button	Great Migration	Operate its component	Component action verified	pass
+/	keyboard	button	Wildlife	Operate its component	Component action verified	pass
+/	keyboard	button	Honeymoon	Operate its component	Component action verified	pass
+/	keyboard	button	Previous slide	Disabled at component boundary	Disabled	pass
+/	keyboard	button	Next slide	Disabled at component boundary	Disabled	pass
+/about	keyboard	summary	Safaris	Toggle content	Content state toggled	pass
+/climbing	keyboard	summary	Safaris	Toggle content	Content state toggled	pass
+/reviews	keyboard	summary	Safaris	Toggle content	Content state toggled	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	keyboard	button	All reviews	Operate its component	Component action verified	pass
+/reviews	keyboard	button	Safaris	Operate its component	Component action verified	pass
+/reviews	keyboard	button	Kilimanjaro & Meru	Operate its component	Component action verified	pass
+/reviews	keyboard	button	Honeymoon	Operate its component	Component action verified	pass
+/reviews	keyboard	button	Family	Operate its component	Component action verified	pass
+/reviews	keyboard	button	Zanzibar	Operate its component	Component action verified	pass
+/reviews	keyboard	button	View all photos, enlarge Tanzania safari photo	Operate its component	Component action verified	pass
+/reviews	keyboard	button	View all photos, enlarge Tanzania safari photo	Operate its component	Component action verified	pass
+/safaris	keyboard	summary	Safaris	Toggle content	Content state toggled	pass
+/safaris	keyboard	button	Search	Operate its component	Component action verified	pass
+/safaris	keyboard	button	All	Operate its component	Component action verified	pass
+/safaris	keyboard	button	Wildlife	Operate its component	Component action verified	pass
+/safaris	keyboard	button	Great Migration	Operate its component	Component action verified	pass
+/safaris	keyboard	button	Kilimanjaro	Operate its component	Component action verified	pass
+/safaris	keyboard	button	Honeymoon	Operate its component	Component action verified	pass
+/safaris	keyboard	button	Cultural	Operate its component	Component action verified	pass
+/safaris	keyboard	button	Day trips	Operate its component	Component action verified	pass
+/safaris	keyboard	button	Clear filters	Operate its component	Component action verified	pass
+/safaris	keyboard	button	Page 2	Operate its component	Component action verified	pass
+/safaris	keyboard	button	Page 3	Operate its component	Component action verified	pass
+/safaris	keyboard	button	Page 4	Operate its component	Component action verified	pass
+/safaris	keyboard	button	Page 5	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	Safaris	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	Day 1. Arrival in Arusha Arusha B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	Day 2. Arusha to Central Serengeti Serengeti National Park B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	Day 3. Central to Northern Serengeti Kogatende B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	Day 4. Full day at the Mara River Northern Serengeti B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	Day 5. Northern Serengeti exploration Northern Serengeti B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	Day 6. Northern Serengeti to Ngorongoro Ngorongoro Conservation Area B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	Day 7. Ngorongoro Crater & departure Ngorongoro → Arusha B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	Do I need a visa?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	Is Tanzania safe to visit?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	When is the best time to go on safari?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	What's included in the price?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	What should I pack?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	summary	How do I book and pay?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	photo button	View all photos, enlarge Serengeti itinerary photo	Open photo	Opened and closed modal	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	photo button	View all photos, enlarge Serengeti itinerary photo	Open photo	Opened and closed modal	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	photo button	View all photos, enlarge Serengeti itinerary photo	Open photo	Opened and closed modal	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	button	View all photos, enlarge Serengeti itinerary photo	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	button	View all photos, enlarge Serengeti itinerary photo	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	button	View all photos, enlarge Serengeti itinerary photo	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	button	Close stop	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	button	Zoom out	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	button	Expand map	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	button	Fit route	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	keyboard	button	Collapse all days	Operate its component	Component action verified	pass
+/zanzibar	keyboard	summary	Safaris	Toggle content	Content state toggled	pass
+/	mobile	summary	Menu	Toggle content	Content state toggled	pass
+/	mobile	summary	Safaris	Toggle content	Content state toggled	pass
+/	mobile	summary	Do I need a visa?	Toggle content	Content state toggled	pass
+/	mobile	summary	Is Tanzania safe to visit?	Toggle content	Content state toggled	pass
+/	mobile	summary	When is the best time to go on safari?	Toggle content	Content state toggled	pass
+/	mobile	summary	What's included in the price?	Toggle content	Content state toggled	pass
+/	mobile	summary	What should I pack?	Toggle content	Content state toggled	pass
+/	mobile	summary	How do I book and pay?	Toggle content	Content state toggled	pass
+/	mobile	button	Previous slide	Operate its component	Component action verified	pass
+/	mobile	button	Next slide	Operate its component	Component action verified	pass
+/	mobile	button	All trips	Operate its component	Component action verified	pass
+/	mobile	button	Great Migration	Operate its component	Component action verified	pass
+/	mobile	button	Wildlife	Operate its component	Component action verified	pass
+/	mobile	button	Honeymoon	Operate its component	Component action verified	pass
+/	mobile	button	Previous slide	Disabled at component boundary	Disabled	pass
+/	mobile	button	Next slide	Disabled at component boundary	Disabled	pass
+/about	mobile	summary	Menu	Toggle content	Content state toggled	pass
+/about	mobile	summary	Safaris	Toggle content	Content state toggled	pass
+/climbing	mobile	summary	Menu	Toggle content	Content state toggled	pass
+/climbing	mobile	summary	Safaris	Toggle content	Content state toggled	pass
+/reviews	mobile	summary	Menu	Toggle content	Content state toggled	pass
+/reviews	mobile	summary	Safaris	Toggle content	Content state toggled	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	photo button	View all photos, enlarge Tanzania safari photo	Open photo	Opened and closed modal	pass
+/reviews	mobile	button	All reviews	Operate its component	Component action verified	pass
+/reviews	mobile	button	Safaris	Operate its component	Component action verified	pass
+/reviews	mobile	button	Kilimanjaro & Meru	Operate its component	Component action verified	pass
+/reviews	mobile	button	Honeymoon	Operate its component	Component action verified	pass
+/reviews	mobile	button	Family	Operate its component	Component action verified	pass
+/reviews	mobile	button	Zanzibar	Operate its component	Component action verified	pass
+/reviews	mobile	button	View all photos, enlarge Tanzania safari photo	Operate its component	Component action verified	pass
+/reviews	mobile	button	View all photos, enlarge Tanzania safari photo	Operate its component	Component action verified	pass
+/safaris	mobile	summary	Menu	Toggle content	Content state toggled	pass
+/safaris	mobile	summary	Safaris	Toggle content	Content state toggled	pass
+/safaris	mobile	button	Search	Operate its component	Component action verified	pass
+/safaris	mobile	button	All	Operate its component	Component action verified	pass
+/safaris	mobile	button	Wildlife	Operate its component	Component action verified	pass
+/safaris	mobile	button	Great Migration	Operate its component	Component action verified	pass
+/safaris	mobile	button	Kilimanjaro	Operate its component	Component action verified	pass
+/safaris	mobile	button	Honeymoon	Operate its component	Component action verified	pass
+/safaris	mobile	button	Cultural	Operate its component	Component action verified	pass
+/safaris	mobile	button	Day trips	Operate its component	Component action verified	pass
+/safaris	mobile	button	Clear filters	Operate its component	Component action verified	pass
+/safaris	mobile	button	Page 2	Operate its component	Component action verified	pass
+/safaris	mobile	button	Page 3	Operate its component	Component action verified	pass
+/safaris	mobile	button	Page 4	Operate its component	Component action verified	pass
+/safaris	mobile	button	Page 5	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	Menu	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	Safaris	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	Day 1. Arrival in Arusha Arusha B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	Day 2. Arusha to Central Serengeti Serengeti National Park B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	Day 3. Central to Northern Serengeti Kogatende B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	Day 4. Full day at the Mara River Northern Serengeti B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	Day 5. Northern Serengeti exploration Northern Serengeti B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	Day 6. Northern Serengeti to Ngorongoro Ngorongoro Conservation Area B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	Day 7. Ngorongoro Crater & departure Ngorongoro → Arusha B L D	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	Do I need a visa?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	Is Tanzania safe to visit?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	When is the best time to go on safari?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	What's included in the price?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	What should I pack?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	summary	How do I book and pay?	Toggle content	Content state toggled	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	photo button	View all photos, enlarge Serengeti itinerary photo	Open photo	Opened and closed modal	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	photo button	View all photos, enlarge Serengeti itinerary photo	Open photo	Opened and closed modal	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	photo button	View all photos, enlarge Serengeti itinerary photo	Open photo	Opened and closed modal	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	button	View all photos, enlarge Serengeti itinerary photo	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	button	View all photos, enlarge Serengeti itinerary photo	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	button	View all photos, enlarge Serengeti itinerary photo	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	button	Close stop	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	button	Zoom out	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	button	Expand map	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	button	Fit route	Operate its component	Component action verified	pass
+/safaris/wildebeest-migration-mara-river-crossing	mobile	button	Collapse all days	Operate its component	Component action verified	pass
+/zanzibar	mobile	summary	Menu	Toggle content	Content state toggled	pass
+/zanzibar	mobile	summary	Safaris	Toggle content	Content state toggled	pass

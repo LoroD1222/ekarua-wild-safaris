@@ -24,7 +24,7 @@ export default function SectionExperiences() {
         <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0" data-node-id="99:416" data-name="Slider track (slides left)">
           <a href={"/safaris?type=Wildlife"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
             <Image src={"/figma/card-experience-category-d6274f9d32.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
-            <div className="absolute inset-0" data-node-id="I100:427;100:416" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Shade" />
+            <div className="absolute inset-0" data-node-id="I100:427;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:427;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:427;100:418">
                 01
@@ -47,6 +47,7 @@ export default function SectionExperiences() {
           <a href={"/safaris?type=Great+Migration"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
             <Image src={"/figma/card-experience-category1-8a108cdf4c.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
             <Image src={"/figma/card-experience-category2-a2e381dfdf.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1390} sizes="(max-width: 760px) 100vw, 660px"  />
+            <div className="absolute inset-0" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" aria-hidden="true" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:439;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:439;100:418">
                 02
@@ -70,7 +71,7 @@ export default function SectionExperiences() {
           </a>
           <a href={"/climbing"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
             <Image src={"/figma/card-experience-category3-abb56a1e9f.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1536} height={2048} sizes="(max-width: 760px) 100vw, 660px"  />
-            <div className="absolute inset-0" data-node-id="I100:451;100:416" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Shade" />
+            <div className="absolute inset-0" data-node-id="I100:451;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:451;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:451;100:418">
                 03
@@ -90,7 +91,7 @@ export default function SectionExperiences() {
           </a>
           <a href={"/safaris?type=Cultural"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
             <Image src={"/figma/card-experience-category4-f9ccf5c33d.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
-            <div className="absolute inset-0" data-node-id="I100:463;100:416" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Shade" />
+            <div className="absolute inset-0" data-node-id="I100:463;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:463;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:463;100:418">
                 04
@@ -114,7 +115,7 @@ export default function SectionExperiences() {
           </a>
           <a href={"/safaris?type=Honeymoon"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
             <Image src={"/figma/card-experience-category5-1dac31e5fd.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
-            <div className="absolute inset-0" data-node-id="I100:475;100:416" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Shade" />
+            <div className="absolute inset-0" data-node-id="I100:475;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:475;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:475;100:418">
                 05
@@ -136,9 +137,9 @@ export default function SectionExperiences() {
               </div>
             </div>
           </a>
-          <a href={"/safaris?type=Wildlife"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
+          <a href={"/safaris?type=Day+trips"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
             <Image src={"/figma/card-experience-category6-4f48a222c0.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
-            <div className="absolute inset-0" data-node-id="I100:487;100:416" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Shade" />
+            <div className="absolute inset-0" data-node-id="I100:487;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:487;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:487;100:418">
                 06

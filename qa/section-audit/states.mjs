@@ -2,16 +2,18 @@ import path from 'node:path';
 import { captureRegion } from './region.mjs';
 import { expect } from '@playwright/test';
 
-export async function captureStates(page,row,dir) {
+export async function captureStates(page,row,dir,onState) {
   const mobile=page.viewportSize().width<600;
   const button=(name)=>page.getByRole('button',{name,exact:true});
   const snap=async(name,locator)=>{
     await page.evaluate(async()=>{
       await document.fonts.ready;
       const images=[...document.images].filter(i=>i.getBoundingClientRect().width);
+      images.forEach(i=>{i.loading='eager';});
       await Promise.all(images.map(i=>i.decode().catch(()=>{})));
       await new Promise(requestAnimationFrame);
     });
+    if(onState)await onState(name);
     const file='state-'+name+'-'+row.size+'.jpg';
     if(locator) {
       const box=await locator.evaluate(el=>{
@@ -63,6 +65,7 @@ export async function captureStates(page,row,dir) {
       await dialog.getByLabel('Your name').fill('Audit Visitor');
       await dialog.getByLabel('Email').fill('audit@example.com');
       await dialog.getByLabel('Tell us about your trip').fill('A private safari for two people.');
+      await snap('inquiry-filled');
       row.mockingInquiry=true;
       let pending;
       await page.route('**/api/inquiry',route=>{pending=route;});
@@ -98,6 +101,8 @@ export async function captureStates(page,row,dir) {
     });
     await run('map',async()=>{
       const map=page.locator('.route-map');
+      await map.scrollIntoViewIfNeeded();
+      await map.locator('.route-map-canvas[data-ready=true]').first().waitFor();
       await map.getByRole('button',{name:/3\. Northern Serengeti/}).click();
       const popup=map.locator('.leaflet-popup');
       await expect(popup).toBeVisible();

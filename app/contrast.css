@@ -59,7 +59,7 @@
 .zanzibar div[data-node-id="156:460"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > h2 > span:nth-child(2) > span,
 .zanzibar .mb-\[-10px\],
 .zanzibar [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
-.zanzibar p[data-node-id="117:377"] { color: #9c4700; }
+.zanzibar p[data-node-id="117:377"] { color: var(--accent-small); }
 
 .home p[data-node-id="127:341"],
 .safaris .text-\[16px\],
@@ -86,7 +86,7 @@
 .zanzibar p[data-node-id="156:392"],
 .zanzibar p[data-node-id="156:421"],
 .zanzibar p[data-node-id="156:473"],
-.zanzibar p[data-node-id="156:477"] { color: #f9f3e8; }
+.zanzibar p[data-node-id="156:477"] { color: var(--cream); }
 
 .home p[data-node-id="127:387"],
 .home p[data-node-id="127:390"],
@@ -171,7 +171,7 @@
 .climbing [data-node-id="154:646"],
 .climbing [data-node-id="154:656"],
 .climbing [data-node-id="154:665"],
-.climbing [data-node-id="154:674"] { color: #6b5140; }
+.climbing [data-node-id="154:674"] { color: var(--ink-soft); }
 
 /* Follow-up corrections for the changed source content and orange badges. */
 .home p[data-node-id="127:341"],
@@ -199,25 +199,76 @@
 .climbing p[data-node-id="154:709"],
 .climbing p[data-node-id="154:563"],
 .climbing p[data-node-id="154:311"],
-.climbing p[data-node-id="154:317"],
-.climbing p[data-node-id="154:349"],
 .zanzibar p[data-node-id="156:363"],
 .zanzibar p[data-node-id="156:392"],
 .zanzibar p[data-node-id="156:421"],
 .zanzibar p[data-node-id="156:473"],
-.zanzibar p[data-node-id="156:477"] { color: #2a1d13; }
+.zanzibar p[data-node-id="156:477"] { color: var(--ink); }
 
 .home .min-w-px.flex-\[1_0_0\][data-name="Heading/Script title"] > .-mb-\[10px\].text-\[52px\].leading-\[1\.1\],
 .home .min-w-px.flex-\[1_0_0\][data-name="Heading/Script title"] > .text-\[56px\] > span > span,
 .climbing div[data-node-id="154:261"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[52px\].font-\[\'Kaushan_Script\'\],
 .climbing div[data-node-id="154:261"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[56px\] > span:nth-child(2) > span,
 .climbing p[data-node-id="169:247"],
-.climbing div[data-node-id="154:550"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[52px\].font-\[\'Kaushan_Script\'\] { color: #9c4700; }
+.climbing div[data-node-id="154:550"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[52px\].font-\[\'Kaushan_Script\'\] { color: var(--accent-small); }
 
 .home [data-node-id="95:358"],
 .home [data-node-id="95:368"],
 .home [data-node-id="95:381"],
-.home [data-node-id="95:391"] { color: #f9f3e8; }
-.climbing p[data-node-id="154:403"] { color: #2a1d13; }
+.home [data-node-id="95:391"] { color: var(--cream); }
+.climbing p[data-node-id="154:403"] { color: var(--ink); }
 /* Decorative card numbers retain readable foregrounds after semantic retagging. */
-.stage [data-name^="Card/Why"] > [data-name="Frame"] > p { color: #f9f3e8; }
+.stage [data-name^="Card/Why"] > [data-name="Frame"] > p { color: var(--cream); }
+
+/* Use the existing burnt orange on large type against a light surface. */
+.stage [data-node-id="I117:362;97:265"],
+.stage [data-node-id="I117:362;97:266"] .text-\[\#fe8e01\],
+.home :is([data-node-id="110:1858"],[data-node-id="127:369"],[data-node-id="127:404"],[data-node-id="127:439"]),
+.home [data-node-id="110:1859"] .text-\[\#fe8e01\],
+.about [data-node-id="151:453"] { color: var(--accent-heading); }
+
+/* Keep the Figma foregrounds over photography. Shift only the shade underneath
+   the copy and reuse the existing chip shapes where the crop changes with width. */
+.stage {
+  --hero-copy-shade: linear-gradient(100deg, rgb(26 18 11 / 68%) 0%, rgb(26 18 11 / 58%) 55%, transparent 95%);
+}
+.reviews { --hero-copy-shade: radial-gradient(ellipse at center, rgb(26 18 11 / 68%) 0%, rgb(26 18 11 / 52%) 48%, transparent 100%); }
+.hero-copy-shade { position: absolute; inset: 0; pointer-events: none; background: var(--hero-copy-shade); }
+.home-photo-shade { background: linear-gradient(100deg, rgb(26 18 11 / 75%), rgb(26 18 11 / 64%) 49%, rgb(26 18 11 / 16%) 86%); }
+.stage :is([data-name="Price card"],[data-name="Number pill"],[data-name="Days chip"],[data-name="View photos"],[data-name="Badge/Online"],[data-name="Bottom card"],[data-name^="Peak label/"],[data-name="Chip/Serengeti"],[data-name="Chip/Zanzibar"]),
+.stage [data-name="Photo – guide with guest"] > [class*="backdrop-blur"],
+.stage [data-name="Trust signals (reviews)"] > a,
+.stage [data-name^="Card/Route"] [data-name="Tag"],
+.stage [data-name^="Card/Itinerary"] [data-name="Category chip"],
+.stage [data-name^="Card/Package"] [data-name="Photo"] > [class*="backdrop-blur"] { background-color: var(--photo-chip); }
+.stage [data-name="Best for"] p,
+.stage [data-name="Your route"] [class*="bg-[#fe8e01]"] p,
+.stage [data-name^="Meru/"] [class*="bg-[#fe8e01]"] p,
+.stage [data-name="Guest"] [class*="bg-[#fe8e01]"] > p { color: var(--on-accent); }
+.climbing [data-name^="Card/Route"] p[data-node-id="154:317"],
+.climbing [data-name^="Card/Route"] p[data-node-id="154:349"] { color: var(--on-photo); }
+.island-story::before { background: linear-gradient(180deg, transparent, rgb(26 18 11 / 76%) 38%, rgb(26 18 11 / 89%) 100%); }
+.stage [data-name="Section/Safari + beach"] [data-name="Text shade"] { height: 100%; width: 100%; }
+@media (max-width: 760px) {
+  .stage { --hero-copy-shade: linear-gradient(180deg, rgb(26 18 11 / 76%), rgb(26 18 11 / 70%) 75%, rgb(26 18 11 / 25%)); }
+  .home-photo-shade { background: linear-gradient(160deg, rgb(26 18 11 / 50%), rgb(26 18 11 / 78%) 25%, rgb(26 18 11 / 76%) 75%, rgb(26 18 11 / 45%)); }
+  #related-itineraries { --card-photo-shade: linear-gradient(180deg, rgb(42 29 19 / 22%), rgb(26 18 11 / 70%) 25%, rgb(26 18 11 / 90%) 90%); }
+}
+@media (min-width:761px) and (max-width:1199px) {
+  .zanzibar [data-name="Section/Safari + beach"] > div { padding-top: 80px; }
+  .single-trip { --hero-copy-shade: linear-gradient(100deg, rgb(26 18 11 / 74%), rgb(26 18 11 / 64%) 55%, transparent 95%); }
+}
+@media (max-width:1199px) {
+  .mobile-menu .safari-menu:is([open], :hover) > summary { background: #efe3cf; color: var(--ink); }
+  .stage [data-name="Section/Safari + beach"] [data-name="Text shade"] {
+    background-image: linear-gradient(90deg, rgb(26 18 11 / 90%), rgb(26 18 11 / 72%)) !important;
+  }
+}
+
+.stage .inquiry-dialog :is(input,textarea) { color: var(--ink); border-color: var(--ink-muted); }
+.stage .inquiry-dialog :is(input,textarea)::placeholder { color: var(--ink-muted); opacity: 1; }
+.stage .inquiry-dialog :user-invalid { border: 2px solid var(--accent-small); }
+.stage .inquiry-dialog button:disabled { color: var(--ink); background: #efe3cf; opacity: 1; }
+.stage :is(a,button,summary,select):focus-visible { outline: 3px solid var(--espresso); outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--white); }
+.stage :is(.safari-options a, footer a, .filter-select select):hover { text-decoration: underline; }
+.stage :is(.site-plan,[data-name^="Button/"],[data-name^="Tab/"],.expand-days):active:not(:disabled) { box-shadow: inset 0 0 0 2px currentColor; }

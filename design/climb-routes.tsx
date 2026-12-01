@@ -22,7 +22,7 @@ route"
             </p>
             <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="154:293" data-name="Frame">
               <div className="relative shrink-0 size-[18px]" data-node-id="154:294" data-name="Frame">
-                <Image src={"/figma/audit-icon-31449f3fdc.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
+                <Image src={"/figma/frame-94bd66e3a9.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
               </div>
             </div>
           </InquiryLink>
@@ -32,7 +32,7 @@ route"
         <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="154:297" data-name="Frame">
           <a href={"/safaris/8-days-lemosho-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Lemosho Route"} id={"lemosho"}>
             <Image src={"/figma/card-route-lemosho-route-c5bc775cb9.webp"} alt={"Lemosho Route"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={1536} height={2048} sizes="(max-width: 760px) 100vw, 660px"  />
-            <div className="absolute inset-0" data-node-id="164:223" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Overlay" />
+            <div className="absolute inset-0" data-node-id="164:223" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:299" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:300" data-name="Tag">
                 <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:301">
@@ -89,7 +89,7 @@ route"
           </a>
           <a href={"/safaris/7-days-machame-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Machame Route"} id={"machame"}>
             <Image src={"/figma/card-destination-kilimanjaro-33a654e97b.webp"} alt={"Machame Route"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
-            <div className="absolute inset-0" data-node-id="164:224" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Overlay" />
+            <div className="absolute inset-0" data-node-id="164:224" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:331" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:332" data-name="Tag">
                 <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:333">
@@ -146,7 +146,7 @@ route"
           </a>
           <a href={"/safaris/6-days-marangu-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Marangu Route"} id={"marangu"}>
             <Image src={"/figma/card-route-marangu-route-17029fc4cd.webp"} alt={"Marangu Route"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={1536} height={2048} sizes="(max-width: 760px) 100vw, 660px"  />
-            <div className="absolute inset-0" data-node-id="164:225" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Overlay" />
+            <div className="absolute inset-0" data-node-id="164:225" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:363" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:364" data-name="Tag">
                 <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:365">
@@ -205,7 +205,7 @@ route"
         <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="154:394" data-name="Frame">
           <a href={"/safaris/7-days-rongai-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Rongai Route"} id={"rongai"}>
             <Image src={"/figma/card-route-rongai-route-0dea9714c2.webp"} alt={"Rongai Route"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1128} sizes="(max-width: 760px) 100vw, 660px"  />
-            <div className="absolute inset-0" data-node-id="164:226" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Overlay" />
+            <div className="absolute inset-0" data-node-id="164:226" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:396" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:397" data-name="Tag">
                 <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:398">
@@ -265,7 +265,7 @@ route"
               <div className="absolute inset-0 overflow-hidden rounded-[28px]">
                 <Image src={"/figma/card-route-umbwe-route-d891fca4ab.webp"} alt={"Umbwe Route"} className={"absolute h-[186.46%] left-[-134.81%] max-w-none top-[-37.88%] w-[338.46%]"} width={2400} height={1597} sizes="(max-width: 760px) 100vw, 660px"  />
               </div>
-              <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} />
+              <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
             </div>
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:428" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:429" data-name="Tag">
@@ -322,7 +322,7 @@ route"
           <a href={"/safaris/9-days-northern-circuit-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Northern Circuit Route"} id={"northern-circuit"}>
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
               <Image src={"/figma/card-route-northern-circuit-route-e2ffa3f33c.webp"} alt={"Northern Circuit Route"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1600} sizes="(max-width: 760px) 100vw, 660px"  />
-              <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} />
+              <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
             </div>
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:460" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:461" data-name="Tag">

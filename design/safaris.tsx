@@ -15,7 +15,7 @@ export default function EkaruaItineraries({ type, destination }: { type?: string
           <div className="absolute inset-0 overflow-hidden">
             <Image src={"/figma/hero-eddd2038ad.webp"} alt={"Elephant on the Tanzanian savanna"} className={"absolute h-[240.43%] left-[-0.03%] max-w-none top-[-140.4%] w-[127.39%] -scale-x-100"} width={2400} height={1950} sizes="(max-width: 760px) 100vw, 1440px" fetchPriority="high" preload />
           </div>
-          <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.35) 0%, rgba(42, 29, 19, 0.35) 100%)" }} />
+          <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.35) 0%, rgba(42, 29, 19, 0.35) 100%)" }} />
         </div>
         <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" tracking={true} />
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[20px] items-start not-italic overflow-clip pt-[90px] px-[100px] relative shrink-0 w-full" data-node-id="140:157" data-name="Hero content">

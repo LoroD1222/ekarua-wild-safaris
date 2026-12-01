@@ -1,0 +1,1305 @@
+Page	Section	Label	Target	Catalog page	Input	Result	Observed action
+about	Hero	Skip to content	#main	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Ekarua Wild Safaris home	/	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Home	/	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Safari itineraries	/safaris	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Kilimanjaro & Mount Meru	/climbing	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	About us	/about	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Reviews	/reviews	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Contact	/#contact	1	mouse	pass	Reached the expected URL and page target
+about	HEADER	Plan Your Trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+about	Hero	Home	/	1	mouse	pass	Reached the expected URL and page target
+about	Section/Who we are	Plan your trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+about	Section/What we offer	01Wildlife safarisGame drives through the Serengeti and Ngorongoro.	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+about	Section/What we offer	02Kilimanjaro & MeruClimbs on Tanzania's great peaks.	/climbing	1	mouse	pass	Reached the expected URL and page target
+about	Section/What we offer	03Cultural toursTime with local communities.	/safaris?type=Cultural	1	mouse	pass	Reached the expected URL and page target
+about	Section/What we offer	04Zanzibar beachWhite sand to end your trip.	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+about	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	mouse	pass	Reached the expected URL and page target
+about	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	mouse	pass	Correct browser handoff
+about	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Plan your trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+about	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	mouse	pass	Correct browser handoff
+about	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	mouse	pass	Correct browser handoff
+about	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	mouse	pass	Correct browser handoff
+about	Footer body	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Culture tours	/safaris?type=Cultural	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	About us	/about	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Mount Kilimanjaro	/climbing	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Mount Meru	/climbing#mount-meru	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	FAQ Tanzania	/#faq	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	Contact us	/#contact	1	mouse	pass	Reached the expected URL and page target
+about	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+about	Footer body	+255 783 893 301	tel:+255783893301	1	mouse	pass	Correct browser handoff
+about	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	mouse	pass	Correct browser handoff
+about	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	mouse	pass	Correct browser handoff
+about	Hero	Skip to content	#main	1	touch	pass	Reached the expected URL and page target
+about	HEADER	Ekarua Wild Safaris home	/	1	touch	pass	Reached the expected URL and page target
+about	HEADER	Home	/	1	touch	pass	Reached the expected URL and page target
+about	HEADER	Safari itineraries	/safaris	1	touch	pass	Reached the expected URL and page target
+about	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+about	HEADER	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+about	HEADER	Kilimanjaro & Mount Meru	/climbing	1	touch	pass	Reached the expected URL and page target
+about	HEADER	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+about	HEADER	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+about	HEADER	About us	/about	1	touch	pass	Reached the expected URL and page target
+about	HEADER	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+about	HEADER	Reviews	/reviews	1	touch	pass	Reached the expected URL and page target
+about	HEADER	Contact	/#contact	1	touch	pass	Reached the expected URL and page target
+about	Hero	Home	/	1	touch	pass	Reached the expected URL and page target
+about	Section/Who we are	Plan your trip	/#contact	1	touch	pass	Reached the expected URL and page target
+about	Section/What we offer	01Wildlife safarisGame drives through the Serengeti and Ngorongoro.	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+about	Section/What we offer	02Kilimanjaro & MeruClimbs on Tanzania's great peaks.	/climbing	1	touch	pass	Reached the expected URL and page target
+about	Section/What we offer	03Cultural toursTime with local communities.	/safaris?type=Cultural	1	touch	pass	Reached the expected URL and page target
+about	Section/What we offer	04Zanzibar beachWhite sand to end your trip.	/zanzibar	1	touch	pass	Reached the expected URL and page target
+about	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	touch	pass	Reached the expected URL and page target
+about	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	touch	pass	Correct browser handoff
+about	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Plan your trip	/#contact	1	touch	pass	Reached the expected URL and page target
+about	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+about	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	touch	pass	Correct browser handoff
+about	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	touch	pass	Correct browser handoff
+about	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	touch	pass	Correct browser handoff
+about	Footer body	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Culture tours	/safaris?type=Cultural	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+about	Footer body	About us	/about	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Mount Kilimanjaro	/climbing	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Mount Meru	/climbing#mount-meru	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+about	Footer body	FAQ Tanzania	/#faq	1	touch	pass	Reached the expected URL and page target
+about	Footer body	Contact us	/#contact	1	touch	pass	Reached the expected URL and page target
+about	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+about	Footer body	+255 783 893 301	tel:+255783893301	1	touch	pass	Correct browser handoff
+about	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	touch	pass	Correct browser handoff
+about	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	touch	pass	Correct browser handoff
+about	Hero	Skip to content	#main	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Ekarua Wild Safaris home	/	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Home	/	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Safari itineraries	/safaris	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Kilimanjaro & Mount Meru	/climbing	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Reviews	/reviews	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Contact	/#contact	1	keyboard	pass	Reached the expected URL and page target
+about	HEADER	Plan Your Trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+about	Hero	Home	/	1	keyboard	pass	Reached the expected URL and page target
+about	Section/Who we are	Plan your trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+about	Section/What we offer	01Wildlife safarisGame drives through the Serengeti and Ngorongoro.	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+about	Section/What we offer	02Kilimanjaro & MeruClimbs on Tanzania's great peaks.	/climbing	1	keyboard	pass	Reached the expected URL and page target
+about	Section/What we offer	03Cultural toursTime with local communities.	/safaris?type=Cultural	1	keyboard	pass	Reached the expected URL and page target
+about	Section/What we offer	04Zanzibar beachWhite sand to end your trip.	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+about	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	keyboard	pass	Reached the expected URL and page target
+about	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	keyboard	pass	Correct browser handoff
+about	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Plan your trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+about	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	keyboard	pass	Correct browser handoff
+about	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	keyboard	pass	Correct browser handoff
+about	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	keyboard	pass	Correct browser handoff
+about	Footer body	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Culture tours	/safaris?type=Cultural	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Mount Kilimanjaro	/climbing	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Mount Meru	/climbing#mount-meru	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	FAQ Tanzania	/#faq	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	Contact us	/#contact	1	keyboard	pass	Reached the expected URL and page target
+about	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+about	Footer body	+255 783 893 301	tel:+255783893301	1	keyboard	pass	Correct browser handoff
+about	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	keyboard	pass	Correct browser handoff
+about	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	keyboard	pass	Correct browser handoff
+climbing	Hero	Skip to content	#main	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Ekarua Wild Safaris home	/	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Home	/	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Safari itineraries	/safaris	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Kilimanjaro & Mount Meru	/climbing	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	About us	/about	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Reviews	/reviews	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Contact	/#contact	1	mouse	pass	Reached the expected URL and page target
+climbing	HEADER	Plan Your Trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+climbing	Hero	Home	/	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	Plan your climb	/#inquiry	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	SCENIC8 DaysHighest success rateLemosho RouteFrom $4,500 ppPark fees · Airport transfersVIEW ROUTE	/safaris/8-days-lemosho-route	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	MOST POPULAR7 DaysMost popularMachame RouteFrom $3,800 ppPark fees · Airport transfersVIEW ROUTE	/safaris/7-days-machame-route	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	BEGINNER FRIENDLY6 DaysBest for beginnersMarangu RouteFrom $3,800 ppPark fees · Airport transfersVIEW ROUTE	/safaris/6-days-marangu-route	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	NORTHERN APPROACH7 DaysGood in rainy seasonRongai RoutePrice on requestPark fees · Airport transfersVIEW ROUTE	/safaris/7-days-rongai-route	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	STEEP & DIRECT6 DaysFor expert hikersUmbwe RoutePrice on requestPark fees · Airport transfersVIEW ROUTE	/safaris/6-days-umbwe-route-kilimanjaro-trek	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	LONGEST ROUTE9 DaysHighest success rateNorthern Circuit RoutePrice on requestPark fees · Airport transfersVIEW ROUTE	/safaris/9-days-northern-circuit-route	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Mount Meru	3DAYS3 Days Mount Meru ClimbingPark fees · Airport transfers	/safaris/3-days-mount-meru-trekking-arusha	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Mount Meru	4DAYS4 Days Mount Meru ClimbingPark fees · Airport transfers	/safaris/4-days-mount-meru-trekking	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Route finder	FIRST CLIMBMarangu or Machame	#machame	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Route finder	BEST SCENERYLemosho or Machame	#lemosho	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Route finder	ON A BUDGETMarangu	#marangu	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Route finder	EXPERIENCED HIKERSUmbwe	#umbwe	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Route finder	RAINY SEASONRongai	#rongai	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Route finder	BEST SUMMIT CHANCES8-day Lemosho or 9-day Northern Circuit	#northern-circuit	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	mouse	pass	Reached the expected URL and page target
+climbing	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	mouse	pass	Correct browser handoff
+climbing	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Plan your trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+climbing	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	mouse	pass	Correct browser handoff
+climbing	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	mouse	pass	Correct browser handoff
+climbing	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	mouse	pass	Correct browser handoff
+climbing	Footer body	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Culture tours	/safaris?type=Cultural	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	About us	/about	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Mount Kilimanjaro	/climbing	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Mount Meru	/climbing#mount-meru	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	FAQ Tanzania	/#faq	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	Contact us	/#contact	1	mouse	pass	Reached the expected URL and page target
+climbing	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+climbing	Footer body	+255 783 893 301	tel:+255783893301	1	mouse	pass	Correct browser handoff
+climbing	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	mouse	pass	Correct browser handoff
+climbing	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	mouse	pass	Correct browser handoff
+climbing	Hero	Skip to content	#main	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	Ekarua Wild Safaris home	/	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	Home	/	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	Safari itineraries	/safaris	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	Kilimanjaro & Mount Meru	/climbing	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	About us	/about	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	Reviews	/reviews	1	touch	pass	Reached the expected URL and page target
+climbing	HEADER	Contact	/#contact	1	touch	pass	Reached the expected URL and page target
+climbing	Hero	Home	/	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	Plan your climb	/#inquiry	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	SCENIC8 DaysHighest success rateLemosho RouteFrom $4,500 ppPark fees · Airport transfersVIEW ROUTE	/safaris/8-days-lemosho-route	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	MOST POPULAR7 DaysMost popularMachame RouteFrom $3,800 ppPark fees · Airport transfersVIEW ROUTE	/safaris/7-days-machame-route	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	BEGINNER FRIENDLY6 DaysBest for beginnersMarangu RouteFrom $3,800 ppPark fees · Airport transfersVIEW ROUTE	/safaris/6-days-marangu-route	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	NORTHERN APPROACH7 DaysGood in rainy seasonRongai RoutePrice on requestPark fees · Airport transfersVIEW ROUTE	/safaris/7-days-rongai-route	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	STEEP & DIRECT6 DaysFor expert hikersUmbwe RoutePrice on requestPark fees · Airport transfersVIEW ROUTE	/safaris/6-days-umbwe-route-kilimanjaro-trek	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	LONGEST ROUTE9 DaysHighest success rateNorthern Circuit RoutePrice on requestPark fees · Airport transfersVIEW ROUTE	/safaris/9-days-northern-circuit-route	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Mount Meru	3DAYS3 Days Mount Meru ClimbingPark fees · Airport transfers	/safaris/3-days-mount-meru-trekking-arusha	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Mount Meru	4DAYS4 Days Mount Meru ClimbingPark fees · Airport transfers	/safaris/4-days-mount-meru-trekking	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Route finder	FIRST CLIMBMarangu or Machame	#machame	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Route finder	BEST SCENERYLemosho or Machame	#lemosho	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Route finder	ON A BUDGETMarangu	#marangu	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Route finder	EXPERIENCED HIKERSUmbwe	#umbwe	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Route finder	RAINY SEASONRongai	#rongai	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Route finder	BEST SUMMIT CHANCES8-day Lemosho or 9-day Northern Circuit	#northern-circuit	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	touch	pass	Reached the expected URL and page target
+climbing	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	touch	pass	Correct browser handoff
+climbing	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Plan your trip	/#contact	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+climbing	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	touch	pass	Correct browser handoff
+climbing	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	touch	pass	Correct browser handoff
+climbing	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	touch	pass	Correct browser handoff
+climbing	Footer body	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Culture tours	/safaris?type=Cultural	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	About us	/about	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Mount Kilimanjaro	/climbing	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Mount Meru	/climbing#mount-meru	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	FAQ Tanzania	/#faq	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	Contact us	/#contact	1	touch	pass	Reached the expected URL and page target
+climbing	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+climbing	Footer body	+255 783 893 301	tel:+255783893301	1	touch	pass	Correct browser handoff
+climbing	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	touch	pass	Correct browser handoff
+climbing	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	touch	pass	Correct browser handoff
+climbing	Hero	Skip to content	#main	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Ekarua Wild Safaris home	/	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Home	/	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Safari itineraries	/safaris	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Kilimanjaro & Mount Meru	/climbing	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Reviews	/reviews	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Contact	/#contact	1	keyboard	pass	Reached the expected URL and page target
+climbing	HEADER	Plan Your Trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+climbing	Hero	Home	/	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	Plan your climb	/#inquiry	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	SCENIC8 DaysHighest success rateLemosho RouteFrom $4,500 ppPark fees · Airport transfersVIEW ROUTE	/safaris/8-days-lemosho-route	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	MOST POPULAR7 DaysMost popularMachame RouteFrom $3,800 ppPark fees · Airport transfersVIEW ROUTE	/safaris/7-days-machame-route	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	BEGINNER FRIENDLY6 DaysBest for beginnersMarangu RouteFrom $3,800 ppPark fees · Airport transfersVIEW ROUTE	/safaris/6-days-marangu-route	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	NORTHERN APPROACH7 DaysGood in rainy seasonRongai RoutePrice on requestPark fees · Airport transfersVIEW ROUTE	/safaris/7-days-rongai-route	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	STEEP & DIRECT6 DaysFor expert hikersUmbwe RoutePrice on requestPark fees · Airport transfersVIEW ROUTE	/safaris/6-days-umbwe-route-kilimanjaro-trek	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Kilimanjaro routes	LONGEST ROUTE9 DaysHighest success rateNorthern Circuit RoutePrice on requestPark fees · Airport transfersVIEW ROUTE	/safaris/9-days-northern-circuit-route	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Mount Meru	3DAYS3 Days Mount Meru ClimbingPark fees · Airport transfers	/safaris/3-days-mount-meru-trekking-arusha	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Mount Meru	4DAYS4 Days Mount Meru ClimbingPark fees · Airport transfers	/safaris/4-days-mount-meru-trekking	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Route finder	FIRST CLIMBMarangu or Machame	#machame	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Route finder	BEST SCENERYLemosho or Machame	#lemosho	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Route finder	ON A BUDGETMarangu	#marangu	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Route finder	EXPERIENCED HIKERSUmbwe	#umbwe	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Route finder	RAINY SEASONRongai	#rongai	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Route finder	BEST SUMMIT CHANCES8-day Lemosho or 9-day Northern Circuit	#northern-circuit	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	keyboard	pass	Reached the expected URL and page target
+climbing	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	keyboard	pass	Correct browser handoff
+climbing	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Plan your trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+climbing	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	keyboard	pass	Correct browser handoff
+climbing	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	keyboard	pass	Correct browser handoff
+climbing	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	keyboard	pass	Correct browser handoff
+climbing	Footer body	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Culture tours	/safaris?type=Cultural	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Mount Kilimanjaro	/climbing	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Mount Meru	/climbing#mount-meru	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	FAQ Tanzania	/#faq	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	Contact us	/#contact	1	keyboard	pass	Reached the expected URL and page target
+climbing	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+climbing	Footer body	+255 783 893 301	tel:+255783893301	1	keyboard	pass	Correct browser handoff
+climbing	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	keyboard	pass	Correct browser handoff
+climbing	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	keyboard	pass	Correct browser handoff
+home	Hero	Skip to content	#main	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Ekarua Wild Safaris home	/	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Home	/	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Safari itineraries	/safaris	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Kilimanjaro & Mount Meru	/climbing	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	About us	/about	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Reviews	/reviews	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Contact	/#contact	1	mouse	pass	Reached the expected URL and page target
+home	HEADER	Plan Your Trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+home	Hero	Plan Your Trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+home	Hero	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	mouse	pass	Correct browser handoff
+home	Hero	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+home	Section/Experiences	View all experiences	/safaris	1	mouse	pass	Reached the expected URL and page target
+home	Section/Experiences	01Wildlife SafarisGame drives through Tanzania's great parks.	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+home	Section/Experiences	02Great MigrationMillions of wildebeest on the move.	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+home	Section/Experiences	03Kilimanjaro & Mount MeruClimb Africa's highest peaks.	/climbing	1	mouse	pass	Reached the expected URL and page target
+home	Section/Experiences	04Cultural ToursTime with Maasai and local communities.	/safaris?type=Cultural	1	mouse	pass	Reached the expected URL and page target
+home	Section/Experiences	05HoneymoonsRomantic safaris and beach escapes.	/safaris?type=Honeymoon	1	mouse	pass	Reached the expected URL and page target
+home	Section/Experiences	06Day TripsBig experiences in a single day from Arusha.	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+home	Section/Destinations	Explore destinations	/safaris	1	mouse	pass	Reached the expected URL and page target
+home	Section/Destinations	Africa's highest peakKilimanjaro	/climbing	1	mouse	pass	Reached the expected URL and page target
+home	Section/Destinations	Island escapeZanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+home	Section/Destinations	National parkTarangire	/safaris?destination=Tarangire	1	mouse	pass	Reached the expected URL and page target
+home	Section/Destinations	National parkSerengeti	/safaris?destination=Serengeti	1	mouse	pass	Reached the expected URL and page target
+home	Section/Destinations	Conservation areaNgorongoro	/safaris?destination=Ngorongoro	1	mouse	pass	Reached the expected URL and page target
+home	Section/Destinations	National parkLake Manyara	/safaris?destination=Lake+Manyara	1	mouse	pass	Reached the expected URL and page target
+home	SECTION	Cultural	/safaris?type=Cultural	1	mouse	pass	Reached the expected URL and page target
+home	SECTION	7 daysGreat MigrationWildebeest Migration: Mara River CrossingArushaSerengetiMara RiverFrom$3,800pp	/safaris/wildebeest-migration-mara-river-crossing	1	mouse	pass	Reached the expected URL and page target
+home	SECTION	7 daysWildlifeSerengeti & Ngorongoro Crater Fly-inArushaSerengetiNgorongoroFrom$5,000pp	/safaris/7-days-luxury-fly-in-safari	1	mouse	pass	Reached the expected URL and page target
+home	SECTION	7 daysHoneymoonRomantic Safari and Beach EscapeSafariZanzibarFrom$4,800pp	/safaris/7-days-romantic-safari-and-beach-escape	1	mouse	pass	Reached the expected URL and page target
+home	Section/Popular safaris	View all safaris	/safaris	1	mouse	pass	Reached the expected URL and page target
+home	Section/Popular safaris	or let us build one around you	#inquiry	1	mouse	pass	Reached the expected URL and page target
+home	Section/Testimonials	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	mouse	pass	Correct browser handoff
+home	Section/Testimonials	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+home	Section/Testimonials	SB5.0SafariBookings	https://www.safaribookings.com/p6833	1	mouse	pass	Correct browser handoff
+home	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+home	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+home	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+home	Section/Testimonials	Read all reviews	/reviews	1	mouse	pass	Reached the expected URL and page target
+home	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	mouse	pass	Reached the expected URL and page target
+home	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	mouse	pass	Correct browser handoff
+home	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	mouse	pass	Reached the expected URL and page target
+home	Section/FAQ	Ask a specialist	/#contact	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Plan your trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+home	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	mouse	pass	Correct browser handoff
+home	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	mouse	pass	Correct browser handoff
+home	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	mouse	pass	Correct browser handoff
+home	Footer body	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Culture tours	/safaris?type=Cultural	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	About us	/about	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Mount Kilimanjaro	/climbing	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Mount Meru	/climbing#mount-meru	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	FAQ Tanzania	/#faq	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	Contact us	/#contact	1	mouse	pass	Reached the expected URL and page target
+home	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+home	Footer body	+255 783 893 301	tel:+255783893301	1	mouse	pass	Correct browser handoff
+home	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	mouse	pass	Correct browser handoff
+home	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	mouse	pass	Correct browser handoff
+home	Hero	Skip to content	#main	1	touch	pass	Reached the expected URL and page target
+home	HEADER	Ekarua Wild Safaris home	/	1	touch	pass	Reached the expected URL and page target
+home	HEADER	Home	/	1	touch	pass	Reached the expected URL and page target
+home	HEADER	Safari itineraries	/safaris	1	touch	pass	Reached the expected URL and page target
+home	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+home	HEADER	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+home	HEADER	Kilimanjaro & Mount Meru	/climbing	1	touch	pass	Reached the expected URL and page target
+home	HEADER	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+home	HEADER	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+home	HEADER	About us	/about	1	touch	pass	Reached the expected URL and page target
+home	HEADER	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+home	HEADER	Reviews	/reviews	1	touch	pass	Reached the expected URL and page target
+home	HEADER	Contact	/#contact	1	touch	pass	Reached the expected URL and page target
+home	Hero	Plan Your Trip	/#contact	1	touch	pass	Reached the expected URL and page target
+home	Hero	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	touch	pass	Correct browser handoff
+home	Hero	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+home	Section/Experiences	View all experiences	/safaris	1	touch	pass	Reached the expected URL and page target
+home	Section/Experiences	01Wildlife SafarisGame drives through Tanzania's great parks.	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+home	Section/Experiences	02Great MigrationMillions of wildebeest on the move.	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+home	Section/Experiences	03Kilimanjaro & Mount MeruClimb Africa's highest peaks.	/climbing	1	touch	pass	Reached the expected URL and page target
+home	Section/Experiences	04Cultural ToursTime with Maasai and local communities.	/safaris?type=Cultural	1	touch	pass	Reached the expected URL and page target
+home	Section/Experiences	05HoneymoonsRomantic safaris and beach escapes.	/safaris?type=Honeymoon	1	touch	pass	Reached the expected URL and page target
+home	Section/Experiences	06Day TripsBig experiences in a single day from Arusha.	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+home	Section/Destinations	Explore destinations	/safaris	1	touch	pass	Reached the expected URL and page target
+home	Section/Destinations	Africa's highest peakKilimanjaro	/climbing	1	touch	pass	Reached the expected URL and page target
+home	Section/Destinations	Island escapeZanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+home	Section/Destinations	National parkTarangire	/safaris?destination=Tarangire	1	touch	pass	Reached the expected URL and page target
+home	Section/Destinations	National parkSerengeti	/safaris?destination=Serengeti	1	touch	pass	Reached the expected URL and page target
+home	Section/Destinations	Conservation areaNgorongoro	/safaris?destination=Ngorongoro	1	touch	pass	Reached the expected URL and page target
+home	Section/Destinations	National parkLake Manyara	/safaris?destination=Lake+Manyara	1	touch	pass	Reached the expected URL and page target
+home	SECTION	Cultural	/safaris?type=Cultural	1	touch	pass	Reached the expected URL and page target
+home	SECTION	7 daysGreat MigrationWildebeest Migration: Mara River CrossingArushaSerengetiMara RiverFrom$3,800pp	/safaris/wildebeest-migration-mara-river-crossing	1	touch	pass	Reached the expected URL and page target
+home	SECTION	7 daysWildlifeSerengeti & Ngorongoro Crater Fly-inArushaSerengetiNgorongoroFrom$5,000pp	/safaris/7-days-luxury-fly-in-safari	1	touch	pass	Reached the expected URL and page target
+home	SECTION	7 daysHoneymoonRomantic Safari and Beach EscapeSafariZanzibarFrom$4,800pp	/safaris/7-days-romantic-safari-and-beach-escape	1	touch	pass	Reached the expected URL and page target
+home	Section/Popular safaris	View all safaris	/safaris	1	touch	pass	Reached the expected URL and page target
+home	Section/Popular safaris	or let us build one around you	#inquiry	1	touch	pass	Reached the expected URL and page target
+home	Section/Testimonials	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	touch	pass	Correct browser handoff
+home	Section/Testimonials	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+home	Section/Testimonials	SB5.0SafariBookings	https://www.safaribookings.com/p6833	1	touch	pass	Correct browser handoff
+home	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+home	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+home	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+home	Section/Testimonials	Read all reviews	/reviews	1	touch	pass	Reached the expected URL and page target
+home	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	touch	pass	Reached the expected URL and page target
+home	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	touch	pass	Correct browser handoff
+home	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	touch	pass	Reached the expected URL and page target
+home	Section/FAQ	Ask a specialist	/#contact	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Plan your trip	/#contact	1	touch	pass	Reached the expected URL and page target
+home	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+home	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	touch	pass	Correct browser handoff
+home	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	touch	pass	Correct browser handoff
+home	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	touch	pass	Correct browser handoff
+home	Footer body	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Culture tours	/safaris?type=Cultural	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+home	Footer body	About us	/about	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Mount Kilimanjaro	/climbing	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Mount Meru	/climbing#mount-meru	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+home	Footer body	FAQ Tanzania	/#faq	1	touch	pass	Reached the expected URL and page target
+home	Footer body	Contact us	/#contact	1	touch	pass	Reached the expected URL and page target
+home	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+home	Footer body	+255 783 893 301	tel:+255783893301	1	touch	pass	Correct browser handoff
+home	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	touch	pass	Correct browser handoff
+home	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	touch	pass	Correct browser handoff
+home	Hero	Skip to content	#main	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Ekarua Wild Safaris home	/	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Home	/	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Safari itineraries	/safaris	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Kilimanjaro & Mount Meru	/climbing	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Reviews	/reviews	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Contact	/#contact	1	keyboard	pass	Reached the expected URL and page target
+home	HEADER	Plan Your Trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+home	Hero	Plan Your Trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+home	Hero	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	keyboard	pass	Correct browser handoff
+home	Hero	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+home	Section/Experiences	View all experiences	/safaris	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Experiences	01Wildlife SafarisGame drives through Tanzania's great parks.	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Experiences	02Great MigrationMillions of wildebeest on the move.	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Experiences	03Kilimanjaro & Mount MeruClimb Africa's highest peaks.	/climbing	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Experiences	04Cultural ToursTime with Maasai and local communities.	/safaris?type=Cultural	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Experiences	05HoneymoonsRomantic safaris and beach escapes.	/safaris?type=Honeymoon	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Experiences	06Day TripsBig experiences in a single day from Arusha.	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Destinations	Explore destinations	/safaris	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Destinations	Africa's highest peakKilimanjaro	/climbing	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Destinations	Island escapeZanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Destinations	National parkTarangire	/safaris?destination=Tarangire	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Destinations	National parkSerengeti	/safaris?destination=Serengeti	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Destinations	Conservation areaNgorongoro	/safaris?destination=Ngorongoro	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Destinations	National parkLake Manyara	/safaris?destination=Lake+Manyara	1	keyboard	pass	Reached the expected URL and page target
+home	SECTION	Cultural	/safaris?type=Cultural	1	keyboard	pass	Reached the expected URL and page target
+home	SECTION	7 daysGreat MigrationWildebeest Migration: Mara River CrossingArushaSerengetiMara RiverFrom$3,800pp	/safaris/wildebeest-migration-mara-river-crossing	1	keyboard	pass	Reached the expected URL and page target
+home	SECTION	7 daysWildlifeSerengeti & Ngorongoro Crater Fly-inArushaSerengetiNgorongoroFrom$5,000pp	/safaris/7-days-luxury-fly-in-safari	1	keyboard	pass	Reached the expected URL and page target
+home	SECTION	7 daysHoneymoonRomantic Safari and Beach EscapeSafariZanzibarFrom$4,800pp	/safaris/7-days-romantic-safari-and-beach-escape	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Popular safaris	View all safaris	/safaris	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Popular safaris	or let us build one around you	#inquiry	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Testimonials	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	keyboard	pass	Correct browser handoff
+home	Section/Testimonials	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+home	Section/Testimonials	SB5.0SafariBookings	https://www.safaribookings.com/p6833	1	keyboard	pass	Correct browser handoff
+home	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+home	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+home	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+home	Section/Testimonials	Read all reviews	/reviews	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	keyboard	pass	Reached the expected URL and page target
+home	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	keyboard	pass	Correct browser handoff
+home	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	keyboard	pass	Reached the expected URL and page target
+home	Section/FAQ	Ask a specialist	/#contact	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Plan your trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+home	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	keyboard	pass	Correct browser handoff
+home	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	keyboard	pass	Correct browser handoff
+home	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	keyboard	pass	Correct browser handoff
+home	Footer body	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Culture tours	/safaris?type=Cultural	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Mount Kilimanjaro	/climbing	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Mount Meru	/climbing#mount-meru	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	FAQ Tanzania	/#faq	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	Contact us	/#contact	1	keyboard	pass	Reached the expected URL and page target
+home	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+home	Footer body	+255 783 893 301	tel:+255783893301	1	keyboard	pass	Correct browser handoff
+home	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	keyboard	pass	Correct browser handoff
+home	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	keyboard	pass	Correct browser handoff
+itinerary	Hero	Skip to content	#main	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Ekarua Wild Safaris home	/	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Home	/	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Safari itineraries	/safaris	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Kilimanjaro & Mount Meru	/climbing	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	About us	/about	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Reviews	/reviews	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Contact	/#contact	1	mouse	pass	Reached the expected URL and page target
+itinerary	HEADER	Plan Your Trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+itinerary	Hero	Home	/	1	mouse	pass	Reached the expected URL and page target
+itinerary	Hero	Itineraries	/safaris	1	mouse	pass	Reached the expected URL and page target
+itinerary	Hero	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	mouse	pass	Correct browser handoff
+itinerary	Hero	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+itinerary	Hero	Start planning	/?trip=7-Day%20Wildebeest%20Migration%3A%20Mara%20River%20Crossing#inquiry	1	mouse	pass	Reached the expected URL and page target
+itinerary	Hero	Overview	#overview	1	mouse	pass	Reached the expected URL and page target
+itinerary	Hero	Itinerary	#itinerary	1	mouse	pass	Reached the expected URL and page target
+itinerary	Hero	What's included	#included	1	mouse	pass	Reached the expected URL and page target
+itinerary	Hero	Reviews	#guest-reviews	1	mouse	pass	Reached the expected URL and page target
+itinerary	Hero	FAQ	#faq	1	mouse	pass	Reached the expected URL and page target
+itinerary	Hero	Start planning	/?trip=7-Day%20Wildebeest%20Migration%3A%20Mara%20River%20Crossing#inquiry	1	mouse	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	1ArushaDay 1 & 7, day 1	#trip-day-1	1	mouse	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	2Central SerengetiDay 2, day 2	#trip-day-2	1	mouse	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	3Northern Serengeti (Kogatende)Days 3–5, day 4	#trip-day-4	1	mouse	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	4Ngorongoro CraterDays 6–7, day 7	#trip-day-7	1	mouse	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	Request a quote	/#contact	1	mouse	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	Or chat with us on WhatsApp	https://wa.me/255741431612	1	mouse	pass	Correct browser handoff
+itinerary	Section/Testimonials	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	mouse	pass	Correct browser handoff
+itinerary	Section/Testimonials	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+itinerary	Section/Testimonials	SB5.0SafariBookings	https://www.safaribookings.com/p6833	1	mouse	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read all reviews	/reviews	1	mouse	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	View all itineraries	/safaris	1	mouse	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	WILDLIFE7 DaysSerengeti & Ngorongoro Crater Fly-in SafariFrom $5,000 ppPrivate guide & 4x4 · Full-board lodgesVIEW ITINERARY	/safaris/7-days-luxury-fly-in-safari	1	mouse	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	GREAT MIGRATION8 DaysSafari Wildebeest Calving (Ndutu Area)Price on requestPrivate guide & 4x4 · Full-board lodgesVIEW ITINERARY	/safaris/8-days-safari-wildebeest-calving-ndutu-area	1	mouse	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	HONEYMOON7 DaysRomantic Safari and Beach EscapeFrom $4,800 ppPrivate guide & 4x4 · Full-board lodgesVIEW ITINERARY	/safaris/7-days-romantic-safari-and-beach-escape	1	mouse	pass	Reached the expected URL and page target
+itinerary	Section/FAQ	Ask a specialist	/#contact	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Plan your trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+itinerary	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	mouse	pass	Correct browser handoff
+itinerary	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	mouse	pass	Correct browser handoff
+itinerary	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	mouse	pass	Correct browser handoff
+itinerary	Footer body	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Culture tours	/safaris?type=Cultural	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	About us	/about	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Mount Kilimanjaro	/climbing	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Mount Meru	/climbing#mount-meru	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	FAQ Tanzania	/#faq	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	Contact us	/#contact	1	mouse	pass	Reached the expected URL and page target
+itinerary	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+itinerary	Footer body	+255 783 893 301	tel:+255783893301	1	mouse	pass	Correct browser handoff
+itinerary	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	mouse	pass	Correct browser handoff
+itinerary	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	mouse	pass	Correct browser handoff
+itinerary	Hero	Skip to content	#main	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	Ekarua Wild Safaris home	/	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	Home	/	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	Safari itineraries	/safaris	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	Kilimanjaro & Mount Meru	/climbing	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	About us	/about	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	Reviews	/reviews	1	touch	pass	Reached the expected URL and page target
+itinerary	HEADER	Contact	/#contact	1	touch	pass	Reached the expected URL and page target
+itinerary	Hero	Home	/	1	touch	pass	Reached the expected URL and page target
+itinerary	Hero	Itineraries	/safaris	1	touch	pass	Reached the expected URL and page target
+itinerary	Hero	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	touch	pass	Correct browser handoff
+itinerary	Hero	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+itinerary	Hero	Start planning	/?trip=7-Day%20Wildebeest%20Migration%3A%20Mara%20River%20Crossing#inquiry	1	touch	pass	Reached the expected URL and page target
+itinerary	Hero	Overview	#overview	1	touch	pass	Reached the expected URL and page target
+itinerary	Hero	Itinerary	#itinerary	1	touch	pass	Reached the expected URL and page target
+itinerary	Hero	What's included	#included	1	touch	pass	Reached the expected URL and page target
+itinerary	Hero	Reviews	#guest-reviews	1	touch	pass	Reached the expected URL and page target
+itinerary	Hero	FAQ	#faq	1	touch	pass	Reached the expected URL and page target
+itinerary	Hero	Start planning	/?trip=7-Day%20Wildebeest%20Migration%3A%20Mara%20River%20Crossing#inquiry	1	touch	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	1ArushaDay 1 & 7, day 1	#trip-day-1	1	touch	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	2Central SerengetiDay 2, day 2	#trip-day-2	1	touch	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	3Northern Serengeti (Kogatende)Days 3–5, day 4	#trip-day-4	1	touch	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	4Ngorongoro CraterDays 6–7, day 7	#trip-day-7	1	touch	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	Request a quote	/#contact	1	touch	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	Or chat with us on WhatsApp	https://wa.me/255741431612	1	touch	pass	Correct browser handoff
+itinerary	Section/Testimonials	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	touch	pass	Correct browser handoff
+itinerary	Section/Testimonials	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+itinerary	Section/Testimonials	SB5.0SafariBookings	https://www.safaribookings.com/p6833	1	touch	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read all reviews	/reviews	1	touch	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	View all itineraries	/safaris	1	touch	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	WILDLIFE7 DaysSerengeti & Ngorongoro Crater Fly-in SafariFrom $5,000 ppPrivate guide & 4x4 · Full-board lodgesVIEW ITINERARY	/safaris/7-days-luxury-fly-in-safari	1	touch	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	GREAT MIGRATION8 DaysSafari Wildebeest Calving (Ndutu Area)Price on requestPrivate guide & 4x4 · Full-board lodgesVIEW ITINERARY	/safaris/8-days-safari-wildebeest-calving-ndutu-area	1	touch	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	HONEYMOON7 DaysRomantic Safari and Beach EscapeFrom $4,800 ppPrivate guide & 4x4 · Full-board lodgesVIEW ITINERARY	/safaris/7-days-romantic-safari-and-beach-escape	1	touch	pass	Reached the expected URL and page target
+itinerary	Section/FAQ	Ask a specialist	/#contact	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Plan your trip	/#contact	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+itinerary	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	touch	pass	Correct browser handoff
+itinerary	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	touch	pass	Correct browser handoff
+itinerary	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	touch	pass	Correct browser handoff
+itinerary	Footer body	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Culture tours	/safaris?type=Cultural	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	About us	/about	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Mount Kilimanjaro	/climbing	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Mount Meru	/climbing#mount-meru	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	FAQ Tanzania	/#faq	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	Contact us	/#contact	1	touch	pass	Reached the expected URL and page target
+itinerary	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+itinerary	Footer body	+255 783 893 301	tel:+255783893301	1	touch	pass	Correct browser handoff
+itinerary	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	touch	pass	Correct browser handoff
+itinerary	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	touch	pass	Correct browser handoff
+itinerary	Hero	Skip to content	#main	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Ekarua Wild Safaris home	/	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Home	/	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Safari itineraries	/safaris	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Kilimanjaro & Mount Meru	/climbing	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Reviews	/reviews	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Contact	/#contact	1	keyboard	pass	Reached the expected URL and page target
+itinerary	HEADER	Plan Your Trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Hero	Home	/	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Hero	Itineraries	/safaris	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Hero	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	keyboard	pass	Correct browser handoff
+itinerary	Hero	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+itinerary	Hero	Start planning	/?trip=7-Day%20Wildebeest%20Migration%3A%20Mara%20River%20Crossing#inquiry	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Hero	Overview	#overview	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Hero	Itinerary	#itinerary	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Hero	What's included	#included	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Hero	Reviews	#guest-reviews	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Hero	FAQ	#faq	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Hero	Start planning	/?trip=7-Day%20Wildebeest%20Migration%3A%20Mara%20River%20Crossing#inquiry	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	1ArushaDay 1 & 7, day 1	#trip-day-1	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	2Central SerengetiDay 2, day 2	#trip-day-2	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	3Northern Serengeti (Kogatende)Days 3–5, day 4	#trip-day-4	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	4Ngorongoro CraterDays 6–7, day 7	#trip-day-7	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	Request a quote	/#contact	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Section/Itinerary	Or chat with us on WhatsApp	https://wa.me/255741431612	1	keyboard	pass	Correct browser handoff
+itinerary	Section/Testimonials	5.0Google reviews	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	keyboard	pass	Correct browser handoff
+itinerary	Section/Testimonials	4.8Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+itinerary	Section/Testimonials	SB5.0SafariBookings	https://www.safaribookings.com/p6833	1	keyboard	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+itinerary	Section/Testimonials	Read all reviews	/reviews	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	View all itineraries	/safaris	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	WILDLIFE7 DaysSerengeti & Ngorongoro Crater Fly-in SafariFrom $5,000 ppPrivate guide & 4x4 · Full-board lodgesVIEW ITINERARY	/safaris/7-days-luxury-fly-in-safari	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	GREAT MIGRATION8 DaysSafari Wildebeest Calving (Ndutu Area)Price on requestPrivate guide & 4x4 · Full-board lodgesVIEW ITINERARY	/safaris/8-days-safari-wildebeest-calving-ndutu-area	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Section/You might also like	HONEYMOON7 DaysRomantic Safari and Beach EscapeFrom $4,800 ppPrivate guide & 4x4 · Full-board lodgesVIEW ITINERARY	/safaris/7-days-romantic-safari-and-beach-escape	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Section/FAQ	Ask a specialist	/#contact	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Plan your trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+itinerary	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	keyboard	pass	Correct browser handoff
+itinerary	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	keyboard	pass	Correct browser handoff
+itinerary	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	keyboard	pass	Correct browser handoff
+itinerary	Footer body	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Culture tours	/safaris?type=Cultural	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Mount Kilimanjaro	/climbing	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Mount Meru	/climbing#mount-meru	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	FAQ Tanzania	/#faq	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	Contact us	/#contact	1	keyboard	pass	Reached the expected URL and page target
+itinerary	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+itinerary	Footer body	+255 783 893 301	tel:+255783893301	1	keyboard	pass	Correct browser handoff
+itinerary	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	keyboard	pass	Correct browser handoff
+itinerary	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	keyboard	pass	Correct browser handoff
+reviews	Hero	Skip to content	#main	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Ekarua Wild Safaris home	/	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Home	/	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Safari itineraries	/safaris	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Kilimanjaro & Mount Meru	/climbing	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	About us	/about	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Reviews	/reviews	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Contact	/#contact	1	mouse	pass	Reached the expected URL and page target
+reviews	HEADER	Plan Your Trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+reviews	Hero	Home	/	1	mouse	pass	Reached the expected URL and page target
+reviews	SECTION	5.0Read on Google	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	mouse	pass	Correct browser handoff
+reviews	SECTION	4.8Read on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+reviews	SECTION	5.0Read on SafariBookings	https://www.safaribookings.com/p6833	1	mouse	pass	Correct browser handoff
+reviews	SECTION	Load more reviews	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+reviews	SECTION	Review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	mouse	pass	Correct browser handoff
+reviews	SECTION	Review on Google	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	mouse	pass	Correct browser handoff
+reviews	Footer body	Plan your trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+reviews	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	mouse	pass	Correct browser handoff
+reviews	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	mouse	pass	Correct browser handoff
+reviews	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	mouse	pass	Correct browser handoff
+reviews	Footer body	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Culture tours	/safaris?type=Cultural	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	About us	/about	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Mount Kilimanjaro	/climbing	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Mount Meru	/climbing#mount-meru	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	FAQ Tanzania	/#faq	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	Contact us	/#contact	1	mouse	pass	Reached the expected URL and page target
+reviews	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+reviews	Footer body	+255 783 893 301	tel:+255783893301	1	mouse	pass	Correct browser handoff
+reviews	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	mouse	pass	Correct browser handoff
+reviews	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	mouse	pass	Correct browser handoff
+reviews	Hero	Skip to content	#main	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	Ekarua Wild Safaris home	/	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	Home	/	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	Safari itineraries	/safaris	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	Kilimanjaro & Mount Meru	/climbing	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	About us	/about	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	Reviews	/reviews	1	touch	pass	Reached the expected URL and page target
+reviews	HEADER	Contact	/#contact	1	touch	pass	Reached the expected URL and page target
+reviews	Hero	Home	/	1	touch	pass	Reached the expected URL and page target
+reviews	SECTION	5.0Read on Google	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	touch	pass	Correct browser handoff
+reviews	SECTION	4.8Read on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+reviews	SECTION	5.0Read on SafariBookings	https://www.safaribookings.com/p6833	1	touch	pass	Correct browser handoff
+reviews	SECTION	Load more reviews	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+reviews	SECTION	Review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	touch	pass	Correct browser handoff
+reviews	SECTION	Review on Google	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	touch	pass	Correct browser handoff
+reviews	Footer body	Plan your trip	/#contact	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+reviews	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	touch	pass	Correct browser handoff
+reviews	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	touch	pass	Correct browser handoff
+reviews	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	touch	pass	Correct browser handoff
+reviews	Footer body	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Culture tours	/safaris?type=Cultural	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	About us	/about	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Mount Kilimanjaro	/climbing	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Mount Meru	/climbing#mount-meru	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	FAQ Tanzania	/#faq	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	Contact us	/#contact	1	touch	pass	Reached the expected URL and page target
+reviews	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+reviews	Footer body	+255 783 893 301	tel:+255783893301	1	touch	pass	Correct browser handoff
+reviews	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	touch	pass	Correct browser handoff
+reviews	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	touch	pass	Correct browser handoff
+reviews	Hero	Skip to content	#main	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Ekarua Wild Safaris home	/	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Home	/	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Safari itineraries	/safaris	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Kilimanjaro & Mount Meru	/climbing	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Reviews	/reviews	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Contact	/#contact	1	keyboard	pass	Reached the expected URL and page target
+reviews	HEADER	Plan Your Trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+reviews	Hero	Home	/	1	keyboard	pass	Reached the expected URL and page target
+reviews	SECTION	5.0Read on Google	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	keyboard	pass	Correct browser handoff
+reviews	SECTION	4.8Read on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+reviews	SECTION	5.0Read on SafariBookings	https://www.safaribookings.com/p6833	1	keyboard	pass	Correct browser handoff
+reviews	SECTION	Load more reviews	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+reviews	SECTION	Review on Tripadvisor	https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html	1	keyboard	pass	Correct browser handoff
+reviews	SECTION	Review on Google	https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha	1	keyboard	pass	Correct browser handoff
+reviews	Footer body	Plan your trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+reviews	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	keyboard	pass	Correct browser handoff
+reviews	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	keyboard	pass	Correct browser handoff
+reviews	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	keyboard	pass	Correct browser handoff
+reviews	Footer body	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Culture tours	/safaris?type=Cultural	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Mount Kilimanjaro	/climbing	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Mount Meru	/climbing#mount-meru	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	FAQ Tanzania	/#faq	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	Contact us	/#contact	1	keyboard	pass	Reached the expected URL and page target
+reviews	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+reviews	Footer body	+255 783 893 301	tel:+255783893301	1	keyboard	pass	Correct browser handoff
+reviews	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	keyboard	pass	Correct browser handoff
+reviews	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	keyboard	pass	Correct browser handoff
+safaris	Hero	Skip to content	#main	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Ekarua Wild Safaris home	/	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Home	/	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Safari itineraries	/safaris	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Kilimanjaro & Mount Meru	/climbing	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	About us	/about	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Climbing	/climbing	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Reviews	/reviews	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Contact	/#contact	1	mouse	pass	Reached the expected URL and page target
+safaris	HEADER	Plan Your Trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+safaris	Hero	Home	/	1	mouse	pass	Reached the expected URL and page target
+safaris	Hero	Itineraries	/safaris	1	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION7 DaysWildebeest Migration: Mara River CrossingFrom $3,800 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/wildebeest-migration-mara-river-crossing	1	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE3 DaysSerengeti & Ngorongoro Classic SafariFrom $2,500 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/3-days-serengeti-ngorongoro-classic-safari	1	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE4 DaysTanzania’s Iconic Safari CircuitFrom $3,200 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/4-days-tanzanias-iconic-safari-circuit	1	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE7 DaysSerengeti & Ngorongoro Crater Fly-in SafariFrom $5,000 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-days-luxury-fly-in-safari	1	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION8 DaysSafari Wildebeest Calving (Ndutu Area)Price on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/8-days-safari-wildebeest-calving-ndutu-area	1	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON7 DaysRomantic Safari and Beach EscapeFrom $4,800 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-days-romantic-safari-and-beach-escape	1	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO8 DaysKilimanjaro Climb via the Lemosho RouteFrom $4,500 ppKilimanjaroVIEW ITINERARY	/safaris/8-days-lemosho-route	1	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO7 DaysKilimanjaro Climb via the Machame RouteFrom $3,800 ppKilimanjaroVIEW ITINERARY	/safaris/7-days-machame-route	1	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE4 DaysWildlife & Bushmen ExperiencePrice on requestTarangire · Lake EyasiVIEW ITINERARY	/safaris/4-days-wildlife-bushmen-experience	1	mouse	pass	Reached the expected URL and page target
+safaris	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	mouse	pass	Reached the expected URL and page target
+safaris	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	mouse	pass	Correct browser handoff
+safaris	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Plan your trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+safaris	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	mouse	pass	Correct browser handoff
+safaris	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	mouse	pass	Correct browser handoff
+safaris	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	mouse	pass	Correct browser handoff
+safaris	Footer body	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Culture tours	/safaris?type=Cultural	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	About us	/about	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Mount Kilimanjaro	/climbing	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Mount Meru	/climbing#mount-meru	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	FAQ Tanzania	/#faq	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	Contact us	/#contact	1	mouse	pass	Reached the expected URL and page target
+safaris	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+safaris	Footer body	+255 783 893 301	tel:+255783893301	1	mouse	pass	Correct browser handoff
+safaris	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	mouse	pass	Correct browser handoff
+safaris	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	mouse	pass	Correct browser handoff
+safaris	SECTION	CULTURAL3 DaysLongido Maasai Cultural ToursPrice on requestLongidoVIEW ITINERARY	/safaris/3-days-longido-maasai-cultural-tours	2	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	CULTURAL4 DaysTanzania Cultural Adventure TourPrice on requestNgorongoro · Lake EyasiVIEW ITINERARY	/safaris/4-days-tanzania-cultural-adventure-tour	2	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	CULTURAL5 DaysTanzania Cultural Safari TourPrice on requestNgorongoro · Lake EyasiVIEW ITINERARY	/safaris/5-days-tanzania-cultural-safari-tour	2	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayArusha City TourPrice on requestArushaVIEW ITINERARY	/safaris/arusha-city-tour-full-day	2	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayChemka Hot SpringPrice on requestArusha · KilimanjaroVIEW ITINERARY	/safaris/chemka-hot-spring	2	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayLake ChalaPrice on requestLake Chala · KilimanjaroVIEW ITINERARY	/safaris/lake-chala	2	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayMateruni WaterfallsPrice on requestKilimanjaroVIEW ITINERARY	/safaris/materuni-waterfalls-tour-tanzania	2	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayNapuru WaterfallsPrice on requestArushaVIEW ITINERARY	/safaris/napuru-waterfalls	2	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayServal WildlifePrice on requestKilimanjaroVIEW ITINERARY	/safaris/serval-wildlife	2	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION5 DaysSerengeti Migration ExperiencePrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/5-days-serengeti-migration-experience	3	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION8 DaysGrumeti and Migration SafarisPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/8-days-grumeti-river-migration-safaris-serengeti-great-migration-tanzania	3	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION9 DaysExclusive 9-Day Wildebeest River Crossing SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/exclusive-9-day-wildebeest-river-crossing-safari	3	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION9 DaysWildebeest Migration Safari in KenyaPrice on requestMaasai Mara · Lake NakuruVIEW ITINERARY	/safaris/9-days-wildebeest-migration-safari-in-kenya	3	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON5 DaysLuxury Honeymoon Safari ExperiencePrice on requestSerengeti · TarangireVIEW ITINERARY	/safaris/5-day-exclusive-honeymoon-safari-experience	3	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON6 DaysDream Honeymoon SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/6-day-dream-honeymoon-safari	3	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON7 DaysHoneymoon Safari AdventurePrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-day-honeymoon-safari-adventure	3	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO6 DaysKilimanjaro Climb via the Marangu RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/6-days-marangu-route	3	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO6 DaysKilimanjaro Climb via the Umbwe RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/6-days-umbwe-route-kilimanjaro-trek	3	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO7 DaysKilimanjaro Climb via the Rongai RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/7-days-rongai-route	4	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO9 DaysKilimanjaro Climb via the Northern Circuit RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/9-days-northern-circuit-route	4	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	MOUNT MERU3 DaysMount Meru TrekkingPrice on requestArusha · Mount MeruVIEW ITINERARY	/safaris/3-days-mount-meru-trekking-arusha	4	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	MOUNT MERU4 DaysMount Meru TrekkingPrice on requestArusha · Mount MeruVIEW ITINERARY	/safaris/4-days-mount-meru-trekking	4	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT3 DaysNyerere National ParkPrice on requestNyerereVIEW ITINERARY	/safaris/3-days-nyerere-national-park	4	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT4 DaysMikumi National Park & Nyerere National Park SafariPrice on requestMikumi · NyerereVIEW ITINERARY	/safaris/4-days-mikumi-np-nyerere-national-park	4	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT9 DaysSouthern Safari Circuit: Mikumi, Ruaha & Nyerere National ParksPrice on requestMikumi · NyerereVIEW ITINERARY	/safaris/9-days-southern-safari-circuit-mikumi-ruaha-nyerere-national-parks	4	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT10 DaysMikumi, Ruaha, Udzungwa & Selous SafariPrice on requestMikumi · RuahaVIEW ITINERARY	/safaris/10-days-southern-tanzania-safari-mikumi-ruaha-selous	4	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT12 DaysMikumi, Ruaha, Udzungwa & Selous SafariPrice on requestMikumi · RuahaVIEW ITINERARY	/safaris/12-days-southern-tanzania-safari-mikumi-ruaha-selous	4	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE1 DayMikumi National Park Fly-In Day SafariPrice on requestMikumiVIEW ITINERARY	/safaris/mikumi-fly-in-day-safari-tanzania	5	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE4 DaysTanzania SafariPrice on requestNgorongoro · TarangireVIEW ITINERARY	/safaris/4-days-tanzania-safari	5	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE6 DaysNorthern Circuit Tanzania SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/6-days-northern-circuit-tanzania-safari	5	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE7 DaysBird Photography Adventure SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-days-bird-photography-adventure-safari	5	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	ZANZIBAR3 DaysZanzibar Beach VacationPrice on requestZanzibarVIEW ITINERARY	/safaris/3-days-zanzibar-beach-vacation	5	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	ZANZIBAR4 DaysZanzibar Honeymoon TourPrice on requestZanzibarVIEW ITINERARY	/safaris/4-days-zanzibar-honeymoon-tour	5	mouse	pass	Reached the expected URL and page target
+safaris	SECTION	ZANZIBAR5 DaysZanzibar Beach TourPrice on requestZanzibarVIEW ITINERARY	/safaris/5-days-zanzibar-beach-tour	5	mouse	pass	Reached the expected URL and page target
+safaris	Hero	Skip to content	#main	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Ekarua Wild Safaris home	/	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Home	/	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Safari itineraries	/safaris	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Kilimanjaro & Mount Meru	/climbing	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	About us	/about	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Climbing	/climbing	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Reviews	/reviews	1	touch	pass	Reached the expected URL and page target
+safaris	HEADER	Contact	/#contact	1	touch	pass	Reached the expected URL and page target
+safaris	Hero	Home	/	1	touch	pass	Reached the expected URL and page target
+safaris	Hero	Itineraries	/safaris	1	touch	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION7 DaysWildebeest Migration: Mara River CrossingFrom $3,800 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/wildebeest-migration-mara-river-crossing	1	touch	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE3 DaysSerengeti & Ngorongoro Classic SafariFrom $2,500 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/3-days-serengeti-ngorongoro-classic-safari	1	touch	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE4 DaysTanzania’s Iconic Safari CircuitFrom $3,200 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/4-days-tanzanias-iconic-safari-circuit	1	touch	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE7 DaysSerengeti & Ngorongoro Crater Fly-in SafariFrom $5,000 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-days-luxury-fly-in-safari	1	touch	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION8 DaysSafari Wildebeest Calving (Ndutu Area)Price on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/8-days-safari-wildebeest-calving-ndutu-area	1	touch	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON7 DaysRomantic Safari and Beach EscapeFrom $4,800 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-days-romantic-safari-and-beach-escape	1	touch	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO8 DaysKilimanjaro Climb via the Lemosho RouteFrom $4,500 ppKilimanjaroVIEW ITINERARY	/safaris/8-days-lemosho-route	1	touch	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO7 DaysKilimanjaro Climb via the Machame RouteFrom $3,800 ppKilimanjaroVIEW ITINERARY	/safaris/7-days-machame-route	1	touch	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE4 DaysWildlife & Bushmen ExperiencePrice on requestTarangire · Lake EyasiVIEW ITINERARY	/safaris/4-days-wildlife-bushmen-experience	1	touch	pass	Reached the expected URL and page target
+safaris	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	touch	pass	Reached the expected URL and page target
+safaris	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	touch	pass	Correct browser handoff
+safaris	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Plan your trip	/#contact	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+safaris	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	touch	pass	Correct browser handoff
+safaris	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	touch	pass	Correct browser handoff
+safaris	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	touch	pass	Correct browser handoff
+safaris	Footer body	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Culture tours	/safaris?type=Cultural	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	About us	/about	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Mount Kilimanjaro	/climbing	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Mount Meru	/climbing#mount-meru	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	FAQ Tanzania	/#faq	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	Contact us	/#contact	1	touch	pass	Reached the expected URL and page target
+safaris	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+safaris	Footer body	+255 783 893 301	tel:+255783893301	1	touch	pass	Correct browser handoff
+safaris	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	touch	pass	Correct browser handoff
+safaris	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	touch	pass	Correct browser handoff
+safaris	SECTION	CULTURAL3 DaysLongido Maasai Cultural ToursPrice on requestLongidoVIEW ITINERARY	/safaris/3-days-longido-maasai-cultural-tours	2	touch	pass	Reached the expected URL and page target
+safaris	SECTION	CULTURAL4 DaysTanzania Cultural Adventure TourPrice on requestNgorongoro · Lake EyasiVIEW ITINERARY	/safaris/4-days-tanzania-cultural-adventure-tour	2	touch	pass	Reached the expected URL and page target
+safaris	SECTION	CULTURAL5 DaysTanzania Cultural Safari TourPrice on requestNgorongoro · Lake EyasiVIEW ITINERARY	/safaris/5-days-tanzania-cultural-safari-tour	2	touch	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayArusha City TourPrice on requestArushaVIEW ITINERARY	/safaris/arusha-city-tour-full-day	2	touch	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayChemka Hot SpringPrice on requestArusha · KilimanjaroVIEW ITINERARY	/safaris/chemka-hot-spring	2	touch	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayLake ChalaPrice on requestLake Chala · KilimanjaroVIEW ITINERARY	/safaris/lake-chala	2	touch	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayMateruni WaterfallsPrice on requestKilimanjaroVIEW ITINERARY	/safaris/materuni-waterfalls-tour-tanzania	2	touch	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayNapuru WaterfallsPrice on requestArushaVIEW ITINERARY	/safaris/napuru-waterfalls	2	touch	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayServal WildlifePrice on requestKilimanjaroVIEW ITINERARY	/safaris/serval-wildlife	2	touch	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION5 DaysSerengeti Migration ExperiencePrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/5-days-serengeti-migration-experience	3	touch	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION8 DaysGrumeti and Migration SafarisPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/8-days-grumeti-river-migration-safaris-serengeti-great-migration-tanzania	3	touch	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION9 DaysExclusive 9-Day Wildebeest River Crossing SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/exclusive-9-day-wildebeest-river-crossing-safari	3	touch	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION9 DaysWildebeest Migration Safari in KenyaPrice on requestMaasai Mara · Lake NakuruVIEW ITINERARY	/safaris/9-days-wildebeest-migration-safari-in-kenya	3	touch	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON5 DaysLuxury Honeymoon Safari ExperiencePrice on requestSerengeti · TarangireVIEW ITINERARY	/safaris/5-day-exclusive-honeymoon-safari-experience	3	touch	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON6 DaysDream Honeymoon SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/6-day-dream-honeymoon-safari	3	touch	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON7 DaysHoneymoon Safari AdventurePrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-day-honeymoon-safari-adventure	3	touch	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO6 DaysKilimanjaro Climb via the Marangu RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/6-days-marangu-route	3	touch	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO6 DaysKilimanjaro Climb via the Umbwe RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/6-days-umbwe-route-kilimanjaro-trek	3	touch	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO7 DaysKilimanjaro Climb via the Rongai RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/7-days-rongai-route	4	touch	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO9 DaysKilimanjaro Climb via the Northern Circuit RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/9-days-northern-circuit-route	4	touch	pass	Reached the expected URL and page target
+safaris	SECTION	MOUNT MERU3 DaysMount Meru TrekkingPrice on requestArusha · Mount MeruVIEW ITINERARY	/safaris/3-days-mount-meru-trekking-arusha	4	touch	pass	Reached the expected URL and page target
+safaris	SECTION	MOUNT MERU4 DaysMount Meru TrekkingPrice on requestArusha · Mount MeruVIEW ITINERARY	/safaris/4-days-mount-meru-trekking	4	touch	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT3 DaysNyerere National ParkPrice on requestNyerereVIEW ITINERARY	/safaris/3-days-nyerere-national-park	4	touch	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT4 DaysMikumi National Park & Nyerere National Park SafariPrice on requestMikumi · NyerereVIEW ITINERARY	/safaris/4-days-mikumi-np-nyerere-national-park	4	touch	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT9 DaysSouthern Safari Circuit: Mikumi, Ruaha & Nyerere National ParksPrice on requestMikumi · NyerereVIEW ITINERARY	/safaris/9-days-southern-safari-circuit-mikumi-ruaha-nyerere-national-parks	4	touch	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT10 DaysMikumi, Ruaha, Udzungwa & Selous SafariPrice on requestMikumi · RuahaVIEW ITINERARY	/safaris/10-days-southern-tanzania-safari-mikumi-ruaha-selous	4	touch	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT12 DaysMikumi, Ruaha, Udzungwa & Selous SafariPrice on requestMikumi · RuahaVIEW ITINERARY	/safaris/12-days-southern-tanzania-safari-mikumi-ruaha-selous	4	touch	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE1 DayMikumi National Park Fly-In Day SafariPrice on requestMikumiVIEW ITINERARY	/safaris/mikumi-fly-in-day-safari-tanzania	5	touch	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE4 DaysTanzania SafariPrice on requestNgorongoro · TarangireVIEW ITINERARY	/safaris/4-days-tanzania-safari	5	touch	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE6 DaysNorthern Circuit Tanzania SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/6-days-northern-circuit-tanzania-safari	5	touch	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE7 DaysBird Photography Adventure SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-days-bird-photography-adventure-safari	5	touch	pass	Reached the expected URL and page target
+safaris	SECTION	ZANZIBAR3 DaysZanzibar Beach VacationPrice on requestZanzibarVIEW ITINERARY	/safaris/3-days-zanzibar-beach-vacation	5	touch	pass	Reached the expected URL and page target
+safaris	SECTION	ZANZIBAR4 DaysZanzibar Honeymoon TourPrice on requestZanzibarVIEW ITINERARY	/safaris/4-days-zanzibar-honeymoon-tour	5	touch	pass	Reached the expected URL and page target
+safaris	SECTION	ZANZIBAR5 DaysZanzibar Beach TourPrice on requestZanzibarVIEW ITINERARY	/safaris/5-days-zanzibar-beach-tour	5	touch	pass	Reached the expected URL and page target
+safaris	Hero	Skip to content	#main	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Ekarua Wild Safaris home	/	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Home	/	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Safari itineraries	/safaris	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Kilimanjaro & Mount Meru	/climbing	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Climbing	/climbing	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Reviews	/reviews	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Contact	/#contact	1	keyboard	pass	Reached the expected URL and page target
+safaris	HEADER	Plan Your Trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+safaris	Hero	Home	/	1	keyboard	pass	Reached the expected URL and page target
+safaris	Hero	Itineraries	/safaris	1	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION7 DaysWildebeest Migration: Mara River CrossingFrom $3,800 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/wildebeest-migration-mara-river-crossing	1	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE3 DaysSerengeti & Ngorongoro Classic SafariFrom $2,500 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/3-days-serengeti-ngorongoro-classic-safari	1	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE4 DaysTanzania’s Iconic Safari CircuitFrom $3,200 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/4-days-tanzanias-iconic-safari-circuit	1	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE7 DaysSerengeti & Ngorongoro Crater Fly-in SafariFrom $5,000 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-days-luxury-fly-in-safari	1	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION8 DaysSafari Wildebeest Calving (Ndutu Area)Price on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/8-days-safari-wildebeest-calving-ndutu-area	1	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON7 DaysRomantic Safari and Beach EscapeFrom $4,800 ppSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-days-romantic-safari-and-beach-escape	1	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO8 DaysKilimanjaro Climb via the Lemosho RouteFrom $4,500 ppKilimanjaroVIEW ITINERARY	/safaris/8-days-lemosho-route	1	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO7 DaysKilimanjaro Climb via the Machame RouteFrom $3,800 ppKilimanjaroVIEW ITINERARY	/safaris/7-days-machame-route	1	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE4 DaysWildlife & Bushmen ExperiencePrice on requestTarangire · Lake EyasiVIEW ITINERARY	/safaris/4-days-wildlife-bushmen-experience	1	keyboard	pass	Reached the expected URL and page target
+safaris	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	keyboard	pass	Reached the expected URL and page target
+safaris	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	keyboard	pass	Correct browser handoff
+safaris	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Plan your trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+safaris	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	keyboard	pass	Correct browser handoff
+safaris	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	keyboard	pass	Correct browser handoff
+safaris	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	keyboard	pass	Correct browser handoff
+safaris	Footer body	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Culture tours	/safaris?type=Cultural	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Mount Kilimanjaro	/climbing	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Mount Meru	/climbing#mount-meru	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	FAQ Tanzania	/#faq	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	Contact us	/#contact	1	keyboard	pass	Reached the expected URL and page target
+safaris	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+safaris	Footer body	+255 783 893 301	tel:+255783893301	1	keyboard	pass	Correct browser handoff
+safaris	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	keyboard	pass	Correct browser handoff
+safaris	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	keyboard	pass	Correct browser handoff
+safaris	SECTION	CULTURAL3 DaysLongido Maasai Cultural ToursPrice on requestLongidoVIEW ITINERARY	/safaris/3-days-longido-maasai-cultural-tours	2	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	CULTURAL4 DaysTanzania Cultural Adventure TourPrice on requestNgorongoro · Lake EyasiVIEW ITINERARY	/safaris/4-days-tanzania-cultural-adventure-tour	2	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	CULTURAL5 DaysTanzania Cultural Safari TourPrice on requestNgorongoro · Lake EyasiVIEW ITINERARY	/safaris/5-days-tanzania-cultural-safari-tour	2	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayArusha City TourPrice on requestArushaVIEW ITINERARY	/safaris/arusha-city-tour-full-day	2	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayChemka Hot SpringPrice on requestArusha · KilimanjaroVIEW ITINERARY	/safaris/chemka-hot-spring	2	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayLake ChalaPrice on requestLake Chala · KilimanjaroVIEW ITINERARY	/safaris/lake-chala	2	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayMateruni WaterfallsPrice on requestKilimanjaroVIEW ITINERARY	/safaris/materuni-waterfalls-tour-tanzania	2	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayNapuru WaterfallsPrice on requestArushaVIEW ITINERARY	/safaris/napuru-waterfalls	2	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	DAY TRIPS1 DayServal WildlifePrice on requestKilimanjaroVIEW ITINERARY	/safaris/serval-wildlife	2	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION5 DaysSerengeti Migration ExperiencePrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/5-days-serengeti-migration-experience	3	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION8 DaysGrumeti and Migration SafarisPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/8-days-grumeti-river-migration-safaris-serengeti-great-migration-tanzania	3	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION9 DaysExclusive 9-Day Wildebeest River Crossing SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/exclusive-9-day-wildebeest-river-crossing-safari	3	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	GREAT MIGRATION9 DaysWildebeest Migration Safari in KenyaPrice on requestMaasai Mara · Lake NakuruVIEW ITINERARY	/safaris/9-days-wildebeest-migration-safari-in-kenya	3	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON5 DaysLuxury Honeymoon Safari ExperiencePrice on requestSerengeti · TarangireVIEW ITINERARY	/safaris/5-day-exclusive-honeymoon-safari-experience	3	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON6 DaysDream Honeymoon SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/6-day-dream-honeymoon-safari	3	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	HONEYMOON7 DaysHoneymoon Safari AdventurePrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-day-honeymoon-safari-adventure	3	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO6 DaysKilimanjaro Climb via the Marangu RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/6-days-marangu-route	3	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO6 DaysKilimanjaro Climb via the Umbwe RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/6-days-umbwe-route-kilimanjaro-trek	3	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO7 DaysKilimanjaro Climb via the Rongai RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/7-days-rongai-route	4	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	KILIMANJARO9 DaysKilimanjaro Climb via the Northern Circuit RoutePrice on requestKilimanjaroVIEW ITINERARY	/safaris/9-days-northern-circuit-route	4	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	MOUNT MERU3 DaysMount Meru TrekkingPrice on requestArusha · Mount MeruVIEW ITINERARY	/safaris/3-days-mount-meru-trekking-arusha	4	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	MOUNT MERU4 DaysMount Meru TrekkingPrice on requestArusha · Mount MeruVIEW ITINERARY	/safaris/4-days-mount-meru-trekking	4	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT3 DaysNyerere National ParkPrice on requestNyerereVIEW ITINERARY	/safaris/3-days-nyerere-national-park	4	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT4 DaysMikumi National Park & Nyerere National Park SafariPrice on requestMikumi · NyerereVIEW ITINERARY	/safaris/4-days-mikumi-np-nyerere-national-park	4	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT9 DaysSouthern Safari Circuit: Mikumi, Ruaha & Nyerere National ParksPrice on requestMikumi · NyerereVIEW ITINERARY	/safaris/9-days-southern-safari-circuit-mikumi-ruaha-nyerere-national-parks	4	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT10 DaysMikumi, Ruaha, Udzungwa & Selous SafariPrice on requestMikumi · RuahaVIEW ITINERARY	/safaris/10-days-southern-tanzania-safari-mikumi-ruaha-selous	4	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	SOUTHERN CIRCUIT12 DaysMikumi, Ruaha, Udzungwa & Selous SafariPrice on requestMikumi · RuahaVIEW ITINERARY	/safaris/12-days-southern-tanzania-safari-mikumi-ruaha-selous	4	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE1 DayMikumi National Park Fly-In Day SafariPrice on requestMikumiVIEW ITINERARY	/safaris/mikumi-fly-in-day-safari-tanzania	5	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE4 DaysTanzania SafariPrice on requestNgorongoro · TarangireVIEW ITINERARY	/safaris/4-days-tanzania-safari	5	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE6 DaysNorthern Circuit Tanzania SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/6-days-northern-circuit-tanzania-safari	5	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	WILDLIFE7 DaysBird Photography Adventure SafariPrice on requestSerengeti · NgorongoroVIEW ITINERARY	/safaris/7-days-bird-photography-adventure-safari	5	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	ZANZIBAR3 DaysZanzibar Beach VacationPrice on requestZanzibarVIEW ITINERARY	/safaris/3-days-zanzibar-beach-vacation	5	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	ZANZIBAR4 DaysZanzibar Honeymoon TourPrice on requestZanzibarVIEW ITINERARY	/safaris/4-days-zanzibar-honeymoon-tour	5	keyboard	pass	Reached the expected URL and page target
+safaris	SECTION	ZANZIBAR5 DaysZanzibar Beach TourPrice on requestZanzibarVIEW ITINERARY	/safaris/5-days-zanzibar-beach-tour	5	keyboard	pass	Reached the expected URL and page target
+zanzibar	Hero	Skip to content	#main	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Ekarua Wild Safaris home	/	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Home	/	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Safari itineraries	/safaris	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Kilimanjaro & Mount Meru	/climbing	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	About us	/about	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Reviews	/reviews	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Contact	/#contact	1	mouse	pass	Reached the expected URL and page target
+zanzibar	HEADER	Plan Your Trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Hero	Home	/	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Hero	Plan your beach escape	/#contact	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	View all trips	/safaris?destination=Zanzibar	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	HONEYMOON4 DaysZanzibar Honeymoon TourAll accommodation24/7 servicePrice on request	/safaris/4-days-zanzibar-honeymoon-tour	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	BEACH5 DaysZanzibar Beach TourAll accommodationBreakfast includedPrice on request	/safaris/5-days-zanzibar-beach-tour	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	SHORT BREAK3 DaysZanzibar Beach VacationAll accommodationBreakfast includedPrice on request	/safaris/3-days-zanzibar-beach-vacation	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Section/Safari + beach	View the trip	/safaris/7-days-romantic-safari-and-beach-escape	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	mouse	pass	Correct browser handoff
+zanzibar	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Plan your trip	/#contact	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+zanzibar	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	mouse	pass	Correct browser handoff
+zanzibar	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	mouse	pass	Correct browser handoff
+zanzibar	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	mouse	pass	Correct browser handoff
+zanzibar	Footer body	Zanzibar	/zanzibar	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Great Migration	/safaris?type=Great+Migration	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Culture tours	/safaris?type=Cultural	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Day trips	/safaris?type=Day+trips	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	About us	/about	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Mount Kilimanjaro	/climbing	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Mount Meru	/climbing#mount-meru	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Destinations	/#destinations	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	FAQ Tanzania	/#faq	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	Contact us	/#contact	1	mouse	pass	Reached the expected URL and page target
+zanzibar	Footer body	+255 741 431 612	tel:+255741431612	1	mouse	pass	Correct browser handoff
+zanzibar	Footer body	+255 783 893 301	tel:+255783893301	1	mouse	pass	Correct browser handoff
+zanzibar	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	mouse	pass	Correct browser handoff
+zanzibar	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	mouse	pass	Correct browser handoff
+zanzibar	Hero	Skip to content	#main	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	Ekarua Wild Safaris home	/	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	Home	/	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	Safari itineraries	/safaris	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	Kilimanjaro & Mount Meru	/climbing	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	About us	/about	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	Reviews	/reviews	1	touch	pass	Reached the expected URL and page target
+zanzibar	HEADER	Contact	/#contact	1	touch	pass	Reached the expected URL and page target
+zanzibar	Hero	Home	/	1	touch	pass	Reached the expected URL and page target
+zanzibar	Hero	Plan your beach escape	/#contact	1	touch	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	View all trips	/safaris?destination=Zanzibar	1	touch	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	HONEYMOON4 DaysZanzibar Honeymoon TourAll accommodation24/7 servicePrice on request	/safaris/4-days-zanzibar-honeymoon-tour	1	touch	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	BEACH5 DaysZanzibar Beach TourAll accommodationBreakfast includedPrice on request	/safaris/5-days-zanzibar-beach-tour	1	touch	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	SHORT BREAK3 DaysZanzibar Beach VacationAll accommodationBreakfast includedPrice on request	/safaris/3-days-zanzibar-beach-vacation	1	touch	pass	Reached the expected URL and page target
+zanzibar	Section/Safari + beach	View the trip	/safaris/7-days-romantic-safari-and-beach-escape	1	touch	pass	Reached the expected URL and page target
+zanzibar	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	touch	pass	Reached the expected URL and page target
+zanzibar	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	touch	pass	Correct browser handoff
+zanzibar	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Plan your trip	/#contact	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+zanzibar	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	touch	pass	Correct browser handoff
+zanzibar	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	touch	pass	Correct browser handoff
+zanzibar	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	touch	pass	Correct browser handoff
+zanzibar	Footer body	Zanzibar	/zanzibar	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Great Migration	/safaris?type=Great+Migration	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Culture tours	/safaris?type=Cultural	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Day trips	/safaris?type=Day+trips	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	About us	/about	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Mount Kilimanjaro	/climbing	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Mount Meru	/climbing#mount-meru	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Destinations	/#destinations	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	FAQ Tanzania	/#faq	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	Contact us	/#contact	1	touch	pass	Reached the expected URL and page target
+zanzibar	Footer body	+255 741 431 612	tel:+255741431612	1	touch	pass	Correct browser handoff
+zanzibar	Footer body	+255 783 893 301	tel:+255783893301	1	touch	pass	Correct browser handoff
+zanzibar	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	touch	pass	Correct browser handoff
+zanzibar	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	touch	pass	Correct browser handoff
+zanzibar	Hero	Skip to content	#main	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Ekarua Wild Safaris home	/	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Home	/	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Safari itineraries	/safaris	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Kilimanjaro & Mount Meru	/climbing	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Reviews	/reviews	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Contact	/#contact	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	HEADER	Plan Your Trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Hero	Home	/	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Hero	Plan your beach escape	/#contact	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	View all trips	/safaris?destination=Zanzibar	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	HONEYMOON4 DaysZanzibar Honeymoon TourAll accommodation24/7 servicePrice on request	/safaris/4-days-zanzibar-honeymoon-tour	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	BEACH5 DaysZanzibar Beach TourAll accommodationBreakfast includedPrice on request	/safaris/5-days-zanzibar-beach-tour	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Section/Zanzibar packages	SHORT BREAK3 DaysZanzibar Beach VacationAll accommodationBreakfast includedPrice on request	/safaris/3-days-zanzibar-beach-vacation	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Section/Safari + beach	View the trip	/safaris/7-days-romantic-safari-and-beach-escape	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Section/Plan your trip CTA	Web formGet a tailor-made plan for your datesRECOMMENDED	/#inquiry	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Section/Plan your trip CTA	WhatsAppPrefer to message? Chat with us	https://wa.me/255741431612	1	keyboard	pass	Correct browser handoff
+zanzibar	Section/Plan your trip CTA	Book a meeting	/?trip=Video%20meeting#inquiry	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Plan your trip	/#contact	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+zanzibar	Footer body	Ekarua Wild Safaris on Facebook	https://www.facebook.com/profile.php?id=61567020954113	1	keyboard	pass	Correct browser handoff
+zanzibar	Footer body	Ekarua Wild Safaris on Instagram	https://www.instagram.com/ekaruawildsafaris/	1	keyboard	pass	Correct browser handoff
+zanzibar	Footer body	Serengeti National Park	/safaris?destination=Serengeti	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Ngorongoro Crater	/safaris?destination=Ngorongoro	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Tarangire National Park	/safaris?destination=Tarangire	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Lake Manyara National Park	/safaris?destination=Lake+Manyara	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Arusha National Park	https://ekaruawildsafaris.com/destination/arusha-national-park/	1	keyboard	pass	Correct browser handoff
+zanzibar	Footer body	Zanzibar	/zanzibar	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Wildlife safaris	/safaris?type=Wildlife	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Great Migration	/safaris?type=Great+Migration	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Southern Circuit	/safaris?type=Southern+Circuit	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Honeymoon safaris	/safaris?type=Honeymoon	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Culture tours	/safaris?type=Cultural	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Day trips	/safaris?type=Day+trips	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	About us	/about	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Mount Kilimanjaro	/climbing	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Mount Meru	/climbing#mount-meru	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Destinations	/#destinations	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	FAQ Tanzania	/#faq	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	Contact us	/#contact	1	keyboard	pass	Reached the expected URL and page target
+zanzibar	Footer body	+255 741 431 612	tel:+255741431612	1	keyboard	pass	Correct browser handoff
+zanzibar	Footer body	+255 783 893 301	tel:+255783893301	1	keyboard	pass	Correct browser handoff
+zanzibar	Footer body	info@ekaruawildsafaris.com	mailto:info@ekaruawildsafaris.com	1	keyboard	pass	Correct browser handoff
+zanzibar	Footer body	Terms & Conditions	https://ekaruawildsafaris.com/terms-conditions/	1	keyboard	pass	Correct browser handoff

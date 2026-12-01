@@ -11,7 +11,7 @@ export default function Group1321315407() {
               <div className="absolute inset-0 overflow-hidden">
                 <Image src={"/figma/giraffes-and-zebras-grazing-in-lush-african-landsc20260922143611utc2-a9dc02fd7e.webp"} alt={"Zebra in golden grass in Tanzania"} className={"absolute h-[105.03%] left-[5.78%] max-w-none top-[9.95%] w-[88.86%]"} width={2400} height={1600} sizes="(max-width: 760px) 100vw, 1440px" fetchPriority="high" preload />
               </div>
-              <div className="absolute bg-[rgba(0,0,0,0.28)] inset-0" />
+              <div className="absolute home-photo-shade inset-0" />
             </div>
           </div>
         </div>

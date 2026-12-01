@@ -12,7 +12,7 @@ export function InquiryLink({ children, className, trip, dataName }: {
 
 export function InquiryDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const requestId = useRef('');
+  const lastRequest = useRef<{ signature: string; key: string } | null>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const [status, setStatus] = useState('');
   const [pending, setPending] = useState(false);
@@ -46,14 +46,16 @@ export function InquiryDialog() {
     event.preventDefault();
     if (pending) return;
     const form = event.currentTarget;
-    if (!requestId.current) requestId.current = crypto.randomUUID();
+    const data = new FormData(form);
+    const signature = JSON.stringify(Array.from(data.entries()));
+    if (lastRequest.current?.signature !== signature) lastRequest.current = { signature, key: crypto.randomUUID() };
     setPending(true);
     setStatus('');
     try {
-      const response = await fetch('/api/inquiry', { method: 'POST', headers: { 'Idempotency-Key': requestId.current }, body: new FormData(form) });
+      const response = await fetch('/api/inquiry', { method: 'POST', headers: { 'Idempotency-Key': lastRequest.current.key }, body: data });
       const body = await response.json() as { message: string };
       setStatus(body.message);
-      if (response.ok) { form.reset(); requestId.current = ''; }
+      if (response.ok) { form.reset(); lastRequest.current = null; }
     } catch {
       setStatus('We could not send your inquiry. Please try again or email us directly.');
     } finally {

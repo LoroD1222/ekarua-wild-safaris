@@ -29,7 +29,20 @@ function focusMap(instance: LeafletMap, markers: Marker[], focus: Focus, stops: 
   } else {
     const stop = stops[focus.index];
     instance.setView([...stop.coordinates], 8, { animate: false });
-    markers[focus.index]?.openPopup();
+    const marker = markers[focus.index];
+    marker?.openPopup();
+    const popup = marker?.getPopup()?.getElement();
+    if (popup) {
+      const frame = instance.getContainer().getBoundingClientRect();
+      const bounds = popup.getBoundingClientRect();
+      const dx = Math.max(0, bounds.right - frame.right + 10) + Math.min(0, bounds.left - frame.left - 10);
+      const dy = Math.max(0, bounds.bottom - frame.bottom + 48) + Math.min(0, bounds.top - frame.top - 58);
+      // Position the popup in one step so its day links stay under the pointer.
+      if (dx || dy) {
+        const scale = frame.width / instance.getSize().x || 1;
+        instance.panBy([dx / scale, dy / scale], { animate: false });
+      }
+    }
   }
 }
 
@@ -141,7 +154,7 @@ function MapCanvas({ focus, stops, path, onSelect, onNavigate, expanded = false 
           close.addEventListener('click', () => map.closePopup());
           popup.append(close, title, days, links);
           marker.bindPopup(popup, { maxWidth: Math.max(160, Math.min(220, element.clientWidth - 60)), minWidth: 160,
-            autoPanPaddingTopLeft: [10, 58], autoPanPaddingBottomRight: [10, 48], closeButton: false, offset: [0, -12] });
+            autoPan: false, closeButton: false, offset: [0, -12] });
           marker.on('click', () => current.current.onSelect(index));
           return marker;
         });

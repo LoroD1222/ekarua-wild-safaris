@@ -1,0 +1,612 @@
+{
+  "checks": {
+    "typecheck": 0,
+    "lint": 0,
+    "build": 0
+  },
+  "statistics": {
+    "expected": 108,
+    "unexpected": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › all catalog filters, combinations, reset and empty state",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › gallery navigation, form loading, errors, success and focus",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › server validation, origin, size, honeypot and missing service",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › SEO and WCAG /",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › SEO and WCAG /safaris",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › SEO and WCAG /safaris/wildebeest-migration-mara-river-crossing",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › SEO and WCAG /reviews",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › SEO and WCAG /about",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › SEO and WCAG /climbing",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › SEO and WCAG /zanzibar",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › unique metadata, sitemap, robots and response headers",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › all review categories and catalog sort modes show the expected content",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › mobile submenu keyboard dismissal and modal keyboard containment",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls desktop /",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls mobile /",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls keyboard /",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls desktop /safaris",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls mobile /safaris",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls keyboard /safaris",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls desktop /safaris/wildebeest-migration-mara-river-crossing",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls mobile /safaris/wildebeest-migration-mara-river-crossing",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls keyboard /safaris/wildebeest-migration-mara-river-crossing",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls desktop /reviews",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls mobile /reviews",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls keyboard /reviews",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls desktop /about",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls mobile /about",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls keyboard /about",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls desktop /climbing",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls mobile /climbing",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls keyboard /climbing",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls desktop /zanzibar",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls mobile /zanzibar",
+      "status": "expected"
+    },
+    {
+      "file": "audit.spec.ts",
+      "title": "audit.spec.ts › complete controls keyboard /zanzibar",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › color, focus, touch targets and disclosures at 320",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › color, focus, touch targets and disclosures at 375",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › color, focus, touch targets and disclosures at 430",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › color, focus, touch targets and disclosures at 768",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › color, focus, touch targets and disclosures at 1024",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › color, focus, touch targets and disclosures at 1366",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › color, focus, touch targets and disclosures at 1440",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › color, focus, touch targets and disclosures at 1920",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › inquiry preserves a retry key for the same message and changes it for edited details",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › horizontal touch swipes advance and return in the itinerary gallery",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › map day links meet normal-text contrast in both map views",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › Zanzibar photo captions clear the tablet headline",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › mouse link activation › home reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › mouse link activation › safaris reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › mouse link activation › itinerary reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › mouse link activation › reviews reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › mouse link activation › about reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › mouse link activation › climbing reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › mouse link activation › zanzibar reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › touch link activation › home reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › touch link activation › safaris reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › touch link activation › itinerary reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › touch link activation › reviews reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › touch link activation › about reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › touch link activation › climbing reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › touch link activation › zanzibar reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › keyboard link activation › home reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › keyboard link activation › safaris reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › keyboard link activation › itinerary reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › keyboard link activation › reviews reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › keyboard link activation › about reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › keyboard link activation › climbing reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "color-interactions.spec.ts",
+      "title": "color-interactions.spec.ts › keyboard link activation › zanzibar reaches each link destination",
+      "status": "expected"
+    },
+    {
+      "file": "itinerary-migration.spec.ts",
+      "title": "itinerary-migration.spec.ts › all 43 published itineraries resolve through their old URLs and appear in the sitemap",
+      "status": "expected"
+    },
+    {
+      "file": "itinerary-migration.spec.ts",
+      "title": "itinerary-migration.spec.ts › catalog pagination reaches all 43 trips and resets when filters change",
+      "status": "expected"
+    },
+    {
+      "file": "itinerary-migration.spec.ts",
+      "title": "itinerary-migration.spec.ts › Wildlife and Bushmen route opens the right day, fits mobile, and sends the trip name to inquiry",
+      "status": "expected"
+    },
+    {
+      "file": "itinerary-responsive.spec.ts",
+      "title": "itinerary-responsive.spec.ts › itinerary navigation, gallery and quote remain usable across mobile, tablet and desktop",
+      "status": "expected"
+    },
+    {
+      "file": "itinerary-responsive.spec.ts",
+      "title": "itinerary-responsive.spec.ts › tablet section links reveal their section below the sticky bar",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › route map pans, zooms, resets, selects stops and opens the correct day",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › expanded map remains usable and restores focus at 320px",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › expanded map remains usable and restores focus at 1021px",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › expanded map remains usable and restores focus at 1366px",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › expanded map remains usable and restores focus at 1440px",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › meal badges match the Figma dimensions and actual included meal states",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › route controls and stops remain available if map tiles are unavailable",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › desktop itinerary sidebar follows the page without its own scrolling region",
+      "status": "expected"
+    },
+    {
+      "file": "section-layout.spec.ts",
+      "title": "section-layout.spec.ts › all three island story photographs, six facts and their icons fit at 320px",
+      "status": "expected"
+    },
+    {
+      "file": "section-layout.spec.ts",
+      "title": "section-layout.spec.ts › the inline route map fills the tablet card and shows attribution on one line",
+      "status": "expected"
+    },
+    {
+      "file": "section-layout.spec.ts",
+      "title": "section-layout.spec.ts › tablet hero copy clears its CTA and mountain routes form three complete rows",
+      "status": "expected"
+    },
+    {
+      "file": "section-layout.spec.ts",
+      "title": "section-layout.spec.ts › itinerary location indicator follows anchors and manual scrolling",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › route / renders its content and assets",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › route /safaris renders its content and assets",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › route /safaris/wildebeest-migration-mara-river-crossing renders its content and assets",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › route /reviews renders its content and assets",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › route /about renders its content and assets",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › route /climbing renders its content and assets",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › route /zanzibar renders its content and assets",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › desktop menus, itinerary navigation and accordion",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › mobile navigation, FAQ and inquiry feedback",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › safari filters and sorting",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › review filtering and gallery",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › server rejects invalid inquiries",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › keyboard skip link and accessibility inventory",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › carousel, dropdown and link targets",
+      "status": "expected"
+    },
+    {
+      "file": "site.spec.ts",
+      "title": "site.spec.ts › itinerary map stops and inquiry success state",
+      "status": "expected"
+    },
+    {
+      "file": "trip-day-content.spec.ts",
+      "title": "trip-day-content.spec.ts › all seven itinerary days and lower-page cards fit at 320px",
+      "status": "expected"
+    },
+    {
+      "file": "trip-day-content.spec.ts",
+      "title": "trip-day-content.spec.ts › all seven itinerary days and lower-page cards fit at 375px",
+      "status": "expected"
+    },
+    {
+      "file": "trip-day-content.spec.ts",
+      "title": "trip-day-content.spec.ts › all seven itinerary days and lower-page cards fit at 768px",
+      "status": "expected"
+    },
+    {
+      "file": "trip-day-content.spec.ts",
+      "title": "trip-day-content.spec.ts › all seven itinerary days and lower-page cards fit at 909px",
+      "status": "expected"
+    },
+    {
+      "file": "trip-day-content.spec.ts",
+      "title": "trip-day-content.spec.ts › all seven itinerary days and lower-page cards fit at 1021px",
+      "status": "expected"
+    },
+    {
+      "file": "trip-day-content.spec.ts",
+      "title": "trip-day-content.spec.ts › all seven itinerary days and lower-page cards fit at 1440px",
+      "status": "expected"
+    },
+    {
+      "file": "map-link-audit.spec.ts",
+      "title": "map-link-audit.spec.ts › mouse › each popup link reveals its itinerary day in both map views",
+      "status": "expected"
+    },
+    {
+      "file": "map-link-audit.spec.ts",
+      "title": "map-link-audit.spec.ts › touch › each popup link reveals its itinerary day in both map views",
+      "status": "expected"
+    },
+    {
+      "file": "map-link-audit.spec.ts",
+      "title": "map-link-audit.spec.ts › keyboard › each popup link reveals its itinerary day in both map views",
+      "status": "expected"
+    }
+  ],
+  "targetedRetests": [
+    {
+      "file": "map-link-audit.spec.ts",
+      "title": "map-link-audit.spec.ts › mouse › each popup link reveals its itinerary day in both map views",
+      "status": "expected"
+    },
+    {
+      "file": "map-link-audit.spec.ts",
+      "title": "map-link-audit.spec.ts › touch › each popup link reveals its itinerary day in both map views",
+      "status": "expected"
+    },
+    {
+      "file": "map-link-audit.spec.ts",
+      "title": "map-link-audit.spec.ts › keyboard › each popup link reveals its itinerary day in both map views",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › route map pans, zooms, resets, selects stops and opens the correct day",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › expanded map remains usable and restores focus at 320px",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › expanded map remains usable and restores focus at 1021px",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › expanded map remains usable and restores focus at 1366px",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › expanded map remains usable and restores focus at 1440px",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › meal badges match the Figma dimensions and actual included meal states",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › route controls and stops remain available if map tiles are unavailable",
+      "status": "expected"
+    },
+    {
+      "file": "route-map.spec.ts",
+      "title": "route-map.spec.ts › desktop itinerary sidebar follows the page without its own scrolling region",
+      "status": "expected"
+    }
+  ]
+}

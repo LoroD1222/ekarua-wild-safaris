@@ -24,7 +24,7 @@ export function Navigation({ logo, arrow, chevron, tracking }: {
   const safaris = useRef<HTMLDetailsElement>(null);
   const mobileSafaris = useRef<HTMLDetailsElement>(null);
   const links = [
-    ['Zanzibar', '/zanzibar'], ...(tracking ? [['Tracking', '/climbing']] : []),
+    ['Zanzibar', '/zanzibar'], ...(tracking ? [['Climbing', '/climbing']] : []),
     ['Reviews', '/reviews'], ['Contact', '/#contact'],
   ];
   const close = () => {
