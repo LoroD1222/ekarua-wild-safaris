@@ -125,3 +125,23 @@ test('route controls and stops remain available if map tiles are unavailable', a
   await map.getByRole('button', { name: /4\. Ngorongoro/ }).click();
   await expect(map.locator('.leaflet-popup')).toContainText('Days 6–7');
 });
+
+test('desktop itinerary sidebar follows the page without its own scrolling region', async ({ page }) => {
+  await page.setViewportSize({ width: 1146, height: 969 });
+  await loadMap(page);
+  await page.getByRole('button', { name: 'Expand all days' }).click();
+  const sidebar = page.locator('#itinerary [data-name="Sidebar (sticky)"]');
+  await expect(sidebar).toHaveCSS('position', 'sticky');
+  await expect(sidebar).toHaveCSS('overflow-y', 'visible');
+  await page.locator('#trip-day-4').evaluate(day => day.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  const before = await sidebar.boundingBox();
+  await page.evaluate(() => window.scrollBy({ top: 350, behavior: 'instant' }));
+  await expect.poll(async () => (await sidebar.boundingBox())!.y).toBeCloseTo(before!.y, 0);
+  expect(before!.y).toBeGreaterThanOrEqual((await page.locator('.trip-nav').boundingBox())!.height);
+  await sidebar.getByRole('link', { name: /chat with us/i }).scrollIntoViewIfNeeded();
+  await expect(sidebar.getByRole('link', { name: /chat with us/i })).toBeInViewport();
+  await page.locator('#included').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
+  await expect(sidebar).not.toBeInViewport();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(sidebar).not.toHaveCSS('position', 'sticky');
+});

@@ -111,7 +111,7 @@ holidays"
           </div>
         </div>
         <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="156:354" data-name="Frame">
-          <a href={"/?trip=Zanzibar%20Honeymoon%20Tour#inquiry"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Package – Zanzibar Honeymoon Tour"} >
+          <a href={"/safaris/4-days-zanzibar-honeymoon-tour"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Package – Zanzibar Honeymoon Tour"} >
             <div className="content-stretch flex h-[270px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="156:356" data-name="Photo">
               <Image src={"/figma/audit-photo-847f59960c.webp"} alt={"Zanzibar Honeymoon Tour"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={447} height={447} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[34px] items-center overflow-clip px-[14px] relative rounded-[999px] shrink-0" data-node-id="156:357" data-name="Frame">
@@ -171,7 +171,7 @@ holidays"
               </div>
             </div>
           </a>
-          <a href={"/?trip=Zanzibar%20Beach%20Tour#inquiry"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Package – Zanzibar Beach Tour"} >
+          <a href={"/safaris/5-days-zanzibar-beach-tour"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Package – Zanzibar Beach Tour"} >
             <div className="content-stretch flex h-[270px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="156:385" data-name="Photo">
               <Image src={"/figma/card-destination-zanzibar-79f83192b0.webp"} alt={"Zanzibar coastline"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1507} sizes="(max-width: 760px) 100vw, 1440px" fetchPriority="high" preload />
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[34px] items-center overflow-clip px-[14px] relative rounded-[999px] shrink-0" data-node-id="156:386" data-name="Frame">
@@ -231,7 +231,7 @@ holidays"
               </div>
             </div>
           </a>
-          <a href={"/?trip=Zanzibar%20Beach%20Vacation#inquiry"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Package – Zanzibar Beach Vacation"} >
+          <a href={"/safaris/3-days-zanzibar-beach-vacation"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Package – Zanzibar Beach Vacation"} >
             <div className="content-stretch flex h-[270px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="156:414" data-name="Photo">
               <Image src={"/figma/audit-photo1-388db90bd6.webp"} alt={"Zanzibar Beach Vacation"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={415} height={739} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[34px] items-center overflow-clip px-[14px] relative rounded-[999px] shrink-0" data-node-id="156:415" data-name="Frame">
@@ -335,7 +335,7 @@ holidays"
               Watch lions in the Serengeti, then put your feet in the sand. Our Romantic Safari and Beach Escape combines both in 7 days.
             </p>
             <div className="content-stretch flex gap-[16px] items-center overflow-clip relative shrink-0" data-node-id="156:449" data-name="Frame">
-              <a href={"/?trip=Romantic%20Safari%20and%20Beach%20Escape#inquiry"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
+              <a href={"/safaris/7-days-romantic-safari-and-beach-escape"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
                 <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="156:451">
                   View the trip
                 </p>

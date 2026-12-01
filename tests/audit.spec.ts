@@ -123,12 +123,15 @@ for (const route of pages) {
             await expect(page.locator('html')).toHaveAttribute('data-audit-href', '/safaris');
             inventory.push({ type: 'link', name: 'View all safaris (featured empty state)', href: '/safaris', expected: 'Open safari catalog', actual: 'Correct destination activated; same route verified 200 in inventory', result: 'pass' });
           }
+        } else if (/^Page \d+$/.test(name)) {
+          await button.click();
+          await expect(button).toHaveAttribute('aria-current', 'page');
         } else if (name === 'Search') {
           await button.click();
           await expect(page.getByRole('status')).toContainText('Showing');
         } else if (name === 'Clear filters') {
           await button.click();
-          await expect(page.getByRole('status')).toHaveText('Showing 9 itineraries');
+          await expect(page.getByRole('status')).toHaveText('Showing 43 itineraries');
         } else if (name === 'Collapse all days') {
           await button.click();
           await expect(page.locator('details.trip-day[open]')).toHaveCount(0);
@@ -161,7 +164,7 @@ test('all catalog filters, combinations, reset and empty state', async ({ page }
       await expect(page.getByRole('status')).toContainText('Showing');
       if (value) {
         await page.getByRole('button', { name: 'Clear filters' }).click();
-        await expect(page.getByRole('status')).toHaveText('Showing 9 itineraries');
+        await expect(page.getByRole('status')).toHaveText('Showing 43 itineraries');
       }
     }
   }
@@ -178,7 +181,7 @@ test('all catalog filters, combinations, reset and empty state', async ({ page }
   await expect(page.getByRole('status')).toHaveText('Showing 0 itineraries');
   await expect(page.getByText('There are no itineraries for these filters.')).toBeVisible();
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.getByRole('status')).toHaveText('Showing 9 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 43 itineraries');
 });
 
 test('gallery navigation, form loading, errors, success and focus', async ({ page }) => {
@@ -268,7 +271,7 @@ test('unique metadata, sitemap, robots and response headers', async ({ request }
   }
   expect(titles.size).toBe(7);
   expect(descriptions.size).toBe(7);
-  expect((sitemap.match(/<loc>/g) || []).length).toBe(7);
+  expect((sitemap.match(/<loc>/g) || []).length).toBe(49);
 });
 
 test('all review categories and catalog sort modes show the expected content', async ({ page }) => {
@@ -286,13 +289,13 @@ test('all review categories and catalog sort modes show the expected content', a
   await page.getByLabel('Sort by:').selectOption('Most recent');
   await expect(reviews).toHaveCount(9);
   await page.goto('/safaris');
-  for (const [label, count] of [['All', 9], ['Wildlife', 3], ['Great Migration', 2], ['Kilimanjaro', 2], ['Honeymoon', 1], ['Cultural', 1], ['Day trips', 0]] as const) {
+  for (const [label, count] of [['All', 43], ['Wildlife', 8], ['Great Migration', 6], ['Kilimanjaro', 6], ['Honeymoon', 4], ['Cultural', 4], ['Day trips', 6]] as const) {
     await page.getByRole('button', { name: label, exact: true }).click();
-    await expect(page.getByRole('status')).toHaveText(`Showing ${count} ${count === 1 ? 'itinerary' : 'itineraries'}`);
+    await expect(page.getByRole('status')).toHaveText(`Showing ${count} itineraries`);
   }
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await page.getByLabel('Sort by:').selectOption('Shortest first');
-  await expect(page.locator('.catalog-grid a').first()).toContainText('Classic Safari');
+  await expect(page.locator('.catalog-grid a').first()).toContainText('Arusha City Tour');
   await page.getByLabel('Sort by:').selectOption('Price low to high');
   await expect(page.locator('.catalog-grid a').first()).toContainText('Classic Safari');
   await page.getByLabel('Sort by:').selectOption('Most popular');

@@ -1,11 +1,13 @@
 'use client';
 
+import Link from 'next/link';
+
 import {
-  createContext, useContext, useState,
+  createContext, useContext, useRef, useState,
   type Dispatch, type SetStateAction, type FormEvent, type ReactNode,
 } from 'react';
 
-type Trip = { type: string; destination: string[]; days: number; price?: number };
+type Trip = { type: string; alsoListedUnder?: string[]; destination: string[]; days: number; price?: number };
 type CollectionState = {
   active: string;
   setActive: Dispatch<SetStateAction<string>>;
@@ -25,8 +27,8 @@ function useCollection() {
 }
 
 const choices: Record<string, string[]> = {
-  'Trip type': ['All trips', 'Wildlife', 'Great Migration', 'Kilimanjaro', 'Honeymoon', 'Cultural', 'Day trips'],
-  Destination: ['All destinations', 'Serengeti', 'Ngorongoro', 'Tarangire', 'Kilimanjaro', 'Zanzibar', 'Ndutu'],
+  'Trip type': ['All trips', 'Wildlife', 'Great Migration', 'Kilimanjaro', 'Honeymoon', 'Cultural', 'Day trips', 'Southern Circuit', 'Mount Meru', 'Zanzibar'],
+  Destination: ['All destinations', 'Serengeti', 'Ngorongoro', 'Tarangire', 'Kilimanjaro', 'Zanzibar', 'Ndutu', 'Arusha', 'Lake Eyasi', 'Lake Manyara', 'Lake Chala', 'Longido', 'Mikumi', 'Nyerere', 'Ruaha', 'Mount Meru', 'Maasai Mara', 'Lake Nakuru', 'Amboseli'],
   Duration: ['Any length', '1–4 days', '5–7 days', '8+ days'],
   Budget: ['Any budget', 'Up to $3,000', '$3,001–$5,000', 'Over $5,000', 'Price on request'],
 };
@@ -91,7 +93,7 @@ export function SortTrips({ className, reviews = false }: { className?: string; 
 }
 
 function matches(item: Trip, active: string, filters: Record<string, string>) {
-  if (active && active !== item.type) return false;
+  if (active && active !== item.type && !item.alsoListedUnder?.includes(active)) return false;
   if (filters.Destination && !item.destination.includes(filters.Destination)) return false;
   if (filters.Duration === '1–4 days' && item.days > 4) return false;
   if (filters.Duration === '5–7 days' && (item.days < 5 || item.days > 7)) return false;
@@ -106,26 +108,40 @@ function matches(item: Trip, active: string, filters: Record<string, string>) {
   }
 }
 
-export function CatalogResults({ cards, countClass }: {
-  cards: { details: Trip; content: ReactNode }[];
-  countClass: string;
-}) {
+type ResultsProps = { cards: { details: Trip; content: ReactNode }[]; countClass: string };
+
+export function CatalogResults(props: ResultsProps) {
+  const { active, trip, sort } = useCollection();
+  return <PagedResults key={JSON.stringify([active, trip, sort])} {...props} />;
+}
+
+function PagedResults({ cards, countClass }: ResultsProps) {
   const { active, trip, sort, setTrip, setDraft, setActive } = useCollection();
+  const [page, setPage] = useState(1);
+  const resultCount = useRef<HTMLParagraphElement>(null);
   const visible = cards.filter(card => matches(card.details, active, trip));
   if (sort === 'Shortest first') visible.sort((a, b) => a.details.days - b.details.days);
   if (sort === 'Price low to high') visible.sort((a, b) => (a.details.price ?? Infinity) - (b.details.price ?? Infinity));
   return (
     <>
       <div className="flex w-full flex-wrap items-center justify-between gap-3">
-        <p className={countClass} role="status">Showing {visible.length} {visible.length === 1 ? 'itinerary' : 'itineraries'}</p>
+        <p ref={resultCount} tabIndex={-1} className={countClass} role="status">Showing {visible.length} {visible.length === 1 ? 'itinerary' : 'itineraries'}</p>
         {(active || Object.values(trip).some(Boolean)) && <button className="min-h-11 text-sm underline" type="button" onClick={() => { setActive(''); setTrip({}); setDraft({}); }}>Clear filters</button>}
       </div>
       {visible.length ? (
         <div className="catalog-grid">
-          {visible.map(card => <div key={cards.indexOf(card)} className="contents">{card.content}</div>)}
+          {visible.slice((page - 1) * 9, page * 9).map(card => <div key={cards.indexOf(card)} className="contents">{card.content}</div>)}
         </div>
       ) : <p>There are no itineraries for these filters.</p>}
-      {visible.length > 0 && <div className="w-full text-center" aria-label="Pagination"><span aria-current="page" className="inline-grid size-[52px] place-items-center rounded-full bg-[#fe8e01] font-[Sigmar] text-white">1</span></div>}
+      {visible.length > 9 && <nav aria-label="Itinerary pages" className="flex w-full flex-wrap justify-center gap-2">
+        {Array.from({ length: Math.ceil(visible.length / 9) }, (_, i) => i + 1).map(number => (
+          <button key={number} type="button" aria-label={'Page ' + number} aria-current={page === number ? 'page' : undefined}
+            className={'inline-grid size-11 place-items-center rounded-full font-[Sigmar] ' + (page === number ? 'bg-[#fe8e01]' : 'bg-white')}
+            onClick={() => { setPage(number); resultCount.current?.focus({ preventScroll: true }); resultCount.current?.scrollIntoView({ block: 'start' }); }}>
+            {number}
+          </button>
+        ))}
+      </nav>}
     </>
   );
 }
@@ -155,5 +171,5 @@ export function FeaturedTrip({ category, children }: { category: string; childre
 export function FeaturedEmptyState({ categories }: { categories: string[] }) {
   const { active } = useCollection();
   if (!active || categories.includes(active)) return null;
-  return <p role="status">There are no featured trips in this category. <a className="underline" href="/safaris">View all safaris</a></p>;
+  return <p role="status">There are no featured trips in this category. <Link className="underline" href="/safaris">View all safaris</Link></p>;
 }

@@ -1,10 +1,14 @@
 import type { NextConfig } from 'next';
+import itineraries from './content/itineraries.json';
 
 const config: NextConfig = {
   poweredByHeader: false,
   images: { formats: ['image/avif', 'image/webp'] },
   agentRules: false,
   devIndicators: false,
+  async redirects() {
+    return itineraries.map(trip => ({ source: trip.source, destination: '/safaris/' + trip.slug, permanent: true }));
+  },
   async headers() {
     return [{
       source: '/:path*',

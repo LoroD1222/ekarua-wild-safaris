@@ -18,7 +18,7 @@ export default function SectionYouMightAlsoLike() {
         </a>
       </div>
       <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="145:412" data-name="Row">
-        <a href={"/?trip=Serengeti%20%26%20Ngorongoro%20Crater%20Fly-in%20Safari#inquiry"} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Itinerary – Serengeti & Ngorongoro Crater Fly-in Safari"} >
+        <a href={"/safaris/7-days-luxury-fly-in-safari"} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Itinerary – Serengeti & Ngorongoro Crater Fly-in Safari"} >
           <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
             <Image src={"/figma/photo1-64172186c4.webp"} alt={"Serengeti & Ngorongoro Crater Fly-in Safari"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} />
@@ -67,7 +67,7 @@ export default function SectionYouMightAlsoLike() {
             </div>
           </div>
         </a>
-        <a href={"/?trip=Safari%20Wildebeest%20Calving%20(Ndutu%20Area)#inquiry"} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Itinerary – Safari Wildebeest Calving (Ndutu Area)"} >
+        <a href={"/safaris/8-days-safari-wildebeest-calving-ndutu-area"} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Itinerary – Safari Wildebeest Calving (Ndutu Area)"} >
           <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
             <Image src={"/figma/card-itinerary-safari-wildebeest-calving-ndutu-area-6ad329f72c.webp"} alt={"Safari Wildebeest Calving (Ndutu Area)"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} />
@@ -118,7 +118,7 @@ export default function SectionYouMightAlsoLike() {
             </div>
           </div>
         </a>
-        <a href={"/?trip=Romantic%20Safari%20and%20Beach%20Escape#inquiry"} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Itinerary – Romantic Safari and Beach Escape"} >
+        <a href={"/safaris/7-days-romantic-safari-and-beach-escape"} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Itinerary – Romantic Safari and Beach Escape"} >
           <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
             <Image src={"/figma/card-itinerary-romantic-safari-and-beach-escape-386b99fd3d.webp"} alt={"Romantic Safari and Beach Escape"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} />

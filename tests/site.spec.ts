@@ -1,3 +1,4 @@
+import { itineraries, tripUrl } from '../content/itineraries';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { pages, tripPath } from '../app/site';
@@ -68,12 +69,12 @@ test('mobile navigation, FAQ and inquiry feedback', async ({ page }) => {
 
 test('safari filters and sorting', async ({ page }) => {
   await page.goto('/safaris?type=Great+Migration');
-  await expect(page.getByRole('status')).toHaveText('Showing 2 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 6 itineraries');
   await page.getByRole('button', { name: 'Wildlife', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('Showing 3 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 8 itineraries');
   await page.getByLabel('Duration').selectOption('1–4 days');
   await page.getByRole('button', { name: 'Search' }).click();
-  await expect(page.getByRole('status')).toHaveText('Showing 2 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 5 itineraries');
   await page.getByLabel('Sort by:').selectOption('Price low to high');
   await expect(page.locator('.catalog-grid a').first()).toContainText('Classic Safari');
 });
@@ -120,7 +121,7 @@ test('carousel, dropdown and link targets', async ({ page }, info) => {
   await expect.poll(() => experiences.locator('.carousel-viewport').evaluate(panel => panel.scrollLeft)).toBeGreaterThan(0);
   await info.attach('experience-carousel', { body: await experiences.screenshot(), contentType: 'image/png' });
 
-  const internalPaths = new Set<string>(pages.map(page => page.path));
+  const internalPaths = new Set<string>([...pages.map(page => page.path), ...itineraries.map(tripUrl)]);
   for (const route of pages) {
     await page.goto(route.path);
     const hrefs = await page.locator('a[href]').evaluateAll(links => links.map(link => (link as HTMLAnchorElement).href));

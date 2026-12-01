@@ -34,7 +34,7 @@ export default function SectionMountMeru() {
             </div>
           </div>
           <div className="content-stretch flex gap-[14px] items-start overflow-clip relative shrink-0 w-full" data-node-id="154:694" data-name="Frame">
-            <Link href="/?trip=3-Day%20Mount%20Meru%20Climb#inquiry" className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] gap-[14px] items-center min-w-px overflow-clip pl-[14px] pr-[16px] py-[14px] relative rounded-[22px]" data-name="Meru/3 Days Mount Meru Climbing">
+            <Link href="/safaris/3-days-mount-meru-trekking-arusha" className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] gap-[14px] items-center min-w-px overflow-clip pl-[14px] pr-[16px] py-[14px] relative rounded-[22px]" data-name="Meru/3 Days Mount Meru Climbing">
               <div className="[word-break:break-word] bg-[#fe8e01] content-stretch flex flex-col items-center justify-center not-italic overflow-clip relative rounded-[18px] shrink-0 size-[56px] text-white whitespace-nowrap" data-node-id="154:696" data-name="Frame">
                 <p className="font-[Sigmar] leading-[1.1] mb-[-4px] relative shrink-0 text-[22px]" data-node-id="154:697">
                   3
@@ -55,7 +55,7 @@ export default function SectionMountMeru() {
                 </div>
               </div>
             </Link>
-            <Link href="/?trip=4-Day%20Mount%20Meru%20Climb#inquiry" className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] gap-[14px] items-center min-w-px overflow-clip pl-[14px] pr-[16px] py-[14px] relative rounded-[22px]" data-name="Meru/4 Days Mount Meru Climbing">
+            <Link href="/safaris/4-days-mount-meru-trekking" className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] gap-[14px] items-center min-w-px overflow-clip pl-[14px] pr-[16px] py-[14px] relative rounded-[22px]" data-name="Meru/4 Days Mount Meru Climbing">
               <div className="[word-break:break-word] bg-[#fe8e01] content-stretch flex flex-col items-center justify-center not-italic overflow-clip relative rounded-[18px] shrink-0 size-[56px] text-white whitespace-nowrap" data-node-id="154:707" data-name="Frame">
                 <p className="font-[Sigmar] leading-[1.1] mb-[-4px] relative shrink-0 text-[22px]" data-node-id="154:708">
                   4

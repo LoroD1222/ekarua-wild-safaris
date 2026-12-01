@@ -30,7 +30,7 @@ route"
       </div>
       <div className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="154:296" data-name="Route grid">
         <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="154:297" data-name="Frame">
-          <a href={"/?trip=Lemosho%20Route#inquiry"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Lemosho Route"} id={"lemosho"}>
+          <a href={"/safaris/8-days-lemosho-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Lemosho Route"} id={"lemosho"}>
             <Image src={"/figma/card-route-lemosho-route-c5bc775cb9.webp"} alt={"Lemosho Route"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={1536} height={2048} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0" data-node-id="164:223" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:299" data-name="Frame">
@@ -87,7 +87,7 @@ route"
               </div>
             </div>
           </a>
-          <a href={"/?trip=Machame%20Route#inquiry"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Machame Route"} id={"machame"}>
+          <a href={"/safaris/7-days-machame-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Machame Route"} id={"machame"}>
             <Image src={"/figma/card-destination-kilimanjaro-33a654e97b.webp"} alt={"Machame Route"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0" data-node-id="164:224" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:331" data-name="Frame">
@@ -144,7 +144,7 @@ route"
               </div>
             </div>
           </a>
-          <a href={"/?trip=Marangu%20Route#inquiry"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Marangu Route"} id={"marangu"}>
+          <a href={"/safaris/6-days-marangu-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Marangu Route"} id={"marangu"}>
             <Image src={"/figma/card-route-marangu-route-17029fc4cd.webp"} alt={"Marangu Route"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={1536} height={2048} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0" data-node-id="164:225" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:363" data-name="Frame">
@@ -203,7 +203,7 @@ route"
           </a>
         </div>
         <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="154:394" data-name="Frame">
-          <a href={"/?trip=Rongai%20Route#inquiry"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Rongai Route"} id={"rongai"}>
+          <a href={"/safaris/7-days-rongai-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Rongai Route"} id={"rongai"}>
             <Image src={"/figma/card-route-rongai-route-0dea9714c2.webp"} alt={"Rongai Route"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1128} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0" data-node-id="164:226" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:396" data-name="Frame">
@@ -260,7 +260,7 @@ route"
               </div>
             </div>
           </a>
-          <a href={"/?trip=Umbwe%20Route#inquiry"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Umbwe Route"} id={"umbwe"}>
+          <a href={"/safaris/6-days-umbwe-route-kilimanjaro-trek"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Umbwe Route"} id={"umbwe"}>
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
               <div className="absolute inset-0 overflow-hidden rounded-[28px]">
                 <Image src={"/figma/card-route-umbwe-route-d891fca4ab.webp"} alt={"Umbwe Route"} className={"absolute h-[186.46%] left-[-134.81%] max-w-none top-[-37.88%] w-[338.46%]"} width={2400} height={1597} sizes="(max-width: 760px) 100vw, 660px"  />
@@ -319,7 +319,7 @@ route"
               </div>
             </div>
           </a>
-          <a href={"/?trip=Northern%20Circuit%20Route#inquiry"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Northern Circuit Route"} id={"northern-circuit"}>
+          <a href={"/safaris/9-days-northern-circuit-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Northern Circuit Route"} id={"northern-circuit"}>
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
               <Image src={"/figma/card-route-northern-circuit-route-e2ffa3f33c.webp"} alt={"Northern Circuit Route"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1600} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} />

@@ -75,9 +75,11 @@ export async function captureStates(page,row,dir) {
     });
   }
   if(row.name==='safaris')await run('filters',async()=>{
-    await button('Great Migration').click();await expect(page.getByRole('status')).toHaveText('Showing 2 itineraries');
+    await button('Great Migration').click();await expect(page.getByRole('status')).toHaveText('Showing 6 itineraries');
     await snap('migration-filter',page.locator('section:has(> form)'));
-    await button('Day trips').click();await expect(page.getByRole('status')).toHaveText('Showing 0 itineraries');
+    await button('Day trips').click();
+    await page.getByLabel('Duration', {exact:true}).selectOption('8+ days');
+    await button('Search').click();await expect(page.getByRole('status')).toHaveText('Showing 0 itineraries');
     await snap('empty-filter',page.locator('section:has(> form)'));
   });
   if(row.name==='reviews')await run('review-tab',async()=>{

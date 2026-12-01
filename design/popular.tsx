@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CarouselDirection, CarouselViewport } from '../components/carousel';
 import { FeaturedTrip, FeaturedEmptyState, FilterCollection, FilterTab } from '../components/catalog';
 import Image from 'next/image';
@@ -39,11 +40,11 @@ export default function SectionPopularSafaris() {
                 Honeymoon
               </p>
             </FilterTab>
-            <a href="/safaris?type=Cultural" className="bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0">
+            <Link href="/safaris?type=Cultural" className="bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0">
               <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[17px] whitespace-nowrap" data-node-id="127:349">
                 Cultural
               </p>
-            </a>
+            </Link>
           </div>
           <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0" data-node-id="127:350" data-name="Slider arrows">
             <CarouselDirection className="border-[1.5px] border-[rgba(42,29,19,0.25)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" direction={-1}>
@@ -144,7 +145,7 @@ export default function SectionPopularSafaris() {
               </div>
             </div>
           </a></FeaturedTrip>
-          <FeaturedTrip category="Wildlife"><a href={"/?trip=Wildlife#inquiry"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col h-full items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Trip – Wildlife"} >
+          <FeaturedTrip category="Wildlife"><a href={"/safaris/7-days-luxury-fly-in-safari"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col h-full items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Trip – Wildlife"} >
             <div className="content-stretch flex h-[280px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="127:396" data-name="Photo">
               <Image src={"/figma/photo1-64172186c4.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="backdrop-blur-[6px] bg-[rgba(255,255,255,0.25)] border border-[rgba(255,255,255,0.5)] border-solid content-stretch flex gap-[6px] items-center overflow-clip px-[12px] py-[7px] relative rounded-[999px] shrink-0" data-node-id="127:397" data-name="Days chip">
@@ -227,7 +228,7 @@ export default function SectionPopularSafaris() {
               </div>
             </div>
           </a></FeaturedTrip>
-          <FeaturedTrip category="Honeymoon"><a href={"/?trip=Honeymoon#inquiry"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col h-full items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Trip – Honeymoon"} >
+          <FeaturedTrip category="Honeymoon"><a href={"/safaris/7-days-romantic-safari-and-beach-escape"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col h-full items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Trip – Honeymoon"} >
             <div className="content-stretch flex h-[280px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="127:431" data-name="Photo">
               <Image src={"/figma/photo2-c5b548c81a.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="backdrop-blur-[6px] bg-[rgba(255,255,255,0.25)] border border-[rgba(255,255,255,0.5)] border-solid content-stretch flex gap-[6px] items-center overflow-clip px-[12px] py-[7px] relative rounded-[999px] shrink-0" data-node-id="127:432" data-name="Days chip">

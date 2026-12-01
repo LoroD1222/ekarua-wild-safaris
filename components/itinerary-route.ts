@@ -1,3 +1,10 @@
+export type RouteStop = {
+  name: string;
+  days: readonly number[];
+  dayLabel: string;
+  coordinates: readonly [number, number];
+};
+
 export const itineraryStops = [
   { id: 'arusha', name: 'Arusha', days: [1, 7], dayLabel: 'Days 1 & 7', coordinates: [-3.3869, 36.683] },
   { id: 'seronera', name: 'Central Serengeti', days: [2], dayLabel: 'Day 2', coordinates: [-2.4447, 34.8225] },
@@ -14,10 +21,10 @@ export function revealItineraryDay(day: number, label?: string) {
   window.dispatchEvent(new CustomEvent<ItinerarySelection>(itinerarySelectionEvent, { detail: { day, label } }));
 }
 
-export function stopForDay({ day, label }: ItinerarySelection) {
-  if (label?.includes('Arusha')) return 0;
-  if (label?.includes('Central Serengeti')) return 1;
-  if (label?.includes('Kogatende') || label?.includes('Northern Serengeti')) return 2;
-  if (label?.includes('Ngorongoro')) return 3;
-  return day === 1 ? 0 : day === 2 ? 1 : day <= 5 ? 2 : 3;
+export function stopForDay({ day, label }: ItinerarySelection, stops: readonly RouteStop[] = itineraryStops) {
+  const named = stops.findIndex(stop => stop.name === label);
+  if (named >= 0) return named;
+  // A return transfer can share the last day with its main destination.
+  const matches = stops.map((stop, index) => stop.days.includes(day) ? index : -1).filter(index => index >= 0);
+  return matches.at(-1) ?? null;
 }

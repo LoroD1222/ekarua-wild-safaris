@@ -16,7 +16,7 @@ export function Finder({ choice, children, className }: { choice: keyof typeof r
   return <a href={`#${routeFinder[choice]}`} className={className}>{children}</a>;
 }
 
-export function ExpandDays({ children, className }: { children: ReactNode; className?: string }) {
+export function ExpandDays({ children, className }: { children?: ReactNode; className?: string }) {
   const button = useRef<HTMLButtonElement>(null);
   const [allOpen, setAllOpen] = useState(false);
 
