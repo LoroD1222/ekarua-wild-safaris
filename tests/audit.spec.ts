@@ -144,6 +144,14 @@ for (const route of pages) {
             await expect(page.locator('details.trip-day[open]')).toHaveCount(0);
             await activate(button);
             await expect(page.locator('details.trip-day[open]')).toHaveCount(7);
+          } else if (name === 'Play safari video' || name === 'Pause safari video') {
+            await button.scrollIntoViewIfNeeded();
+            const video = page.locator('.home-hero-video');
+            const wasPaused = await video.evaluate(video => (video as HTMLVideoElement).paused);
+            if (device === 'mobile') await button.tap({ position: { x: 20, y: 130 } });
+            else await activate(button);
+            await expect.poll(() => video.evaluate(video => (video as HTMLVideoElement).paused)).toBe(!wasPaused);
+            await expect(button).toHaveText(wasPaused ? 'Pause safari video' : 'Play safari video');
           } else if (name === 'Next slide' || name === 'Previous slide') {
             const viewport = button.locator('xpath=ancestor::section[1]').locator('.carousel-viewport').first();
             const previousPosition = await viewport.evaluate(element => element.scrollLeft);

@@ -1,0 +1,120 @@
+#experiences {
+  --card-photo-shade: linear-gradient(180deg,
+    rgb(42 29 19 / 25%) 0%, transparent 35%,
+    rgb(42 29 19 / 45%) 62%, rgb(42 29 19 / 95%) 100%);
+  --visible-experience-cards: 3;
+  --experience-gap: 24px;
+}
+
+#experiences [data-name="Slider track (slides left)"] {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--visible-experience-cards) - 1) * var(--experience-gap)) / var(--visible-experience-cards));
+  gap: var(--experience-gap);
+  overflow: visible;
+}
+
+#experiences [data-name^="Card/Experience"] {
+  width: auto;
+  height: auto;
+  aspect-ratio: 397 / 460;
+}
+
+#experiences [data-name="Number pill"] {
+  background-color: rgb(26 18 11 / 42%);
+  text-shadow: 0 1px 3px var(--espresso);
+}
+
+@media (max-width: 839px) {
+  #experiences {
+    --visible-experience-cards: 2;
+    gap: clamp(24px, 4vw, 32px);
+    padding-block: clamp(28px, 5vw, 40px);
+  }
+
+  #experiences [data-name^="Card/Experience"] {
+    min-height: 260px;
+  }
+
+  #experiences [data-name^="Card/Experience"] [data-name="Number pill"] {
+    top: 16px;
+    left: 16px;
+  }
+
+  #experiences [data-name^="Card/Experience"] [data-name="Content"] {
+    display: block;
+    inset-inline: 16px;
+    bottom: 16px;
+  }
+
+  #experiences [data-name^="Card/Experience"] h3 {
+    font-size: clamp(1.3125rem, 4vw, 2rem);
+  }
+
+  #experiences [data-name^="Card/Experience"] [data-name="Content"] p {
+    padding-right: 54px;
+  }
+
+  #experiences [data-name^="Card/Experience"] [data-name="Arrow"] {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+
+  #experiences [data-name^="Card/Experience"] [data-name="Arrow"],
+  #experiences [data-name="Slider controls"] button {
+    width: 44px;
+    height: 44px;
+  }
+
+  #experiences [data-name="Slider controls"] {
+    gap: 12px;
+  }
+
+  #experiences .experiences-cta {
+    gap: 10px;
+    padding-left: 16px;
+  }
+
+  #experiences .experiences-cta p {
+    font-size: 0.875rem;
+  }
+
+  #experiences .experiences-cta > div {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 839px) {
+  #experiences > [data-node-id="98:290"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+  }
+
+  #experiences [data-name="Heading/Script title"] h2 {
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+  }
+
+  #experiences .experiences-cta p {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 559px) {
+  #experiences > [data-node-id="98:290"] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 479px) {
+  #experiences {
+    --visible-experience-cards: 1;
+  }
+}

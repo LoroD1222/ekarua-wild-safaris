@@ -1,3 +1,3 @@
-export default function Rectangle50() {
-  return <div className="bg-gradient-to-b from-[rgba(0,0,0,0.53)] relative size-full to-[rgba(0,0,0,0)]" data-node-id="87:1008" />;
+export default function HomeHeroOverlay() {
+  return <div className="home-hero-shade" aria-hidden="true" data-node-id="87:1008" />;
 }

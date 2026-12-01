@@ -1,8 +1,7 @@
 // Route and overnight stops: https://ekaruawildsafaris.com/great-migration-safari/7-days-wildbeest-migration-mara-river-crossing/
-export type Meal = 'breakfast' | 'lunch' | 'dinner';
+import type { ItineraryMeal, ItineraryPhoto, ItineraryStay } from '../content/itineraries';
 
-type Photograph = { src: string; alt: string; position?: string };
-type Overnight = { lodge: string; area: string; photo: Photograph; caption: string };
+export type Meal = ItineraryMeal;
 
 export type MigrationDay = {
   number: number;
@@ -10,14 +9,14 @@ export type MigrationDay = {
   place: string;
   meals: readonly Meal[];
   paragraphs: string[];
-  photo: Photograph;
-  stay?: Overnight;
+  photo?: ItineraryPhoto;
+  stay?: ItineraryStay;
   note?: string;
-  mealNode: number;
+  mealNode?: number;
 };
 
 const fullBoard: readonly Meal[] = ['breakfast', 'lunch', 'dinner'];
-const northernCamp: Overnight = {
+const northernCamp: ItineraryStay = {
   lodge: 'Serengeti Safari Haven Migration Camp',
   area: 'Kogatende, Northern Serengeti',
   photo: { src: '/figma/photo4-d6d4354be9.webp', alt: 'Evening sun through the trees beside a safari tent', position: '50% 62%' },

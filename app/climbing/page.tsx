@@ -7,7 +7,6 @@ import Finder from '../../design/climb-finder';
 import FinderArt from '../../design/climb-art';
 import Seasons from '../../design/climb-seasons';
 import Contact from '../../design/contact-cta';
-import { StandardFooter } from '../../design/standard-footer';
 import { pageMetadata } from '../metadata';
 
 export const metadata = pageMetadata('/climbing', "/figma/card-destination-kilimanjaro-33a654e97b.webp");
@@ -25,7 +24,6 @@ export default function Climbing() {
         <Seasons />
         <Contact variant="climbing" />
       </main>
-      <StandardFooter />
     </div>
   );
 }

@@ -1,5 +1,7 @@
 node_modules/
 .next/
+studio/.sanity/
+studio/dist/
 out/
 playwright-report/
 test-results/

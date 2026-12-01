@@ -10,13 +10,13 @@ function Icon({ file }: { file: string }) {
 function DayContent({ day }: { day: MigrationDay }) {
   const { stay } = day;
   return <div className={`day-content ${styles.content}`}>
-    <div className={styles.cover}>
+    {day.photo && <div className={styles.cover}>
       <Image fill src={day.photo.src} alt={day.photo.alt} sizes="(max-width: 920px) 84vw, 650px" style={{ objectPosition: day.photo.position }} />
-    </div>
+    </div>}
     <div className={styles.copy}>{day.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
     {day.note && <p className={styles.note}><Icon file="frame6-cf15985cc0" /><span><strong>Good to know:</strong> {day.note}</span></p>}
     <div className={styles.overnight}>
-      {stay && <figure className={styles.stayPhoto}>
+      {stay?.photo && <figure className={styles.stayPhoto}>
         <Image fill src={stay.photo.src} alt={stay.photo.alt} sizes="(max-width: 520px) 80vw, 240px" style={{ objectPosition: stay.photo.position }} />
         <figcaption>{stay.caption}</figcaption>
       </figure>}
@@ -24,15 +24,15 @@ function DayContent({ day }: { day: MigrationDay }) {
         <p className={styles.kicker}><Icon file={stay ? 'frame7-917bf92c36' : 'frame4-af4368018c'} />{stay ? `Night ${day.number} · Accommodation` : 'Departure'}</p>
         <p className={styles.lodge}>{stay?.lodge ?? 'Return to Arusha'}</p>
         <p>{stay?.area ?? 'Onward flight after the crater drive'}</p>
-        <p className={styles.meals}><Icon file="frame8-f41b65213d" /><span>{day.meals.map(meal => meal[0].toUpperCase() + meal.slice(1)).join(', ')}</span></p>
+        {!!day.meals.length && <p className={styles.meals}><Icon file="frame8-f41b65213d" /><span>{day.meals.map(meal => meal[0].toUpperCase() + meal.slice(1)).join(', ')}</span></p>}
       </div>
     </div>
   </div>;
 }
 
-export function TripTimeline() {
+export function TripTimeline({ days = migrationDays }: { days?: MigrationDay[] }) {
   return <div id="trip-timeline" className={styles.timeline} data-name="Days (timeline)" data-node-id="144:239">
-    {migrationDays.map(day => <div key={day.number} className={styles.row}>
+    {days.map(day => <div key={day.number} className={styles.row}>
       <div className={styles.rail} aria-hidden="true"><span className={styles.number}><small>Day</small>{day.number}</span></div>
       <details id={`trip-day-${day.number}`} className={`trip-day ${styles.card}`} open={day.number === 1 || day.number === 4}>
         <summary className={styles.summary}>

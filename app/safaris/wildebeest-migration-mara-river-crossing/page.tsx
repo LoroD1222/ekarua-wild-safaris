@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import Hero from '../../../design/trip-hero';
 import JumpLinks from '../../../design/trip-nav';
 import Overview from '../../../design/trip-overview';
@@ -8,19 +9,50 @@ import Reviews from '../../../design/trip-testimonials';
 import ReviewsArt from '../../../design/trip-reviews-art';
 import Related from '../../../design/trip-related';
 import Faq from '../../../design/faq';
-import { StandardFooter } from '../../../design/standard-footer';
 import { pageMetadata } from '../../metadata';
 import { siteUrl, tripPath } from '../../site';
+import { maraCover, maraHeading, maraSlug } from '../../../content/mara-river';
+import { getItineraryBySlug } from '../../../sanity/itineraries';
+import { sanityProjectId } from '../../../sanity/env';
 
-export const metadata = pageMetadata(tripPath, "/figma/hero-98514f3043.webp");
+export const revalidate = 60;
 
-export default function Itinerary() {
+async function loadTrip() {
+  return await getItineraryBySlug(maraSlug) ?? notFound();
+}
+
+export async function generateMetadata() {
+  const trip = await loadTrip();
+  const metadata = pageMetadata(tripPath, trip.cover?.src || maraCover.src);
+  if (!sanityProjectId) return metadata;
+  const title = maraHeading(trip);
+  const description = trip.summary || trip.overview[0] || metadata.description;
+  return {
+    ...metadata, title, description,
+    openGraph: { ...metadata.openGraph, title, description },
+    twitter: { ...metadata.twitter, title, description },
+  };
+}
+
+export default async function Itinerary() {
+  const trip = await loadTrip();
+  const managed = Boolean(sanityProjectId);
+  const days = managed ? trip.stages.map((stage, index) => ({
+    number: index + 1,
+    title: stage.name,
+    place: stage.place || '',
+    meals: stage.meals || [],
+    paragraphs: stage.paragraphs,
+    photo: stage.photo,
+    note: stage.note,
+    stay: stage.stay,
+  })) : undefined;
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'TouristTrip',
-        name: '7-Day Wildebeest Migration: Mara River Crossing',
+        name: maraHeading(trip),
         url: new URL(tripPath, siteUrl).href,
         touristType: 'Safari travelers',
         itinerary: { '@type': 'Place', name: 'Serengeti National Park' },
@@ -38,18 +70,17 @@ export default function Itinerary() {
   return (
     <div className="stage single-trip">
       <main id="main">
-        <Hero />
-        <JumpLinks />
-        <Overview />
+        <Hero trip={trip} />
+        <JumpLinks trip={trip} />
+        <Overview trip={trip} managed={managed} />
         <Highlights />
-        <Days />
-        <Included />
+        <Days days={days} stops={managed ? trip.routeStops ?? [] : undefined} />
+        <Included included={managed ? trip.included : undefined} excluded={managed ? trip.excluded : undefined} />
         <div className="trip-reviews-band"><ReviewsArt /><Reviews /></div>
         <Related />
         <Faq />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
       </main>
-      <StandardFooter />
     </div>
   );
 }

@@ -13,11 +13,11 @@ export default function SectionKilimanjaroRoutes() {
 route"
         />
         <div className="content-stretch flex flex-col gap-[24px] items-end overflow-clip relative shrink-0" data-node-id="154:289" data-name="Frame">
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[17px] text-[rgba(42,29,19,0.75)] text-right w-[440px]" data-node-id="154:290">
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.75)] text-right w-[440px]" data-node-id="154:290">
             There are seven main routes up Kilimanjaro. Every climb includes park fees and airport pickup and transfer.
           </p>
           <InquiryLink className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} >
-            <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="154:292">
+            <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="154:292">
               Plan your climb
             </p>
             <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="154:293" data-name="Frame">
@@ -35,7 +35,7 @@ route"
             <div className="absolute inset-0" data-node-id="164:223" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:299" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:300" data-name="Tag">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:301">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:301">
                   SCENIC
                 </p>
               </div>
@@ -43,7 +43,7 @@ route"
                 <div className="relative shrink-0 size-[15px]" data-node-id="154:303" data-name="Frame">
                   <Image src={"/figma/frame1-3247020728.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:306">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:306">
                   8 Days
                 </p>
               </div>
@@ -53,18 +53,18 @@ route"
                 <div className="relative shrink-0 size-[13px]" data-node-id="154:309" data-name="Frame">
                   <Image src={"/figma/frame2-259e967ac8.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={13} height={13} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[12px] text-white whitespace-nowrap" data-node-id="154:311">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-white whitespace-nowrap" data-node-id="154:311">
                   Highest success rate
                 </p>
               </div>
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[28px] w-[min-content]" data-node-id="154:312">
+              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[1.75rem] w-[min-content]" data-node-id="154:312">
                 Lemosho Route
               </h3>
               <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="154:313" data-name="Frame">
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:314" data-name="Frame">
                   <Image src={"/figma/frame2-88e3e24ab4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:317">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:317">
                   From $4,500 pp
                 </p>
               </div>
@@ -72,11 +72,11 @@ route"
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:319" data-name="Frame">
                   <Image src={"/figma/frame3-082dcc6e7a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:322">{`Park fees  ·  Airport transfers`}</p>
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:322">{`Park fees  ·  Airport transfers`}</p>
               </div>
               <div className="bg-[rgba(255,255,255,0.2)] h-px relative shrink-0 w-full" data-node-id="154:323" data-name="Rectangle" />
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:324" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:325">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:325">
                   VIEW ROUTE
                 </p>
                 <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="154:326" data-name="Frame">
@@ -92,7 +92,7 @@ route"
             <div className="absolute inset-0" data-node-id="164:224" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:331" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:332" data-name="Tag">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:333">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:333">
                   MOST POPULAR
                 </p>
               </div>
@@ -100,7 +100,7 @@ route"
                 <div className="relative shrink-0 size-[15px]" data-node-id="154:335" data-name="Frame">
                   <Image src={"/figma/frame1-3247020728.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:338">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:338">
                   7 Days
                 </p>
               </div>
@@ -110,18 +110,18 @@ route"
                 <div className="relative shrink-0 size-[13px]" data-node-id="154:341" data-name="Frame">
                   <Image src={"/figma/frame2-259e967ac8.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={13} height={13} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[12px] text-white whitespace-nowrap" data-node-id="154:343">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-white whitespace-nowrap" data-node-id="154:343">
                   Most popular
                 </p>
               </div>
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[28px] w-[min-content]" data-node-id="154:344">
+              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[1.75rem] w-[min-content]" data-node-id="154:344">
                 Machame Route
               </h3>
               <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="154:345" data-name="Frame">
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:346" data-name="Frame">
                   <Image src={"/figma/frame2-88e3e24ab4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:349">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:349">
                   From $3,800 pp
                 </p>
               </div>
@@ -129,11 +129,11 @@ route"
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:351" data-name="Frame">
                   <Image src={"/figma/frame3-082dcc6e7a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:354">{`Park fees  ·  Airport transfers`}</p>
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:354">{`Park fees  ·  Airport transfers`}</p>
               </div>
               <div className="bg-[rgba(255,255,255,0.2)] h-px relative shrink-0 w-full" data-node-id="154:355" data-name="Rectangle" />
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:356" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:357">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:357">
                   VIEW ROUTE
                 </p>
                 <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="154:358" data-name="Frame">
@@ -149,7 +149,7 @@ route"
             <div className="absolute inset-0" data-node-id="164:225" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:363" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:364" data-name="Tag">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:365">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:365">
                   BEGINNER FRIENDLY
                 </p>
               </div>
@@ -157,7 +157,7 @@ route"
                 <div className="relative shrink-0 size-[15px]" data-node-id="154:367" data-name="Frame">
                   <Image src={"/figma/frame1-3247020728.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:370">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:370">
                   6 Days
                 </p>
               </div>
@@ -167,18 +167,18 @@ route"
                 <div className="relative shrink-0 size-[13px]" data-node-id="154:373" data-name="Frame">
                   <Image src={"/figma/frame2-259e967ac8.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={13} height={13} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[12px] text-white whitespace-nowrap" data-node-id="154:375">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-white whitespace-nowrap" data-node-id="154:375">
                   Best for beginners
                 </p>
               </div>
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[28px] w-[min-content]" data-node-id="154:376">
+              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[1.75rem] w-[min-content]" data-node-id="154:376">
                 Marangu Route
               </h3>
               <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="154:377" data-name="Frame">
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:378" data-name="Frame">
                   <Image src={"/figma/frame2-88e3e24ab4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:381">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:381">
                   From $3,800 pp
                 </p>
               </div>
@@ -186,11 +186,11 @@ route"
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:383" data-name="Frame">
                   <Image src={"/figma/frame3-082dcc6e7a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:386">{`Park fees  ·  Airport transfers`}</p>
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:386">{`Park fees  ·  Airport transfers`}</p>
               </div>
               <div className="bg-[rgba(255,255,255,0.2)] h-px relative shrink-0 w-full" data-node-id="154:387" data-name="Rectangle" />
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:388" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:389">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:389">
                   VIEW ROUTE
                 </p>
                 <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="154:390" data-name="Frame">
@@ -208,7 +208,7 @@ route"
             <div className="absolute inset-0" data-node-id="164:226" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:396" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:397" data-name="Tag">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:398">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:398">
                   NORTHERN APPROACH
                 </p>
               </div>
@@ -216,7 +216,7 @@ route"
                 <div className="relative shrink-0 size-[15px]" data-node-id="154:400" data-name="Frame">
                   <Image src={"/figma/frame1-3247020728.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:403">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:403">
                   7 Days
                 </p>
               </div>
@@ -226,18 +226,18 @@ route"
                 <div className="relative shrink-0 size-[13px]" data-node-id="154:406" data-name="Frame">
                   <Image src={"/figma/frame2-259e967ac8.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={13} height={13} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[12px] text-white whitespace-nowrap" data-node-id="154:408">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-white whitespace-nowrap" data-node-id="154:408">
                   Good in rainy season
                 </p>
               </div>
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[28px] w-[min-content]" data-node-id="154:409">
+              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[1.75rem] w-[min-content]" data-node-id="154:409">
                 Rongai Route
               </h3>
               <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="154:410" data-name="Frame">
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:411" data-name="Frame">
                   <Image src={"/figma/frame2-88e3e24ab4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:414">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:414">
                   Price on request
                 </p>
               </div>
@@ -245,11 +245,11 @@ route"
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:416" data-name="Frame">
                   <Image src={"/figma/frame3-082dcc6e7a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:419">{`Park fees  ·  Airport transfers`}</p>
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:419">{`Park fees  ·  Airport transfers`}</p>
               </div>
               <div className="bg-[rgba(255,255,255,0.2)] h-px relative shrink-0 w-full" data-node-id="154:420" data-name="Rectangle" />
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:421" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:422">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:422">
                   VIEW ROUTE
                 </p>
                 <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="154:423" data-name="Frame">
@@ -269,13 +269,13 @@ route"
             </div>
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:428" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:429" data-name="Tag">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:430">{`STEEP & DIRECT`}</p>
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:430">{`STEEP & DIRECT`}</p>
               </div>
               <div className="bg-[#fe8e01] content-stretch flex gap-[6px] h-[36px] items-center overflow-clip pl-[14px] pr-[16px] relative rounded-[999px] shrink-0" data-node-id="154:431" data-name="Days pill">
                 <div className="relative shrink-0 size-[15px]" data-node-id="154:432" data-name="Frame">
                   <Image src={"/figma/frame1-3247020728.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:435">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:435">
                   6 Days
                 </p>
               </div>
@@ -285,18 +285,18 @@ route"
                 <div className="relative shrink-0 size-[13px]" data-node-id="154:438" data-name="Frame">
                   <Image src={"/figma/frame2-259e967ac8.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={13} height={13} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[12px] text-white whitespace-nowrap" data-node-id="154:440">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-white whitespace-nowrap" data-node-id="154:440">
                   For expert hikers
                 </p>
               </div>
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[28px] w-[min-content]" data-node-id="154:441">
+              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[1.75rem] w-[min-content]" data-node-id="154:441">
                 Umbwe Route
               </h3>
               <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="154:442" data-name="Frame">
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:443" data-name="Frame">
                   <Image src={"/figma/frame2-88e3e24ab4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:446">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:446">
                   Price on request
                 </p>
               </div>
@@ -304,11 +304,11 @@ route"
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:448" data-name="Frame">
                   <Image src={"/figma/frame3-082dcc6e7a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:451">{`Park fees  ·  Airport transfers`}</p>
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:451">{`Park fees  ·  Airport transfers`}</p>
               </div>
               <div className="bg-[rgba(255,255,255,0.2)] h-px relative shrink-0 w-full" data-node-id="154:452" data-name="Rectangle" />
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:453" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:454">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:454">
                   VIEW ROUTE
                 </p>
                 <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="154:455" data-name="Frame">
@@ -326,7 +326,7 @@ route"
             </div>
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:460" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:461" data-name="Tag">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:462">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="154:462">
                   LONGEST ROUTE
                 </p>
               </div>
@@ -334,7 +334,7 @@ route"
                 <div className="relative shrink-0 size-[15px]" data-node-id="154:464" data-name="Frame">
                   <Image src={"/figma/frame1-3247020728.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:467">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:467">
                   9 Days
                 </p>
               </div>
@@ -344,18 +344,18 @@ route"
                 <div className="relative shrink-0 size-[13px]" data-node-id="154:470" data-name="Frame">
                   <Image src={"/figma/frame2-259e967ac8.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={13} height={13} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[12px] text-white whitespace-nowrap" data-node-id="154:472">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-white whitespace-nowrap" data-node-id="154:472">
                   Highest success rate
                 </p>
               </div>
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[28px] w-[min-content]" data-node-id="154:473">
+              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.08] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[1.75rem] w-[min-content]" data-node-id="154:473">
                 Northern Circuit Route
               </h3>
               <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="154:474" data-name="Frame">
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:475" data-name="Frame">
                   <Image src={"/figma/frame2-88e3e24ab4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="154:478">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="154:478">
                   Price on request
                 </p>
               </div>
@@ -363,11 +363,11 @@ route"
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:480" data-name="Frame">
                   <Image src={"/figma/frame3-082dcc6e7a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:483">{`Park fees  ·  Airport transfers`}</p>
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(255,255,255,0.85)] whitespace-pre" data-node-id="154:483">{`Park fees  ·  Airport transfers`}</p>
               </div>
               <div className="bg-[rgba(255,255,255,0.2)] h-px relative shrink-0 w-full" data-node-id="154:484" data-name="Rectangle" />
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:485" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:486">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white tracking-[1.3px] whitespace-nowrap" data-node-id="154:486">
                   VIEW ROUTE
                 </p>
                 <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="154:487" data-name="Frame">

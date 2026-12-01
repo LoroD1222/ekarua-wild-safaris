@@ -12,7 +12,7 @@ export default function SectionRouteFinder() {
           title="Which route
 is right for you?"
         />
-        <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[17px] text-[rgba(249,243,232,0.75)] w-[420px]" data-node-id="154:496">
+        <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(249,243,232,0.75)] w-[420px]" data-node-id="154:496">
           A quick guide to picking your route. Our team will help you choose based on your fitness, time and budget.
         </p>
       </div>
@@ -27,10 +27,10 @@ is right for you?"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px not-italic overflow-clip relative" data-node-id="154:503" data-name="Frame">
-              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[11px] tracking-[1.1px] whitespace-nowrap" data-node-id="154:504">
+              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[0.6875rem] tracking-[1.1px] whitespace-nowrap" data-node-id="154:504">
                 FIRST CLIMB
               </p>
-              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[19px] w-[min-content]" data-node-id="154:505">
+              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[1.1875rem] w-[min-content]" data-node-id="154:505">
                 Marangu or Machame
               </p>
             </div>
@@ -44,10 +44,10 @@ is right for you?"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px not-italic overflow-clip relative" data-node-id="154:512" data-name="Frame">
-              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[11px] tracking-[1.1px] whitespace-nowrap" data-node-id="154:513">
+              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[0.6875rem] tracking-[1.1px] whitespace-nowrap" data-node-id="154:513">
                 BEST SCENERY
               </p>
-              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[19px] w-[min-content]" data-node-id="154:514">
+              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[1.1875rem] w-[min-content]" data-node-id="154:514">
                 Lemosho or Machame
               </p>
             </div>
@@ -61,10 +61,10 @@ is right for you?"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px not-italic overflow-clip relative" data-node-id="154:520" data-name="Frame">
-              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[11px] tracking-[1.1px] whitespace-nowrap" data-node-id="154:521">
+              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[0.6875rem] tracking-[1.1px] whitespace-nowrap" data-node-id="154:521">
                 ON A BUDGET
               </p>
-              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[19px] w-[min-content]" data-node-id="154:522">
+              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[1.1875rem] w-[min-content]" data-node-id="154:522">
                 Marangu
               </p>
             </div>
@@ -80,10 +80,10 @@ is right for you?"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px not-italic overflow-clip relative" data-node-id="154:529" data-name="Frame">
-              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[11px] tracking-[1.1px] whitespace-nowrap" data-node-id="154:530">
+              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[0.6875rem] tracking-[1.1px] whitespace-nowrap" data-node-id="154:530">
                 EXPERIENCED HIKERS
               </p>
-              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[19px] w-[min-content]" data-node-id="154:531">
+              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[1.1875rem] w-[min-content]" data-node-id="154:531">
                 Umbwe
               </p>
             </div>
@@ -97,10 +97,10 @@ is right for you?"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px not-italic overflow-clip relative" data-node-id="154:538" data-name="Frame">
-              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[11px] tracking-[1.1px] whitespace-nowrap" data-node-id="154:539">
+              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[0.6875rem] tracking-[1.1px] whitespace-nowrap" data-node-id="154:539">
                 RAINY SEASON
               </p>
-              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[19px] w-[min-content]" data-node-id="154:540">
+              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[1.1875rem] w-[min-content]" data-node-id="154:540">
                 Rongai
               </p>
             </div>
@@ -114,10 +114,10 @@ is right for you?"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px not-italic overflow-clip relative" data-node-id="154:546" data-name="Frame">
-              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[11px] tracking-[1.1px] whitespace-nowrap" data-node-id="154:547">
+              <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[0.6875rem] tracking-[1.1px] whitespace-nowrap" data-node-id="154:547">
                 BEST SUMMIT CHANCES
               </p>
-              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[19px] w-[min-content]" data-node-id="154:548">
+              <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#f9f3e8] text-[1.1875rem] w-[min-content]" data-node-id="154:548">
                 8-day Lemosho or 9-day Northern Circuit
               </p>
             </div>

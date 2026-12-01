@@ -3,19 +3,18 @@ import { Navigation } from '../components/navigation';
 import { FilterCollection, FilterTab, SortTrips, ReviewResults } from '../components/catalog';
 import { Photo } from '../components/photo';
 import Image from 'next/image';
-import { StandardFooter } from './standard-footer';
 
 export default function EkaruaReviews() {
   return (
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="149:156" data-name="Ekarua – Reviews">
       <div className="content-stretch flex flex-col gap-[110px] items-start overflow-clip pb-[170px] relative shrink-0 w-full" data-node-id="149:157" data-name="Hero">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
-          <Image src={"/figma/hero-da866be338.webp"} alt={"Safari landscape in Tanzania"} className={"absolute max-w-none object-cover size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 1440px" fetchPriority="high" preload />
+          <Image src={"/figma/hero-da866be338.webp"} alt={"Safari landscape in Tanzania"} className={"absolute max-w-none object-cover size-full"} width={2400} height={1800} sizes="(max-width: 1920px) 100vw, 1920px" fetchPriority="high" preload />
           <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.45) 0%, rgba(42, 29, 19, 0.45) 100%)" }} />
         </div>
         <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" tracking={false} />
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[20px] items-center not-italic overflow-clip relative shrink-0 w-full" data-node-id="149:179" data-name="Hero content">
-          <div className="content-stretch flex gap-[10px] items-start leading-[normal] overflow-clip relative shrink-0 text-[14px] whitespace-nowrap" data-node-id="149:180" data-name="Frame">
+          <div className="content-stretch flex gap-[10px] items-start leading-[normal] overflow-clip relative shrink-0 text-[0.875rem] whitespace-nowrap" data-node-id="149:180" data-name="Frame">
             <Link href="/" className="font-[Poppins] font-medium relative shrink-0 text-[rgba(249,243,232,0.75)]" data-node-id="149:181">
               Home
             </Link>
@@ -27,15 +26,15 @@ export default function EkaruaReviews() {
             </p>
           </div>
           <div className="content-stretch flex flex-col items-center overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="149:184" data-name="Frame">
-            <p className="font-['Kaushan_Script'] leading-[1.2] relative shrink-0 text-[#fe8e01] text-[48px]" data-node-id="149:185">
+            <p className="font-['Kaushan_Script'] leading-[1.2] relative shrink-0 text-[#fe8e01] text-[3rem]" data-node-id="149:185">
               Guest stories
             </p>
-            <h1 className="font-[Sigmar] leading-[0] relative shrink-0 text-[#f9f3e8] text-[68px]" data-node-id="149:186">
+            <h1 className="font-[Sigmar] leading-[0] relative shrink-0 text-[#f9f3e8] text-[4.25rem]" data-node-id="149:186">
               <span className="leading-[1.05]">{`What our `}</span>
               <span className="leading-[1.05] text-[#fe8e01]">travellers say</span>
             </h1>
           </div>
-          <p className="font-[Poppins] font-normal leading-[1.6] relative shrink-0 text-[18px] text-[rgba(249,243,232,0.85)] text-center w-[620px]" data-node-id="149:187">{`Honest words from guests who've been on safari, climbed and explored Tanzania with us.`}</p>
+          <p className="font-[Poppins] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-[rgba(249,243,232,0.85)] text-center w-[620px]" data-node-id="149:187">{`Honest words from guests who've been on safari, climbed and explored Tanzania with us.`}</p>
         </div>
         <div className="absolute flex h-[120px] items-center justify-center left-0 top-[501px] w-[1440px]" data-node-id="149:188">
           <div className="flex-none rotate-180">
@@ -55,7 +54,7 @@ export default function EkaruaReviews() {
             </div>
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[4px] items-start min-w-px overflow-clip relative" data-node-id="149:201" data-name="Frame">
               <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="149:202" data-name="Frame">
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[32px] whitespace-nowrap" data-node-id="149:203">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[2rem] whitespace-nowrap" data-node-id="149:203">
                   5.0
                 </p>
                 <div className="content-stretch flex gap-[2px] items-start overflow-clip relative shrink-0" data-node-id="149:204" data-name="Stars 5/5">
@@ -77,7 +76,7 @@ export default function EkaruaReviews() {
                 </div>
               </div>
               <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="149:215" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(42,29,19,0.7)] whitespace-nowrap" data-node-id="149:216">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.7)] whitespace-nowrap" data-node-id="149:216">
                   Read on Google
                 </p>
                 <div className="relative shrink-0 size-[14px]" data-node-id="149:217" data-name="Frame">
@@ -94,7 +93,7 @@ export default function EkaruaReviews() {
             </div>
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[4px] items-start min-w-px overflow-clip relative" data-node-id="149:224" data-name="Frame">
               <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="149:225" data-name="Frame">
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[32px] whitespace-nowrap" data-node-id="149:226">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[2rem] whitespace-nowrap" data-node-id="149:226">
                   4.8
                 </p>
                 <div className="content-stretch flex gap-[2px] items-start overflow-clip relative shrink-0" data-node-id="149:227" data-name="Stars 5/5">
@@ -116,7 +115,7 @@ export default function EkaruaReviews() {
                 </div>
               </div>
               <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="149:238" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(42,29,19,0.7)] whitespace-nowrap" data-node-id="149:239">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.7)] whitespace-nowrap" data-node-id="149:239">
                   Read on Tripadvisor
                 </p>
                 <div className="relative shrink-0 size-[14px]" data-node-id="149:240" data-name="Frame">
@@ -139,7 +138,7 @@ export default function EkaruaReviews() {
             </div>
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[4px] items-start min-w-px overflow-clip relative" data-node-id="149:246" data-name="Frame">
               <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="149:247" data-name="Frame">
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[32px] whitespace-nowrap" data-node-id="149:248">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[2rem] whitespace-nowrap" data-node-id="149:248">
                   5.0
                 </p>
                 <div className="content-stretch flex gap-[2px] items-start overflow-clip relative shrink-0" data-node-id="149:249" data-name="Stars 5/5">
@@ -161,7 +160,7 @@ export default function EkaruaReviews() {
                 </div>
               </div>
               <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="149:260" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(42,29,19,0.7)] whitespace-nowrap" data-node-id="149:261">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.7)] whitespace-nowrap" data-node-id="149:261">
                   Read on SafariBookings
                 </p>
                 <div className="relative shrink-0 size-[14px]" data-node-id="149:262" data-name="Frame">
@@ -174,30 +173,30 @@ export default function EkaruaReviews() {
         <div className={"content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full review-filters"} data-node-id="149:265" data-name="Filters">
           <div className="content-stretch flex gap-[8px] items-start overflow-clip relative shrink-0" data-node-id="149:266" data-name="Frame">
             <FilterTab className={"bg-[#2a1d13] content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={""}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#f9f3e8] text-[15px] whitespace-nowrap" data-node-id="149:268">
+              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#f9f3e8] text-[0.9375rem] whitespace-nowrap" data-node-id="149:268">
                 All reviews
               </p>
             </FilterTab>
             <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={"Safaris"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="149:270">
+              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="149:270">
                 Safaris
               </p>
             </FilterTab>
             <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={"Kilimanjaro & Meru"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="149:272">{`Kilimanjaro & Meru`}</p>
+              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="149:272">{`Kilimanjaro & Meru`}</p>
             </FilterTab>
             <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={"Honeymoon"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="149:274">
+              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="149:274">
                 Honeymoon
               </p>
             </FilterTab>
             <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={"Family"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="149:276">
+              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="149:276">
                 Family
               </p>
             </FilterTab>
             <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={"Zanzibar"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="149:278">
+              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="149:278">
                 Zanzibar
               </p>
             </FilterTab>
@@ -238,17 +237,17 @@ export default function EkaruaReviews() {
                         <Image src={"/figma/tripadvisor-owl1-f79440b87c.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                       </div>
                     </div>
-                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[12px] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:303">
+                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:303">
                       Tripadvisor
                     </p>
                   </div>
                 </div>
-                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[20px] w-[min-content]" data-node-id="149:304">
+                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.25rem] w-[min-content]" data-node-id="149:304">
                   “Best happy 60s birthday safari”
                 </h2>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:305">{`A five-day family safari to celebrate Mom's 60th, with praise for Victor and the team's hospitality and attention to detail.`}</p>
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:305">{`A five-day family safari to celebrate Mom's 60th, with praise for Victor and the team's hospitality and attention to detail.`}</p>
                 <div className="bg-[rgba(254,142,1,0.12)] content-stretch flex items-start overflow-clip px-[12px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="149:306" data-name="Trip tag">
-                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[12px] whitespace-nowrap" data-node-id="149:307">
+                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[0.75rem] whitespace-nowrap" data-node-id="149:307">
                     Family · 5 days
                   </p>
                 </div>
@@ -260,15 +259,15 @@ export default function EkaruaReviews() {
                 </div>
                 <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="149:310" data-name="Guest">
                   <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="149:311" data-name="Frame">
-                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="149:312">
+                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="149:312">
                       J
                     </p>
                   </div>
                   <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0" data-node-id="149:313" data-name="Frame">
-                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="149:314">
+                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="149:314">
                       John K
                     </p>
-                    <p className="font-[Poppins] font-normal relative shrink-0 text-[13px] text-[rgba(42,29,19,0.55)] whitespace-pre" data-node-id="149:315">{`Brazil  ·  Oct 2026`}</p>
+                    <p className="font-[Poppins] font-normal relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.55)] whitespace-pre" data-node-id="149:315">{`Brazil  ·  Oct 2026`}</p>
                   </div>
                 </div>
               </div>
@@ -307,19 +306,19 @@ export default function EkaruaReviews() {
                         <Image src={"/figma/tripadvisor-owl1-f79440b87c.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                       </div>
                     </div>
-                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[12px] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:333">
+                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:333">
                       Tripadvisor
                     </p>
                   </div>
                 </div>
-                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[20px] w-[min-content]" data-node-id="149:334">
+                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.25rem] w-[min-content]" data-node-id="149:334">
                   “Best honeymoon experience!”
                 </h2>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:335">
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:335">
                   An unforgettable honeymoon safari, with a brilliant guide who was flexible with the itinerary.
                 </p>
                 <div className="bg-[rgba(254,142,1,0.12)] content-stretch flex items-start overflow-clip px-[12px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="149:336" data-name="Trip tag">
-                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[12px] whitespace-nowrap" data-node-id="149:337">
+                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[0.75rem] whitespace-nowrap" data-node-id="149:337">
                     Honeymoon
                   </p>
                 </div>
@@ -331,15 +330,15 @@ export default function EkaruaReviews() {
                 </div>
                 <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="149:340" data-name="Guest">
                   <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="149:341" data-name="Frame">
-                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="149:342">
+                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="149:342">
                       A
                     </p>
                   </div>
                   <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0" data-node-id="149:343" data-name="Frame">
-                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="149:344">
+                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="149:344">
                       Aaron McVay
                     </p>
-                    <p className="font-[Poppins] font-normal relative shrink-0 text-[13px] text-[rgba(42,29,19,0.55)] whitespace-pre" data-node-id="149:345">{`United Kingdom  ·  Oct 2026`}</p>
+                    <p className="font-[Poppins] font-normal relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.55)] whitespace-pre" data-node-id="149:345">{`United Kingdom  ·  Oct 2026`}</p>
                   </div>
                 </div>
               </div>
@@ -378,19 +377,19 @@ export default function EkaruaReviews() {
                         <Image src={"/figma/tripadvisor-owl1-f79440b87c.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                       </div>
                     </div>
-                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[12px] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:363">
+                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:363">
                       Tripadvisor
                     </p>
                   </div>
                 </div>
-                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[20px] w-[min-content]" data-node-id="149:364">
+                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.25rem] w-[min-content]" data-node-id="149:364">
                   “Adventure in Tanzania”
                 </h2>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:365">
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:365">
                   A three-day safari and a four-day Mount Meru hike with a friend, with pickups and everything in between handled.
                 </p>
                 <div className="bg-[rgba(254,142,1,0.12)] content-stretch flex items-start overflow-clip px-[12px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="149:366" data-name="Trip tag">
-                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[12px] whitespace-nowrap" data-node-id="149:367">
+                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[0.75rem] whitespace-nowrap" data-node-id="149:367">
                     Safari + Mount Meru
                   </p>
                 </div>
@@ -402,15 +401,15 @@ export default function EkaruaReviews() {
                 </div>
                 <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="149:370" data-name="Guest">
                   <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="149:371" data-name="Frame">
-                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="149:372">
+                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="149:372">
                       S
                     </p>
                   </div>
                   <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="149:373" data-name="Frame">
-                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[15px]" data-node-id="149:374">
+                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[0.9375rem]" data-node-id="149:374">
                       Sammy L
                     </p>
-                    <p className="font-[Poppins] font-normal relative shrink-0 text-[13px] text-[rgba(42,29,19,0.55)]" data-node-id="149:375">
+                    <p className="font-[Poppins] font-normal relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.55)]" data-node-id="149:375">
                       Sep 2026
                     </p>
                   </div>
@@ -451,17 +450,17 @@ export default function EkaruaReviews() {
                         <Image src={"/figma/tripadvisor-owl1-f79440b87c.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                       </div>
                     </div>
-                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[12px] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:394">
+                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:394">
                       Tripadvisor
                     </p>
                   </div>
                 </div>
-                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[20px] w-[min-content]" data-node-id="149:395">
+                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.25rem] w-[min-content]" data-node-id="149:395">
                   “Unexpected safari and Zanzibar Beach Experience”
                 </h2>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:396">{`Four days on safari followed by four days relaxing on Zanzibar's beaches.`}</p>
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:396">{`Four days on safari followed by four days relaxing on Zanzibar's beaches.`}</p>
                 <div className="bg-[rgba(254,142,1,0.12)] content-stretch flex items-start overflow-clip px-[12px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="149:397" data-name="Trip tag">
-                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[12px] whitespace-nowrap" data-node-id="149:398">
+                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[0.75rem] whitespace-nowrap" data-node-id="149:398">
                     Safari + Zanzibar · 8 days
                   </p>
                 </div>
@@ -473,15 +472,15 @@ export default function EkaruaReviews() {
                 </div>
                 <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="149:401" data-name="Guest">
                   <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="149:402" data-name="Frame">
-                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="149:403">
+                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="149:403">
                       M
                     </p>
                   </div>
                   <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0" data-node-id="149:404" data-name="Frame">
-                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="149:405">
+                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="149:405">
                       Michael M
                     </p>
-                    <p className="font-[Poppins] font-normal relative shrink-0 text-[13px] text-[rgba(42,29,19,0.55)] whitespace-pre" data-node-id="149:406">{`Arusha, Tanzania  ·  Sep 2026`}</p>
+                    <p className="font-[Poppins] font-normal relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.55)] whitespace-pre" data-node-id="149:406">{`Arusha, Tanzania  ·  Sep 2026`}</p>
                   </div>
                 </div>
               </div>
@@ -520,19 +519,19 @@ export default function EkaruaReviews() {
                         <Image src={"/figma/tripadvisor-owl1-f79440b87c.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                       </div>
                     </div>
-                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[12px] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:424">
+                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:424">
                       Tripadvisor
                     </p>
                   </div>
                 </div>
-                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[20px] w-[min-content]" data-node-id="149:425">
+                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.25rem] w-[min-content]" data-node-id="149:425">
                   “Fantastic 6-Day Family Safari Experience!”
                 </h2>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:426">
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:426">
                   A six-day family safari in June. Everything was well organized, with a friendly, knowledgeable guide.
                 </p>
                 <div className="bg-[rgba(254,142,1,0.12)] content-stretch flex items-start overflow-clip px-[12px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="149:427" data-name="Trip tag">
-                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[12px] whitespace-nowrap" data-node-id="149:428">
+                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[0.75rem] whitespace-nowrap" data-node-id="149:428">
                     Family · 6 days
                   </p>
                 </div>
@@ -544,15 +543,15 @@ export default function EkaruaReviews() {
                 </div>
                 <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="149:431" data-name="Guest">
                   <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="149:432" data-name="Frame">
-                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="149:433">
+                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="149:433">
                       S
                     </p>
                   </div>
                   <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="149:434" data-name="Frame">
-                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[15px]" data-node-id="149:435">
+                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[0.9375rem]" data-node-id="149:435">
                       Suzy G
                     </p>
-                    <p className="font-[Poppins] font-normal relative shrink-0 text-[13px] text-[rgba(42,29,19,0.55)]" data-node-id="149:436">
+                    <p className="font-[Poppins] font-normal relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.55)]" data-node-id="149:436">
                       Jun 2026
                     </p>
                   </div>
@@ -593,19 +592,19 @@ export default function EkaruaReviews() {
                         <Image src={"/figma/tripadvisor-owl1-f79440b87c.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                       </div>
                     </div>
-                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[12px] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:454">
+                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:454">
                       Tripadvisor
                     </p>
                   </div>
                 </div>
-                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[20px] w-[min-content]" data-node-id="149:455">
+                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.25rem] w-[min-content]" data-node-id="149:455">
                   “Our 7 day unforgettable wildlife encounters was fantastic”
                 </h2>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:456">
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:456">
                   A seven-day Serengeti and Ngorongoro fly-in safari, with a guide who changed the route to follow the wildlife.
                 </p>
                 <div className="bg-[rgba(254,142,1,0.12)] content-stretch flex items-start overflow-clip px-[12px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="149:457" data-name="Trip tag">
-                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[12px] whitespace-nowrap" data-node-id="149:458">
+                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[0.75rem] whitespace-nowrap" data-node-id="149:458">
                     Fly-in safari · 7 days
                   </p>
                 </div>
@@ -617,15 +616,15 @@ export default function EkaruaReviews() {
                 </div>
                 <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="149:461" data-name="Guest">
                   <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="149:462" data-name="Frame">
-                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="149:463">
+                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="149:463">
                       B
                     </p>
                   </div>
                   <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="149:464" data-name="Frame">
-                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[15px]" data-node-id="149:465">
+                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[0.9375rem]" data-node-id="149:465">
                       Biagio F
                     </p>
-                    <p className="font-[Poppins] font-normal relative shrink-0 text-[13px] text-[rgba(42,29,19,0.55)]" data-node-id="149:466">
+                    <p className="font-[Poppins] font-normal relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.55)]" data-node-id="149:466">
                       Jun 2026
                     </p>
                   </div>
@@ -666,17 +665,17 @@ export default function EkaruaReviews() {
                         <Image src={"/figma/tripadvisor-owl1-f79440b87c.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                       </div>
                     </div>
-                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[12px] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:485">
+                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:485">
                       Tripadvisor
                     </p>
                   </div>
                 </div>
-                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[20px] w-[min-content]" data-node-id="149:486">{`“Our 3 day Serengeti & Ngorongoro classic safari great experience”`}</h2>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:487">
+                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.25rem] w-[min-content]" data-node-id="149:486">{`“Our 3 day Serengeti & Ngorongoro classic safari great experience”`}</h2>
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:487">
                   A three-day safari to the Serengeti and Ngorongoro Crater. Well organized, with great hospitality.
                 </p>
                 <div className="bg-[rgba(254,142,1,0.12)] content-stretch flex items-start overflow-clip px-[12px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="149:488" data-name="Trip tag">
-                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[12px] whitespace-nowrap" data-node-id="149:489">
+                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[0.75rem] whitespace-nowrap" data-node-id="149:489">
                     Safari · 3 days
                   </p>
                 </div>
@@ -688,15 +687,15 @@ export default function EkaruaReviews() {
                 </div>
                 <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="149:492" data-name="Guest">
                   <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="149:493" data-name="Frame">
-                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="149:494">
+                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="149:494">
                       E
                     </p>
                   </div>
                   <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="149:495" data-name="Frame">
-                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[15px]" data-node-id="149:496">
+                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[0.9375rem]" data-node-id="149:496">
                       Edmund T
                     </p>
-                    <p className="font-[Poppins] font-normal relative shrink-0 text-[13px] text-[rgba(42,29,19,0.55)]" data-node-id="149:497">
+                    <p className="font-[Poppins] font-normal relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.55)]" data-node-id="149:497">
                       Apr 2026
                     </p>
                   </div>
@@ -737,19 +736,19 @@ export default function EkaruaReviews() {
                         <Image src={"/figma/tripadvisor-owl1-f79440b87c.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                       </div>
                     </div>
-                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[12px] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:515">
+                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:515">
                       Tripadvisor
                     </p>
                   </div>
                 </div>
-                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[20px] w-[min-content]" data-node-id="149:516">
+                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.25rem] w-[min-content]" data-node-id="149:516">
                   “More than expectation adventure”
                 </h2>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:517">
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:517">
                   A four-day family safari that felt easy from the start, with a guide who kept the kids safe and entertained.
                 </p>
                 <div className="bg-[rgba(254,142,1,0.12)] content-stretch flex items-start overflow-clip px-[12px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="149:518" data-name="Trip tag">
-                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[12px] whitespace-nowrap" data-node-id="149:519">
+                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[0.75rem] whitespace-nowrap" data-node-id="149:519">
                     Family · 4 days
                   </p>
                 </div>
@@ -761,15 +760,15 @@ export default function EkaruaReviews() {
                 </div>
                 <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="149:522" data-name="Guest">
                   <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="149:523" data-name="Frame">
-                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="149:524">
+                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="149:524">
                       E
                     </p>
                   </div>
                   <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="149:525" data-name="Frame">
-                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[15px]" data-node-id="149:526">
+                    <p className="font-[Poppins] font-semibold relative shrink-0 text-[#2a1d13] text-[0.9375rem]" data-node-id="149:526">
                       elly m
                     </p>
-                    <p className="font-[Poppins] font-normal relative shrink-0 text-[13px] text-[rgba(42,29,19,0.55)]" data-node-id="149:527">
+                    <p className="font-[Poppins] font-normal relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.55)]" data-node-id="149:527">
                       Feb 2026
                     </p>
                   </div>
@@ -806,21 +805,21 @@ export default function EkaruaReviews() {
                   </div>
                   <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="149:541" data-name="Source">
                     <div className="bg-[#eaf4ec] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[24px]" data-node-id="149:542" data-name="logo/SafariBookings (swap)">
-                      <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#1e7b3e] text-[8.64px] whitespace-nowrap" data-node-id="149:543">
+                      <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#1e7b3e] text-[0.54rem] whitespace-nowrap" data-node-id="149:543">
                         SB
                       </p>
                     </div>
-                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[12px] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:544">
+                    <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:544">
                       SafariBookings
                     </p>
                   </div>
                 </div>
-                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[20px] w-[min-content]" data-node-id="149:545">{`“Incredible & Friendly”`}</h2>
-                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:546">
+                <h2 className="[word-break:break-word] font-[Sigmar] leading-[1.18] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.25rem] w-[min-content]" data-node-id="149:545">{`“Incredible & Friendly”`}</h2>
+                <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="149:546">
                   A five-day joining safari, well organized from start to finish. It felt like travelling with friends.
                 </p>
                 <div className="bg-[rgba(254,142,1,0.12)] content-stretch flex items-start overflow-clip px-[12px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="149:547" data-name="Trip tag">
-                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[12px] whitespace-nowrap" data-node-id="149:548">
+                  <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[0.75rem] whitespace-nowrap" data-node-id="149:548">
                     Joining safari · 5 days
                   </p>
                 </div>
@@ -832,12 +831,12 @@ export default function EkaruaReviews() {
                 </div>
                 <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="149:551" data-name="Guest">
                   <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="149:552" data-name="Frame">
-                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="149:553">
+                    <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="149:553">
                       K
                     </p>
                   </div>
                   <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0" data-node-id="149:554" data-name="Frame">
-                    <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="149:555">
+                    <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="149:555">
                       Keith
                     </p>
                   </div>
@@ -847,10 +846,10 @@ export default function EkaruaReviews() {
         
         <div className="bg-[#2a1d13] content-stretch flex items-center justify-between overflow-clip px-[44px] py-[36px] relative rounded-[32px] shrink-0 w-full" data-node-id="149:561" data-name="Write a review">
           <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="149:562" data-name="Frame">
-            <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-4px] relative shrink-0 text-[#fe8e01] text-[30px]" data-node-id="149:563">
+            <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-4px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="149:563">
               Travelled with us?
             </p>
-            <h2 className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#f9f3e8] text-[32px]" data-node-id="149:564">{`We'd love to hear your story`}</h2>
+            <h2 className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#f9f3e8] text-[2rem]" data-node-id="149:564">{`We'd love to hear your story`}</h2>
           </div>
           <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0" data-node-id="149:565" data-name="Frame">
             <a href={"https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html"} className={"bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex gap-[10px] items-center overflow-clip pl-[10px] pr-[22px] py-[10px] relative rounded-[999px] shrink-0"} data-name={"Button/Review on Tripadvisor"} >
@@ -859,7 +858,7 @@ export default function EkaruaReviews() {
                   <Image src={"/figma/tripadvisor-owl2-c1ff56aaaa.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={23} height={23} unoptimized  />
                 </div>
               </div>
-              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="149:570">
+              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="149:570">
                 Review on Tripadvisor
               </p>
             </a>
@@ -869,14 +868,13 @@ export default function EkaruaReviews() {
                   <Image src={"/figma/google-g1-7d3b9fff3a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={20} height={20} unoptimized  />
                 </div>
               </div>
-              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="149:578">
+              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="149:578">
                 Review on Google
               </p>
             </a>
           </div>
         </div>
       </FilterCollection>
-      <StandardFooter />
     </div>
   );
 }

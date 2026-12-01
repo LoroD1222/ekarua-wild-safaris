@@ -16,11 +16,15 @@ Copy `.env.example` to `.env.local` to set the public canonical domain and inqui
 | Variable | Purpose |
 | --- | --- |
 | `SITE_URL` | Canonical public origin |
+| `HOME_HERO_VIDEO_SRC` | Optional override for the bundled portrait hero video. Set to an empty value to use the still on every screen. |
+| `HOME_HERO_VIDEO_POSTER` | Optional path to the matching portrait poster |
 | `RESEND_API_KEY` | Resend API key for the inquiry endpoint |
 | `INQUIRY_FROM` | Sender on a verified Resend domain |
 | `INQUIRY_TO` | Inbox for inquiries. Defaults to the business email in the design |
 
 The inquiry form validates on the server and has a honeypot. Without the mail configuration it displays an availability message and provides the business email and WhatsApp as contact options.
+
+The phone hero ships with a 720 × 1280 H.264 MP4 and a matching WebP under `public/videos/`. The loop plays [Majestic Giraffe Walking in African Savanna by Joolsmagools](https://www.pexels.com/video/majestic-giraffe-walking-in-african-savanna-36698656/) followed by [A Lion Walkin in a Field by lifeofhicham](https://www.pexels.com/video/a-lion-walkin-in-a-field-11528208/). Both clips use the [Pexels License](https://www.pexels.com/license/). To replace the bundled assets, set both hero media variables before building. Export the replacement MP4 without audio and with fast start enabled.
 
 ## Verify
 
@@ -58,6 +62,29 @@ PREVIEW_URL=http://127.0.0.1:3002 PERFORMANCE_OUTPUT=reports/final-production-au
 ```
 
 Keep performance measurements separate from other browser jobs. The repository includes the Figma reference exports used by the audit. Generated screenshots, overlays, raw DOM records and scan JSON are saved locally under `reports/final-production-audit/`. Retain an archive of that evidence for handoff. Live email delivery and deployment require separate verification.
+
+## Edit itineraries in Sanity
+
+The Ekarua Wild Safaris Studio is a separate workspace in `studio/`, following the Golden Dream setup. It uses project `hi6h17j9` and the `production` dataset. The catalog, itinerary pages and sitemap use published documents when the website is configured for Sanity. The local JSON supports an unconnected preview.
+
+```sh
+npm install
+npm run sanity:dev
+```
+
+Open [Itinerary Studio](http://localhost:3333) and sign in with the account that owns the project. Open **Itineraries**, select a trip, edit its content and click **Publish**. Covers, prices, overview copy, day plans, accommodation details, map stops and inclusions are editable. Published changes can take about a minute to appear. Imported page URLs are locked in Studio to preserve legacy links.
+
+For another website environment, set `NEXT_PUBLIC_SANITY_PROJECT_ID=hi6h17j9` and `NEXT_PUBLIC_SANITY_DATASET=production` before building. Set the corresponding `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET` in `studio/.env.local` for the editor. The public website reads the published dataset without a token.
+
+The production dataset was seeded from the 43 existing itinerary records. Re-running the importer adds missing slugs and preserves published edits and drafts. For a repeat import, place a write-capable `SANITY_AUTH_TOKEN` in the ignored `studio/.env.local` file.
+
+```sh
+npm run sanity:import -- --dry-run
+npm run sanity:import
+npm run schema:check --workspace ekarua-studio
+```
+
+After claiming the project, an owner can deploy the standalone editor with `npm run deploy --workspace ekarua-studio`. For a local Studio on a different origin, add that origin with credentials enabled in the project's Sanity API settings.
 
 ## Itinerary map and responsive follow-up
 

@@ -1,11 +1,38 @@
 import records from './itineraries.json';
 import type { RouteStop } from '../components/itinerary-route';
+import type { itineraryMeals } from './itinerary-options';
 
-export const itineraries = records;
-export type Itinerary = (typeof records)[number];
-export const tripUrl = (trip: Itinerary) => '/safaris/' + trip.slug;
-export const tripDuration = (trip: Itinerary) => trip.days + (trip.days === 1 ? ' day' : ' days');
-export const tripPrice = (trip: Itinerary) => trip.price ? 'From $' + trip.price.toLocaleString('en-US') + ' pp' : 'Price on request';
+export type ItineraryPhoto = { src: string; alt: string; position?: string };
+export type ItineraryMeal = typeof itineraryMeals[number];
+export type ItineraryStay = { lodge: string; area?: string; photo?: ItineraryPhoto; caption?: string };
+export type ItineraryStage = {
+  label: string;
+  name: string;
+  paragraphs: string[];
+  place?: string;
+  photo?: ItineraryPhoto;
+  meals?: ItineraryMeal[];
+  note?: string;
+  stay?: ItineraryStay;
+};
+export type ItineraryCard = Pick<(typeof records)[number], 'slug' | 'title' | 'category' | 'days' | 'destination' | 'price' | 'alsoListedUnder'> & {
+  hero?: string;
+  cover?: ItineraryPhoto;
+};
+export type Itinerary = ItineraryCard & {
+  source?: string;
+  overview: string[];
+  stages: ItineraryStage[];
+  included: string[];
+  excluded: string[];
+  summary?: string;
+  routeStops?: RouteStop[];
+};
+
+export const itineraries = records satisfies Itinerary[];
+export const tripUrl = (trip: Pick<ItineraryCard, 'slug'>) => '/safaris/' + trip.slug;
+export const tripDuration = (trip: Pick<ItineraryCard, 'days'>) => trip.days + (trip.days === 1 ? ' day' : ' days');
+export const tripPrice = (trip: Pick<ItineraryCard, 'price'>) => trip.price ? 'From $' + trip.price.toLocaleString('en-US') + ' pp' : 'Price on request';
 const operatorPhotos: Record<string, string> = {
   'tarangire-guests': '/figma/card-destination-tarangire-a4f320f7c5.webp',
   'eyasi-visit': '/figma/card-itinerary-wildlife-bushmen-experience-a34ab8b425.webp',
@@ -32,6 +59,11 @@ export const photoLabels: Record<string, string> = {
   'zanzibar-muyuni-landscape': 'Muyuni Beach on Zanzibar',
 };
 
+export function tripCover(trip: ItineraryCard): ItineraryPhoto {
+  const key = trip.hero || 'serengeti-herd-landscape';
+  return trip.cover ?? { src: photoUrl(key), alt: photoLabels[key] || trip.title };
+}
+
 const locations: [string, RegExp, [number, number]][] = [
   ['Arusha', /\bArusha\b/i, [-3.3869, 36.683]],
   ['Tarangire', /Tarangire/i, [-3.8333, 36.0]],
@@ -49,6 +81,7 @@ const locations: [string, RegExp, [number, number]][] = [
 ];
 
 export function tripStops(trip: Itinerary): RouteStop[] {
+  if (trip.routeStops) return trip.routeStops;
   if (trip.slug === '4-days-wildlife-bushmen-experience') return [
     { name: 'Tarangire National Park', coordinates: [-3.8333, 36], dayLabel: 'Days 1–2', days: [1, 2] },
     { name: 'Lake Eyasi', coordinates: [-3.65, 35.05], dayLabel: 'Days 3–4', days: [3, 4] },

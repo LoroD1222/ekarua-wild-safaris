@@ -1,4 +1,4 @@
-import HomeArt from '../design/home-hero-art';
+import HomeArt, { homeHeroPoster } from '../design/home-hero-art';
 import HomeOverlay from '../design/home-hero-overlay';
 import HomeCopy from '../design/home-hero-copy';
 import HomeNavigation from '../design/home-nav';
@@ -12,19 +12,33 @@ import ReviewsArt from '../design/reviews-art';
 import Testimonials from '../design/testimonials';
 import Contact from '../design/contact-cta';
 import Faq from '../design/faq';
-import { StandardFooter } from '../design/standard-footer';
 import { InquiryDialog } from '../components/inquiry';
+import { MobileHeroVideo } from '../components/mobile-hero-video';
+import { HomeMotion } from '../components/home-motion';
 import { pageMetadata } from './metadata';
+import './home.css';
+import './home-experiences.css';
 
-export const metadata = pageMetadata('/', "/figma/giraffes-and-zebras-grazing-in-lush-african-landsc20260922143611utc2-a9dc02fd7e.webp");
+export const metadata = pageMetadata('/', homeHeroPoster);
+
+const bundledVideo = '/videos/ekarua-home-portrait.mp4';
+const bundledPoster = '/videos/ekarua-home-portrait.webp';
 
 export default function Home() {
+  const heroVideo = process.env.HOME_HERO_VIDEO_SRC?.trim() ?? bundledVideo;
+  const mobilePoster = heroVideo
+    ? process.env.HOME_HERO_VIDEO_POSTER?.trim() || (heroVideo === bundledVideo ? bundledPoster : undefined)
+    : undefined;
+
   return (
     <div className="stage relative home">
       <main id="main">
         <div className="home-hero">
-          <HomeArt />
-          <div className="home-shade"><HomeOverlay /></div>
+          <div className="home-hero-media">
+            <HomeArt mobilePoster={mobilePoster} />
+            {heroVideo && <MobileHeroVideo src={heroVideo} />}
+            <HomeOverlay />
+          </div>
           <HomeNavigation />
           <div className="home-copy"><HomeCopy /></div>
           <div className="home-trust"><HomeTrust /></div>
@@ -38,8 +52,8 @@ export default function Home() {
         <div className="home-reviews-band"><Testimonials /></div>
         <Contact />
         <Faq />
+        <HomeMotion />
       </main>
-      <StandardFooter />
       <InquiryDialog />
     </div>
   );

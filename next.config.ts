@@ -3,7 +3,14 @@ import itineraries from './content/itineraries.json';
 
 const config: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ['image/avif', 'image/webp'] },
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    remotePatterns: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ? [{
+      protocol: 'https',
+      hostname: 'cdn.sanity.io',
+      pathname: `/images/${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}/${process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'}/**`,
+    }] : [],
+  },
   agentRules: false,
   devIndicators: false,
   async redirects() {

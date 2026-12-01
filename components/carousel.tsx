@@ -79,10 +79,16 @@ export function CarouselViewport({ className, children }: { className: string; c
 export function CarouselProgress() {
   const { first, last, total } = useContext(Progress);
   const format = (value: number) => String(value).padStart(2, '0');
+  const visibleCount = last - first + 1;
+  const progress = (first - 1) / Math.max(1, total - visibleCount) * 100;
+
   return (
     <>
-      <div className="relative h-1 flex-1 overflow-hidden rounded bg-black/10" aria-hidden="true">
-        <div className="absolute h-full rounded bg-[#fe8e01]" style={{ left: `${(first - 1) / total * 100}%`, width: `${(last - first + 1) / total * 100}%` }} />
+      <div className="relative h-1 flex-1 overflow-hidden rounded bg-[#2a1d13]/12" aria-hidden="true">
+        <div
+          className="absolute h-full w-[min(200px,22%)] rounded bg-[#fe8e01]"
+          style={{ left: `${progress}%`, translate: `-${progress}%` }}
+        />
       </div>
       <p className="shrink-0 text-sm font-semibold text-[#6f6054]" aria-live="polite">{format(first)} – {format(last)} / {format(total)}</p>
     </>

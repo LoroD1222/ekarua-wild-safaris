@@ -3,20 +3,20 @@ import Image from 'next/image';
 export default function SectionPageFinish() {
   return (
     <div className="content-stretch flex flex-col items-start relative size-full" data-node-id="122:341" data-name="Section/Page finish">
-      <footer className="bg-[#2a1d13] content-stretch flex flex-col gap-[40px] items-start overflow-clip pb-[40px] pt-[64px] px-[100px] relative shrink-0 w-full" data-node-id="122:460" data-name="Footer body">
+      <div className="bg-[#2a1d13] content-stretch flex flex-col gap-[40px] items-start overflow-clip pb-[40px] pt-[64px] px-[100px] relative shrink-0 w-full" data-node-id="122:460" data-name="Footer body">
         <div className="content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full" data-node-id="122:461" data-name="CTA strip">
           <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="122:462" data-name="Frame">
-            <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-8px] relative shrink-0 text-[#fe8e01] text-[40px]" data-node-id="122:463">
+            <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-8px] relative shrink-0 text-[#fe8e01] text-[2.5rem]" data-node-id="122:463">
               Karibu Tanzania!
             </p>
-            <h2 className="font-[Sigmar] leading-[0] relative shrink-0 text-[#f9f3e8] text-[56px]" data-node-id="122:464">
+            <h2 className="font-[Sigmar] leading-[0] relative shrink-0 text-[#f9f3e8] text-[3.5rem]" data-node-id="122:464">
               <span className="block leading-[1.05] mb-0">Your adventure </span>
               <span className="block leading-[1.05] text-[#fe8e01]">starts here</span>
             </h2>
           </div>
           <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="122:465" data-name="Frame">
             <a href={"/#contact"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
-              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="122:467">
+              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="122:467">
                 Plan your trip
               </p>
               <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="122:468" data-name="Frame">
@@ -31,7 +31,7 @@ export default function SectionPageFinish() {
                   <Image src={"/figma/frame1-e8c69548d8.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={20} height={20} unoptimized  />
                 </div>
               </div>
-              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[17px] text-white whitespace-nowrap" data-node-id="122:475">
+              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.0625rem] text-white whitespace-nowrap" data-node-id="122:475">
                 +255 741 431 612
               </p>
             </a>
@@ -51,7 +51,7 @@ export default function SectionPageFinish() {
                 </div>
               </div>
             </div>
-            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.7)] w-[min-content]" data-node-id="122:481">
+            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] min-w-full not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.7)] w-[min-content]" data-node-id="122:481">
               A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.
             </p>
             <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0" data-node-id="122:482" data-name="Socials">
@@ -69,79 +69,79 @@ export default function SectionPageFinish() {
             </div>
           </div>
           <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0" data-node-id="122:495" data-name="Col/Top destinations">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[20px] whitespace-nowrap" data-node-id="122:496">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[1.25rem] whitespace-nowrap" data-node-id="122:496">
               Top destinations
             </p>
             <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="122:497" data-name="Frame" />
-            <a href={"/safaris?destination=Serengeti"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?destination=Serengeti"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Serengeti National Park
             </a>
-            <a href={"/safaris?destination=Ngorongoro"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?destination=Ngorongoro"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Ngorongoro Crater
             </a>
-            <a href={"/safaris?destination=Tarangire"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?destination=Tarangire"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Tarangire National Park
             </a>
-            <a href={"/safaris?destination=Lake+Manyara"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?destination=Lake+Manyara"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Lake Manyara National Park
             </a>
-            <a href={"https://ekaruawildsafaris.com/destination/arusha-national-park/"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"https://ekaruawildsafaris.com/destination/arusha-national-park/"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Arusha National Park
             </a>
-            <a href={"/zanzibar"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/zanzibar"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Zanzibar
             </a>
           </div>
           <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0" data-node-id="122:504" data-name="Col/Safari types">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[20px] whitespace-nowrap" data-node-id="122:505">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[1.25rem] whitespace-nowrap" data-node-id="122:505">
               Safari types
             </p>
             <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="122:506" data-name="Frame" />
-            <a href={"/safaris?type=Wildlife"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?type=Wildlife"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Wildlife safaris
             </a>
-            <a href={"/safaris?type=Great+Migration"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?type=Great+Migration"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Great Migration
             </a>
-            <a href={"/safaris?type=Southern+Circuit"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?type=Southern+Circuit"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Southern Circuit
             </a>
-            <a href={"/safaris?type=Honeymoon"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?type=Honeymoon"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Honeymoon safaris
             </a>
-            <a href={"/safaris?type=Cultural"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?type=Cultural"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Culture tours
             </a>
-            <a href={"/safaris?type=Day+trips"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/safaris?type=Day+trips"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Day trips
             </a>
           </div>
           <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0" data-node-id="122:513" data-name="Col/Quick links">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[20px] whitespace-nowrap" data-node-id="122:514">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[1.25rem] whitespace-nowrap" data-node-id="122:514">
               Quick links
             </p>
             <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="122:515" data-name="Frame" />
-            <a href={"/about"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/about"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               About us
             </a>
-            <a href={"/climbing"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/climbing"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Mount Kilimanjaro
             </a>
-            <a href={"/climbing#mount-meru"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/climbing#mount-meru"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Mount Meru
             </a>
-            <a href={"/#destinations"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/#destinations"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Destinations
             </a>
-            <a href={"/#faq"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/#faq"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               FAQ Tanzania
             </a>
-            <a href={"/#contact"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+            <a href={"/#contact"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Contact us
             </a>
           </div>
           <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0" data-node-id="122:522" data-name="Col/Get in touch">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[20px] whitespace-nowrap" data-node-id="122:523">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[1.25rem] whitespace-nowrap" data-node-id="122:523">
               Get in touch
             </p>
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="122:524" data-name="Contact/Location">
@@ -153,10 +153,10 @@ export default function SectionPageFinish() {
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="122:530" data-name="Frame">
-                <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[11px] tracking-[1.1px]" data-node-id="122:531">
+                <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[0.6875rem] tracking-[1.1px]" data-node-id="122:531">
                   LOCATION
                 </p>
-                <p className="font-[Poppins] font-medium leading-[1.5] relative shrink-0 text-[#f9f3e8] text-[14px]" data-node-id="122:532">
+                <p className="font-[Poppins] font-medium leading-[1.5] relative shrink-0 text-[#f9f3e8] text-[0.875rem]" data-node-id="122:532">
                   Arusha, Tanzania
                 </p>
               </div>
@@ -170,10 +170,10 @@ export default function SectionPageFinish() {
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="122:538" data-name="Frame">
-                <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[11px] tracking-[1.1px]" data-node-id="122:539">
+                <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[0.6875rem] tracking-[1.1px]" data-node-id="122:539">
                   CALL US
                 </p>
-                <div className="font-[Poppins] font-medium leading-[0] relative shrink-0 text-[#f9f3e8] text-[14px]" data-node-id="122:540">
+                <div className="font-[Poppins] font-medium leading-[0] relative shrink-0 text-[#f9f3e8] text-[0.875rem]" data-node-id="122:540">
                   <a href={"tel:+255741431612"} className={"leading-[1.5] mb-0"} data-name={""} >+255 741 431 612</a>
                   <a href={"tel:+255783893301"} className={"leading-[1.5]"} data-name={""} >+255 783 893 301</a>
                 </div>
@@ -188,10 +188,10 @@ export default function SectionPageFinish() {
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="122:547" data-name="Frame">
-                <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[11px] tracking-[1.1px]" data-node-id="122:548">
+                <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#fe8e01] text-[0.6875rem] tracking-[1.1px]" data-node-id="122:548">
                   EMAIL
                 </p>
-                <a href={"mailto:info@ekaruawildsafaris.com"} className={"font-[Poppins] font-medium leading-[1.5] relative shrink-0 text-[#f9f3e8] text-[14px]"} data-name={""} >
+                <a href={"mailto:info@ekaruawildsafaris.com"} className={"font-[Poppins] font-medium leading-[1.5] relative shrink-0 text-[#f9f3e8] text-[0.875rem]"} data-name={""} >
                   info@ekaruawildsafaris.com
                 </a>
               </div>
@@ -200,20 +200,20 @@ export default function SectionPageFinish() {
         </div>
         <div className="bg-[rgba(249,243,232,0.12)] h-px relative shrink-0 w-full" data-node-id="122:550" data-name="Rectangle" />
         <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="122:551" data-name="Bottom bar">
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(249,243,232,0.55)] whitespace-nowrap" data-node-id="122:552">
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(249,243,232,0.55)] whitespace-nowrap" data-node-id="122:552">
             © 2026 Ekarua Wild Safaris. All rights reserved.
           </p>
           <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="122:553" data-name="Frame">
             <div className="relative shrink-0 size-[16px]" data-node-id="122:554" data-name="Frame">
               <Image src={"/figma/frame8-b3aaea3b6f.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
             </div>
-            <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[13px] whitespace-nowrap" data-node-id="122:557">
+            <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[0.8125rem] whitespace-nowrap" data-node-id="122:557">
               Secure payments by Pesapal
             </p>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(249,243,232,0.55)] whitespace-pre" data-node-id="122:558"><a href="https://ekaruawildsafaris.com/terms-conditions/">Terms &amp; Conditions</a><span aria-hidden="true">   ·   </span><span>Privacy</span></p>
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(249,243,232,0.55)] whitespace-pre" data-node-id="122:558"><a href="https://ekaruawildsafaris.com/terms-conditions/">Terms &amp; Conditions</a><span aria-hidden="true">   ·   </span><span>Privacy</span></p>
         </div>
-      </footer>
+      </div>
     </div>
   );
 }

@@ -44,7 +44,7 @@ export function ItineraryTabs() {
     {sections.map(([id, label, node]) => <a key={id} href={'#' + id}
       data-name={'Anchor/' + label} aria-current={active === id ? 'location' : undefined}
       className={'flex shrink-0 items-center rounded-full px-[22px] py-[14px] ' + (active === id ? 'bg-[#2a1d13] text-[#f9f3e8]' : 'text-[#2a1d13]')}>
-      <p data-node-id={node} className={'whitespace-nowrap text-[15px] leading-normal ' + (active === id ? 'font-semibold' : 'font-medium')}>{label}</p>
+      <p data-node-id={node} className={'whitespace-nowrap text-[0.9375rem] leading-normal ' + (active === id ? 'font-semibold' : 'font-medium')}>{label}</p>
     </a>)}
   </div>;
 }

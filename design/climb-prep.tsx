@@ -22,14 +22,14 @@ prepare"
                 </div>
               </div>
             </div>
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[40px] text-[rgba(42,29,19,0.07)] whitespace-nowrap" data-node-id="154:646" aria-hidden="true">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[2.5rem] text-[rgba(42,29,19,0.07)] whitespace-nowrap" data-node-id="154:646" aria-hidden="true">
               01
             </p>
           </div>
-          <p className="[word-break:break-word] font-[Sigmar] leading-[1.15] not-italic relative shrink-0 text-[#2a1d13] text-[21px] w-full" data-node-id="154:647">
+          <p className="[word-break:break-word] font-[Sigmar] leading-[1.15] not-italic relative shrink-0 text-[#2a1d13] text-[1.3125rem] w-full" data-node-id="154:647">
             6–7 hours a day
           </p>
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-full" data-node-id="154:648">
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-full" data-node-id="154:648">
             Expect around 6 to 7 hours of walking each day on the mountain.
           </p>
         </div>
@@ -42,14 +42,14 @@ prepare"
                 </div>
               </div>
             </div>
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[40px] text-[rgba(42,29,19,0.07)] whitespace-nowrap" data-node-id="154:656" aria-hidden="true">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[2.5rem] text-[rgba(42,29,19,0.07)] whitespace-nowrap" data-node-id="154:656" aria-hidden="true">
               02
             </p>
           </div>
-          <p className="[word-break:break-word] font-[Sigmar] leading-[1.15] not-italic relative shrink-0 text-[#2a1d13] text-[21px] w-full" data-node-id="154:657">
+          <p className="[word-break:break-word] font-[Sigmar] leading-[1.15] not-italic relative shrink-0 text-[#2a1d13] text-[1.3125rem] w-full" data-node-id="154:657">
             Train ahead
           </p>
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-full" data-node-id="154:658">
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-full" data-node-id="154:658">
             Start long hikes a few months before your trip, including weekend hikes.
           </p>
         </div>
@@ -62,14 +62,14 @@ prepare"
                 </div>
               </div>
             </div>
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[40px] text-[rgba(42,29,19,0.07)] whitespace-nowrap" data-node-id="154:665" aria-hidden="true">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[2.5rem] text-[rgba(42,29,19,0.07)] whitespace-nowrap" data-node-id="154:665" aria-hidden="true">
               03
             </p>
           </div>
-          <p className="[word-break:break-word] font-[Sigmar] leading-[1.15] not-italic relative shrink-0 text-[#2a1d13] text-[21px] w-full" data-node-id="154:666">
+          <p className="[word-break:break-word] font-[Sigmar] leading-[1.15] not-italic relative shrink-0 text-[#2a1d13] text-[1.3125rem] w-full" data-node-id="154:666">
             Breathe easy
           </p>
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-full" data-node-id="154:667">
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-full" data-node-id="154:667">
             Yoga and breathing exercises help your body handle the altitude.
           </p>
         </div>
@@ -82,14 +82,14 @@ prepare"
                 </div>
               </div>
             </div>
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[40px] text-[rgba(42,29,19,0.07)] whitespace-nowrap" data-node-id="154:674" aria-hidden="true">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[2.5rem] text-[rgba(42,29,19,0.07)] whitespace-nowrap" data-node-id="154:674" aria-hidden="true">
               04
             </p>
           </div>
-          <p className="[word-break:break-word] font-[Sigmar] leading-[1.15] not-italic relative shrink-0 text-[#2a1d13] text-[21px] w-full" data-node-id="154:675">
+          <p className="[word-break:break-word] font-[Sigmar] leading-[1.15] not-italic relative shrink-0 text-[#2a1d13] text-[1.3125rem] w-full" data-node-id="154:675">
             Every fitness level
           </p>
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[15px] text-[rgba(42,29,19,0.7)] w-full" data-node-id="154:676">{`There's a route for every level, and our guides set a steady pace.`}</p>
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.7)] w-full" data-node-id="154:676">{`There's a route for every level, and our guides set a steady pace.`}</p>
         </div>
       </div>
     </section>

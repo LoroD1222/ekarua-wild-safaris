@@ -24,7 +24,7 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
                 <Image src={"/figma/ellipse-2e6e392931.svg"} alt={""} className={"block max-w-none size-full"} width={30} height={30} unoptimized  />
               </div>
             </div>
-            <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="117:344">
+            <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="117:344">
               Our team is online on WhatsApp
             </p>
           </div>
@@ -35,11 +35,11 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
                   <Image src={"/figma/frame-376bb3569b.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
                 </div>
               </div>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[1.1] not-italic relative shrink-0 text-[22px] text-white whitespace-nowrap" data-node-id="117:346">
+              <p className="[word-break:break-word] font-[Sigmar] leading-[1.1] not-italic relative shrink-0 text-[1.375rem] text-white whitespace-nowrap" data-node-id="117:346">
                 Based in Arusha
               </p>
             </div>
-            <p className="[word-break:break-word] font-[Poppins] font-medium leading-[1.5] min-w-full not-italic relative shrink-0 text-[15px] text-white w-[min-content]" data-node-id="117:347">
+            <p className="[word-break:break-word] font-[Poppins] font-medium leading-[1.5] min-w-full not-italic relative shrink-0 text-[0.9375rem] text-white w-[min-content]" data-node-id="117:347">
               Real people who live here plan every trip, not a call centre.
             </p>
             <div className="content-stretch flex gap-[16px] items-start overflow-clip relative shrink-0" data-node-id="117:348" data-name="Frame">
@@ -47,7 +47,7 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
                 <div className="relative shrink-0 size-[16px]" data-node-id="117:350" data-name="Frame">
                   <Image src={"/figma/frame1-a762d2d9f2.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(255,255,255,0.9)] whitespace-nowrap" data-node-id="117:352">
+                <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(255,255,255,0.9)] whitespace-nowrap" data-node-id="117:352">
                   Tailor-made
                 </p>
               </div>
@@ -55,7 +55,7 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
                 <div className="relative shrink-0 size-[16px]" data-node-id="117:354" data-name="Frame">
                   <Image src={"/figma/frame1-a762d2d9f2.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(255,255,255,0.9)] whitespace-nowrap" data-node-id="117:356">
+                <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(255,255,255,0.9)] whitespace-nowrap" data-node-id="117:356">
                   Local guides
                 </p>
               </div>
@@ -63,7 +63,7 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
                 <div className="relative shrink-0 size-[16px]" data-node-id="117:358" data-name="Frame">
                   <Image src={"/figma/frame1-a762d2d9f2.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[13px] text-[rgba(255,255,255,0.9)] whitespace-nowrap" data-node-id="117:360">
+                <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(255,255,255,0.9)] whitespace-nowrap" data-node-id="117:360">
                   Fast replies
                 </p>
               </div>
@@ -72,13 +72,13 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
         </div>
         <div className="content-stretch flex flex-[1_0_0] flex-col gap-[28px] items-start min-w-px overflow-clip pb-[38px] pl-[56px] pr-[38px] pt-[44px] relative self-stretch" data-node-id="117:361" data-name="Content">
           <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 w-full" data-node-id="117:362" data-name="Heading/Script title">
-            <p className="font-['Kaushan_Script'] leading-[1.1] mb-[-10px] relative shrink-0 text-[#fe8e01] text-[37px] whitespace-nowrap" data-node-id="I117:362;97:265">{`Let's get you to Tanzania`}</p>
-            <h2 className="font-[Sigmar] leading-[0] min-w-full relative shrink-0 text-[#2a1d13] text-[56px] w-[min-content]" data-node-id="I117:362;97:266">
+            <p className="font-['Kaushan_Script'] leading-[1.1] mb-[-10px] relative shrink-0 text-[#fe8e01] text-[2.3125rem] whitespace-nowrap" data-node-id="I117:362;97:265">{`Let's get you to Tanzania`}</p>
+            <h2 className="font-[Sigmar] leading-[0] min-w-full relative shrink-0 text-[#2a1d13] text-[3.5rem] w-[min-content]" data-node-id="I117:362;97:266">
               <span className="block leading-[1.05] mb-0">Plan your trip </span>
               <span className="block leading-[1.05] text-[#fe8e01]">with us</span>
             </h2>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[17px] text-[rgba(42,29,19,0.75)] w-full" data-node-id="117:365">{`Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.`}</p>
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.75)] w-full" data-node-id="117:365">{`Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.`}</p>
           <div className="content-stretch flex flex-col gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="117:366" data-name="Contact options">
             <InquiryLink dataName="Option/Web form" className={"bg-[rgba(254,142,1,0.08)] border border-[rgba(254,142,1,0.7)] border-solid content-stretch flex gap-[18px] items-center overflow-clip pl-[14px] pr-[16px] py-[14px] relative rounded-[24px] shrink-0 w-full"} >
               <div className="bg-white border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[64px]" data-node-id="117:398" data-name="Stamp/Web form">
@@ -89,15 +89,15 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="117:404" data-name="Frame">
-                <p className="font-[Sigmar] relative shrink-0 text-[#2a1d13] text-[22px] w-full" data-node-id="117:405">
+                <p className="font-[Sigmar] relative shrink-0 text-[#2a1d13] text-[1.375rem] w-full" data-node-id="117:405">
                   Web form
                 </p>
-                <p className="font-[Poppins] font-normal relative shrink-0 text-[14px] text-[rgba(42,29,19,0.65)] w-full" data-node-id="117:406">
+                <p className="font-[Poppins] font-normal relative shrink-0 text-[0.875rem] text-[rgba(42,29,19,0.65)] w-full" data-node-id="117:406">
                   Get a tailor-made plan for your dates
                 </p>
               </div>
               <div className="bg-[rgba(254,142,1,0.18)] content-stretch flex items-start overflow-clip px-[10px] py-[5px] relative rounded-[999px] shrink-0" data-node-id="117:376" data-name="Tag">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[11px] tracking-[1.1px] whitespace-nowrap" data-node-id="117:377">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[0.6875rem] tracking-[1.1px] whitespace-nowrap" data-node-id="117:377">
                   RECOMMENDED
                 </p>
               </div>
@@ -116,10 +116,10 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="117:373" data-name="Frame">
-                <p className="font-[Sigmar] relative shrink-0 text-[#2a1d13] text-[22px] w-full" data-node-id="117:374">
+                <p className="font-[Sigmar] relative shrink-0 text-[#2a1d13] text-[1.375rem] w-full" data-node-id="117:374">
                   WhatsApp
                 </p>
-                <p className="font-[Poppins] font-normal relative shrink-0 text-[14px] text-[rgba(42,29,19,0.65)] w-full" data-node-id="117:375">
+                <p className="font-[Poppins] font-normal relative shrink-0 text-[0.875rem] text-[rgba(42,29,19,0.65)] w-full" data-node-id="117:375">
                   Prefer to message? Chat with us
                 </p>
               </div>
@@ -139,15 +139,15 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
               </div>
             </div>
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[6px] items-start min-w-px overflow-clip relative" data-node-id="117:417" data-name="Frame">
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[20px] w-[min-content]" data-node-id="117:418">
+              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.25rem] w-[min-content]" data-node-id="117:418">
                 Prefer to talk face to face?
               </p>
-              <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.55] min-w-full not-italic relative shrink-0 text-[14px] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="117:419">
+              <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.55] min-w-full not-italic relative shrink-0 text-[0.875rem] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="117:419">
                 Schedule a video call with our experts to go over your questions, preferences and any concerns.
               </p>
               <div className="relative shrink-0 size-[10px]" data-node-id="117:425" data-name="Frame" />
               <a href={"/?trip=Video%20meeting#inquiry"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
-                <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="117:421">
+                <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="117:421">
                   Book a meeting
                 </p>
                 <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="117:422" data-name="Frame">

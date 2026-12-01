@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { HeadingScriptTitle } from '../components/section-heading';
 import { Navigation } from '../components/navigation';
 import Image from 'next/image';
-import { StandardFooter } from './standard-footer';
 
 const imgSafariPhoto = "/figma/safari-photo-f0ce8f851d.svg";
 const imgRectangle52 = "/figma/rectangle52-bf31a583f5.svg";
@@ -12,11 +11,11 @@ export default function EkaruaZanzibarBeachHolidays() {
   return (
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="156:231" data-name="Ekarua – Zanzibar beach holidays">
       <div className="content-stretch flex flex-col gap-[110px] items-start overflow-clip pb-[180px] relative shrink-0 w-full" data-node-id="156:232" data-name="Hero">
-        <Image src={"/figma/card-destination-zanzibar-79f83192b0.webp"} alt={"Zanzibar coastline"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1507} sizes="(max-width: 760px) 100vw, 1440px" fetchPriority="high" preload />
+        <Image src={"/figma/card-destination-zanzibar-79f83192b0.webp"} alt={"Zanzibar coastline"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1507} sizes="(max-width: 1920px) 100vw, 1920px" fetchPriority="high" preload />
         <div className="absolute inset-0" data-node-id="164:221" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.45) 0%, rgba(42, 29, 19, 0.45) 100%)" }} data-name="Overlay" />
         <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" tracking={false} />
         <div className="content-stretch flex flex-col gap-[18px] items-start overflow-clip px-[100px] relative shrink-0 w-full" data-node-id="156:254" data-name="Hero content">
-          <div className="[word-break:break-word] content-stretch flex gap-[10px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 text-[14px] whitespace-nowrap" data-node-id="156:255" data-name="Frame">
+          <div className="[word-break:break-word] content-stretch flex gap-[10px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 text-[0.875rem] whitespace-nowrap" data-node-id="156:255" data-name="Frame">
             <Link href="/" className="font-[Poppins] font-medium relative shrink-0 text-[rgba(249,243,232,0.75)]" data-node-id="156:256">
               Home
             </Link>
@@ -28,20 +27,20 @@ export default function EkaruaZanzibarBeachHolidays() {
             </p>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="156:259" data-name="Frame">
-            <p className="font-['Kaushan_Script'] leading-[1.2] relative shrink-0 text-[#fe8e01] text-[44px]" data-node-id="156:260">
+            <p className="font-['Kaushan_Script'] leading-[1.2] relative shrink-0 text-[#fe8e01] text-[2.75rem]" data-node-id="156:260">
               A paradise waiting for you
             </p>
-            <h1 className="font-[Sigmar] leading-[0] relative shrink-0 text-[#f9f3e8] text-[72px]" data-node-id="156:261">
+            <h1 className="font-[Sigmar] leading-[0] relative shrink-0 text-[#f9f3e8] text-[4.5rem]" data-node-id="156:261">
               <span className="block leading-[1.02] mb-0">Zanzibar beach</span>{' '}
               <span className="block leading-[1.02] text-[#fe8e01]">holidays</span>
             </h1>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[19px] text-[rgba(249,243,232,0.88)] w-[620px]" data-node-id="156:262">
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.1875rem] text-[rgba(249,243,232,0.88)] w-[620px]" data-node-id="156:262">
             White sand, clear blue water and the spice-scented streets of Stone Town. The perfect way to unwind after safari, or a holiday on its own.
           </p>
           <div className="content-stretch flex gap-[16px] items-center overflow-clip relative shrink-0" data-node-id="156:263" data-name="Frame">
             <a href={"/#contact"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
-              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="156:265">
+              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="156:265">
                 Plan your beach escape
               </p>
               <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="156:266" data-name="Frame">
@@ -54,7 +53,7 @@ export default function EkaruaZanzibarBeachHolidays() {
               <div className="relative shrink-0 size-[22px]" data-node-id="156:270" data-name="Frame">
                 <Image src={"/figma/frame3-e8aa58767a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={22} height={22} unoptimized  />
               </div>
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="156:273">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-white whitespace-nowrap" data-node-id="156:273">
                 Warm all year · 24–28°C
               </p>
             </div>
@@ -78,7 +77,7 @@ export default function EkaruaZanzibarBeachHolidays() {
 Zanzibar"
           />
           <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0" data-node-id="156:283" data-name="Frame">
-            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[17px] text-[rgba(42,29,19,0.75)] w-[440px]" data-node-id="156:284">
+            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.75)] w-[440px]" data-node-id="156:284">
               A tropical island in the Indian Ocean, with beaches, history and food that make it the perfect end to a Tanzania trip.
             </p>
           </div>
@@ -95,11 +94,11 @@ Zanzibar"
 holidays"
           />
           <div className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0" data-node-id="156:347" data-name="Frame">
-            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[17px] text-[rgba(42,29,19,0.75)] w-[440px]" data-node-id="156:348">
+            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.75)] w-[440px]" data-node-id="156:348">
               Short beach breaks you can book on their own or add to the end of your safari.
             </p>
             <a href={"/safaris?destination=Zanzibar"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
-              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="156:350">
+              <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="156:350">
                 View all trips
               </p>
               <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="156:351" data-name="Frame">
@@ -115,7 +114,7 @@ holidays"
             <div className="content-stretch flex h-[270px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="156:356" data-name="Photo">
               <Image src={"/figma/audit-photo-847f59960c.webp"} alt={"Zanzibar Honeymoon Tour"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={447} height={447} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[34px] items-center overflow-clip px-[14px] relative rounded-[999px] shrink-0" data-node-id="156:357" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="156:358">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="156:358">
                   HONEYMOON
                 </p>
               </div>
@@ -123,13 +122,13 @@ holidays"
                 <div className="relative shrink-0 size-[14px]" data-node-id="156:360" data-name="Frame">
                   <Image src={"/figma/frame10-aeceb960f4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[14px] text-white whitespace-nowrap" data-node-id="156:363">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-white whitespace-nowrap" data-node-id="156:363">
                   4 Days
                 </p>
               </div>
             </div>
             <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pt-[22px] px-[14px] relative shrink-0 w-full" data-node-id="156:364" data-name="Frame">
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.15] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[24px] w-[min-content]" data-node-id="156:365">
+              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.15] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.5rem] w-[min-content]" data-node-id="156:365">
                 Zanzibar Honeymoon Tour
               </h3>
               <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0" data-node-id="156:366" data-name="Frame">
@@ -139,7 +138,7 @@ holidays"
                       <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
                     </div>
                   </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[14px] whitespace-nowrap" data-node-id="156:371">
+                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:371">
                     All accommodation
                   </p>
                 </div>
@@ -149,7 +148,7 @@ holidays"
                       <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
                     </div>
                   </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[14px] whitespace-nowrap" data-node-id="156:376">
+                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:376">
                     24/7 service
                   </p>
                 </div>
@@ -160,7 +159,7 @@ holidays"
                 </div>
               </div>
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="156:378" data-name="Frame">
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[18px] whitespace-nowrap" data-node-id="156:379">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1.125rem] whitespace-nowrap" data-node-id="156:379">
                   Price on request
                 </p>
                 <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="156:380" data-name="Frame">
@@ -175,7 +174,7 @@ holidays"
             <div className="content-stretch flex h-[270px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="156:385" data-name="Photo">
               <Image src={"/figma/card-destination-zanzibar-79f83192b0.webp"} alt={"Zanzibar coastline"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1507} sizes="(max-width: 760px) 100vw, 1440px" fetchPriority="high" preload />
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[34px] items-center overflow-clip px-[14px] relative rounded-[999px] shrink-0" data-node-id="156:386" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="156:387">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="156:387">
                   BEACH
                 </p>
               </div>
@@ -183,13 +182,13 @@ holidays"
                 <div className="relative shrink-0 size-[14px]" data-node-id="156:389" data-name="Frame">
                   <Image src={"/figma/frame10-aeceb960f4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[14px] text-white whitespace-nowrap" data-node-id="156:392">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-white whitespace-nowrap" data-node-id="156:392">
                   5 Days
                 </p>
               </div>
             </div>
             <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pt-[22px] px-[14px] relative shrink-0 w-full" data-node-id="156:393" data-name="Frame">
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.15] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[24px] w-[min-content]" data-node-id="156:394">
+              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.15] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.5rem] w-[min-content]" data-node-id="156:394">
                 Zanzibar Beach Tour
               </h3>
               <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0" data-node-id="156:395" data-name="Frame">
@@ -199,7 +198,7 @@ holidays"
                       <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
                     </div>
                   </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[14px] whitespace-nowrap" data-node-id="156:400">
+                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:400">
                     All accommodation
                   </p>
                 </div>
@@ -209,7 +208,7 @@ holidays"
                       <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
                     </div>
                   </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[14px] whitespace-nowrap" data-node-id="156:405">
+                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:405">
                     Breakfast included
                   </p>
                 </div>
@@ -220,7 +219,7 @@ holidays"
                 </div>
               </div>
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="156:407" data-name="Frame">
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[18px] whitespace-nowrap" data-node-id="156:408">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1.125rem] whitespace-nowrap" data-node-id="156:408">
                   Price on request
                 </p>
                 <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="156:409" data-name="Frame">
@@ -235,7 +234,7 @@ holidays"
             <div className="content-stretch flex h-[270px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="156:414" data-name="Photo">
               <Image src={"/figma/audit-photo1-388db90bd6.webp"} alt={"Zanzibar Beach Vacation"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={415} height={739} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[34px] items-center overflow-clip px-[14px] relative rounded-[999px] shrink-0" data-node-id="156:415" data-name="Frame">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="156:416">
+                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="156:416">
                   SHORT BREAK
                 </p>
               </div>
@@ -243,13 +242,13 @@ holidays"
                 <div className="relative shrink-0 size-[14px]" data-node-id="156:418" data-name="Frame">
                   <Image src={"/figma/frame10-aeceb960f4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
                 </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[14px] text-white whitespace-nowrap" data-node-id="156:421">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-white whitespace-nowrap" data-node-id="156:421">
                   3 Days
                 </p>
               </div>
             </div>
             <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pt-[22px] px-[14px] relative shrink-0 w-full" data-node-id="156:422" data-name="Frame">
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.15] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[24px] w-[min-content]" data-node-id="156:423">
+              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.15] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.5rem] w-[min-content]" data-node-id="156:423">
                 Zanzibar Beach Vacation
               </h3>
               <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0" data-node-id="156:424" data-name="Frame">
@@ -259,7 +258,7 @@ holidays"
                       <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
                     </div>
                   </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[14px] whitespace-nowrap" data-node-id="156:429">
+                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:429">
                     All accommodation
                   </p>
                 </div>
@@ -269,7 +268,7 @@ holidays"
                       <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
                     </div>
                   </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[14px] whitespace-nowrap" data-node-id="156:434">
+                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:434">
                     Breakfast included
                   </p>
                 </div>
@@ -280,7 +279,7 @@ holidays"
                 </div>
               </div>
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="156:436" data-name="Frame">
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[18px] whitespace-nowrap" data-node-id="156:437">
+                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1.125rem] whitespace-nowrap" data-node-id="156:437">
                   Price on request
                 </p>
                 <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="156:438" data-name="Frame">
@@ -309,7 +308,7 @@ holidays"
               <div className="relative shrink-0 size-[14px]" data-node-id="166:228" data-name="Frame">
                 <Image src={"/figma/frame13-39f520a22c.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
               </div>
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[12px] text-white whitespace-nowrap" data-node-id="166:231">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-white whitespace-nowrap" data-node-id="166:231">
                 Serengeti
               </p>
             </div>
@@ -317,26 +316,26 @@ holidays"
               <div className="relative shrink-0 size-[14px]" data-node-id="166:233" data-name="Frame">
                 <Image src={"/figma/frame13-39f520a22c.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
               </div>
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[12px] text-white whitespace-nowrap" data-node-id="166:236">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-white whitespace-nowrap" data-node-id="166:236">
                 Zanzibar
               </p>
             </div>
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px overflow-clip relative" data-node-id="156:444" data-name="Frame">
             <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="156:445" data-name="Frame">
-              <p className="font-['Kaushan_Script'] leading-[1.2] relative shrink-0 text-[#fe8e01] text-[34px]" data-node-id="156:446">
+              <p className="font-['Kaushan_Script'] leading-[1.2] relative shrink-0 text-[#fe8e01] text-[2.125rem]" data-node-id="156:446">
                 The best of both
               </p>
-              <h2 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[46px]" data-node-id="156:447">
+              <h2 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[2.875rem]" data-node-id="156:447">
                 Safari + Zanzibar
               </h2>
             </div>
-            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[17px] text-[rgba(249,243,232,0.85)] w-[560px]" data-node-id="156:448">
+            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(249,243,232,0.85)] w-[560px]" data-node-id="156:448">
               Watch lions in the Serengeti, then put your feet in the sand. Our Romantic Safari and Beach Escape combines both in 7 days.
             </p>
             <div className="content-stretch flex gap-[16px] items-center overflow-clip relative shrink-0" data-node-id="156:449" data-name="Frame">
               <a href={"/safaris/7-days-romantic-safari-and-beach-escape"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
-                <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="156:451">
+                <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="156:451">
                   View the trip
                 </p>
                 <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="156:452" data-name="Frame">
@@ -346,10 +345,10 @@ holidays"
                 </div>
               </a>
               <div className="[word-break:break-word] content-stretch flex gap-[8px] items-baseline leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="156:455" data-name="Frame">
-                <p className="font-[Poppins] font-normal relative shrink-0 text-[14px] text-[rgba(249,243,232,0.8)]" data-node-id="156:456">
+                <p className="font-[Poppins] font-normal relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.8)]" data-node-id="156:456">
                   7 days from
                 </p>
-                <p className="font-[Sigmar] relative shrink-0 text-[28px] text-white" data-node-id="156:457">
+                <p className="font-[Sigmar] relative shrink-0 text-[1.75rem] text-white" data-node-id="156:457">
                   $4,800
                 </p>
               </div>
@@ -368,14 +367,14 @@ holidays"
 Zanzibar"
           />
           <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0" data-node-id="156:464" data-name="Frame">
-            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[17px] text-[rgba(42,29,19,0.75)] w-[440px]" data-node-id="156:465">
+            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.75)] w-[440px]" data-node-id="156:465">
               Zanzibar is warm all year. The dry seasons are the prime time to visit, and rain in the wet months usually comes in short showers.
             </p>
           </div>
         </div>
         <div className="content-stretch flex gap-[8px] items-start overflow-clip relative shrink-0 w-full" data-node-id="156:466" data-name="Frame">
           <div className="bg-[rgba(254,142,1,0.22)] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:467" data-name="Month/JAN">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[16px] whitespace-nowrap" data-node-id="156:468">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1rem] whitespace-nowrap" data-node-id="156:468">
               JAN
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:469" data-name="Frame">
@@ -383,18 +382,18 @@ Zanzibar"
             </div>
           </div>
           <div className="bg-[#fe8e01] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:472" data-name="Month/FEB">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="156:473">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[1rem] text-white whitespace-nowrap" data-node-id="156:473">
               FEB
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:474" data-name="Frame">
               <Image src={"/figma/frame15-e5797a6af7.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
             </div>
-            <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white whitespace-nowrap" data-node-id="156:477">
+            <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white whitespace-nowrap" data-node-id="156:477">
               28°C
             </p>
           </div>
           <div className="bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:478" data-name="Month/MAR">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[16px] whitespace-nowrap" data-node-id="156:479">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1rem] whitespace-nowrap" data-node-id="156:479">
               MAR
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:480" data-name="Frame">
@@ -402,7 +401,7 @@ Zanzibar"
             </div>
           </div>
           <div className="bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:483" data-name="Month/APR">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[16px] whitespace-nowrap" data-node-id="156:484">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1rem] whitespace-nowrap" data-node-id="156:484">
               APR
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:485" data-name="Frame">
@@ -410,7 +409,7 @@ Zanzibar"
             </div>
           </div>
           <div className="bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:488" data-name="Month/MAY">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[16px] whitespace-nowrap" data-node-id="156:489">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1rem] whitespace-nowrap" data-node-id="156:489">
               MAY
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:490" data-name="Frame">
@@ -418,7 +417,7 @@ Zanzibar"
             </div>
           </div>
           <div className="bg-[rgba(254,142,1,0.22)] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:493" data-name="Month/JUN">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[16px] whitespace-nowrap" data-node-id="156:494">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1rem] whitespace-nowrap" data-node-id="156:494">
               JUN
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:495" data-name="Frame">
@@ -426,18 +425,18 @@ Zanzibar"
             </div>
           </div>
           <div className="bg-[rgba(254,142,1,0.22)] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:498" data-name="Month/JUL">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[16px] whitespace-nowrap" data-node-id="156:499">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1rem] whitespace-nowrap" data-node-id="156:499">
               JUL
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:500" data-name="Frame">
               <Image src={"/figma/frame14-94bbcb5923.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
             </div>
-            <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[11px] whitespace-nowrap" data-node-id="156:503">
+            <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.6875rem] whitespace-nowrap" data-node-id="156:503">
               24°C
             </p>
           </div>
           <div className="bg-[rgba(254,142,1,0.22)] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:504" data-name="Month/AUG">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[16px] whitespace-nowrap" data-node-id="156:505">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1rem] whitespace-nowrap" data-node-id="156:505">
               AUG
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:506" data-name="Frame">
@@ -445,7 +444,7 @@ Zanzibar"
             </div>
           </div>
           <div className="bg-[rgba(254,142,1,0.22)] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:509" data-name="Month/SEP">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[16px] whitespace-nowrap" data-node-id="156:510">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1rem] whitespace-nowrap" data-node-id="156:510">
               SEP
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:511" data-name="Frame">
@@ -453,7 +452,7 @@ Zanzibar"
             </div>
           </div>
           <div className="bg-[rgba(254,142,1,0.22)] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:514" data-name="Month/OCT">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[16px] whitespace-nowrap" data-node-id="156:515">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1rem] whitespace-nowrap" data-node-id="156:515">
               OCT
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:516" data-name="Frame">
@@ -461,7 +460,7 @@ Zanzibar"
             </div>
           </div>
           <div className="bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:519" data-name="Month/NOV">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[16px] whitespace-nowrap" data-node-id="156:520">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1rem] whitespace-nowrap" data-node-id="156:520">
               NOV
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:521" data-name="Frame">
@@ -469,7 +468,7 @@ Zanzibar"
             </div>
           </div>
           <div className="bg-[rgba(254,142,1,0.22)] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-center min-w-px overflow-clip py-[18px] relative rounded-[20px] self-stretch" data-node-id="156:524" data-name="Month/DEC">
-            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[16px] whitespace-nowrap" data-node-id="156:525">
+            <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1rem] whitespace-nowrap" data-node-id="156:525">
               DEC
             </p>
             <div className="relative shrink-0 size-[18px]" data-node-id="156:526" data-name="Frame">
@@ -481,19 +480,19 @@ Zanzibar"
           <div className="content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip relative" data-node-id="156:530" data-name="Frame">
             <div className="bg-[rgba(254,142,1,0.22)] relative rounded-[6px] shrink-0 size-[18px]" data-node-id="156:531" data-name="Rectangle" />
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px not-italic overflow-clip relative" data-node-id="156:532" data-name="Frame">
-              <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="156:533">
+              <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="156:533">
                 Dry season
               </p>
-              <p className="font-[Poppins] font-normal leading-[1.5] min-w-full relative shrink-0 text-[13px] text-[rgba(42,29,19,0.65)] w-[min-content]" data-node-id="156:534">{`June to October & December to February`}</p>
+              <p className="font-[Poppins] font-normal leading-[1.5] min-w-full relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.65)] w-[min-content]" data-node-id="156:534">{`June to October & December to February`}</p>
             </div>
           </div>
           <div className="content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip relative" data-node-id="156:535" data-name="Frame">
             <div className="bg-[#fe8e01] relative rounded-[6px] shrink-0 size-[18px]" data-node-id="156:536" data-name="Rectangle" />
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px not-italic overflow-clip relative" data-node-id="156:537" data-name="Frame">
-              <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="156:538">
+              <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="156:538">
                 Warmest month
               </p>
-              <p className="font-[Poppins] font-normal leading-[1.5] min-w-full relative shrink-0 text-[13px] text-[rgba(42,29,19,0.65)] w-[min-content]" data-node-id="156:539">
+              <p className="font-[Poppins] font-normal leading-[1.5] min-w-full relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.65)] w-[min-content]" data-node-id="156:539">
                 February, around 28°C
               </p>
             </div>
@@ -501,10 +500,10 @@ Zanzibar"
           <div className="content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip relative" data-node-id="156:540" data-name="Frame">
             <div className="bg-[rgba(254,142,1,0.22)] relative rounded-[6px] shrink-0 size-[18px]" data-node-id="156:541" data-name="Rectangle" />
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px not-italic overflow-clip relative" data-node-id="156:542" data-name="Frame">
-              <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="156:543">
+              <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="156:543">
                 Coolest month
               </p>
-              <p className="font-[Poppins] font-normal leading-[1.5] min-w-full relative shrink-0 text-[13px] text-[rgba(42,29,19,0.65)] w-[min-content]" data-node-id="156:544">
+              <p className="font-[Poppins] font-normal leading-[1.5] min-w-full relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.65)] w-[min-content]" data-node-id="156:544">
                 July, around 24°C
               </p>
             </div>
@@ -512,10 +511,10 @@ Zanzibar"
           <div className="content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip relative" data-node-id="156:545" data-name="Frame">
             <div className="bg-white border border-[rgba(42,29,19,0.2)] border-solid relative rounded-[6px] shrink-0 size-[18px]" data-node-id="156:546" data-name="Rectangle" />
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px not-italic overflow-clip relative" data-node-id="156:547" data-name="Frame">
-              <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#2a1d13] text-[15px] whitespace-nowrap" data-node-id="156:548">
+              <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="156:548">
                 Short rains
               </p>
-              <p className="font-[Poppins] font-normal leading-[1.5] min-w-full relative shrink-0 text-[13px] text-[rgba(42,29,19,0.65)] w-[min-content]" data-node-id="156:549">{`Mid-March to May & November. Showers often last under 30 minutes`}</p>
+              <p className="font-[Poppins] font-normal leading-[1.5] min-w-full relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.65)] w-[min-content]" data-node-id="156:549">{`Mid-March to May & November. Showers often last under 30 minutes`}</p>
             </div>
           </div>
         </div>
@@ -539,7 +538,7 @@ Zanzibar"
               title="Where you'll
   stay"
             />
-            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[17px] text-[rgba(249,243,232,0.75)] w-[420px]" data-node-id="156:555">{`Zanzibar has something for every budget. We'll match your stay to your style and the rest of your trip.`}</p>
+            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(249,243,232,0.75)] w-[420px]" data-node-id="156:555">{`Zanzibar has something for every budget. We'll match your stay to your style and the rest of your trip.`}</p>
           </div>
           <div className="content-stretch flex gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="156:556" data-name="Frame">
             <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.14)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[18px] items-start min-w-px overflow-clip pb-[28px] pt-[12px] px-[12px] relative rounded-[28px]" data-node-id="156:557" data-name="Stay/Simple lodges">
@@ -554,10 +553,10 @@ Zanzibar"
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start not-italic overflow-clip px-[16px] relative shrink-0 w-full" data-node-id="162:222" data-name="Body">
-                <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#f9f3e8] text-[22px] w-full" data-node-id="156:562">
+                <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#f9f3e8] text-[1.375rem] w-full" data-node-id="156:562">
                   Simple lodges
                 </p>
-                <p className="font-[Poppins] font-normal leading-[1.6] relative shrink-0 text-[15px] text-[rgba(249,243,232,0.75)] w-full" data-node-id="156:563">
+                <p className="font-[Poppins] font-normal leading-[1.6] relative shrink-0 text-[0.9375rem] text-[rgba(249,243,232,0.75)] w-full" data-node-id="156:563">
                   Easy-going stays close to the beach, great value.
                 </p>
               </div>
@@ -574,8 +573,8 @@ Zanzibar"
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start not-italic overflow-clip px-[16px] relative shrink-0 w-full" data-node-id="162:224" data-name="Body">
-                <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#f9f3e8] text-[22px] w-full" data-node-id="156:570">{`Bed & breakfast`}</p>
-                <p className="font-[Poppins] font-normal leading-[1.6] relative shrink-0 text-[15px] text-[rgba(249,243,232,0.75)] w-full" data-node-id="156:571">
+                <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#f9f3e8] text-[1.375rem] w-full" data-node-id="156:570">{`Bed & breakfast`}</p>
+                <p className="font-[Poppins] font-normal leading-[1.6] relative shrink-0 text-[0.9375rem] text-[rgba(249,243,232,0.75)] w-full" data-node-id="156:571">
                   Small, friendly lodges with a personal welcome.
                 </p>
               </div>
@@ -592,10 +591,10 @@ Zanzibar"
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start not-italic overflow-clip px-[16px] relative shrink-0 w-full" data-node-id="162:226" data-name="Body">
-                <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#f9f3e8] text-[22px] w-full" data-node-id="156:577">
+                <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#f9f3e8] text-[1.375rem] w-full" data-node-id="156:577">
                   Luxury resorts
                 </p>
-                <p className="font-[Poppins] font-normal leading-[1.6] relative shrink-0 text-[15px] text-[rgba(249,243,232,0.75)] w-full" data-node-id="156:578">
+                <p className="font-[Poppins] font-normal leading-[1.6] relative shrink-0 text-[0.9375rem] text-[rgba(249,243,232,0.75)] w-full" data-node-id="156:578">
                   Ocean-view resorts for a special stay or honeymoon.
                 </p>
               </div>
@@ -604,7 +603,6 @@ Zanzibar"
         </section>
       </div>
       <Contact variant="zanzibar" />
-      <StandardFooter />
     </div>
   );
 }

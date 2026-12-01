@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 export default function TrustSignalsReviews() {
   return (
-    <div className="content-stretch flex gap-[14px] items-center relative size-full" data-node-id="90:260" data-name="Trust signals (reviews)">
+    <div className="hero-review-badges content-stretch flex gap-[14px] items-center relative size-full" data-node-id="90:260" data-name="Trust signals (reviews)">
       <a href={"https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha"} className={"backdrop-blur-[8px] bg-[rgba(255,255,255,0.12)] border border-[rgba(255,255,255,0.4)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[8px] pr-[20px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Badge/Google reviews"} >
         <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="90:261" data-name="logo/Google">
           <div className="relative shrink-0 size-[24px]" data-node-id="91:261" data-name="Google G">
@@ -11,7 +11,7 @@ export default function TrustSignalsReviews() {
         </div>
         <div className="content-stretch flex flex-col gap-[2px] items-start overflow-clip relative shrink-0" data-node-id="90:264" data-name="Frame">
           <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="90:265" data-name="Frame">
-            <p className="[word-break:break-word] font-[Poppins] font-bold leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="90:266">
+            <p className="[word-break:break-word] font-[Poppins] font-bold leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="90:266">
               5.0
             </p>
             <div className="content-stretch flex gap-[3px] items-start overflow-clip relative shrink-0" data-node-id="90:267" data-name="Stars 5">
@@ -32,7 +32,7 @@ export default function TrustSignalsReviews() {
               </div>
             </div>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[12px] text-[rgba(255,255,255,0.85)] whitespace-nowrap" data-node-id="90:278">
+          <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(255,255,255,0.85)] whitespace-nowrap" data-node-id="90:278">
             Google reviews
           </p>
         </div>
@@ -45,7 +45,7 @@ export default function TrustSignalsReviews() {
         </div>
         <div className="content-stretch flex flex-col gap-[2px] items-start overflow-clip relative shrink-0" data-node-id="90:288" data-name="Frame">
           <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="90:289" data-name="Frame">
-            <p className="[word-break:break-word] font-[Poppins] font-bold leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="90:290">
+            <p className="[word-break:break-word] font-[Poppins] font-bold leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="90:290">
               4.8
             </p>
             <div className="content-stretch flex gap-[3px] items-start overflow-clip relative shrink-0" data-node-id="90:291" data-name="Stars 4.8">
@@ -73,7 +73,7 @@ export default function TrustSignalsReviews() {
               </div>
             </div>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[12px] text-[rgba(255,255,255,0.85)] whitespace-nowrap" data-node-id="90:302">
+          <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(255,255,255,0.85)] whitespace-nowrap" data-node-id="90:302">
             Tripadvisor
           </p>
         </div>

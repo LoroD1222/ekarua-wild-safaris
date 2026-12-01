@@ -55,15 +55,18 @@ export function FilterForm({ children, className }: { children: ReactNode; class
   return <form className={className} data-name="Filter bar" onSubmit={apply}>{children}</form>;
 }
 
-export function FilterField({ name, children, className }: { name: string; children: ReactNode; className?: string }) {
+export function FilterField({ name, children, className, additionalChoices = [] }: {
+  name: string; children: ReactNode; className?: string; additionalChoices?: string[];
+}) {
   const { draft, setDraft } = useCollection();
+  const options = new Set([...choices[name], ...additionalChoices]);
   return (
     <div className={className} data-name={`Filter/${name}`}>
       {children}
       <label className="filter-select">
         <span>{name}</span>
         <select aria-label={name} name={name} value={draft[name] || ''} onChange={event => setDraft(previous => ({ ...previous, [name]: event.target.value }))}>
-          {choices[name].map((label, index) => <option key={label} value={index === 0 ? '' : label}>{label}</option>)}
+          {[...options].map((label, index) => <option key={label} value={index === 0 ? '' : label}>{label}</option>)}
         </select>
       </label>
     </div>

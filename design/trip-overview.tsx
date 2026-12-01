@@ -1,6 +1,8 @@
 import { HeadingScriptTitle } from '../components/section-heading';
 import { Photo } from '../components/photo';
 import Image from 'next/image';
+import type { Itinerary } from '../content/itineraries';
+import { maraOverview } from '../content/mara-river';
 
 const gallery = [
   { src: '/figma/photo1-d0246ce1d3.webp', label: 'Safari vehicles at the Serengeti entrance' },
@@ -8,7 +10,8 @@ const gallery = [
   { src: '/figma/photo5-5146186ca0.webp', label: 'Safari vehicle on the Serengeti plains' },
 ];
 
-export default function SectionOverview() {
+export default function SectionOverview({ trip, managed }: { trip: Itinerary; managed: boolean }) {
+  const overview = managed ? trip.overview : maraOverview;
   return (
     <section className={"content-stretch flex gap-[64px] items-start pb-[60px] pt-[100px] px-[100px] relative w-full"} data-node-id="143:265" data-name="Section/Overview" id={"overview"}>
       <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-start min-w-px overflow-clip relative" data-node-id="143:266" data-name="Left">
@@ -18,10 +21,9 @@ export default function SectionOverview() {
           title="The greatest show
 on earth"
         />
-        <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.7] not-italic relative shrink-0 text-[17px] text-[rgba(42,29,19,0.8)] w-full" data-node-id="143:270">{`This safari follows the wildebeest north to the Mara River, where the herds plunge through crocodile-filled water. You'll spend two full days in the northern Serengeti for the best chance of seeing a crossing, with lions, leopards and cheetahs never far behind.`}</p>
-        <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.7] not-italic relative shrink-0 text-[17px] text-[rgba(42,29,19,0.8)] w-full" data-node-id="143:271">
-          The trip starts and ends in Arusha, passes through the central Serengeti on the way north, and finishes with a night on the Ngorongoro Crater rim and a game drive on the crater floor.
-        </p>
+        {overview.map((text, index) => (
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.7] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.8)] w-full" key={index} data-node-id={index < 2 ? `143:${270 + index}` : undefined}>{text}</p>
+        ))}
         <div className="content-stretch flex flex-col gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="143:272" data-name="Quick facts">
           <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="143:273" data-name="Frame">
             <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip pl-[12px] pr-[14px] py-[12px] relative rounded-[20px]" data-node-id="143:274" data-name="Fact/Duration">
@@ -33,11 +35,11 @@ on earth"
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:280" data-name="Frame">
-                <p className="relative shrink-0 text-[10px] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:281">
+                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:281">
                   DURATION
                 </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[14px] w-[min-content]" data-node-id="143:282">
-                  7 days / 6 nights
+                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:282">
+                  {trip.days} {trip.days === 1 ? 'day' : 'days'} / {trip.days - 1} {trip.days === 2 ? 'night' : 'nights'}
                 </p>
               </div>
             </div>
@@ -50,10 +52,10 @@ on earth"
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:290" data-name="Frame">
-                <p className="relative shrink-0 text-[10px] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:291">
+                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:291">
                   TRIP TYPE
                 </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[14px] w-[min-content]" data-node-id="143:292">
+                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:292">
                   Private safari
                 </p>
               </div>
@@ -67,10 +69,10 @@ on earth"
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:299" data-name="Frame">
-                <p className="relative shrink-0 text-[10px] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:300">
+                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:300">
                   START / END
                 </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[14px] w-[min-content]" data-node-id="143:301">
+                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:301">
                   Arusha
                 </p>
               </div>
@@ -86,10 +88,10 @@ on earth"
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:309" data-name="Frame">
-                <p className="relative shrink-0 text-[10px] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:310">
+                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:310">
                   BEST TIME
                 </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[14px] w-[min-content]" data-node-id="143:311">
+                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:311">
                   July to October
                 </p>
               </div>
@@ -103,10 +105,10 @@ on earth"
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:318" data-name="Frame">
-                <p className="relative shrink-0 text-[10px] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:319">
+                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:319">
                   STAY
                 </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[14px] w-[min-content]" data-node-id="143:320">{`Hotel, camps & lodge`}</p>
+                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:320">{`Hotel, camps & lodge`}</p>
               </div>
             </div>
             <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip pl-[12px] pr-[14px] py-[12px] relative rounded-[20px]" data-node-id="143:321" data-name="Fact/Travel dates">
@@ -118,10 +120,10 @@ on earth"
                 </div>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:326" data-name="Frame">
-                <p className="relative shrink-0 text-[10px] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:327">
+                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:327">
                   TRAVEL DATES
                 </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[14px] w-[min-content]" data-node-id="143:328">
+                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:328">
                   Your choice
                 </p>
               </div>
@@ -143,7 +145,7 @@ on earth"
               <div className="relative shrink-0 size-[16px]" data-node-id="143:335" data-name="Frame">
                 <Image src={"/figma/frame6-93beab070f.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
               </div>
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="143:339">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="143:339">
                 View all photos
               </p>
             </div>

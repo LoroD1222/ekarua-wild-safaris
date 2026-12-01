@@ -17,17 +17,17 @@ export default function SectionIntro() {
           title="Two mountains,
 one adventure"
         />
-        <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.7] min-w-full not-italic relative shrink-0 text-[17px] text-[rgba(42,29,19,0.8)] w-[min-content]" data-node-id="154:265">{`You don't need to be an expert climber to stand on the roof of Africa. With a skilled guide and the right route, either summit is within reach. Here's how the two compare.`}</p>
+        <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.7] min-w-full not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.8)] w-[min-content]" data-node-id="154:265">{`You don't need to be an expert climber to stand on the roof of Africa. With a skilled guide and the right route, either summit is within reach. Here's how the two compare.`}</p>
         <div className="content-stretch flex gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="169:221" data-name="Mountain compare">
           <div className="bg-[#2a1d13] content-stretch flex flex-[1_0_0] flex-col gap-[14px] items-start min-w-px overflow-clip p-[22px] relative rounded-[26px]" data-node-id="169:222" data-name="Mountain/Kilimanjaro">
             <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="169:223" data-name="Frame">
-              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-2px] relative shrink-0 text-[#fe8e01] text-[20px]" data-node-id="169:224">{`Africa's highest peak`}</p>
-              <p className="font-[Sigmar] leading-[1.1] relative shrink-0 text-[#f9f3e8] text-[24px]" data-node-id="169:225">
+              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-2px] relative shrink-0 text-[#fe8e01] text-[1.25rem]" data-node-id="169:224">{`Africa's highest peak`}</p>
+              <p className="font-[Sigmar] leading-[1.1] relative shrink-0 text-[#f9f3e8] text-[1.5rem]" data-node-id="169:225">
                 Kilimanjaro
               </p>
             </div>
             <div className="content-stretch flex items-baseline overflow-clip relative shrink-0" data-node-id="169:226" data-name="Frame">
-              <p className="[word-break:break-word] font-[Sigmar] leading-none not-italic relative shrink-0 text-[#fe8e01] text-[38px] whitespace-nowrap" data-node-id="169:227">
+              <p className="[word-break:break-word] font-[Sigmar] leading-none not-italic relative shrink-0 text-[#fe8e01] text-[2.375rem] whitespace-nowrap" data-node-id="169:227">
                 5,895 m
               </p>
             </div>
@@ -40,10 +40,10 @@ one adventure"
               <div className="relative shrink-0 size-[16px]" data-node-id="169:230" data-name="Frame">
                 <Image alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame} width={16} height={16} unoptimized />
               </div>
-              <p className="[word-break:break-word] flex-[1_0_0] font-[Poppins] font-normal leading-[normal] min-w-px not-italic relative text-[13px] text-[rgba(249,243,232,0.6)]" data-node-id="169:233">
+              <p className="[word-break:break-word] flex-[1_0_0] font-[Poppins] font-normal leading-[normal] min-w-px not-italic relative text-[0.8125rem] text-[rgba(249,243,232,0.6)]" data-node-id="169:233">
                 Duration
               </p>
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#f9f3e8] text-[13px] whitespace-nowrap" data-node-id="169:234">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#f9f3e8] text-[0.8125rem] whitespace-nowrap" data-node-id="169:234">
                 6–9 days
               </p>
             </div>
@@ -51,23 +51,23 @@ one adventure"
               <div className="relative shrink-0 size-[16px]" data-node-id="169:236" data-name="Frame">
                 <Image alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame1} width={16} height={16} unoptimized />
               </div>
-              <p className="[word-break:break-word] flex-[1_0_0] font-[Poppins] font-normal leading-[normal] min-w-px not-italic relative text-[13px] text-[rgba(249,243,232,0.6)]" data-node-id="169:238">
+              <p className="[word-break:break-word] flex-[1_0_0] font-[Poppins] font-normal leading-[normal] min-w-px not-italic relative text-[0.8125rem] text-[rgba(249,243,232,0.6)]" data-node-id="169:238">
                 Difficulty
               </p>
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#f9f3e8] text-[13px] whitespace-nowrap" data-node-id="169:239">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#f9f3e8] text-[0.8125rem] whitespace-nowrap" data-node-id="169:239">
                 Challenging
               </p>
             </div>
           </div>
           <div className="bg-white border border-[rgba(42,29,19,0.08)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[14px] items-start min-w-px overflow-clip p-[22px] relative rounded-[26px]" data-node-id="169:245" data-name="Mountain/Mount Meru">
             <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="169:246" data-name="Frame">
-              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-2px] relative shrink-0 text-[#fe8e01] text-[20px]" data-node-id="169:247">{`Tanzania's second-highest`}</p>
-              <p className="font-[Sigmar] leading-[1.1] relative shrink-0 text-[#2a1d13] text-[24px]" data-node-id="169:248">
+              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-2px] relative shrink-0 text-[#fe8e01] text-[1.25rem]" data-node-id="169:247">{`Tanzania's second-highest`}</p>
+              <p className="font-[Sigmar] leading-[1.1] relative shrink-0 text-[#2a1d13] text-[1.5rem]" data-node-id="169:248">
                 Mount Meru
               </p>
             </div>
             <div className="content-stretch flex items-baseline overflow-clip relative shrink-0" data-node-id="169:249" data-name="Frame">
-              <p className="[word-break:break-word] font-[Sigmar] leading-none not-italic relative shrink-0 text-[#2a1d13] text-[38px] whitespace-nowrap" data-node-id="169:250">
+              <p className="[word-break:break-word] font-[Sigmar] leading-none not-italic relative shrink-0 text-[#2a1d13] text-[2.375rem] whitespace-nowrap" data-node-id="169:250">
                 4,566 m
               </p>
             </div>
@@ -80,10 +80,10 @@ one adventure"
               <div className="relative shrink-0 size-[16px]" data-node-id="169:253" data-name="Frame">
                 <Image alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame} width={16} height={16} unoptimized />
               </div>
-              <p className="[word-break:break-word] flex-[1_0_0] font-[Poppins] font-normal leading-[normal] min-w-px not-italic relative text-[13px] text-[rgba(42,29,19,0.6)]" data-node-id="169:256">
+              <p className="[word-break:break-word] flex-[1_0_0] font-[Poppins] font-normal leading-[normal] min-w-px not-italic relative text-[0.8125rem] text-[rgba(42,29,19,0.6)]" data-node-id="169:256">
                 Duration
               </p>
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[13px] whitespace-nowrap" data-node-id="169:257">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.8125rem] whitespace-nowrap" data-node-id="169:257">
                 3–4 days
               </p>
             </div>
@@ -91,10 +91,10 @@ one adventure"
               <div className="relative shrink-0 size-[16px]" data-node-id="169:259" data-name="Frame">
                 <Image alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame1} width={16} height={16} unoptimized />
               </div>
-              <p className="[word-break:break-word] flex-[1_0_0] font-[Poppins] font-normal leading-[normal] min-w-px not-italic relative text-[13px] text-[rgba(42,29,19,0.6)]" data-node-id="169:261">
+              <p className="[word-break:break-word] flex-[1_0_0] font-[Poppins] font-normal leading-[normal] min-w-px not-italic relative text-[0.8125rem] text-[rgba(42,29,19,0.6)]" data-node-id="169:261">
                 Difficulty
               </p>
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[13px] whitespace-nowrap" data-node-id="169:262">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.8125rem] whitespace-nowrap" data-node-id="169:262">
                 Steep but short
               </p>
             </div>
@@ -112,10 +112,10 @@ one adventure"
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="169:272" data-name="Frame">
-            <p className="font-[Sigmar] relative shrink-0 text-[15px] text-white" data-node-id="169:273">
+            <p className="font-[Sigmar] relative shrink-0 text-[0.9375rem] text-white" data-node-id="169:273">
               Kilimanjaro
             </p>
-            <p className="font-[Poppins] font-medium relative shrink-0 text-[11px] text-[rgba(255,255,255,0.85)]" data-node-id="169:274">
+            <p className="font-[Poppins] font-medium relative shrink-0 text-[0.6875rem] text-[rgba(255,255,255,0.85)]" data-node-id="169:274">
               5,895 m · in the distance
             </p>
           </div>
@@ -127,16 +127,16 @@ one adventure"
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="169:279" data-name="Frame">
-            <p className="font-[Sigmar] relative shrink-0 text-[15px] text-white" data-node-id="169:280">
+            <p className="font-[Sigmar] relative shrink-0 text-[0.9375rem] text-white" data-node-id="169:280">
               Mount Meru
             </p>
-            <p className="font-[Poppins] font-medium relative shrink-0 text-[11px] text-[rgba(255,255,255,0.85)]" data-node-id="169:281">
+            <p className="font-[Poppins] font-medium relative shrink-0 text-[0.6875rem] text-[rgba(255,255,255,0.85)]" data-node-id="169:281">
               4,566 m · you are here
             </p>
           </div>
         </div>
         <div className="absolute bg-[rgba(42,29,19,0.7)] content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[7px] rounded-[999px] top-[24px]" data-node-id="169:282" data-name="Frame">
-          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[12px] text-white whitespace-nowrap" data-node-id="169:283">
+          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-white whitespace-nowrap" data-node-id="169:283">
             View from the Meru crater rim
           </p>
         </div>

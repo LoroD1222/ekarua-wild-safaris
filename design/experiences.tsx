@@ -2,14 +2,16 @@ import { HeadingScriptTitle } from '../components/section-heading';
 import { Carousel, CarouselProgress, CarouselViewport, CarouselDirection } from '../components/carousel';
 import Image from 'next/image';
 
+const experienceImageSizes = '(max-width: 479px) 92vw, (max-width: 839px) 46vw, (max-width: 1199px) 30vw, (max-width: 1920px) calc((100vw - 248px) / 3), 558px';
+
 export default function SectionExperiences() {
   return (
     <Carousel className={"content-stretch flex flex-col gap-[48px] items-start px-[100px] py-[40px] relative w-full"} id="experiences">
       <div className="content-stretch flex gap-[80px] items-center overflow-clip relative shrink-0 w-full" data-node-id="98:290" data-name="Frame">
         <HeadingScriptTitle highlight="experience" className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px not-italic relative" script="Choose your" title="Safari experience" />
         <div className="content-stretch flex flex-col items-end overflow-clip relative shrink-0 w-[635px]" data-node-id="98:294" data-name="Frame">
-          <a href={"/safaris"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
-            <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="98:297">
+          <a href={"/safaris"} className={"experiences-cta bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
+            <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="98:297">
               View all experiences
             </p>
             <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="98:298" data-name="Frame">
@@ -23,19 +25,19 @@ export default function SectionExperiences() {
       <CarouselViewport className="content-stretch flex items-start overflow-clip relative shrink-0 w-full">
         <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0" data-node-id="99:416" data-name="Slider track (slides left)">
           <a href={"/safaris?type=Wildlife"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
-            <Image src={"/figma/card-experience-category-d6274f9d32.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image src={"/figma/card-experience-category-d6274f9d32.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1800} sizes={experienceImageSizes}  />
             <div className="absolute inset-0" data-node-id="I100:427;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:427;100:417" data-name="Number pill">
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:427;100:418">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I100:427;100:418">
                 01
               </p>
             </div>
             <div className="absolute bottom-[24px] content-stretch flex gap-[16px] items-end left-[24px] overflow-clip right-[24px]" data-node-id="I100:427;100:419" data-name="Content">
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-w-px not-italic overflow-clip relative" data-node-id="I100:427;100:420" data-name="Frame">
-                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[32px] text-white w-full" data-node-id="I100:427;100:421">
+                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[2rem] text-white w-full" data-node-id="I100:427;100:421">
                   Wildlife Safaris
                 </h3>
-                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[15px] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:427;100:422">{`Game drives through Tanzania's great parks.`}</p>
+                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[0.9375rem] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:427;100:422">{`Game drives through Tanzania's great parks.`}</p>
               </div>
               <div className="bg-[#fe8e01] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="I100:427;100:423" data-name="Arrow">
                 <div className="relative shrink-0 size-[20px]" data-node-id="I100:427;100:424" data-name="Frame">
@@ -45,20 +47,20 @@ export default function SectionExperiences() {
             </div>
           </a>
           <a href={"/safaris?type=Great+Migration"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
-            <Image src={"/figma/card-experience-category1-8a108cdf4c.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
-            <Image src={"/figma/card-experience-category2-a2e381dfdf.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1390} sizes="(max-width: 760px) 100vw, 660px"  />
-            <div className="absolute inset-0" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" aria-hidden="true" />
+            <Image src={"/figma/card-experience-category1-8a108cdf4c.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1807} sizes={experienceImageSizes}  />
+            <Image src={"/figma/card-experience-category2-a2e381dfdf.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1390} sizes={experienceImageSizes}  />
+            <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(transparent 65%, rgb(42 29 19 / 84%))" }} data-name="Shade" aria-hidden="true" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:439;100:417" data-name="Number pill">
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:439;100:418">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I100:439;100:418">
                 02
               </p>
             </div>
             <div className="absolute bottom-[24px] content-stretch flex gap-[16px] items-end left-[24px] overflow-clip right-[24px]" data-node-id="I100:439;100:419" data-name="Content">
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-w-px not-italic overflow-clip relative" data-node-id="I100:439;100:420" data-name="Frame">
-                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[32px] text-white w-full" data-node-id="I100:439;100:421">
+                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[2rem] text-white w-full" data-node-id="I100:439;100:421">
                   Great Migration
                 </h3>
-                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[15px] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:439;100:422">
+                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[0.9375rem] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:439;100:422">
                   Millions of wildebeest on the move.
                 </p>
               </div>
@@ -70,17 +72,17 @@ export default function SectionExperiences() {
             </div>
           </a>
           <a href={"/climbing"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
-            <Image src={"/figma/card-experience-category3-abb56a1e9f.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1536} height={2048} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image src={"/figma/card-experience-category3-abb56a1e9f.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1536} height={2048} sizes={experienceImageSizes}  />
             <div className="absolute inset-0" data-node-id="I100:451;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:451;100:417" data-name="Number pill">
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:451;100:418">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I100:451;100:418">
                 03
               </p>
             </div>
             <div className="absolute bottom-[24px] content-stretch flex gap-[16px] items-end left-[24px] overflow-clip right-[24px]" data-node-id="I100:451;100:419" data-name="Content">
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-w-px not-italic overflow-clip relative" data-node-id="I100:451;100:420" data-name="Frame">
-                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[32px] text-white w-full" data-node-id="I100:451;100:421">{`Kilimanjaro & Mount Meru`}</h3>
-                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[15px] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:451;100:422">{`Climb Africa's highest peaks.`}</p>
+                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[2rem] text-white w-full" data-node-id="I100:451;100:421">{`Kilimanjaro & Mount Meru`}</h3>
+                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[0.9375rem] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:451;100:422">{`Climb Africa's highest peaks.`}</p>
               </div>
               <div className="bg-[#fe8e01] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="I100:451;100:423" data-name="Arrow">
                 <div className="relative shrink-0 size-[20px]" data-node-id="I100:451;100:424" data-name="Frame">
@@ -90,19 +92,19 @@ export default function SectionExperiences() {
             </div>
           </a>
           <a href={"/safaris?type=Cultural"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
-            <Image src={"/figma/card-experience-category4-f9ccf5c33d.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image src={"/figma/card-experience-category4-f9ccf5c33d.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1650} height={2200} sizes={experienceImageSizes}  />
             <div className="absolute inset-0" data-node-id="I100:463;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:463;100:417" data-name="Number pill">
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:463;100:418">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I100:463;100:418">
                 04
               </p>
             </div>
             <div className="absolute bottom-[24px] content-stretch flex gap-[16px] items-end left-[24px] overflow-clip right-[24px]" data-node-id="I100:463;100:419" data-name="Content">
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-w-px not-italic overflow-clip relative" data-node-id="I100:463;100:420" data-name="Frame">
-                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[32px] text-white w-full" data-node-id="I100:463;100:421">
+                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[2rem] text-white w-full" data-node-id="I100:463;100:421">
                   Cultural Tours
                 </h3>
-                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[15px] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:463;100:422">
+                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[0.9375rem] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:463;100:422">
                   Time with Maasai and local communities.
                 </p>
               </div>
@@ -114,19 +116,19 @@ export default function SectionExperiences() {
             </div>
           </a>
           <a href={"/safaris?type=Honeymoon"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
-            <Image src={"/figma/card-experience-category5-1dac31e5fd.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image src={"/figma/card-experience-category5-1dac31e5fd.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1807} sizes={experienceImageSizes}  />
             <div className="absolute inset-0" data-node-id="I100:475;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:475;100:417" data-name="Number pill">
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:475;100:418">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I100:475;100:418">
                 05
               </p>
             </div>
             <div className="absolute bottom-[24px] content-stretch flex gap-[16px] items-end left-[24px] overflow-clip right-[24px]" data-node-id="I100:475;100:419" data-name="Content">
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-w-px not-italic overflow-clip relative" data-node-id="I100:475;100:420" data-name="Frame">
-                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[32px] text-white w-full" data-node-id="I100:475;100:421">
+                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[2rem] text-white w-full" data-node-id="I100:475;100:421">
                   Honeymoons
                 </h3>
-                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[15px] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:475;100:422">
+                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[0.9375rem] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:475;100:422">
                   Romantic safaris and beach escapes.
                 </p>
               </div>
@@ -138,19 +140,19 @@ export default function SectionExperiences() {
             </div>
           </a>
           <a href={"/safaris?type=Day+trips"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
-            <Image src={"/figma/card-experience-category6-4f48a222c0.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image src={"/figma/card-experience-category6-4f48a222c0.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1656} height={2200} sizes={experienceImageSizes}  />
             <div className="absolute inset-0" data-node-id="I100:487;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:487;100:417" data-name="Number pill">
-              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap" data-node-id="I100:487;100:418">
+              <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I100:487;100:418">
                 06
               </p>
             </div>
             <div className="absolute bottom-[24px] content-stretch flex gap-[16px] items-end left-[24px] overflow-clip right-[24px]" data-node-id="I100:487;100:419" data-name="Content">
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-w-px not-italic overflow-clip relative" data-node-id="I100:487;100:420" data-name="Frame">
-                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[32px] text-white w-full" data-node-id="I100:487;100:421">
+                <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[2rem] text-white w-full" data-node-id="I100:487;100:421">
                   Day Trips
                 </h3>
-                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[15px] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:487;100:422">
+                <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[0.9375rem] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:487;100:422">
                   Big experiences in a single day from Arusha.
                 </p>
               </div>

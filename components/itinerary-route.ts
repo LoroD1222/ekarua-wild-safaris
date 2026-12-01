@@ -1,6 +1,7 @@
 export type RouteStop = {
   name: string;
   days: readonly number[];
+  targetDay?: number;
   dayLabel: string;
   coordinates: readonly [number, number];
 };
@@ -8,8 +9,8 @@ export type RouteStop = {
 export const itineraryStops = [
   { id: 'arusha', name: 'Arusha', days: [1, 7], dayLabel: 'Days 1 & 7', coordinates: [-3.3869, 36.683] },
   { id: 'seronera', name: 'Central Serengeti', days: [2], dayLabel: 'Day 2', coordinates: [-2.4447, 34.8225] },
-  { id: 'kogatende', name: 'Northern Serengeti (Kogatende)', days: [3, 4, 5], dayLabel: 'Days 3–5', coordinates: [-1.758, 34.861] },
-  { id: 'ngorongoro', name: 'Ngorongoro Crater', days: [6, 7], dayLabel: 'Days 6–7', coordinates: [-3.2028, 35.4788] },
+  { id: 'kogatende', name: 'Northern Serengeti (Kogatende)', days: [3, 4, 5], targetDay: 4, dayLabel: 'Days 3–5', coordinates: [-1.758, 34.861] },
+  { id: 'ngorongoro', name: 'Ngorongoro Crater', days: [6, 7], targetDay: 7, dayLabel: 'Days 6–7', coordinates: [-3.2028, 35.4788] },
 ] as const;
 
 export const itinerarySelectionEvent = 'ekarua:itinerary-selection';

@@ -12,11 +12,11 @@ export default function SectionDestinations() {
 wild places"
         />
         <div className="content-stretch flex flex-col gap-[28px] items-end justify-center overflow-clip relative shrink-0 w-[620px]" data-node-id="104:336" data-name="Right">
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] min-w-full not-italic relative shrink-0 text-[17px] text-[rgba(42,29,19,0.75)] text-right w-[min-content]" data-node-id="104:337">
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] min-w-full not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.75)] text-right w-[min-content]" data-node-id="104:337">
             Most guests fly into Kilimanjaro International Airport, close to our base in Arusha. We meet you there and handle every transfer and internal flight.
           </p>
           <a href={"/safaris"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
-            <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[18px] text-white whitespace-nowrap" data-node-id="104:339">
+            <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="104:339">
               Explore destinations
             </p>
             <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="104:340" data-name="Frame">
@@ -50,8 +50,8 @@ wild places"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:392" data-name="Title">
-              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[30px]" data-node-id="113:393">{`Africa's highest peak`}</p>
-              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[56px]" data-node-id="113:394">
+              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:393">{`Africa's highest peak`}</p>
+              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[3.5rem]" data-node-id="113:394">
                 Kilimanjaro
               </h3>
             </div>
@@ -75,10 +75,10 @@ wild places"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:403" data-name="Title">
-              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[30px]" data-node-id="113:404">
+              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:404">
                 Island escape
               </p>
-              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[46px]" data-node-id="113:405">
+              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[2.875rem]" data-node-id="113:405">
                 Zanzibar
               </h3>
             </div>
@@ -104,10 +104,10 @@ wild places"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:356" data-name="Title">
-              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[30px]" data-node-id="113:357">
+              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:357">
                 National park
               </p>
-              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[46px]" data-node-id="113:358">
+              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[2.875rem]" data-node-id="113:358">
                 Tarangire
               </h3>
             </div>
@@ -131,10 +131,10 @@ wild places"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:346" data-name="Title">
-              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[30px]" data-node-id="113:347">
+              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:347">
                 National park
               </p>
-              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[56px]" data-node-id="113:348">
+              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[3.5rem]" data-node-id="113:348">
                 Serengeti
               </h3>
             </div>
@@ -160,10 +160,10 @@ wild places"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:380" data-name="Title">
-              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[30px]" data-node-id="113:381">
+              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:381">
                 Conservation area
               </p>
-              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[56px]" data-node-id="113:382">
+              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[3.5rem]" data-node-id="113:382">
                 Ngorongoro
               </h3>
             </div>
@@ -187,10 +187,10 @@ wild places"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:369" data-name="Title">
-              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[30px]" data-node-id="113:370">
+              <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:370">
                 National park
               </p>
-              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[46px]" data-node-id="113:371">
+              <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[2.875rem]" data-node-id="113:371">
                 Lake Manyara
               </h3>
             </div>

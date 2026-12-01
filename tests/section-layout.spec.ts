@@ -47,7 +47,7 @@ test('tablet hero copy clears its CTA and mountain routes form three complete ro
     range.selectNodeContents(el);
     return range.getBoundingClientRect().bottom;
   });
-  expect((await page.locator('.home-copy a').boundingBox())!.y).toBeGreaterThan(textBottom);
+  expect((await page.locator('.home-copy').getByRole('link', { name: 'Plan Your Trip' }).boundingBox())!.y).toBeGreaterThan(textBottom);
   await page.goto('/climbing');
   const boxes = await page.locator('[data-name="Route grid"] a').evaluateAll(links => links.map(a => a.getBoundingClientRect().top));
   expect(boxes).toHaveLength(6);

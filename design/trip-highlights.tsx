@@ -5,10 +5,10 @@ export default function SectionHighlights() {
     <section className={"content-stretch flex flex-col items-start pb-[60px] pt-[40px] px-[100px] relative w-full"} data-node-id="143:340" data-name="Section/Highlights">
       <div className="bg-[#2a1d13] content-stretch flex items-start overflow-clip px-[40px] py-[36px] relative rounded-[32px] shrink-0 w-full" data-node-id="143:341" data-name="Highlights strip">
         <div className="[word-break:break-word] content-stretch flex flex-col items-start justify-center not-italic overflow-clip relative self-stretch shrink-0 w-[190px] whitespace-nowrap" data-node-id="143:342" data-name="Frame">
-          <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[30px]" data-node-id="143:343">
+          <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="143:343">
             Trip
           </p>
-          <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#f9f3e8] text-[28px]" data-node-id="143:344">
+          <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#f9f3e8] text-[1.75rem]" data-node-id="143:344">
             Highlights
           </p>
         </div>
@@ -21,7 +21,7 @@ export default function SectionHighlights() {
               </div>
             </div>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[14px] text-center w-[min-content]" data-node-id="143:353">
+          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[0.875rem] text-center w-[min-content]" data-node-id="143:353">
             Mara River crossings
           </p>
         </div>
@@ -34,7 +34,7 @@ export default function SectionHighlights() {
               </div>
             </div>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[14px] text-center w-[min-content]" data-node-id="143:361">
+          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[0.875rem] text-center w-[min-content]" data-node-id="143:361">
             Two full days in the north
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function SectionHighlights() {
               </div>
             </div>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[14px] text-center w-[min-content]" data-node-id="143:369">{`Big Five & big cats`}</p>
+          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[0.875rem] text-center w-[min-content]" data-node-id="143:369">{`Big Five & big cats`}</p>
         </div>
         <div className="bg-[rgba(249,243,232,0.12)] h-[60px] relative shrink-0 w-px" data-node-id="143:370" data-name="Rectangle" />
         <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-center min-w-px overflow-clip px-[10px] relative" data-node-id="143:371" data-name="Highlight/A night on the crater rim">
@@ -58,7 +58,7 @@ export default function SectionHighlights() {
               </div>
             </div>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[14px] text-center w-[min-content]" data-node-id="143:377">
+          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[0.875rem] text-center w-[min-content]" data-node-id="143:377">
             A night on the crater rim
           </p>
         </div>
@@ -71,7 +71,7 @@ export default function SectionHighlights() {
               </div>
             </div>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[14px] text-center w-[min-content]" data-node-id="143:386">
+          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[0.875rem] text-center w-[min-content]" data-node-id="143:386">
             Ngorongoro game drive
           </p>
         </div>
