@@ -61,6 +61,70 @@ summary::-webkit-details-marker { display: none; }
 .site-plan { display: inline-flex; align-items: center; gap: 14px; flex: none; border: 0; border-radius: 999px; background: var(--orange); color: var(--on-accent); padding: 6px 6px 6px 22px; font: 1rem/1.2 "Sigmar One", Sigmar, sans-serif; }
 .site-plan span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: white; }
 .site-plan:hover { background: #df7800; }
+.site-header-actions { display: flex; flex: none; align-items: center; gap: 10px; }
+.site-share {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  background: var(--photo-chip);
+  color: var(--white);
+}
+.site-share:hover { background: var(--espresso); }
+.site-share:focus-visible { outline-color: var(--white); }
+.share-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(18px, 4vw, 28px);
+  border-radius: 24px;
+  background: var(--cream);
+  color: var(--ink);
+}
+.share-dialog::backdrop { background: #1a120bb0; }
+.share-dialog h2 {
+  margin: 0 52px 20px 0;
+  font: clamp(1.5rem, 6vw, 2rem)/1.1 var(--font-sigmar), sans-serif;
+}
+.share-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-options > :is(a, button) {
+  display: flex;
+  flex: 1 1 8rem;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid #2a1d1329;
+  border-radius: 14px;
+  background: var(--white);
+  font-weight: 600;
+}
+.share-options > :is(a, button):hover { background: #efe3cf; }
+.share-options svg { flex: none; }
+.share-link { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.share-link input {
+  flex: 1 1 120px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #927e6d;
+  border-radius: 10px;
+  background: white;
+}
+.share-link button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.share-link button:hover { background: #df7800; }
+.share-feedback { min-height: 1.5em; margin-top: 8px; font-size: .875rem; }
 .mobile-menu { display: none; }
 
 [data-name="Heading/Script title"] h2 { overflow-wrap: normal; }
@@ -104,7 +168,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .stage { --gutter: clamp(16px, 4vw, 60px); }
   .site-header { padding-inline: var(--gutter); }
   .desktop-nav { display: none; }
-  .site-header > .site-plan { margin-left: auto; }
+  .site-header-actions { margin-inline-start: auto; }
   .mobile-menu { display: block; }
   .mobile-menu > summary { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #ffffff80; background: #1a120b63; border-radius: 50%; }
   .mobile-menu > nav { position: absolute; top: calc(100% - 5px); right: var(--gutter); left: var(--gutter); background: var(--cream); color: var(--ink); display: grid; padding: 12px; border-radius: 20px; box-shadow: 0 12px 35px #1a120b44; }
@@ -139,7 +203,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .site-header { min-height: 76px; }
   .site-logo { width: 150px; height: 56px; }
   .site-logo img { width: 150px; height: auto; top: -16px; }
-  .site-header > .site-plan { display: none; }
+  .site-header-actions .site-plan { display: none; }
   .stage [data-name="Hero content"] { align-items: flex-start; gap: 20px; }
   .stage [data-name="Hero content"].flex:not(.flex-col) { flex-direction: column; }
   .stage :is(section,[data-name^="Section/"]):not(.flex-col) { flex-direction: column; align-items: stretch; }

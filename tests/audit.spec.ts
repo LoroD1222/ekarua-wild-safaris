@@ -102,6 +102,18 @@ for (const route of pages) {
             await expect(page.locator('dialog[open]')).toBeVisible();
             await page.keyboard.press('Escape');
             await expect(page.locator('dialog[open]')).toHaveCount(0);
+          } else if (name === 'Share this page') {
+            await activate(button);
+            const share = page.getByRole('dialog', { name: 'Share this page' });
+            const url = await page.locator('link[rel="canonical"]').evaluate(link => (link as HTMLLinkElement).href);
+            await expect(share.getByRole('textbox', { name: 'Page link' })).toHaveValue(url);
+            const facebook = await share.getByRole('link', { name: 'Facebook' }).getAttribute('href');
+            const whatsapp = await share.getByRole('link', { name: 'WhatsApp' }).getAttribute('href');
+            expect(new URL(facebook!).searchParams.get('u')).toBe(url);
+            expect(new URL(whatsapp!).searchParams.get('text')).toContain(url);
+            await page.keyboard.press('Escape');
+            await expect(share).not.toBeVisible();
+            await expect(button).toBeFocused();
           } else if (name === 'Expand map') {
             await activate(button);
             await expect(page.locator('.route-map-dialog')).toBeVisible();
@@ -147,11 +159,15 @@ for (const route of pages) {
           } else if (name === 'Play safari video' || name === 'Pause safari video') {
             await button.scrollIntoViewIfNeeded();
             const video = page.locator('.home-hero-video');
-            const wasPaused = await video.evaluate(video => (video as HTMLVideoElement).paused);
-            if (device === 'mobile') await button.tap({ position: { x: 20, y: 130 } });
-            else await activate(button);
-            await expect.poll(() => video.evaluate(video => (video as HTMLVideoElement).paused)).toBe(!wasPaused);
-            await expect(button).toHaveText(wasPaused ? 'Pause safari video' : 'Play safari video');
+            await video.evaluate(clip => (clip as HTMLVideoElement).pause());
+            await expect(button).toHaveText('Play safari video');
+            const toggle = () => device === 'mobile' ? button.tap({ position: { x: 20, y: 130 } }) : activate(button);
+            await toggle();
+            await expect.poll(() => video.evaluate(clip => (clip as HTMLVideoElement).paused)).toBe(false);
+            await expect(button).toHaveText('Pause safari video');
+            await toggle();
+            await expect.poll(() => video.evaluate(clip => (clip as HTMLVideoElement).paused)).toBe(true);
+            await expect(button).toHaveText('Play safari video');
           } else if (name === 'Next slide' || name === 'Previous slide') {
             const viewport = button.locator('xpath=ancestor::section[1]').locator('.carousel-viewport').first();
             const previousPosition = await viewport.evaluate(element => element.scrollLeft);

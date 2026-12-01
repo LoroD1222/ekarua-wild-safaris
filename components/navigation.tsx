@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { SharePage } from './share-page';
 
 const safariMenu = [
   ['Safari itineraries', '/safaris'],
@@ -82,9 +83,12 @@ export function Navigation({ logo, arrow, chevron, tracking }: {
         <Image src={logo} width={196} height={109} alt="Ekarua Wild Safaris" sizes="196px" loading="eager" />
       </Link>
       <nav className="desktop-nav" aria-label="Main navigation">{navigation(false)}</nav>
-      <Link className="site-plan" href="/#contact">
-        Plan Your Trip <span><Image src={arrow} width={16} height={16} alt="" unoptimized /></span>
-      </Link>
+      <div className="site-header-actions">
+        <SharePage />
+        <Link className="site-plan" href="/#contact">
+          Plan Your Trip <span><Image src={arrow} width={16} height={16} alt="" unoptimized /></span>
+        </Link>
+      </div>
       <details className="mobile-menu" ref={menu}>
         <summary>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">

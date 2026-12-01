@@ -3,9 +3,6 @@
 import { useEffect } from 'react';
 
 const revealTargets = [
-  '#experiences > :first-child > *',
-  '#experiences [data-name^="Card/Experience"]',
-  '#experiences [data-name="Slider controls"]',
   '.home-about-band section > :first-child',
   '.home-about-band [data-name^="Card/Why"]',
 ].join(', ');
@@ -17,60 +14,76 @@ export function HomeMotion() {
     if (!hero || !page) return;
 
     const settleHero = () => { hero.dataset.heroSettled = ''; };
-    if (hero.matches(':focus-within')) settleHero();
-    hero.addEventListener('focusin', settleHero, { once: true });
+    function settleKeyboardFocus(event: FocusEvent) {
+      if (event.target instanceof Element && event.target.matches(':focus-visible')) settleHero();
+    }
+    function removeHeroListeners() {
+      hero?.removeEventListener('focusin', settleKeyboardFocus);
+      hero?.removeEventListener('click', settleHero);
+    }
+    if (hero.querySelector(':focus-visible')) settleHero();
+    hero.addEventListener('focusin', settleKeyboardFocus);
+    // Let a pointer click land before moving the hero controls to their final position.
+    hero.addEventListener('click', settleHero, { once: true });
 
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
     if (!motion.matches) settleHero();
     if (!motion.matches || !('IntersectionObserver' in window)) {
-      return () => hero.removeEventListener('focusin', settleHero);
+      return removeHeroListeners;
     }
 
-    const targets = page.querySelectorAll<HTMLElement>(revealTargets);
-    const revealThreshold = .15;
+    const experiences = page.querySelector<HTMLElement>('#experiences');
+    const experienceViewport = experiences?.querySelector('.carousel-viewport');
+    const reveals = new Map<Element, HTMLElement>(
+      Array.from(page.querySelectorAll<HTMLElement>(revealTargets), element => [element, element]),
+    );
+    // Wait for the cards to enter the viewport before revealing the entire section.
+    if (experiences) reveals.set(experienceViewport ?? experiences, experiences);
     const observer = new IntersectionObserver(entries => {
       const siblingCounts = new Map<Element, number>();
       for (const { target, isIntersecting, intersectionRatio } of entries) {
-        if (!(target instanceof HTMLElement) || !isIntersecting || intersectionRatio < revealThreshold || !target.parentElement ||
-            target.dataset.scrollReveal !== 'pending') continue;
-        const index = siblingCounts.get(target.parentElement) ?? 0;
-        siblingCounts.set(target.parentElement, index + 1);
-        target.style.setProperty('--reveal-delay', `${Math.min(index, 2) * 140}ms`);
-        target.dataset.scrollReveal = 'entered';
+        const element = reveals.get(target);
+        const threshold = element === experiences ? .05 : .15;
+        if (!element?.parentElement || !isIntersecting || intersectionRatio < threshold ||
+            element.dataset.scrollReveal !== 'pending') continue;
+        const index = siblingCounts.get(element.parentElement) ?? 0;
+        siblingCounts.set(element.parentElement, index + 1);
+        element.style.setProperty('--reveal-delay', `${Math.min(index, 2) * 140}ms`);
+        element.dataset.scrollReveal = 'entered';
         observer.unobserve(target);
       }
-    }, { rootMargin: '0px 0px -40px 0px', threshold: revealThreshold });
+    }, { rootMargin: '0px 0px -40px 0px', threshold: [.05, .15] });
 
     function revealFocused(event: Event) {
       const target = event.target instanceof Element && event.target.closest<HTMLElement>('[data-scroll-reveal]');
       if (target) {
         target.dataset.scrollReveal = 'settled';
-        observer.unobserve(target);
+        observer.unobserve(target === experiences ? experienceViewport ?? target : target);
       }
     }
 
     function revealWithoutMotion() {
       if (motion.matches) return;
-      for (const target of targets) target.dataset.scrollReveal = 'settled';
+      for (const element of reveals.values()) element.dataset.scrollReveal = 'settled';
       observer.disconnect();
       settleHero();
     }
 
-    for (const target of targets) {
-      if (target.matches(':focus-within')) continue;
-      target.dataset.scrollReveal = 'pending';
-      observer.observe(target);
+    for (const [trigger, element] of reveals) {
+      if (element.matches(':focus-within')) continue;
+      element.dataset.scrollReveal = 'pending';
+      observer.observe(trigger);
     }
     page.addEventListener('focusin', revealFocused);
     motion.addEventListener('change', revealWithoutMotion);
     return () => {
       observer.disconnect();
-      hero.removeEventListener('focusin', settleHero);
+      removeHeroListeners();
       page.removeEventListener('focusin', revealFocused);
       motion.removeEventListener('change', revealWithoutMotion);
-      for (const target of targets) {
-        delete target.dataset.scrollReveal;
-        target.style.removeProperty('--reveal-delay');
+      for (const element of reveals.values()) {
+        delete element.dataset.scrollReveal;
+        element.style.removeProperty('--reveal-delay');
       }
     };
   }, []);

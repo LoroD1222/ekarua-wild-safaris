@@ -311,8 +311,8 @@
 
   .home-hero-arrow { animation-delay: 3.5s; }
 
-  .home-hero:is(:focus-within, [data-hero-settled]),
-  .home-hero:is(:focus-within, [data-hero-settled]) :is(
+  .home-hero:is(:has(:focus-visible), [data-hero-settled]),
+  .home-hero:is(:has(:focus-visible), [data-hero-settled]) :is(
     .home-hero-lead, .home-hero-line > span,
     .home-hero-primary, .home-hero-label, .home-hero-arrow
   ) {
