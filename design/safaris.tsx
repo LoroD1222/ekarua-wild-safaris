@@ -9,10 +9,10 @@ import Image from 'next/image';
 export default function EkaruaItineraries({ trips, type, destination }: { trips: ItineraryCard[]; type?: string; destination?: string }) {
   return (
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="140:134" data-name="Ekarua – Itineraries">
-      <div className="content-stretch flex flex-col h-[620px] items-start overflow-clip relative shrink-0 w-full" data-node-id="140:135" data-name="Hero">
+      <div className="page-hero content-stretch flex flex-col h-[620px] items-start overflow-clip relative shrink-0 w-full" data-node-id="140:135" data-name="Hero">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute inset-0 overflow-hidden">
-            <Image src={"/figma/hero-eddd2038ad.webp"} alt={"Elephant on the Tanzanian savanna"} className={"absolute h-[240.43%] left-[-0.03%] max-w-none top-[-140.4%] w-[127.39%] -scale-x-100"} width={2400} height={1950} sizes="(max-width: 1920px) 100vw, 1920px" fetchPriority="high" preload />
+            <Image src={"/figma/hero-eddd2038ad.webp"} alt={"Elephant on the Tanzanian savanna"} className={"absolute h-[240.43%] left-[-0.03%] max-w-none top-[-140.4%] w-[127.39%] -scale-x-100"} width={2400} height={1950} sizes="100vw" fetchPriority="high" preload />
           </div>
           <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.35) 0%, rgba(42, 29, 19, 0.35) 100%)" }} />
         </div>

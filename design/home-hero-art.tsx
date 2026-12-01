@@ -15,7 +15,7 @@ export default function HomeHeroArt({ mobilePoster }: { mobilePoster?: string })
           preload={!mobilePoster}
           loading={mobilePoster ? 'eager' : undefined}
           fetchPriority={mobilePoster ? 'high' : undefined}
-          sizes="(max-width: 1920px) 100vw, 1920px"
+          sizes="100vw"
           className="home-hero-poster"
           data-node-id="78:963"
         />

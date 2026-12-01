@@ -58,8 +58,8 @@ export default async function ItineraryPage(props: Props) {
   const usedPhotos = new Set([cover.src]);
   return <div className="stage">
     <main id="main" className={styles.page}>
-      <div className={styles.hero}>
-        <Image src={cover.src} alt={cover.alt} fill sizes="(max-width: 1920px) 100vw, 1920px" preload />
+      <div className={`${styles.hero} page-hero`}>
+        <Image src={cover.src} alt={cover.alt} fill sizes="100vw" preload />
         <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" tracking={false} />
         <div className={styles.heroCopy}>
           <nav aria-label="Breadcrumb"><Link href="/safaris">Itineraries</Link> / <Link href={'/safaris?type=' + encodeURIComponent(trip.category)}>{trip.category}</Link></nav>

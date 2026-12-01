@@ -940,10 +940,35 @@ button:disabled { cursor: default; opacity: .65; }
 }
 
 @media (width > 1440px) {
+  body {
+    container-type: inline-size;
+  }
+
   .stage {
     --gutter: 100px;
     width: 100%;
     max-width: 120rem;
+  }
+
+  @container (width > 120rem) {
+    .stage:has(.page-hero) {
+      overflow: visible;
+    }
+
+    .page-hero {
+      /* Use the body's available width so scrollbars don't create overflow. */
+      --hero-bleed: calc((100cqw - 120rem) / 2);
+      width: 100cqw;
+      margin-inline: calc(-1 * var(--hero-bleed));
+    }
+
+    .page-hero .site-header {
+      padding-inline: calc(95px + var(--hero-bleed));
+    }
+
+    .page-hero [data-name="Hero content"] {
+      padding-inline: calc(var(--gutter) + var(--hero-bleed));
+    }
   }
 
   .stage [data-name="Hero"] > div:has(> div > [data-name="Divider/Brush edge"]) {

@@ -4,8 +4,8 @@ import Image from 'next/image';
 
 export default function Hero() {
   return (
-    <div className="content-stretch flex flex-col gap-[110px] items-start pb-[180px] relative size-full" data-node-id="154:215" data-name="Hero">
-      <Image src={"/figma/card-destination-kilimanjaro-33a654e97b.webp"} alt={"Mount Kilimanjaro viewed across open grassland"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1800} sizes="(max-width: 1920px) 100vw, 1920px" fetchPriority="high" preload />
+    <div className="page-hero content-stretch flex flex-col gap-[110px] items-start pb-[180px] relative size-full" data-node-id="154:215" data-name="Hero">
+      <Image src={"/figma/card-destination-kilimanjaro-33a654e97b.webp"} alt={"Mount Kilimanjaro viewed across open grassland"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1800} sizes="100vw" fetchPriority="high" preload />
       <div className="absolute inset-0" data-node-id="164:222" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.5) 0%, rgba(42, 29, 19, 0.5) 100%)" }} data-name="Overlay" />
       <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" tracking={false} />
       <div className="[word-break:break-word] content-stretch flex flex-col gap-[18px] items-start not-italic overflow-clip px-[100px] relative shrink-0 w-full" data-node-id="154:237" data-name="Hero content">

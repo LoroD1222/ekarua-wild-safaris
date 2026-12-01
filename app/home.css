@@ -91,7 +91,7 @@
   position: absolute;
   z-index: 4;
   top: 189px;
-  left: var(--gutter, 100px);
+  left: calc(var(--gutter, 100px) + var(--hero-bleed, 0px));
   width: 729px;
   pointer-events: none;
 }
@@ -150,7 +150,7 @@
 .home-trust {
   position: absolute;
   top: 624px;
-  right: 98px;
+  right: calc(98px + var(--hero-bleed, 0px));
   z-index: 4;
 }
 
@@ -269,7 +269,7 @@
   .home-hero-poster {
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center calc(-.5 * var(--hero-bleed, 0px));
   }
 }
 

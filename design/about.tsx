@@ -8,9 +8,9 @@ const imgRectangle52 = "/figma/rectangle52-9ec1122e6f.svg";
 export default function EkaruaAboutUs() {
   return (
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="151:159" data-name="Ekarua – About us">
-      <div className="content-stretch flex flex-col gap-[120px] items-start overflow-clip pb-[180px] relative shrink-0 w-full" data-node-id="151:160" data-name="Hero">
+      <div className="page-hero content-stretch flex flex-col gap-[120px] items-start overflow-clip pb-[180px] relative shrink-0 w-full" data-node-id="151:160" data-name="Hero">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
-          <Image src={"/figma/hero-028312e08d.webp"} alt={"Tanzanian safari landscape"} className={"absolute max-w-none object-cover size-full"} width={1650} height={2200} sizes="(max-width: 1920px) 100vw, 1920px" fetchPriority="high" preload />
+          <Image src={"/figma/hero-028312e08d.webp"} alt={"Tanzanian safari landscape"} className={"absolute max-w-none object-cover size-full"} width={1650} height={2200} sizes="100vw" fetchPriority="high" preload />
           <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.4) 0%, rgba(42, 29, 19, 0.4) 100%)" }} />
         </div>
         <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" tracking={false} />
