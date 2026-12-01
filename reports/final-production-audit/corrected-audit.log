@@ -1,0 +1,14 @@
+home desktop color-contrast=1
+home mobile color-contrast=7
+safaris desktop color-contrast=10
+safaris mobile color-contrast=10
+itinerary desktop color-contrast=8,label-content-name-mismatch=1
+itinerary mobile color-contrast=8,label-content-name-mismatch=1
+reviews desktop 
+reviews mobile 
+about desktop color-contrast=3
+about mobile color-contrast=3
+climbing desktop color-contrast=14
+climbing mobile color-contrast=15
+zanzibar desktop color-contrast=5
+zanzibar mobile color-contrast=3

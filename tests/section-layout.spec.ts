@@ -1,0 +1,68 @@
+import { test, expect } from '@playwright/test';
+import { tripPath } from '../app/site';
+
+test('all three island story photographs, six facts and their icons fit at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/zanzibar');
+  const gallery = page.locator('[data-name="Island stories"]');
+  const images = gallery.locator('.island-story-photo');
+  await expect(images).toHaveCount(3);
+  const bounds = (await gallery.boundingBox())!;
+  await expect(gallery.locator('h3')).toHaveText(['The beaches', 'Stone Town', 'Spice & flavour']);
+  await expect(gallery.locator('dt')).toHaveCount(6);
+  const icons = gallery.locator('dt img');
+  await expect(icons).toHaveCount(6);
+  for (const icon of await icons.all()) {
+    await icon.scrollIntoViewIfNeeded();
+    await expect.poll(() => icon.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const box = (await image.boundingBox())!;
+    expect(box.width).toBeGreaterThan(100);
+    expect(box.x + box.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
+  }
+});
+
+test('the inline route map fills the tablet card and shows attribution on one line', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto(tripPath);
+  const map = page.locator('.route-map');
+  await map.scrollIntoViewIfNeeded();
+  const attribution = map.locator('.leaflet-control-attribution');
+  await expect(attribution).toBeVisible();
+  const card = await page.locator('[data-name="Route map card"]').boundingBox();
+  expect((await map.boundingBox())!.width).toBeGreaterThan(card!.width - 35);
+  expect((await attribution.boundingBox())!.height).toBeLessThan(24);
+});
+
+test('tablet hero copy clears its CTA and mountain routes form three complete rows', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const copy = page.locator('.home-copy > div > p');
+  const textBottom = await copy.evaluate(el => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return range.getBoundingClientRect().bottom;
+  });
+  expect((await page.locator('.home-copy a').boundingBox())!.y).toBeGreaterThan(textBottom);
+  await page.goto('/climbing');
+  const boxes = await page.locator('[data-name="Route grid"] a').evaluateAll(links => links.map(a => a.getBoundingClientRect().top));
+  expect(boxes).toHaveLength(6);
+  expect(boxes[0]).toBe(boxes[1]);
+  expect(boxes[2]).toBe(boxes[3]);
+  expect(boxes[4]).toBe(boxes[5]);
+  expect(boxes[2]).toBeGreaterThan(boxes[0]);
+});
+
+test('itinerary location indicator follows anchors and manual scrolling', async ({ page }) => {
+  await page.goto(tripPath);
+  const tabs = page.locator('.trip-nav-tabs');
+  await tabs.getByRole('link', { name: 'FAQ' }).click();
+  await expect(tabs.getByRole('link', { name: 'FAQ' })).toHaveAttribute('aria-current', 'location');
+  await page.locator('#included').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(tabs.getByRole('link', { name: "What's included" })).toHaveAttribute('aria-current', 'location');
+  await expect(tabs.locator('[aria-current]')).toHaveCount(1);
+});

@@ -1,0 +1,79 @@
+'use client';
+
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { email } from '../app/site';
+import { keepDialogFocus } from './dialog-keyboard';
+
+export function InquiryLink({ children, className, trip, dataName }: {
+  children: ReactNode; className?: string; trip?: string; dataName?: string;
+}) {
+  return <a className={className} data-name={dataName} href={trip ? `/?trip=${encodeURIComponent(trip)}#inquiry` : '/#inquiry'}>{children}</a>;
+}
+
+export function InquiryDialog() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const requestId = useRef('');
+  const previousFocus = useRef<HTMLElement | null>(null);
+  const [status, setStatus] = useState('');
+  const [pending, setPending] = useState(false);
+  const [trip, setTrip] = useState('');
+
+  useEffect(() => {
+    function sync() {
+      const panel = dialog.current;
+      if (!panel) return;
+      if (window.location.hash === '#inquiry' && !panel.open) {
+        setTrip(new URLSearchParams(window.location.search).get('trip') || '');
+        previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        setStatus('');
+        panel.showModal();
+      } else if (window.location.hash !== '#inquiry' && panel.open) {
+        panel.close();
+      }
+    }
+
+    window.addEventListener('hashchange', sync);
+    sync();
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+
+  function close() {
+    if (window.location.hash === '#inquiry') window.history.replaceState(null, '', '/#contact');
+    previousFocus.current?.focus();
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    const form = event.currentTarget;
+    if (!requestId.current) requestId.current = crypto.randomUUID();
+    setPending(true);
+    setStatus('');
+    try {
+      const response = await fetch('/api/inquiry', { method: 'POST', headers: { 'Idempotency-Key': requestId.current }, body: new FormData(form) });
+      const body = await response.json() as { message: string };
+      setStatus(body.message);
+      if (response.ok) { form.reset(); requestId.current = ''; }
+    } catch {
+      setStatus('We could not send your inquiry. Please try again or email us directly.');
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <dialog className="inquiry-dialog" ref={dialog} onClose={close} onKeyDown={keepDialogFocus} aria-labelledby="inquiry-heading">
+      <button className="inquiry-close" type="button" aria-label="Close inquiry" onClick={() => dialog.current?.close()}>×</button>
+      <h2 id="inquiry-heading">Plan Your Trip</h2>
+      <form onSubmit={submit} aria-busy={pending}>
+        <label>Your name<input name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>
+        <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+        <label>Tell us about your trip<textarea key={trip} name="message" rows={5} required minLength={10} maxLength={3000} defaultValue={trip ? `I am interested in ${trip}.\n` : ''} /></label>
+        <label hidden>Company<input name="company" tabIndex={-1} autoComplete="off" /></label>
+        <button className="site-plan" disabled={pending}>{pending ? 'Sending…' : 'Send inquiry'}</button>
+        <p role="status">{status}</p>
+        <a href={`mailto:${email}`}>{email}</a>
+      </form>
+    </dialog>
+  );
+}

@@ -1,0 +1,21 @@
+
+Running 8 tests using 4 workers
+
+(node:67143) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:67144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:67145) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:67142) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 tests/audit.spec.ts:217:3 › SEO and WCAG /safaris (4.6s)
+  ✓  1 tests/audit.spec.ts:217:3 › SEO and WCAG / (5.0s)
+  ✓  3 tests/audit.spec.ts:217:3 › SEO and WCAG /safaris/wildebeest-migration-mara-river-crossing (5.4s)
+  ✓  6 tests/audit.spec.ts:217:3 › SEO and WCAG /about (3.4s)
+  ✓  5 tests/audit.spec.ts:217:3 › SEO and WCAG /reviews (4.0s)
+  ✓  7 tests/audit.spec.ts:217:3 › SEO and WCAG /climbing (3.3s)
+  ✓  8 tests/audit.spec.ts:217:3 › SEO and WCAG /zanzibar (2.5s)
+  ✓  4 tests/audit.spec.ts:12:5 › complete controls desktop / (32.9s)
+
+  8 passed (34.9s)

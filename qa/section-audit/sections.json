@@ -1,0 +1,122 @@
+{
+  "home": {
+    "route": "/",
+    "frame": "78:332",
+    "sections": [
+      {"name":"hero","node":"87:996","selector":".home-hero","reference":[0,0,1443,824]},
+      {"name":"header","node":"87:1166","selector":".site-header","reference":[0,14,1442,91]},
+      {"name":"trust-signals","node":"90:260","selector":".home-trust","reference":[858,624,484,65]},
+      {"name":"experiences","node":"98:289","selector":"#experiences","reference":[0,824,1440,842]},
+      {"name":"why-travel","node":"95:336","selector":"[data-node-id=\"95:336\"]","reference":[-9,1807,1440,606]},
+      {"name":"destinations","node":"104:331","selector":"[data-node-id=\"104:331\"]","reference":[-14,2544,1440,1751]},
+      {"name":"popular-safaris","node":"124:339","selector":"[data-node-id=\"124:339\"]","reference":[0,4249,1440,1162]},
+      {"name":"featured-trips","node":"126:338","selector":"#popular section","reference":[100,4443,1240,656]},
+      {"name":"guest-stories","node":"116:357","selector":"[data-node-id=\"116:357\"]","reference":[0,5387,1440,1076]},
+      {"name":"contact","node":"117:339","selector":"[data-node-id=\"117:339\"]","reference":[-5,6407,1440,1058]},
+      {"name":"faq","node":"108:429","selector":"[data-node-id=\"108:429\"]","reference":[0,7373,1440,876]},
+      {"name":"landscape","node":"110:1864","selector":"[data-node-id=\"110:1864\"]","reference":[0,8162,1440,380]},
+      {"name":"footer","node":"122:460","selector":"footer","reference":[0,8527,1440,710]}
+    ]
+  },
+  "safaris": {
+    "route": "/safaris",
+    "frame": "140:134",
+    "sections": [
+      {"name":"hero","node":"140:135","selector":"[data-node-id=\"140:135\"]","reference":[0,0,1440,620]},
+      {"name":"header","node":"140:136","selector":".site-header","reference":[0,0,1440,91]},
+      {"name":"listing","node":"140:170","selector":"section:has(> form)","reference":[0,620,1440,2060]},
+      {"name":"filters","node":"140:171","selector":"form[data-name=\"Filter bar\"]","reference":[100,660,1240,84]},
+      {"name":"categories","node":"140:219","selector":"[data-node-id=\"140:219\"]","reference":[100,780,1240,51]},
+      {"name":"itineraries","node":"140:241","selector":".catalog-grid","reference":[100,924,1240,1548]},
+      {"name":"contact","node":"140:496","selector":"#contact","reference":[0,2680,1440,978]},
+      {"name":"landscape","node":"110:2815","selector":"[data-node-id=\"110:1864\"]","reference":[0,3658,1440,380]},
+      {"name":"footer","node":"140:572","selector":"footer","reference":[0,4038,1440,710]}
+    ]
+  },
+  "itinerary": {
+    "route": "/safaris/wildebeest-migration-mara-river-crossing",
+    "frame": "143:141",
+    "sections": [
+      {"name":"hero","node":"143:142","selector":"[data-node-id=\"143:142\"]","reference":[0,0,1440,828]},
+      {"name":"header","node":"143:143","selector":".site-header","reference":[0,0,1440,91]},
+      {"name":"section-navigation","node":"143:243","selector":"[data-node-id=\"143:243\"]","reference":[0,828,1440,92]},
+      {"name":"overview","node":"143:265","selector":"[data-node-id=\"143:265\"]","reference":[0,920,1440,769]},
+      {"name":"gallery","node":"143:329","selector":"[data-node-id=\"143:329\"]","reference":[820,1020,520,592]},
+      {"name":"highlights","node":"143:340","selector":"[data-node-id=\"143:340\"]","reference":[0,1689,1440,284]},
+      {"name":"day-by-day","node":"144:146","selector":"[data-node-id=\"144:146\"]","reference":[0,1973,1440,2352]},
+      {"name":"route-map","node":"144:149","selector":"[data-node-id=\"144:149\"]","reference":[100,2033,400,537]},
+      {"name":"plan-this-trip","node":"144:216","selector":"[data-node-id=\"144:216\"]","reference":[100,2590,400,283]},
+      {"name":"timeline","node":"144:239","selector":"[data-node-id=\"144:239\"]","reference":[556,2163,784,2003]},
+      {"name":"included","node":"145:148","selector":"[data-node-id=\"145:148\"]","reference":[0,4325,1440,843]},
+      {"name":"guest-stories","node":"145:232","selector":"[data-node-id=\"145:232\"]","reference":[0,5168,1440,1015]},
+      {"name":"related","node":"145:402","selector":"[data-node-id=\"145:402\"]","reference":[0,6183,1440,856]},
+      {"name":"faq","node":"145:497","selector":"#faq","reference":[0,7039,1440,780]},
+      {"name":"landscape","node":"110:2835","selector":"[data-node-id=\"110:1864\"]","reference":[0,7819,1440,380]},
+      {"name":"footer","node":"145:550","selector":"footer","reference":[0,8199,1440,710]}
+    ]
+  },
+  "reviews": {
+    "route": "/reviews",
+    "frame": "149:156",
+    "sections": [
+      {"name":"hero","node":"149:157","selector":"[data-node-id=\"149:157\"]","reference":[0,0,1440,619]},
+      {"name":"header","node":"149:158","selector":".site-header","reference":[0,0,1440,91]},
+      {"name":"guest-reviews","node":"149:192","selector":"section:has(> .review-filters)","reference":[0,619,1440,2465]},
+      {"name":"platform-ratings","node":"149:193","selector":"[data-node-id=\"149:193\"]","reference":[100,639,1240,122]},
+      {"name":"categories","node":"149:265","selector":"[data-node-id=\"149:265\"]","reference":[100,801,1240,51]},
+      {"name":"reviews-grid","node":"149:284","selector":".catalog-grid","reference":[100,892,1240,1776]},
+      {"name":"write-a-review","node":"149:561","selector":"[data-node-id=\"149:561\"]","reference":[100,2808,1240,156]},
+      {"name":"landscape","node":"110:2900","selector":"[data-node-id=\"110:1864\"]","reference":[0,3084,1440,380]},
+      {"name":"footer","node":"149:580","selector":"footer","reference":[0,3464,1440,710]}
+    ]
+  },
+  "about": {
+    "route": "/about",
+    "frame": "151:159",
+    "sections": [
+      {"name":"hero","node":"151:160","selector":"[data-node-id=\"151:160\"]","reference":[0,0,1440,707]},
+      {"name":"header","node":"151:161","selector":".site-header","reference":[0,0,1440,91]},
+      {"name":"who-we-are","node":"151:195","selector":"[data-node-id=\"151:195\"]","reference":[0,707,1440,814]},
+      {"name":"facts","node":"151:219","selector":"[data-node-id=\"151:219\"]","reference":[0,1521,1440,253]},
+      {"name":"journeys","node":"151:260","selector":"[data-node-id=\"151:260\"]","reference":[0,1774,1440,893]},
+      {"name":"why-travel","node":"151:315","selector":"[data-node-id=\"151:315\"]","reference":[0,2667,1440,806]},
+      {"name":"licensed","node":"151:452","selector":"[data-node-id=\"151:452\"]","reference":[0,3473,1440,336]},
+      {"name":"contact","node":"151:479","selector":"#contact","reference":[0,3809,1440,1058]},
+      {"name":"landscape","node":"110:2902","selector":"[data-node-id=\"110:1864\"]","reference":[0,4867,1440,380]},
+      {"name":"footer","node":"151:555","selector":"footer","reference":[0,5247,1440,710]}
+    ]
+  },
+  "climbing": {
+    "route": "/climbing",
+    "frame": "154:214",
+    "sections": [
+      {"name":"hero","node":"154:215","selector":"[data-node-id=\"154:215\"]","reference":[0,0,1440,844]},
+      {"name":"header","node":"154:216","selector":".site-header","reference":[0,0,1440,91]},
+      {"name":"intro","node":"154:260","selector":"[data-node-id=\"154:260\"]","reference":[0,844,1440,598]},
+      {"name":"routes","node":"154:284","selector":"[data-node-id=\"154:284\"]","reference":[0,1442,1440,1347]},
+      {"name":"mount-meru","node":"154:677","selector":"[data-node-id=\"154:677\"]","reference":[0,2789,1440,475]},
+      {"name":"prepare","node":"154:633","selector":"[data-node-id=\"154:633\"]","reference":[0,3264,1440,669]},
+      {"name":"route-finder","node":"154:491","selector":"[data-node-id=\"154:491\"]","reference":[0,3933,1440,605]},
+      {"name":"seasons","node":"154:549","selector":"[data-node-id=\"154:549\"]","reference":[0,4538,1440,688]},
+      {"name":"contact","node":"154:717","selector":"#contact","reference":[0,5226,1440,958]},
+      {"name":"landscape","node":"110:2938","selector":"[data-node-id=\"110:1864\"]","reference":[0,6184,1440,380]},
+      {"name":"footer","node":"154:793","selector":"footer","reference":[0,6564,1440,710]}
+    ]
+  },
+  "zanzibar": {
+    "route": "/zanzibar",
+    "frame": "156:231",
+    "sections": [
+      {"name":"hero","node":"156:232","selector":"[data-node-id=\"156:232\"]","reference":[0,0,1440,815]},
+      {"name":"header","node":"156:233","selector":".site-header","reference":[0,0,1440,91]},
+      {"name":"highlights","node":"156:278","selector":"[data-node-id=\"156:278\"]","reference":[0,815,1440,1015]},
+      {"name":"packages","node":"156:342","selector":"[data-node-id=\"156:342\"]","reference":[0,1830,1440,841]},
+      {"name":"safari-and-beach","node":"156:442","selector":"[data-node-id=\"156:442\"]","reference":[0,2671,1440,506]},
+      {"name":"seasons","node":"156:459","selector":"[data-node-id=\"156:459\"]","reference":[0,3177,1440,609]},
+      {"name":"stays","node":"156:550","selector":"[data-node-id=\"156:550\"]","reference":[0,3786,1440,777]},
+      {"name":"contact","node":"156:579","selector":"#contact","reference":[0,4563,1440,1208]},
+      {"name":"landscape","node":"110:2940","selector":"[data-node-id=\"110:1864\"]","reference":[0,5771,1440,380]},
+      {"name":"footer","node":"156:655","selector":"footer","reference":[0,6151,1440,710]}
+    ]
+  }
+}

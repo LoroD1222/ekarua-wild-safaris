@@ -1,0 +1,11 @@
+
+> ekarua-wild-safaris@1.0.0 visual
+> node qa/scripts/compare.mjs 09-regression all 1440x900
+
+safaris 1440x900 4745 broken=0 missing=0 diff=0.060
+itinerary 1440x900 8910 broken=0 missing=0 diff=0.074
+home 1440x900 9235 broken=0 missing=0 diff=0.040
+reviews 1440x900 4172 broken=0 missing=0 diff=0.056
+about 1440x900 5952 broken=0 missing=0 diff=0.074
+zanzibar 1440x900 6858 broken=0 missing=0 diff=0.073
+climbing 1440x900 7273 broken=0 missing=0 diff=0.074

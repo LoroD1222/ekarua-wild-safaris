@@ -1,0 +1,54 @@
+.timeline { width: 100%; container-type: inline-size; text-align: left; }
+.row { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.rail { display: flex; flex-direction: column; align-items: center; }
+.row:not(:last-child) .rail::after { content: ''; width: 2px; background: #f4c891; flex: 1; }
+.number { display: grid; place-content: center; justify-items: center; width: 54px; height: 54px; color: #392311; border: 1.5px dashed #e78005; border-radius: 50%; background: white; font: 20px/1.05 var(--font-sigmar), sans-serif; }
+.number small { font: 600 9px/1.3 var(--font-poppins), sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.row:has(details[open]) .number { background: #fe8e01; border-style: solid; }
+.timeline .card { display: block; min-width: 0; margin-bottom: 16px; padding: 0; border: 1px solid #2a1d131c; border-radius: 24px; background: #fff; text-align: left; }
+.card[open] { border-color: #ffc78a; }
+.timeline .summary { list-style: none; display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 12px; align-items: center; padding: 20px; border-radius: inherit; cursor: pointer; }
+.summary::-webkit-details-marker { display: none; }
+.summary:focus-visible { outline: 3px solid #006b98; outline-offset: -4px; }
+.heading { min-width: 0; }
+.title,.lodge { display: block; color: #2a1d13; font: 21px/1.18 var(--font-sigmar), sans-serif; }
+.place,.kicker,.meals,.note { display: flex; align-items: center; gap: 7px; }
+.place { margin-top: 5px; color: #6b503d; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.icon { flex: none; width: 18px; height: 18px; }
+.chevron { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #f4eee7; color: #2a1d13; }
+.chevron::after { content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.card[open] .chevron { background: #2a1d13; color: white; }
+.card[open] .chevron::after { transform: translateY(2px) rotate(225deg); }
+.timeline .content { display: grid; gap: 18px; padding: 0 20px 20px; text-align: left; }
+.timeline .card:not([open]) .content { display: none; }
+.cover,.stayPhoto { position: relative; overflow: hidden; border-radius: 16px; background: #f4eee7; }
+.cover { aspect-ratio: 1.95; }
+.cover img,.stayPhoto img { object-fit: cover; }
+.copy { display: grid; gap: 8px; color: #4e4034; font-size: 15px; line-height: 1.65; }
+.note { align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #fff4e7; font-size: 14px; line-height: 1.55; }
+.note .icon { margin-top: 2px; }
+.overnight { display: flex; align-items: center; gap: 18px; padding: 14px; border: 1px solid #ede2d1; background: #fbf7ef; border-radius: 18px; }
+.stayPhoto { flex: 0 0 39%; min-width: 0; height: clamp(170px,28cqw,215px); }
+.stayPhoto figcaption { position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px); padding: 4px 8px; border-radius: 6px; background: #221a13d9; color: white; font-size: 11px; line-height: 1.35; }
+.stayInfo { display: grid; justify-items: start; gap: 6px; min-width: 0; color: #63503f; font-size: 13px; line-height: 1.5; }
+.kicker { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+.lodge { font-size: 18px; }
+.meals { margin-top: 5px; font-size: 12px; color: #38271a; font-weight: 600; }
+@container (max-width: 580px) {
+  .row { grid-template-columns: 42px minmax(0,1fr); gap: 10px; }
+  .number { width: 42px; height: 42px; font-size: 17px; }
+  .timeline .summary { grid-template-columns: 1fr auto; padding: 16px; gap: 10px; }
+  .summary :global(.meal-badges) { grid-column: 1; grid-row: 2; }
+  .timeline .summary .chevron { grid-column: 2; grid-row: 1 / span 2; align-self: start; order: 0; }
+  .timeline .content { padding: 0 16px 16px; }
+  .title { font-size: 19px; }
+}
+@container (max-width: 465px) {
+  .row { grid-template-columns: 36px minmax(0,1fr); gap: 8px; }
+  .number { width: 36px; height: 36px; font-size: 15px; }
+  .overnight { flex-direction: column; align-items: stretch; gap: 12px; padding: 10px; }
+  .stayPhoto { flex: none; height: auto; aspect-ratio: 4 / 3; }
+  .cover { aspect-ratio: 4 / 3; }
+  .timeline .summary { padding: 14px; }
+  .timeline .content { padding: 0 14px 14px; gap: 14px; }
+}

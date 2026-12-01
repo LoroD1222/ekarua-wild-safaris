@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha",
+    "status": 200,
+    "destination": "https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha",
+    "redirects": 0,
+    "error": ""
+  },
+  {
+    "url": "https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html",
+    "status": 403,
+    "destination": "https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html",
+    "redirects": 0,
+    "error": ""
+  },
+  {
+    "url": "https://www.safaribookings.com/p6833",
+    "status": 200,
+    "destination": "https://www.safaribookings.com/p6833",
+    "redirects": 0,
+    "error": ""
+  },
+  {
+    "url": "https://wa.me/255741431612",
+    "status": 200,
+    "destination": "https://api.whatsapp.com/send/?phone=255741431612&text&type=phone_number&app_absent=0",
+    "redirects": 1,
+    "error": ""
+  },
+  {
+    "url": "https://www.instagram.com/ekaruawildsafaris/",
+    "status": 200,
+    "destination": "https://www.instagram.com/ekaruawildsafaris/",
+    "redirects": 0,
+    "error": ""
+  },
+  {
+    "url": "https://ekaruawildsafaris.com/destination/arusha-national-park/",
+    "status": 200,
+    "destination": "https://ekaruawildsafaris.com/destination/arusha-national-park/",
+    "redirects": 0,
+    "error": ""
+  },
+  {
+    "url": "https://ekaruawildsafaris.com/contact/",
+    "status": 200,
+    "destination": "https://ekaruawildsafaris.com/contact/",
+    "redirects": 0,
+    "error": ""
+  },
+  {
+    "url": "https://ekaruawildsafaris.com/terms-conditions/",
+    "status": 200,
+    "destination": "https://ekaruawildsafaris.com/terms-conditions/",
+    "redirects": 0,
+    "error": ""
+  }
+]

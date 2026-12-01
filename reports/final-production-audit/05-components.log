@@ -1,0 +1,8 @@
+
+> ekarua-wild-safaris@1.0.0 visual
+> node qa/scripts/compare.mjs 05-components home,itinerary,zanzibar,climbing 1440x900
+
+zanzibar 1440x900 6858 broken=0 missing=0 diff=0.073
+itinerary 1440x900 8910 broken=0 missing=0 diff=0.074
+home 1440x900 9235 broken=0 missing=0 diff=0.040
+climbing 1440x900 7273 broken=0 missing=0 diff=0.081

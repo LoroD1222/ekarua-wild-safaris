@@ -1,0 +1,6 @@
+
+> ekarua-wild-safaris@1.0.0 audit:visual
+> node qa/section-audit/capture.mjs 13-verified itinerary 375x812,1440x900
+
+itinerary 375x812 16 sections 13 states 0 failures 0 geometry flags
+itinerary 1440x900 16 sections 3 states 2 failures 0 geometry flags

@@ -1,0 +1,56 @@
+home 320x568 14570 broken=0 missing=0 
+home 375x812 13792 broken=0 missing=0 
+home 430x932 13436 broken=0 missing=0 
+home 768x1024 11578 broken=0 missing=0 
+home 1024x1366 11430 broken=0 missing=0 
+home 1366x768 8761 broken=0 missing=0 
+safaris 320x568 8938 broken=0 missing=0 
+home 1920x1080 9235 broken=0 missing=0 
+safaris 375x812 8653 broken=0 missing=0 
+safaris 430x932 8445 broken=0 missing=0 
+home 1440x900 9235 broken=0 missing=0 diff=0.039
+safaris 768x1024 6446 broken=0 missing=0 
+safaris 1024x1366 5043 broken=0 missing=0 
+safaris 1366x768 4502 broken=0 missing=0 
+safaris 1920x1080 4745 broken=0 missing=0 
+safaris 1440x900 4745 broken=0 missing=0 diff=0.058
+itinerary 320x568 17799 broken=0 missing=0 
+itinerary 375x812 16731 broken=0 missing=0 
+itinerary 430x932 16197 broken=0 missing=0 
+itinerary 768x1024 12242 broken=0 missing=0 
+itinerary 1024x1366 11493 broken=0 missing=0 
+itinerary 1366x768 8450 broken=0 missing=0 
+itinerary 1920x1080 8910 broken=0 missing=0 
+reviews 320x568 9365 broken=0 missing=0 
+reviews 375x812 8854 broken=0 missing=0 
+itinerary 1440x900 8910 broken=0 missing=0 diff=0.073
+reviews 430x932 8576 broken=0 missing=0 
+reviews 768x1024 5783 broken=0 missing=0 
+reviews 1366x768 3955 broken=0 missing=0 
+reviews 1024x1366 4484 broken=0 missing=0 
+about 320x568 10367 broken=0 missing=0 
+reviews 1920x1080 4172 broken=0 missing=0 
+reviews 1440x900 4172 broken=0 missing=0 diff=0.054
+about 375x812 9963 broken=0 missing=0 
+about 430x932 9470 broken=0 missing=0 
+about 768x1024 7311 broken=0 missing=0 
+about 1366x768 5645 broken=0 missing=0 
+about 1024x1366 7328 broken=0 missing=0 
+climbing 320x568 13594 broken=0 missing=0 
+about 1920x1080 5952 broken=0 missing=0 
+about 1440x900 5952 broken=0 missing=0 diff=0.073
+climbing 375x812 12958 broken=0 missing=0 
+climbing 430x932 12586 broken=0 missing=0 
+climbing 768x1024 10102 broken=0 missing=0 
+climbing 1366x768 6898 broken=0 missing=0 
+climbing 1024x1366 9911 broken=0 missing=0 
+zanzibar 320x568 11205 broken=0 missing=0 
+climbing 1920x1080 7273 broken=0 missing=0 
+climbing 1440x900 7273 broken=0 missing=0 diff=0.073
+zanzibar 375x812 10479 broken=0 missing=0 
+zanzibar 430x932 10156 broken=0 missing=0 
+zanzibar 768x1024 7872 broken=0 missing=0 
+zanzibar 1024x1366 7776 broken=0 missing=0 
+zanzibar 1366x768 6506 broken=0 missing=0 
+zanzibar 1920x1080 6858 broken=0 missing=0 
+zanzibar 1440x900 6858 broken=0 missing=0 diff=0.071

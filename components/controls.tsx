@@ -1,0 +1,51 @@
+'use client';
+
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { revealItineraryDay } from './itinerary-route';
+
+const routeFinder = {
+  'Best scenery': 'lemosho',
+  'Best summit chances': 'northern-circuit',
+  'Experienced hikers': 'umbwe',
+  'First climb': 'machame',
+  'On a budget': 'marangu',
+  'Rainy season': 'rongai',
+} as const;
+
+export function Finder({ choice, children, className }: { choice: keyof typeof routeFinder; children: ReactNode; className?: string }) {
+  return <a href={`#${routeFinder[choice]}`} className={className}>{children}</a>;
+}
+
+export function ExpandDays({ children, className }: { children: ReactNode; className?: string }) {
+  const button = useRef<HTMLButtonElement>(null);
+  const [allOpen, setAllOpen] = useState(false);
+
+  useEffect(() => {
+    const timeline = document.getElementById('trip-timeline');
+    if (!timeline) return;
+    const update = () => setAllOpen(!timeline.querySelector('details:not([open])'));
+    update();
+    timeline.addEventListener('toggle', update, true);
+    return () => timeline.removeEventListener('toggle', update, true);
+  }, []);
+
+  function toggleDays() {
+    const days = button.current?.closest('section')?.querySelectorAll<HTMLDetailsElement>('details.trip-day');
+    if (!days?.length) return;
+    const expand = Array.from(days).some(day => !day.open);
+    days.forEach(day => { day.open = expand; });
+    setAllOpen(expand);
+  }
+
+  return <button ref={button} type="button" className={className} aria-controls="trip-timeline" onClick={toggleDays}>
+    <span>{allOpen ? 'Collapse all days' : 'Expand all days'}</span>{children}
+  </button>;
+}
+
+export function ItineraryStop({ day, children, className, label }: {
+  day: number; children: ReactNode; className: string; label: string;
+}) {
+  return (
+    <a href={`#trip-day-${day}`} className={className} title={label} onClick={() => revealItineraryDay(day, label)}>{children}<span className="sr-only">, day {day}</span></a>
+  );
+}

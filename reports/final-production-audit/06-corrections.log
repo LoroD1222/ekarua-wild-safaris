@@ -1,0 +1,18 @@
+
+> ekarua-wild-safaris@1.0.0 visual
+> node qa/scripts/compare.mjs 06-responsive-corrected all 375x812,1024x1366
+
+safaris 375x812 9694 broken=0 missing=0 
+home 375x812 14560 broken=0 missing=0 
+home 1024x1366 10756 broken=0 missing=0 
+safaris 1024x1366 5046 broken=0 missing=0 
+reviews 375x812 7879 broken=0 missing=0 
+itinerary 375x812 16097 broken=0 missing=0 
+itinerary 1024x1366 10788 broken=0 missing=0 
+reviews 1024x1366 4396 broken=0 missing=0 
+about 375x812 10811 broken=0 missing=0 
+about 1024x1366 6873 broken=0 missing=0 
+climbing 375x812 13955 broken=0 missing=0 
+zanzibar 375x812 14986 broken=0 missing=0 
+climbing 1024x1366 9914 broken=0 missing=0 
+zanzibar 1024x1366 7840 broken=0 missing=0 

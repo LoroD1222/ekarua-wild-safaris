@@ -1,0 +1,51 @@
+import { test, expect } from '@playwright/test';
+import { tripPath } from '../app/site';
+
+test('itinerary navigation, gallery and quote remain usable across mobile, tablet and desktop', async ({ page }) => {
+  test.setTimeout(90_000);
+  for (const width of [320,375,430,768,900,901,1021,1024,1199,1366,1440,1920]) {
+    await page.setViewportSize({ width, height: 969 });
+    await page.goto(tripPath);
+    await page.evaluate(() => document.fonts.ready);
+    const nav = page.getByRole('navigation', { name: 'Itinerary sections' });
+    await nav.scrollIntoViewIfNeeded();
+    const bounds = await nav.locator('.trip-nav-inner').boundingBox();
+    for (const link of await nav.getByRole('link').all()) {
+      const box = await link.boundingBox();
+      expect(box!.x, `link left at ${width}`).toBeGreaterThanOrEqual(bounds!.x - 1);
+      expect(box!.x + box!.width, `link right at ${width}`).toBeLessThanOrEqual(bounds!.x + bounds!.width + 1);
+      expect(box!.y, `link top at ${width}`).toBeGreaterThanOrEqual(bounds!.y - 1);
+      expect(box!.y + box!.height, `link bottom at ${width}`).toBeLessThanOrEqual(bounds!.y + bounds!.height + 1);
+      const label = await link.locator('p').first().boundingBox();
+      expect(label!.x + label!.width, `nav label clipped at ${width}`).toBeLessThanOrEqual(box!.x + box!.width + 1);
+    }
+    if (width >= 901 && width <= 1199) expect(bounds!.height).toBeLessThanOrEqual(72);
+    if (width <= 1199) {
+      const overview = page.locator('#overview');
+      const widthAvailable = await overview.evaluate(element => element.clientWidth - parseFloat(getComputedStyle(element).paddingLeft) - parseFloat(getComputedStyle(element).paddingRight));
+      expect((await overview.locator('[data-name="Gallery"]').boundingBox())!.width).toBeCloseTo(widthAvailable, 0);
+    }
+    const quote = page.locator('[data-name="Plan card"]');
+    const text = quote.locator('[data-node-id="144:222"]');
+    const lineCount = await text.evaluate(element => { const range = document.createRange(); range.selectNodeContents(element); return range.getClientRects().length; });
+    expect(lineCount, `quote label at ${width}`).toBe(1);
+    const label = (await text.boundingBox())!;
+    const arrow = (await quote.locator('[data-node-id="144:223"]').boundingBox())!;
+    expect(label.x + label.width, `quote arrow collision at ${width}`).toBeLessThanOrEqual(arrow.x - 2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(false);
+  }
+});
+
+test('tablet section links reveal their section below the sticky bar', async ({ page }) => {
+  await page.setViewportSize({ width: 1021, height: 969 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(tripPath);
+  const nav = page.getByRole('navigation', { name: 'Itinerary sections' });
+  for (const [label,id] of [['Itinerary','itinerary'],["What's included",'included'],['Reviews','guest-reviews'],['FAQ','faq'],['Overview','overview']]) {
+    await nav.getByRole('link', { name: label, exact: true }).click();
+    await expect(page).toHaveURL(`${tripPath}#${id}`);
+    const bar = await nav.boundingBox();
+    const section = await page.locator(`#${id}`).boundingBox();
+    expect(section!.y, `${label} is covered by the bar`).toBeGreaterThanOrEqual(bar!.y + bar!.height - 1);
+  }
+});

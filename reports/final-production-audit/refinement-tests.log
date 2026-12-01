@@ -1,0 +1,201 @@
+
+> ekarua-wild-safaris@1.0.0 test
+> playwright test
+
+
+Running 39 tests using 4 workers
+
+(node:61899) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61902) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61901) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   4 tests/audit.spec.ts:12:5 › complete controls mobile /safaris (1.3m)
+  ✘   2 tests/audit.spec.ts:12:5 › complete controls mobile / (1.3m)
+  ✘   3 tests/audit.spec.ts:12:5 › complete controls desktop /safaris (1.3m)
+  ✘   1 tests/audit.spec.ts:12:5 › complete controls desktop / (1.3m)
+
+
+  1) tests/audit.spec.ts:12:5 › complete controls desktop / ────────────────────────────────────────
+
+    Test was interrupted.
+
+    Error: locator.click: Test ended.
+    Browser logs:
+
+    <launching> /Users/mac/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-x64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/8g/zsyj_q1x43b3882hrvs4g1y00000gn/T/playwright_chromiumdev_profile-LC2fsu --remote-debugging-pipe --no-startup-window
+    <launched> pid=61905
+    [pid=61905][err] [1130/170714.070944:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=61905][err] [1130/170714.435908:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=61905][err] [1130/170715.614594:INFO:CONSOLE:761] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: http://127.0.0.1:3003/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js (761)
+    [pid=61905][err] [1130/170715.944320:INFO:CONSOLE:761] "[HMR] connected", source: http://127.0.0.1:3003/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js (761)
+    [pid=61905][err] [1130/170716.697414:INFO:CONSOLE:761] "Image with src "http://127.0.0.1:3003/figma/image34-8e54cf5cab.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.", source: http://127.0.0.1:3003/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js (761)
+    [pid=61905][err] [1130/170821.527630:INFO:CONSOLE:761] "[Fast Refresh] rebuilding", source: http://127.0.0.1:3003/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js (761)
+    [pid=61905][err] [1130/170821.549345:INFO:CONSOLE:761] "[Fast Refresh] done in 121ms", source: http://127.0.0.1:3003/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js (761)
+    [pid=61905] <gracefully close start>
+    Call log:
+      - waiting for locator('a[href]').first()
+        - locator resolved to <a href="#main" class="skip-link">Skip to content</a>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - element is outside of the viewport
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - element is outside of the viewport
+        - retrying click action
+          - waiting 100ms
+        137 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - element is outside of the viewport
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      51 |         expect(href).not.toBe('#');
+      52 |         const name = (await anchor.innerText()).replace(/\s+/g, ' ').trim() || await anchor.getAttribute('aria-label');
+    > 53 |         await anchor.focus();
+         |                      ^
+      54 |         await anchor.click();
+      55 |         expect(await page.locator('html').getAttribute('data-audit-href')).toBe(href);
+      56 |         const destination = new URL(href!, page.url());
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:53:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-complete-controls-desktop-/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-complete-controls-desktop-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/audit.spec.ts:12:5 › complete controls desktop /safaris ─────────────────────────────────
+
+    Test was interrupted.
+
+    Error: locator.click: Test ended.
+    Browser logs:
+
+    <launching> /Users/mac/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-x64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/8g/zsyj_q1x43b3882hrvs4g1y00000gn/T/playwright_chromiumdev_profile-0Oz3yT --remote-debugging-pipe --no-startup-window
+    <launched> pid=61907
+    [pid=61907][err] [1130/170714.071015:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=61907][err] [1130/170714.581551:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=61907][err] [1130/170715.578641:INFO:CONSOLE:761] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: http://127.0.0.1:3003/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js (761)
+    [pid=61907][err] [1130/170715.896852:INFO:CONSOLE:761] "[HMR] connected", source: http://127.0.0.1:3003/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js (761)
+    [pid=61907][err] [1130/170716.473107:INFO:CONSOLE:761] "Image with src "http://127.0.0.1:3003/figma/image34-8e54cf5cab.webp" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.", source: http://127.0.0.1:3003/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js (761)
+    [pid=61907][err] [1130/170821.527572:INFO:CONSOLE:761] "[Fast Refresh] rebuilding", source: http://127.0.0.1:3003/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js (761)
+    [pid=61907][err] [1130/170821.549226:INFO:CONSOLE:761] "[Fast Refresh] done in 121ms", source: http://127.0.0.1:3003/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js (761)
+    [pid=61907] <gracefully close start>
+    Call log:
+      - waiting for locator('a[href]').first()
+        - locator resolved to <a href="#main" class="skip-link">Skip to content</a>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - element is outside of the viewport
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - element is outside of the viewport
+        - retrying click action
+          - waiting 100ms
+        140 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - element is outside of the viewport
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      51 |         expect(href).not.toBe('#');
+      52 |         const name = (await anchor.innerText()).replace(/\s+/g, ' ').trim() || await anchor.getAttribute('aria-label');
+    > 53 |         await anchor.focus();
+         |                      ^
+      54 |         await anchor.click();
+      55 |         expect(await page.locator('html').getAttribute('data-audit-href')).toBe(href);
+      56 |         const destination = new URL(href!, page.url());
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:53:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-complete-controls-desktop-safaris/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-complete-controls-desktop-safaris/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/audit.spec.ts:12:5 › complete controls mobile /safaris ──────────────────────────────────
+
+    Test was interrupted.
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('a[href]').first()
+        - locator resolved to <a href="#main" class="skip-link">Skip to content</a>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - element is outside of the viewport
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - element is outside of the viewport
+        - retrying click action
+          - waiting 100ms
+        139 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - element is outside of the viewport
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      51 |         expect(href).not.toBe('#');
+      52 |         const name = (await anchor.innerText()).replace(/\s+/g, ' ').trim() || await anchor.getAttribute('aria-label');
+    > 53 |         await anchor.focus();
+         |                      ^
+      54 |         await anchor.click();
+      55 |         expect(await page.locator('html').getAttribute('data-audit-href')).toBe(href);
+      56 |         const destination = new URL(href!, page.url());
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:53:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-complete-controls-mobile-safaris/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-complete-controls-mobile-safaris/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 interrupted
+    tests/audit.spec.ts:12:5 › complete controls desktop / ─────────────────────────────────────────
+    tests/audit.spec.ts:12:5 › complete controls mobile / ──────────────────────────────────────────
+    tests/audit.spec.ts:12:5 › complete controls desktop /safaris ──────────────────────────────────
+    tests/audit.spec.ts:12:5 › complete controls mobile /safaris ───────────────────────────────────
+  35 did not run

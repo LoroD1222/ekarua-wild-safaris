@@ -1,0 +1,59 @@
+
+> ekarua-wild-safaris@1.0.0 test
+> playwright test
+
+
+Running 42 tests using 4 workers
+
+(node:69074) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:69071) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:69073) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:69072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 tests/audit.spec.ts:12:5 › complete controls desktop /safaris (22.1s)
+  ✓   3 tests/audit.spec.ts:12:5 › complete controls mobile /safaris (27.2s)
+  ✓   2 tests/audit.spec.ts:12:5 › complete controls desktop / (37.8s)
+  ✓   1 tests/audit.spec.ts:12:5 › complete controls mobile / (41.8s)
+  ✓   7 tests/audit.spec.ts:12:5 › complete controls desktop /reviews (17.6s)
+  ✓   8 tests/audit.spec.ts:12:5 › complete controls mobile /reviews (19.6s)
+  ✓   5 tests/audit.spec.ts:12:5 › complete controls desktop /safaris/wildebeest-migration-mara-river-crossing (40.1s)
+  ✓   6 tests/audit.spec.ts:12:5 › complete controls mobile /safaris/wildebeest-migration-mara-river-crossing (42.5s)
+  ✓   9 tests/audit.spec.ts:12:5 › complete controls desktop /about (15.9s)
+  ✓  10 tests/audit.spec.ts:12:5 › complete controls mobile /about (17.6s)
+  ✓  11 tests/audit.spec.ts:12:5 › complete controls desktop /climbing (20.7s)
+  ✓  15 tests/audit.spec.ts:136:1 › all catalog filters, combinations, reset and empty state (6.3s)
+  ✓  13 tests/audit.spec.ts:12:5 › complete controls desktop /zanzibar (18.2s)
+  ✓  17 tests/audit.spec.ts:208:1 › server validation, origin, size, honeypot and missing service (204ms)
+  ✓  16 tests/audit.spec.ts:168:1 › gallery navigation, form loading, errors, success and focus (3.3s)
+  ✓  18 tests/audit.spec.ts:217:3 › SEO and WCAG / (5.1s)
+  ✓  19 tests/audit.spec.ts:217:3 › SEO and WCAG /safaris (3.9s)
+  ✓  12 tests/audit.spec.ts:12:5 › complete controls mobile /climbing (27.6s)
+  ✓  14 tests/audit.spec.ts:12:5 › complete controls mobile /zanzibar (18.3s)
+  ✓  20 tests/audit.spec.ts:217:3 › SEO and WCAG /safaris/wildebeest-migration-mara-river-crossing (3.9s)
+  ✓  21 tests/audit.spec.ts:217:3 › SEO and WCAG /reviews (2.9s)
+  ✓  25 tests/audit.spec.ts:235:1 › unique metadata, sitemap, robots and response headers (199ms)
+  ✓  22 tests/audit.spec.ts:217:3 › SEO and WCAG /about (2.7s)
+  ✓  23 tests/audit.spec.ts:217:3 › SEO and WCAG /climbing (3.1s)
+  ✓  24 tests/audit.spec.ts:217:3 › SEO and WCAG /zanzibar (2.9s)
+  ✓  28 tests/site.spec.ts:6:3 › route / renders its content and assets (1.4s)
+  ✓  27 tests/audit.spec.ts:286:1 › mobile submenu keyboard dismissal and modal keyboard containment (2.1s)
+  ✓  26 tests/audit.spec.ts:258:1 › all review categories and catalog sort modes show the expected content (2.9s)
+  ✓  31 tests/site.spec.ts:6:3 › route /reviews renders its content and assets (1.1s)
+  ✓  29 tests/site.spec.ts:6:3 › route /safaris renders its content and assets (1.3s)
+  ✓  30 tests/site.spec.ts:6:3 › route /safaris/wildebeest-migration-mara-river-crossing renders its content and assets (2.2s)
+  ✓  32 tests/site.spec.ts:6:3 › route /about renders its content and assets (1.7s)
+  ✓  34 tests/site.spec.ts:6:3 › route /zanzibar renders its content and assets (1.6s)
+  ✓  33 tests/site.spec.ts:6:3 › route /climbing renders its content and assets (1.8s)
+  ✓  37 tests/site.spec.ts:69:1 › safari filters and sorting (1.7s)
+  ✓  39 tests/site.spec.ts:95:1 › server rejects invalid inquiries (53ms)
+  ✓  38 tests/site.spec.ts:81:1 › review filtering and gallery (2.1s)
+  ✓  36 tests/site.spec.ts:43:1 › mobile navigation, FAQ and inquiry feedback (5.0s)
+  ✓  35 tests/site.spec.ts:26:1 › desktop menus, itinerary navigation and accordion (5.4s)
+  ✓  40 tests/site.spec.ts:100:1 › keyboard skip link and accessibility inventory (4.5s)
+  ✓  42 tests/site.spec.ts:137:1 › itinerary map stops and inquiry success state (3.1s)
+  ✓  41 tests/site.spec.ts:109:1 › carousel, dropdown and link targets (6.3s)
+
+  42 passed (1.9m)

@@ -1,0 +1,1016 @@
+
+> ekarua-wild-safaris@1.0.0 test
+> playwright test
+
+
+Running 39 tests using 4 workers
+
+(node:62484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:62483) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:62481) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:62482) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Activating /safaris desktop 0 #main
+Activating /safaris mobile 0 #main
+Activating / mobile 0 #main
+Activating / desktop 0 #main
+Activating /safaris desktop 1 /
+Activating /safaris mobile 1 /
+Activating / mobile 1 /
+Activating / desktop 1 /
+Activating /safaris desktop 2 /
+Activating /safaris desktop 3 /safaris
+Activating /safaris desktop 4 /safaris?type=Wildlife
+Activating / desktop 2 /
+Activating / desktop 3 /safaris
+Activating /safaris mobile 15 /
+Activating /safaris mobile 16 /safaris
+Activating /safaris mobile 17 /safaris?type=Wildlife
+Activating /safaris desktop 5 /safaris?type=Great+Migration
+Activating /safaris mobile 18 /safaris?type=Great+Migration
+Activating / desktop 4 /safaris?type=Wildlife
+Activating / mobile 14 /
+Activating / mobile 15 /safaris
+Activating /safaris mobile 19 /climbing
+Activating / desktop 5 /safaris?type=Great+Migration
+Activating /safaris desktop 6 /climbing
+Activating / mobile 16 /safaris?type=Wildlife
+Activating / mobile 17 /safaris?type=Great+Migration
+Activating / desktop 6 /climbing
+Activating /safaris desktop 7 /safaris?type=Day+trips
+Activating /safaris mobile 20 /safaris?type=Day+trips
+Activating /safaris mobile 21 /#destinations
+Activating /safaris desktop 8 /#destinations
+Activating / mobile 18 /climbing
+Activating / desktop 7 /safaris?type=Day+trips
+Activating /safaris mobile 22 /about
+Activating /safaris desktop 9 /about
+Activating /safaris mobile 23 /zanzibar
+Activating /safaris desktop 10 /zanzibar
+Activating / desktop 8 /#destinations
+Activating / mobile 19 /safaris?type=Day+trips
+Activating / desktop 9 /about
+Activating /safaris mobile 24 /climbing
+Activating /safaris desktop 11 /climbing
+Activating /safaris mobile 25 /reviews
+Activating / desktop 10 /zanzibar
+Activating / mobile 20 /#destinations
+Activating /safaris desktop 12 /reviews
+Activating / mobile 21 /about
+Activating /safaris mobile 26 /#contact
+Activating /safaris desktop 13 /#contact
+Activating / mobile 22 /zanzibar
+Activating / desktop 11 /reviews
+Activating /safaris desktop 14 /#contact
+Activating /safaris mobile 27 /
+Activating /safaris mobile 28 /safaris
+Activating /safaris mobile 29 /safaris/wildebeest-migration-mara-river-crossing
+Activating /safaris desktop 27 /
+Activating /safaris desktop 28 /safaris
+Activating / mobile 23 /reviews
+Activating / desktop 12 /#contact
+Activating /safaris desktop 29 /safaris/wildebeest-migration-mara-river-crossing
+Activating / desktop 13 /#contact
+Activating / mobile 24 /#contact
+Activating / mobile 25 /#contact
+Activating / mobile 26 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating / desktop 25 /#contact
+Activating / mobile 27 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating / desktop 26 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating / mobile 28 /safaris
+Activating / desktop 27 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating / mobile 29 /safaris?type=Wildlife
+Activating / desktop 28 /safaris
+Activating / desktop 29 /safaris?type=Wildlife
+Activating /safaris mobile 30 /?trip=Serengeti%20%26%20Ngorongoro%20Classic%20Safari#inquiry
+Activating /safaris desktop 30 /?trip=Serengeti%20%26%20Ngorongoro%20Classic%20Safari#inquiry
+Activating / mobile 30 /safaris?type=Great+Migration
+Activating / desktop 30 /safaris?type=Great+Migration
+Activating / mobile 31 /climbing
+Activating / desktop 31 /climbing
+Activating / mobile 32 /safaris?type=Cultural
+Activating / desktop 32 /safaris?type=Cultural
+Activating / desktop 33 /safaris?type=Honeymoon
+Activating / mobile 33 /safaris?type=Honeymoon
+Activating /safaris mobile 31 /?trip=Tanzania's%20Iconic%20Safari%20Circuit#inquiry
+Activating /safaris desktop 31 /?trip=Tanzania's%20Iconic%20Safari%20Circuit#inquiry
+Activating / mobile 34 /safaris?type=Wildlife
+Activating / desktop 34 /safaris?type=Wildlife
+Activating /safaris desktop 32 /?trip=Serengeti%20%26%20Ngorongoro%20Crater%20Fly-in%20Safari#inquiry
+Activating /safaris mobile 32 /?trip=Serengeti%20%26%20Ngorongoro%20Crater%20Fly-in%20Safari#inquiry
+Activating / desktop 35 /safaris
+Activating / mobile 35 /safaris
+Activating /safaris mobile 33 /?trip=Safari%20Wildebeest%20Calving%20(Ndutu%20Area)#inquiry
+Activating /safaris desktop 33 /?trip=Safari%20Wildebeest%20Calving%20(Ndutu%20Area)#inquiry
+Activating / mobile 36 /climbing
+Activating / desktop 36 /climbing
+Activating /safaris desktop 34 /?trip=Romantic%20Safari%20and%20Beach%20Escape#inquiry
+Activating /safaris mobile 34 /?trip=Romantic%20Safari%20and%20Beach%20Escape#inquiry
+Activating / desktop 37 /zanzibar
+Activating / desktop 38 /safaris?destination=Tarangire
+Activating / mobile 37 /zanzibar
+Activating /safaris desktop 35 /climbing#lemosho
+Activating /safaris mobile 35 /climbing#lemosho
+Activating / desktop 39 /safaris?destination=Serengeti
+Activating /safaris mobile 36 /climbing#machame
+Activating / mobile 38 /safaris?destination=Tarangire
+Activating /safaris mobile 37 /?trip=Wildlife%20%26%20Bushmen%20Experience#inquiry
+Activating /safaris desktop 36 /climbing#machame
+Activating / desktop 40 /safaris?destination=Ngorongoro
+Activating /safaris desktop 37 /?trip=Wildlife%20%26%20Bushmen%20Experience#inquiry
+Activating /safaris mobile 38 /#inquiry
+Activating / mobile 39 /safaris?destination=Serengeti
+Activating /safaris desktop 38 /#inquiry
+Activating / desktop 41 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating / desktop 42 /safaris?type=Cultural
+Activating / mobile 40 /safaris?destination=Ngorongoro
+Activating /safaris mobile 39 https://wa.me/255741431612
+Activating /safaris desktop 39 https://wa.me/255741431612
+Activating /safaris mobile 40 /?trip=Video%20meeting#inquiry
+Activating / mobile 41 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating / desktop 43 /safaris/wildebeest-migration-mara-river-crossing
+Activating /safaris desktop 40 /?trip=Video%20meeting#inquiry
+Activating /safaris mobile 41 /#contact
+Activating /safaris desktop 41 /#contact
+Activating / mobile 42 /safaris?type=Cultural
+Activating / desktop 44 /?trip=Wildlife#inquiry
+Activating /safaris mobile 42 tel:+255741431612
+Activating / desktop 45 /?trip=Honeymoon#inquiry
+Activating / mobile 43 /safaris/wildebeest-migration-mara-river-crossing
+Activating /safaris desktop 42 tel:+255741431612
+Activating /safaris desktop 43 https://www.instagram.com/ekaruawildsafaris/
+Activating / desktop 46 /safaris
+Activating /safaris mobile 43 https://www.instagram.com/ekaruawildsafaris/
+Activating /safaris mobile 44 /safaris?destination=Serengeti
+Activating /safaris desktop 44 /safaris?destination=Serengeti
+Activating / desktop 47 #inquiry
+Activating / desktop 48 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating / desktop 49 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating / desktop 50 https://www.safaribookings.com/p6833
+Activating / desktop 51 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris desktop 45 /safaris?destination=Ngorongoro
+Activating /safaris mobile 45 /safaris?destination=Ngorongoro
+Activating / mobile 44 /?trip=Wildlife#inquiry
+Activating / desktop 52 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating / desktop 53 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris mobile 46 /safaris?destination=Tarangire
+Activating /safaris desktop 46 /safaris?destination=Tarangire
+Activating / mobile 45 /?trip=Honeymoon#inquiry
+Activating / desktop 54 /reviews
+Activating / desktop 55 /#inquiry
+Activating /safaris desktop 47 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating /safaris mobile 47 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating / mobile 46 /safaris
+Activating /safaris desktop 48 https://ekaruawildsafaris.com/destination/arusha-national-park/
+Activating /safaris mobile 48 https://ekaruawildsafaris.com/destination/arusha-national-park/
+Activating /safaris mobile 49 /zanzibar
+Activating /safaris desktop 49 /zanzibar
+Activating / desktop 56 https://wa.me/255741431612
+Activating / mobile 47 #inquiry
+Activating /safaris mobile 50 /safaris?type=Wildlife
+Activating /safaris desktop 50 /safaris?type=Wildlife
+Activating / mobile 48 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating /safaris mobile 51 /safaris?type=Great+Migration
+Activating /safaris desktop 51 /safaris?type=Great+Migration
+Activating /safaris mobile 52 https://ekaruawildsafaris.com/contact/
+Activating /safaris desktop 52 https://ekaruawildsafaris.com/contact/
+Activating /safaris mobile 53 /safaris?type=Honeymoon
+Activating /safaris desktop 53 /safaris?type=Honeymoon
+Activating / desktop 57 /?trip=Video%20meeting#inquiry
+Activating / mobile 49 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating / mobile 50 https://www.safaribookings.com/p6833
+Activating / mobile 51 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris desktop 54 /safaris?type=Cultural
+Activating /safaris mobile 54 /safaris?type=Cultural
+Activating / desktop 58 /#contact
+Activating /safaris mobile 55 /safaris?type=Day+trips
+Activating /safaris desktop 55 /safaris?type=Day+trips
+Activating /safaris mobile 56 /about
+Activating /safaris desktop 56 /about
+Activating /safaris mobile 57 /climbing
+Activating /safaris desktop 57 /climbing
+Activating /safaris mobile 58 /climbing#mount-meru
+Activating /safaris desktop 58 /climbing#mount-meru
+Activating /safaris mobile 59 /#destinations
+Activating /safaris desktop 59 /#destinations
+Activating /safaris desktop 60 /#faq
+Activating /safaris desktop 61 /#contact
+Activating / desktop 59 /#contact
+Activating /safaris desktop 62 tel:+255741431612
+Activating /safaris desktop 63 tel:+255783893301
+Activating /safaris mobile 60 /#faq
+Activating /safaris desktop 64 mailto:info@ekaruawildsafaris.com
+Activating /safaris mobile 61 /#contact
+Activating /safaris desktop 65 https://ekaruawildsafaris.com/terms-conditions/
+Activating /safaris mobile 62 tel:+255741431612
+Activating /safaris mobile 63 tel:+255783893301
+Activating /safaris mobile 64 mailto:info@ekaruawildsafaris.com
+Activating /safaris mobile 65 https://ekaruawildsafaris.com/terms-conditions/
+Activating / desktop 60 tel:+255741431612
+Activating / desktop 61 https://www.instagram.com/ekaruawildsafaris/
+Activating / desktop 62 /safaris?destination=Serengeti
+Activating / desktop 63 /safaris?destination=Ngorongoro
+Activating / desktop 64 /safaris?destination=Tarangire
+Activating / desktop 65 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating / desktop 66 https://ekaruawildsafaris.com/destination/arusha-national-park/
+Activating / desktop 67 /zanzibar
+Activating / desktop 68 /safaris?type=Wildlife
+Activating / desktop 69 /safaris?type=Great+Migration
+Activating / desktop 70 https://ekaruawildsafaris.com/contact/
+  ✓   1 tests/audit.spec.ts:12:5 › complete controls desktop /safaris (45.5s)
+Activating / desktop 71 /safaris?type=Honeymoon
+  ✓   4 tests/audit.spec.ts:12:5 › complete controls mobile /safaris (45.6s)
+Activating / desktop 72 /safaris?type=Cultural
+Activating / desktop 73 /safaris?type=Day+trips
+Activating / desktop 74 /about
+Activating / desktop 75 /climbing
+Activating / desktop 76 /climbing#mount-meru
+Activating / desktop 77 /#destinations
+Activating / desktop 78 /#faq
+Activating / desktop 79 /#contact
+Activating / desktop 80 tel:+255741431612
+Activating / desktop 81 tel:+255783893301
+Activating / desktop 82 mailto:info@ekaruawildsafaris.com
+Activating / desktop 83 https://ekaruawildsafaris.com/terms-conditions/
+  ✘   2 tests/audit.spec.ts:12:5 › complete controls mobile / (48.0s)
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 0 #main
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 0 #main
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 1 /
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 1 /
+(node:62649) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 tests/audit.spec.ts:12:5 › complete controls desktop / (50.2s)
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 2 /
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 3 /safaris
+Activating /reviews desktop 0 #main
+Activating /reviews mobile 0 #main
+Activating /reviews mobile 1 /
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 4 /safaris?type=Wildlife
+Activating /reviews desktop 1 /
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 14 /
+Activating /reviews desktop 2 /
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 5 /safaris?type=Great+Migration
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 15 /safaris
+Activating /reviews desktop 3 /safaris
+Activating /reviews mobile 14 /
+Activating /reviews mobile 15 /safaris
+Activating /reviews mobile 16 /safaris?type=Wildlife
+Activating /reviews desktop 4 /safaris?type=Wildlife
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 6 /climbing
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 16 /safaris?type=Wildlife
+Activating /reviews mobile 17 /safaris?type=Great+Migration
+Activating /reviews desktop 5 /safaris?type=Great+Migration
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 17 /safaris?type=Great+Migration
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 7 /safaris?type=Day+trips
+Activating /reviews desktop 6 /climbing
+Activating /reviews mobile 18 /climbing
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 18 /climbing
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 8 /#destinations
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 9 /about
+Activating /reviews mobile 19 /safaris?type=Day+trips
+Activating /reviews desktop 7 /safaris?type=Day+trips
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 10 /zanzibar
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 19 /safaris?type=Day+trips
+Activating /reviews mobile 20 /#destinations
+Activating /reviews desktop 8 /#destinations
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 20 /#destinations
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 11 /reviews
+Activating /reviews mobile 21 /about
+Activating /reviews desktop 9 /about
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 21 /about
+Activating /reviews mobile 22 /zanzibar
+Activating /reviews desktop 10 /zanzibar
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 12 /#contact
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 22 /zanzibar
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 13 /#contact
+Activating /reviews mobile 23 /reviews
+Activating /reviews desktop 11 /reviews
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 23 /reviews
+Activating /reviews mobile 24 /#contact
+Activating /reviews desktop 12 /#contact
+Activating /reviews mobile 25 /
+Activating /reviews desktop 13 /#contact
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 25 /
+Activating /reviews mobile 26 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 24 /#contact
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 26 /safaris
+Activating /reviews mobile 27 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 25 /
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 27 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 26 /safaris
+Activating /reviews desktop 25 /
+Activating /reviews mobile 28 https://www.safaribookings.com/p6833
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 28 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /reviews desktop 26 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 27 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating /reviews mobile 29 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 29 /?trip=7-Day%20Wildebeest%20Migration%3A%20Mara%20River%20Crossing#inquiry
+Activating /reviews desktop 27 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 28 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /reviews desktop 28 https://www.safaribookings.com/p6833
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 29 /?trip=7-Day%20Wildebeest%20Migration%3A%20Mara%20River%20Crossing#inquiry
+Activating /reviews desktop 29 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 30 #overview
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 31 #itinerary
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 32 #included
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 33 #guest-reviews
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 30 #overview
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 34 #faq
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 31 #itinerary
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 35 /?trip=7-Day%20Wildebeest%20Migration%3A%20Mara%20River%20Crossing#inquiry
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 32 #included
+Activating /reviews desktop 30 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 36 #trip-day-1
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 33 #guest-reviews
+Activating /reviews mobile 30 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 34 #faq
+Activating /reviews mobile 31 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating /reviews mobile 32 /#contact
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 35 /?trip=7-Day%20Wildebeest%20Migration%3A%20Mara%20River%20Crossing#inquiry
+Activating /reviews desktop 31 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating /reviews desktop 32 /#contact
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 36 #trip-day-1
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 37 #trip-day-2
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 38 #trip-day-4
+Activating /reviews mobile 33 tel:+255741431612
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 39 #trip-day-7
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 40 #trip-day-1
+Activating /reviews desktop 33 tel:+255741431612
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 37 #trip-day-2
+Activating /reviews mobile 34 https://www.instagram.com/ekaruawildsafaris/
+Activating /reviews desktop 34 https://www.instagram.com/ekaruawildsafaris/
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 38 #trip-day-4
+Activating /reviews mobile 35 /safaris?destination=Serengeti
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 39 #trip-day-7
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 41 #trip-day-2
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 40 #trip-day-1
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 42 #trip-day-4
+Activating /reviews desktop 35 /safaris?destination=Serengeti
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 43 #trip-day-7
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 44 /#contact
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 45 https://wa.me/255741431612
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 41 #trip-day-2
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 46 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 42 #trip-day-4
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 43 #trip-day-7
+Activating /reviews mobile 36 /safaris?destination=Ngorongoro
+Activating /reviews desktop 36 /safaris?destination=Ngorongoro
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 44 /#contact
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 45 https://wa.me/255741431612
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 46 https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha
+Activating /reviews mobile 37 /safaris?destination=Tarangire
+Activating /reviews desktop 37 /safaris?destination=Tarangire
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 47 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 48 https://www.safaribookings.com/p6833
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 49 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /reviews mobile 38 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating /reviews desktop 38 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 47 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 48 https://www.safaribookings.com/p6833
+Activating /safaris/wildebeest-migration-mara-river-crossing mobile 49 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 50 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /reviews mobile 39 https://ekaruawildsafaris.com/destination/arusha-national-park/
+Activating /reviews desktop 39 https://ekaruawildsafaris.com/destination/arusha-national-park/
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 51 https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html
+Activating /reviews mobile 40 /zanzibar
+Activating /reviews desktop 40 /zanzibar
+Activating /reviews mobile 41 /safaris?type=Wildlife
+Activating /reviews desktop 41 /safaris?type=Wildlife
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 52 /reviews
+Activating /reviews mobile 42 /safaris?type=Great+Migration
+Activating /reviews desktop 42 /safaris?type=Great+Migration
+Activating /reviews mobile 43 https://ekaruawildsafaris.com/contact/
+Activating /reviews desktop 43 https://ekaruawildsafaris.com/contact/
+Activating /reviews mobile 44 /safaris?type=Honeymoon
+Activating /reviews desktop 44 /safaris?type=Honeymoon
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 53 /safaris
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 54 /?trip=Serengeti%20%26%20Ngorongoro%20Crater%20Fly-in%20Safari#inquiry
+Activating /reviews mobile 45 /safaris?type=Cultural
+Activating /reviews desktop 45 /safaris?type=Cultural
+Activating /reviews mobile 46 /safaris?type=Day+trips
+Activating /reviews desktop 46 /safaris?type=Day+trips
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 55 /?trip=Safari%20Wildebeest%20Calving%20(Ndutu%20Area)#inquiry
+Activating /reviews mobile 47 /about
+Activating /reviews desktop 47 /about
+Activating /reviews mobile 48 /climbing
+Activating /reviews desktop 48 /climbing
+Activating /reviews mobile 49 /climbing#mount-meru
+Activating /reviews desktop 49 /climbing#mount-meru
+Activating /reviews mobile 50 /#destinations
+Activating /reviews desktop 50 /#destinations
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 56 /?trip=Romantic%20Safari%20and%20Beach%20Escape#inquiry
+Activating /reviews desktop 51 /#faq
+Activating /reviews desktop 52 /#contact
+Activating /reviews desktop 53 tel:+255741431612
+Activating /reviews mobile 51 /#faq
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 57 /#contact
+Activating /reviews desktop 54 tel:+255783893301
+Activating /reviews mobile 52 /#contact
+Activating /reviews desktop 55 mailto:info@ekaruawildsafaris.com
+Activating /reviews mobile 53 tel:+255741431612
+Activating /reviews desktop 56 https://ekaruawildsafaris.com/terms-conditions/
+Activating /reviews mobile 54 tel:+255783893301
+Activating /reviews mobile 55 mailto:info@ekaruawildsafaris.com
+Activating /reviews mobile 56 https://ekaruawildsafaris.com/terms-conditions/
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 58 /#contact
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 59 tel:+255741431612
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 60 https://www.instagram.com/ekaruawildsafaris/
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 61 /safaris?destination=Serengeti
+  ✘   6 tests/audit.spec.ts:12:5 › complete controls mobile /safaris/wildebeest-migration-mara-river-crossing (25.3s)
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 62 /safaris?destination=Ngorongoro
+(node:62689) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 63 /safaris?destination=Tarangire
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 64 /?trip=Lake%20Manyara%20National%20Park#inquiry
+  ✓   8 tests/audit.spec.ts:12:5 › complete controls mobile /reviews (23.3s)
+  ✓   7 tests/audit.spec.ts:12:5 › complete controls desktop /reviews (24.1s)
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 65 https://ekaruawildsafaris.com/destination/arusha-national-park/
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 66 /zanzibar
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 67 /safaris?type=Wildlife
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 68 /safaris?type=Great+Migration
+Activating /about mobile 0 #main
+Activating /about desktop 0 #main
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 69 https://ekaruawildsafaris.com/contact/
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 70 /safaris?type=Honeymoon
+Activating /about mobile 1 /
+Activating /climbing desktop 0 #main
+Activating /about desktop 1 /
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 71 /safaris?type=Cultural
+Activating /about desktop 2 /
+Activating /climbing desktop 1 /
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 72 /safaris?type=Day+trips
+Activating /about desktop 3 /safaris
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 73 /about
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 74 /climbing
+Activating /about mobile 14 /
+Activating /about mobile 15 /safaris
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 75 /climbing#mount-meru
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 76 /#destinations
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 77 /#faq
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 78 /#contact
+Activating /about mobile 16 /safaris?type=Wildlife
+Activating /about desktop 4 /safaris?type=Wildlife
+Activating /climbing desktop 2 /
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 79 tel:+255741431612
+Activating /climbing desktop 3 /safaris
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 80 tel:+255783893301
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 81 mailto:info@ekaruawildsafaris.com
+Activating /safaris/wildebeest-migration-mara-river-crossing desktop 82 https://ekaruawildsafaris.com/terms-conditions/
+Activating /about mobile 17 /safaris?type=Great+Migration
+Activating /about desktop 5 /safaris?type=Great+Migration
+Activating /climbing desktop 4 /safaris?type=Wildlife
+Activating /about mobile 18 /climbing
+Activating /about desktop 6 /climbing
+Activating /climbing desktop 5 /safaris?type=Great+Migration
+Activating /about mobile 19 /safaris?type=Day+trips
+Activating /climbing desktop 6 /climbing
+Activating /about desktop 7 /safaris?type=Day+trips
+Activating /climbing desktop 7 /safaris?type=Day+trips
+Activating /about mobile 20 /#destinations
+Activating /about desktop 8 /#destinations
+Activating /climbing desktop 8 /#destinations
+Activating /about mobile 21 /about
+Activating /about desktop 9 /about
+Activating /climbing desktop 9 /about
+Activating /about mobile 22 /zanzibar
+Activating /about desktop 10 /zanzibar
+  ✓   5 tests/audit.spec.ts:12:5 › complete controls desktop /safaris/wildebeest-migration-mara-river-crossing (36.5s)
+Activating /about mobile 23 /reviews
+Activating /climbing desktop 10 /zanzibar
+Activating /about desktop 11 /reviews
+Activating /about mobile 24 /#contact
+Activating /about desktop 12 /#contact
+Activating /climbing desktop 11 /reviews
+Activating /about desktop 13 /#contact
+Activating /about mobile 25 /
+Activating /about mobile 26 /#contact
+Activating /climbing desktop 12 /#contact
+Activating /climbing desktop 13 /#contact
+Activating /about desktop 25 /
+Activating /about desktop 26 /#contact
+Activating /about mobile 27 /safaris?type=Wildlife
+Activating /climbing desktop 25 /
+Activating /climbing desktop 26 /#inquiry
+Activating /climbing mobile 0 #main
+Activating /climbing mobile 1 /
+Activating /about desktop 27 /safaris?type=Wildlife
+Activating /about mobile 28 /climbing
+Activating /climbing desktop 27 /?trip=Lemosho%20Route#inquiry
+Activating /climbing mobile 14 /
+Activating /climbing mobile 15 /safaris
+Activating /about desktop 28 /climbing
+Activating /about desktop 29 /safaris?type=Cultural
+Activating /about mobile 29 /safaris?type=Cultural
+Activating /about desktop 30 /zanzibar
+Activating /climbing mobile 16 /safaris?type=Wildlife
+Activating /climbing desktop 28 /?trip=Machame%20Route#inquiry
+Activating /about desktop 31 /#inquiry
+Activating /about mobile 30 /zanzibar
+Activating /climbing mobile 17 /safaris?type=Great+Migration
+Activating /climbing desktop 29 /?trip=Marangu%20Route#inquiry
+Activating /about desktop 32 https://wa.me/255741431612
+Activating /climbing mobile 18 /climbing
+Activating /climbing desktop 30 /?trip=Rongai%20Route#inquiry
+Activating /climbing mobile 19 /safaris?type=Day+trips
+Activating /about desktop 33 /?trip=Video%20meeting#inquiry
+Activating /about mobile 31 /#inquiry
+Activating /climbing mobile 20 /#destinations
+Activating /about desktop 34 /#contact
+Activating /climbing desktop 31 /?trip=Umbwe%20Route#inquiry
+Activating /climbing mobile 21 /about
+Activating /climbing mobile 22 /zanzibar
+Activating /climbing desktop 32 /?trip=Northern%20Circuit%20Route#inquiry
+Activating /climbing mobile 23 /reviews
+Activating /climbing desktop 33 /?trip=3-Day%20Mount%20Meru%20Climb#inquiry
+Activating /about mobile 32 https://wa.me/255741431612
+Activating /about desktop 35 tel:+255741431612
+Activating /about desktop 36 https://www.instagram.com/ekaruawildsafaris/
+Activating /climbing mobile 24 /#contact
+Activating /climbing mobile 25 /
+Activating /about mobile 33 /?trip=Video%20meeting#inquiry
+Activating /climbing mobile 26 /#inquiry
+Activating /about desktop 37 /safaris?destination=Serengeti
+Activating /about mobile 34 /#contact
+Activating /about desktop 38 /safaris?destination=Ngorongoro
+Activating /climbing desktop 34 /?trip=4-Day%20Mount%20Meru%20Climb#inquiry
+Activating /climbing mobile 27 /?trip=Lemosho%20Route#inquiry
+Activating /about desktop 39 /safaris?destination=Tarangire
+Activating /climbing desktop 35 #machame
+Activating /about mobile 35 tel:+255741431612
+Activating /about desktop 40 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating /about mobile 36 https://www.instagram.com/ekaruawildsafaris/
+Activating /about mobile 37 /safaris?destination=Serengeti
+Activating /about desktop 41 https://ekaruawildsafaris.com/destination/arusha-national-park/
+Activating /about desktop 42 /zanzibar
+Activating /about desktop 43 /safaris?type=Wildlife
+Activating /climbing mobile 28 /?trip=Machame%20Route#inquiry
+Activating /about desktop 44 /safaris?type=Great+Migration
+Activating /climbing desktop 36 #lemosho
+Activating /about desktop 45 https://ekaruawildsafaris.com/contact/
+Activating /climbing desktop 37 #marangu
+Activating /about desktop 46 /safaris?type=Honeymoon
+Activating /climbing desktop 38 #umbwe
+Activating /about desktop 47 /safaris?type=Cultural
+Activating /about desktop 48 /safaris?type=Day+trips
+Activating /about desktop 49 /about
+Activating /climbing desktop 39 #rongai
+Activating /about mobile 38 /safaris?destination=Ngorongoro
+Activating /about desktop 50 /climbing
+Activating /climbing desktop 40 #northern-circuit
+Activating /about desktop 51 /climbing#mount-meru
+Activating /climbing desktop 41 /#inquiry
+Activating /about desktop 52 /#destinations
+Activating /about desktop 53 /#faq
+Activating /climbing mobile 29 /?trip=Marangu%20Route#inquiry
+Activating /about desktop 54 /#contact
+Activating /about desktop 55 tel:+255741431612
+Activating /about desktop 56 tel:+255783893301
+Activating /about mobile 39 /safaris?destination=Tarangire
+Activating /about desktop 57 mailto:info@ekaruawildsafaris.com
+Activating /about desktop 58 https://ekaruawildsafaris.com/terms-conditions/
+Activating /about mobile 40 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating /climbing desktop 42 https://wa.me/255741431612
+Activating /about mobile 41 https://ekaruawildsafaris.com/destination/arusha-national-park/
+Activating /climbing mobile 30 /?trip=Rongai%20Route#inquiry
+Activating /about mobile 42 /zanzibar
+Activating /climbing desktop 43 /?trip=Video%20meeting#inquiry
+Activating /about mobile 43 /safaris?type=Wildlife
+Activating /about mobile 44 /safaris?type=Great+Migration
+Activating /about mobile 45 https://ekaruawildsafaris.com/contact/
+Activating /climbing desktop 44 /#contact
+Activating /about mobile 46 /safaris?type=Honeymoon
+  ✓   9 tests/audit.spec.ts:12:5 › complete controls desktop /about (22.7s)
+Activating /about mobile 47 /safaris?type=Cultural
+Activating /about mobile 48 /safaris?type=Day+trips
+Activating /about mobile 49 /about
+Activating /about mobile 50 /climbing
+Activating /about mobile 51 /climbing#mount-meru
+Activating /about mobile 52 /#destinations
+Activating /climbing desktop 45 tel:+255741431612
+Activating /climbing mobile 31 /?trip=Umbwe%20Route#inquiry
+Activating /about mobile 53 /#faq
+Activating /climbing desktop 46 https://www.instagram.com/ekaruawildsafaris/
+Activating /about mobile 54 /#contact
+Activating /about mobile 55 tel:+255741431612
+Activating /about mobile 56 tel:+255783893301
+Activating /about mobile 57 mailto:info@ekaruawildsafaris.com
+Activating /climbing desktop 47 /safaris?destination=Serengeti
+Activating /about mobile 58 https://ekaruawildsafaris.com/terms-conditions/
+Activating /zanzibar desktop 0 #main
+Activating /climbing desktop 48 /safaris?destination=Ngorongoro
+Activating /zanzibar desktop 1 /
+Activating /climbing mobile 32 /?trip=Northern%20Circuit%20Route#inquiry
+  ✓  10 tests/audit.spec.ts:12:5 › complete controls mobile /about (25.0s)
+Activating /climbing desktop 49 /safaris?destination=Tarangire
+Activating /zanzibar desktop 2 /
+Activating /zanzibar desktop 3 /safaris
+Activating /zanzibar desktop 4 /safaris?type=Wildlife
+Activating /climbing desktop 50 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating /climbing mobile 33 /?trip=3-Day%20Mount%20Meru%20Climb#inquiry
+Activating /zanzibar desktop 5 /safaris?type=Great+Migration
+Activating /climbing desktop 51 https://ekaruawildsafaris.com/destination/arusha-national-park/
+Activating /climbing desktop 52 /zanzibar
+Activating /climbing desktop 53 /safaris?type=Wildlife
+Activating /climbing desktop 54 /safaris?type=Great+Migration
+Activating /climbing desktop 55 https://ekaruawildsafaris.com/contact/
+Activating /zanzibar mobile 0 #main
+Activating /climbing desktop 56 /safaris?type=Honeymoon
+Activating /zanzibar desktop 6 /climbing
+Activating /climbing desktop 57 /safaris?type=Cultural
+Activating /zanzibar mobile 1 /
+Activating /climbing mobile 34 /?trip=4-Day%20Mount%20Meru%20Climb#inquiry
+Activating /zanzibar desktop 7 /safaris?type=Day+trips
+Activating /climbing desktop 58 /safaris?type=Day+trips
+Activating /climbing mobile 35 #machame
+Activating /climbing desktop 59 /about
+Activating /climbing desktop 60 /climbing
+Activating /climbing desktop 61 /climbing#mount-meru
+Activating /zanzibar mobile 14 /
+Activating /zanzibar desktop 8 /#destinations
+Activating /zanzibar mobile 15 /safaris
+Activating /climbing desktop 62 /#destinations
+Activating /zanzibar desktop 9 /about
+Activating /climbing desktop 63 /#faq
+Activating /climbing desktop 64 /#contact
+Activating /climbing desktop 65 tel:+255741431612
+Activating /climbing mobile 36 #lemosho
+Activating /climbing desktop 66 tel:+255783893301
+Activating /zanzibar mobile 16 /safaris?type=Wildlife
+Activating /zanzibar desktop 10 /zanzibar
+Activating /climbing desktop 67 mailto:info@ekaruawildsafaris.com
+Activating /zanzibar desktop 11 /reviews
+Activating /climbing desktop 68 https://ekaruawildsafaris.com/terms-conditions/
+Activating /climbing mobile 37 #marangu
+Activating /climbing mobile 38 #umbwe
+Activating /climbing mobile 39 #rongai
+Activating /zanzibar mobile 17 /safaris?type=Great+Migration
+Activating /zanzibar desktop 12 /#contact
+Activating /zanzibar desktop 13 /#contact
+Activating /climbing mobile 40 #northern-circuit
+Activating /zanzibar mobile 18 /climbing
+Activating /climbing mobile 41 /#inquiry
+Activating /zanzibar desktop 25 /
+Activating /zanzibar desktop 26 /#contact
+Activating /zanzibar mobile 19 /safaris?type=Day+trips
+Activating /zanzibar desktop 27 /safaris?destination=Zanzibar
+Activating /zanzibar mobile 20 /#destinations
+Activating /zanzibar mobile 21 /about
+Activating /climbing mobile 42 https://wa.me/255741431612
+Activating /zanzibar mobile 22 /zanzibar
+  ✓  11 tests/audit.spec.ts:12:5 › complete controls desktop /climbing (31.6s)
+Activating /zanzibar mobile 23 /reviews
+Activating /climbing mobile 43 /?trip=Video%20meeting#inquiry
+Activating /zanzibar desktop 28 /?trip=Zanzibar%20Honeymoon%20Tour#inquiry
+Activating /zanzibar mobile 24 /#contact
+Activating /climbing mobile 44 /#contact
+Activating /zanzibar mobile 25 /
+Activating /zanzibar mobile 26 /#contact
+Activating /zanzibar mobile 27 /safaris?destination=Zanzibar
+Activating /zanzibar desktop 29 /?trip=Zanzibar%20Beach%20Tour#inquiry
+Activating /climbing mobile 45 tel:+255741431612
+Activating /zanzibar desktop 30 /?trip=Zanzibar%20Beach%20Vacation#inquiry
+Activating /climbing mobile 46 https://www.instagram.com/ekaruawildsafaris/
+Activating /climbing mobile 47 /safaris?destination=Serengeti
+Activating /zanzibar mobile 28 /?trip=Zanzibar%20Honeymoon%20Tour#inquiry
+Activating /zanzibar desktop 31 /#contact
+Activating /zanzibar desktop 32 /#inquiry
+Activating /climbing mobile 48 /safaris?destination=Ngorongoro
+Activating /climbing mobile 49 /safaris?destination=Tarangire
+Activating /zanzibar mobile 29 /?trip=Zanzibar%20Beach%20Tour#inquiry
+Activating /climbing mobile 50 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating /zanzibar desktop 33 https://wa.me/255741431612
+Activating /climbing mobile 51 https://ekaruawildsafaris.com/destination/arusha-national-park/
+Activating /climbing mobile 52 /zanzibar
+Activating /climbing mobile 53 /safaris?type=Wildlife
+Activating /zanzibar desktop 34 /?trip=Video%20meeting#inquiry
+Activating /climbing mobile 54 /safaris?type=Great+Migration
+Activating /climbing mobile 55 https://ekaruawildsafaris.com/contact/
+Activating /climbing mobile 56 /safaris?type=Honeymoon
+Activating /zanzibar desktop 35 /#contact
+Activating /zanzibar mobile 30 /?trip=Zanzibar%20Beach%20Vacation#inquiry
+Activating /climbing mobile 57 /safaris?type=Cultural
+Activating /climbing mobile 58 /safaris?type=Day+trips
+Activating /climbing mobile 59 /about
+Activating /climbing mobile 60 /climbing
+Activating /climbing mobile 61 /climbing#mount-meru
+Activating /climbing mobile 62 /#destinations
+Activating /zanzibar desktop 36 tel:+255741431612
+Activating /zanzibar desktop 37 https://www.instagram.com/ekaruawildsafaris/
+Activating /zanzibar mobile 31 /#contact
+Activating /climbing mobile 63 /#faq
+Activating /climbing mobile 64 /#contact
+Activating /climbing mobile 65 tel:+255741431612
+Activating /zanzibar desktop 38 /safaris?destination=Serengeti
+Activating /climbing mobile 66 tel:+255783893301
+Activating /climbing mobile 67 mailto:info@ekaruawildsafaris.com
+Activating /climbing mobile 68 https://ekaruawildsafaris.com/terms-conditions/
+  ✘  15 tests/audit.spec.ts:128:1 › all catalog filters, combinations, reset and empty state (7.6s)
+Activating /zanzibar desktop 39 /safaris?destination=Ngorongoro
+Activating /zanzibar desktop 40 /safaris?destination=Tarangire
+(node:62735) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Activating /zanzibar desktop 41 /?trip=Lake%20Manyara%20National%20Park#inquiry
+Activating /zanzibar desktop 42 https://ekaruawildsafaris.com/destination/arusha-national-park/
+  ✓  12 tests/audit.spec.ts:12:5 › complete controls mobile /climbing (33.0s)
+Activating /zanzibar desktop 43 /zanzibar
+Activating /zanzibar desktop 44 /safaris?type=Wildlife
+Activating /zanzibar desktop 45 /safaris?type=Great+Migration
+Activating /zanzibar desktop 46 https://ekaruawildsafaris.com/contact/
+Activating /zanzibar desktop 47 /safaris?type=Honeymoon
+  ✓  17 tests/audit.spec.ts:195:1 › server validation, origin, size, honeypot and missing service (512ms)
+Activating /zanzibar desktop 48 /safaris?type=Cultural
+Activating /zanzibar desktop 49 /safaris?type=Day+trips
+Activating /zanzibar desktop 50 /about
+Activating /zanzibar desktop 51 /climbing
+Activating /zanzibar desktop 52 /climbing#mount-meru
+Activating /zanzibar desktop 53 /#destinations
+Activating /zanzibar desktop 54 /#faq
+Activating /zanzibar desktop 55 /#contact
+Activating /zanzibar desktop 56 tel:+255741431612
+Activating /zanzibar desktop 57 tel:+255783893301
+Activating /zanzibar desktop 58 mailto:info@ekaruawildsafaris.com
+Activating /zanzibar desktop 59 https://ekaruawildsafaris.com/terms-conditions/
+  ✓  16 tests/audit.spec.ts:160:1 › gallery navigation, form loading, errors, success and focus (4.1s)
+  ✘  14 tests/audit.spec.ts:12:5 › complete controls mobile /zanzibar (20.0s)
+(node:62752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 tests/audit.spec.ts:12:5 › complete controls desktop /zanzibar (24.4s)
+  ✘  18 tests/audit.spec.ts:204:3 › SEO and WCAG / (6.8s)
+  ✓  19 tests/audit.spec.ts:204:3 › SEO and WCAG /safaris (4.1s)
+(node:62764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  21 tests/audit.spec.ts:204:3 › SEO and WCAG /reviews (4.6s)
+  ✓  20 tests/audit.spec.ts:204:3 › SEO and WCAG /safaris/wildebeest-migration-mara-river-crossing (5.9s)
+  ✘  22 tests/audit.spec.ts:204:3 › SEO and WCAG /climbing (4.2s)
+  ✓  23 tests/audit.spec.ts:204:3 › SEO and WCAG /about (3.6s)
+  ✓  25 tests/site.spec.ts:6:3 › route / renders its content and assets (2.0s)
+  ✓  24 tests/audit.spec.ts:204:3 › SEO and WCAG /zanzibar (3.5s)
+(node:62786) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  28 tests/site.spec.ts:6:3 › route /about renders its content and assets (2.2s)
+  ✓  27 tests/site.spec.ts:6:3 › route /reviews renders its content and assets (2.6s)
+  ✓  26 tests/site.spec.ts:6:3 › route /safaris/wildebeest-migration-mara-river-crossing renders its content and assets (3.5s)
+  ✓  29 tests/site.spec.ts:6:3 › route /safaris renders its content and assets (2.4s)
+  ✓  31 tests/site.spec.ts:6:3 › route /zanzibar renders its content and assets (2.4s)
+  ✓  30 tests/site.spec.ts:6:3 › route /climbing renders its content and assets (2.8s)
+  ✓  34 tests/site.spec.ts:69:1 › safari filters and sorting (2.7s)
+  ✓  35 tests/site.spec.ts:81:1 › review filtering and gallery (2.9s)
+  ✓  36 tests/site.spec.ts:95:1 › server rejects invalid inquiries (301ms)
+  ✓  32 tests/site.spec.ts:26:1 › desktop menus, itinerary navigation and accordion (9.1s)
+  ✓  37 tests/site.spec.ts:100:1 › keyboard skip link and accessibility inventory (5.7s)
+  ✓  33 tests/site.spec.ts:43:1 › mobile navigation, FAQ and inquiry feedback (12.3s)
+  ✓  39 tests/site.spec.ts:137:1 › itinerary map stops and inquiry success state (7.0s)
+  ✓  38 tests/site.spec.ts:109:1 › carousel, dropdown and link targets (12.5s)
+
+
+  1) tests/audit.spec.ts:12:5 › complete controls mobile / ─────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 5000ms exceeded.
+    Call log:
+      - waiting for locator('a[href]').nth(51)
+        - locator resolved to <a data-name="Read review" aria-label="Read review on Tripadvisor" class="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" href="https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html">…</a>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+          - waiting 100ms
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      8 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div data-name="Photo" data-node-id="116:446" class="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]">…</div> from <div data-node-id="116:444" data-name="Card/Review – Aaron McVay (Tripadvisor)" class="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col h-[514px] items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px]">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      53 |         await anchor.focus();
+      54 |         console.log('Activating', route.path, device, index, href);
+    > 55 |         await anchor.click({ timeout: 5000 });
+         |                      ^
+      56 |         expect(await page.locator('html').getAttribute('data-audit-href')).toBe(href);
+      57 |         const destination = new URL(href!, page.url());
+      58 |         let actual = 'Activated correct destination';
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:55:22
+
+    Error Context: test-results/audit-complete-controls-mobile-/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-complete-controls-mobile-/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-complete-controls-mobile-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/audit.spec.ts:12:5 › complete controls mobile /safaris/wildebeest-migration-mara-river-crossing 
+
+    TimeoutError: locator.click: Timeout 5000ms exceeded.
+    Call log:
+      - waiting for locator('a[href]').nth(49)
+        - locator resolved to <a data-name="Read review" aria-label="Read review on Tripadvisor" class="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" href="https://www.tripadvisor.co.uk/Attraction_Review-g297913-d28825894-Reviews-Ekarua_Wild_Safaris-Arusha_Arusha_Region.html">…</a>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+          - waiting 100ms
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      8 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div data-name="Photo" data-node-id="145:336" class="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]">…</div> from <div data-node-id="145:334" data-name="Card/Review – Aaron McVay (Tripadvisor)" class="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col h-[514px] items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px]">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      53 |         await anchor.focus();
+      54 |         console.log('Activating', route.path, device, index, href);
+    > 55 |         await anchor.click({ timeout: 5000 });
+         |                      ^
+      56 |         expect(await page.locator('html').getAttribute('data-audit-href')).toBe(href);
+      57 |         const destination = new URL(href!, page.url());
+      58 |         let actual = 'Activated correct destination';
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:55:22
+
+    Error Context: test-results/audit-complete-controls-mo-2a82b-gration-mara-river-crossing/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-complete-controls-mo-2a82b-gration-mara-river-crossing/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-complete-controls-mo-2a82b-gration-mara-river-crossing/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/audit.spec.ts:12:5 › complete controls mobile /zanzibar ─────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 5000ms exceeded.
+    Call log:
+      - waiting for locator('a[href]').nth(31)
+        - locator resolved to <a href="/#contact" data-name="Button/Plan your trip" class="bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0">…</a>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+          - waiting 100ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+          - waiting 500ms
+        7 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div data-node-id="166:226" data-name="Text shade" class="absolute h-[396px] left-0 top-0 w-[1240px]"></div> from <div data-node-id="166:221" data-name="Photo blend" class="absolute inset-0 overflow-clip">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+
+
+      53 |         await anchor.focus();
+      54 |         console.log('Activating', route.path, device, index, href);
+    > 55 |         await anchor.click({ timeout: 5000 });
+         |                      ^
+      56 |         expect(await page.locator('html').getAttribute('data-audit-href')).toBe(href);
+      57 |         const destination = new URL(href!, page.url());
+      58 |         let actual = 'Activated correct destination';
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:55:22
+
+    Error Context: test-results/audit-complete-controls-mobile-zanzibar/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-complete-controls-mobile-zanzibar/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-complete-controls-mobile-zanzibar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/audit.spec.ts:128:1 › all catalog filters, combinations, reset and empty state ──────────
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByLabel('Trip type', { exact: true })
+    Expected: "Wildlife"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Trip type', { exact: true }) with timeout 5000ms
+      - waiting for getByLabel('Trip type', { exact: true })
+
+
+      143 |   }
+      144 |   await page.getByRole('button', { name: 'Wildlife', exact: true }).click();
+    > 145 |   await expect(page.getByLabel('Trip type', { exact: true })).toHaveValue('Wildlife');
+          |                                                               ^
+      146 |   await page.getByLabel('Destination', { exact: true }).selectOption('Serengeti');
+      147 |   await page.getByLabel('Duration', { exact: true }).selectOption('1–4 days');
+      148 |   await page.getByLabel('Budget', { exact: true }).selectOption('Up to $3,000');
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:145:63
+
+    Error Context: test-results/audit-all-catalog-filters-combinations-reset-and-empty-state/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-all-catalog-filters-combinations-reset-and-empty-state/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-all-catalog-filters-combinations-reset-and-empty-state/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests/audit.spec.ts:204:3 › SEO and WCAG / ────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('link[rel="canonical"]')
+    Expected: "https://ekaruawildsafaris.com/"
+    Received: "https://ekaruawildsafaris.com"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('link[rel="canonical"]') with timeout 5000ms
+      - waiting for locator('link[rel="canonical"]')
+        13 × locator resolved to <link rel="canonical" href="https://ekaruawildsafaris.com"/>
+           - unexpected value "https://ekaruawildsafaris.com"
+
+
+      208 |       await expect(page.locator(selector)).toHaveCount(1);
+      209 |     }
+    > 210 |     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://ekaruawildsafaris.com${route.path === '/' ? '/' : route.path}`);
+          |                                                         ^
+      211 |     const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+      212 |     for (const schema of schemas) expect(JSON.parse(schema)['@context']).toBe('https://schema.org');
+      213 |     const robots = await request.get('/robots.txt');
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:210:57
+
+    Error Context: test-results/audit-SEO-and-WCAG-/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-SEO-and-WCAG-/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-SEO-and-WCAG-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests/audit.spec.ts:204:3 › SEO and WCAG /climbing ────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    + ]
+
+      215 |     const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      216 |     await info.attach('accessibility', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
+    > 217 |     expect(result.violations.map(violation => violation.id)).toEqual([]);
+          |                                                              ^
+      218 |   });
+      219 | }
+      220 |
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:217:62
+
+    Error Context: test-results/audit-SEO-and-WCAG-climbing/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-SEO-and-WCAG-climbing/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-SEO-and-WCAG-climbing/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    tests/audit.spec.ts:12:5 › complete controls mobile / ──────────────────────────────────────────
+    tests/audit.spec.ts:12:5 › complete controls mobile /safaris/wildebeest-migration-mara-river-crossing 
+    tests/audit.spec.ts:12:5 › complete controls mobile /zanzibar ──────────────────────────────────
+    tests/audit.spec.ts:128:1 › all catalog filters, combinations, reset and empty state ───────────
+    tests/audit.spec.ts:204:3 › SEO and WCAG / ─────────────────────────────────────────────────────
+    tests/audit.spec.ts:204:3 › SEO and WCAG /climbing ─────────────────────────────────────────────
+  33 passed (2.5m)

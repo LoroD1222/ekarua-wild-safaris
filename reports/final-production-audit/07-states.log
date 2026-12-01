@@ -1,0 +1,7 @@
+
+> ekarua-wild-safaris@1.0.0 visual
+> node qa/scripts/compare.mjs 07-states home,itinerary,zanzibar 375x812
+
+zanzibar 375x812 15002 broken=0 missing=0 
+home 375x812 14828 broken=0 missing=0 
+itinerary 375x812 16556 broken=0 missing=0 

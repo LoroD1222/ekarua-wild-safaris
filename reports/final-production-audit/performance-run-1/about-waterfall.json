@@ -1,0 +1,202 @@
+[
+  {
+    "name": "kaushan_script_latin_400_normal.p.1vdqk7cgy_g87.woff2",
+    "type": "link",
+    "start": 132,
+    "end": 1000,
+    "duration": 868,
+    "size": 35048
+  },
+  {
+    "name": "poppins_latin_400_normal.p.26axoheojcvao.woff2",
+    "type": "link",
+    "start": 134,
+    "end": 449,
+    "duration": 315,
+    "size": 8184
+  },
+  {
+    "name": "poppins_latin_500_normal.p.01tiwsu2c6vk3.woff2",
+    "type": "link",
+    "start": 134,
+    "end": 455,
+    "duration": 320,
+    "size": 8048
+  },
+  {
+    "name": "poppins_latin_600_normal.p.14nztc_w4mkh_.woff2",
+    "type": "link",
+    "start": 134,
+    "end": 463,
+    "duration": 329,
+    "size": 8300
+  },
+  {
+    "name": "poppins_latin_700_normal.p.3raw8inii9jva.woff2",
+    "type": "link",
+    "start": 135,
+    "end": 469,
+    "duration": 334,
+    "size": 8116
+  },
+  {
+    "name": "sigmar_latin_400_normal.p.1duhb0lf_sbiw.woff2",
+    "type": "link",
+    "start": 135,
+    "end": 1871,
+    "duration": 1736,
+    "size": 49376
+  },
+  {
+    "name": "sigmar_one_latin_400_normal.p.0lfn9xq0_fae7.woff2",
+    "type": "link",
+    "start": 135,
+    "end": 1744,
+    "duration": 1608,
+    "size": 44484
+  },
+  {
+    "name": "image?url=%2Ffigma%2Fhero-028312e08d.webp&w=750&q=75",
+    "type": "link",
+    "start": 136,
+    "end": 4297,
+    "duration": 4161,
+    "size": 160880
+  },
+  {
+    "name": "2-r5he7uqm215.css",
+    "type": "link",
+    "start": 137,
+    "end": 664,
+    "duration": 527,
+    "size": 16715
+  },
+  {
+    "name": "image34-8e54cf5cab.webp",
+    "type": "link",
+    "start": 137,
+    "end": 4489,
+    "duration": 4352,
+    "size": 180738
+  },
+  {
+    "name": "0y3v_gwlex4io.js",
+    "type": "link",
+    "start": 138,
+    "end": 1020,
+    "duration": 883,
+    "size": 7785
+  },
+  {
+    "name": "24pmacv9f6q9n.js",
+    "type": "script",
+    "start": 138,
+    "end": 2380,
+    "duration": 2243,
+    "size": 48717
+  },
+  {
+    "name": "092r-mewpaf3q.js",
+    "type": "script",
+    "start": 138,
+    "end": 3266,
+    "duration": 3128,
+    "size": 71981
+  },
+  {
+    "name": "turbopack-2u1d16houkiyo.js",
+    "type": "script",
+    "start": 139,
+    "end": 1992,
+    "duration": 1854,
+    "size": 4205
+  },
+  {
+    "name": "3qfy96eoyh-ek.js",
+    "type": "script",
+    "start": 139,
+    "end": 2079,
+    "duration": 1940,
+    "size": 3815
+  },
+  {
+    "name": "44xapl-0frosv.js",
+    "type": "script",
+    "start": 139,
+    "end": 2166,
+    "duration": 2026,
+    "size": 1588
+  },
+  {
+    "name": "3mvy-ov81d2ay.js",
+    "type": "script",
+    "start": 139,
+    "end": 2429,
+    "duration": 2290,
+    "size": 9655
+  },
+  {
+    "name": "divider-brush-edge-aae26c8141.svg",
+    "type": "img",
+    "start": 889,
+    "end": 1371,
+    "duration": 482,
+    "size": 8476
+  },
+  {
+    "name": "frame-94bd66e3a9.svg",
+    "type": "img",
+    "start": 889,
+    "end": 2308,
+    "duration": 1418,
+    "size": 643
+  },
+  {
+    "name": "image?url=%2Ffigma%2Fphoto1-259b23b925.webp&w=640&q=75",
+    "type": "img",
+    "start": 890,
+    "end": 4461,
+    "duration": 3572,
+    "size": 104000
+  },
+  {
+    "name": "image?url=%2Ffigma%2Fphoto2-d18613cf9c.webp&w=640&q=75",
+    "type": "img",
+    "start": 890,
+    "end": 3859,
+    "duration": 2969,
+    "size": 62150
+  },
+  {
+    "name": "frame3-6124729e61.svg",
+    "type": "img",
+    "start": 891,
+    "end": 2565,
+    "duration": 1675,
+    "size": 1147
+  },
+  {
+    "name": "?_rsc=Sdev7PUlRw12F58X",
+    "type": "fetch",
+    "start": 3569,
+    "end": 3703,
+    "duration": 134,
+    "size": 648
+  },
+  {
+    "name": "?_rsc=IbqYazZHyjXYH_Ld",
+    "type": "fetch",
+    "start": 3714,
+    "end": 4225,
+    "duration": 511,
+    "size": 19865
+  },
+  {
+    "name": "1ic401ygoeq_9.js",
+    "type": "script",
+    "start": 4234,
+    "end": 4396,
+    "duration": 163,
+    "size": 4166
+  }
+]

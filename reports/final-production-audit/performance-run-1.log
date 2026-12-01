@@ -1,0 +1,112 @@
+desktop / {
+  lcpMs: 244,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fgiraffes-and-zebras-grazing-in-lush-african-landsc20260922143611utc2-a9dc02fd7e.webp&w=1920&q=75',
+  sampledInteractionMs: 72,
+  cls: 0,
+  ttfbMs: 46,
+  imageBytes: 955419
+}
+desktop /safaris {
+  lcpMs: 160,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-eddd2038ad.webp&w=1920&q=75',
+  sampledInteractionMs: 0,
+  cls: 0,
+  ttfbMs: 83,
+  imageBytes: 806998
+}
+desktop /safaris/wildebeest-migration-mara-river-crossing {
+  lcpMs: 208,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-98514f3043.webp&w=1920&q=75',
+  sampledInteractionMs: 0,
+  cls: 0,
+  ttfbMs: 15,
+  imageBytes: 626379
+}
+desktop /reviews {
+  lcpMs: 76,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-da866be338.webp&w=1920&q=75',
+  sampledInteractionMs: 0,
+  cls: 0,
+  ttfbMs: 6,
+  imageBytes: 650015
+}
+desktop /about {
+  lcpMs: 96,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-028312e08d.webp&w=1920&q=75',
+  sampledInteractionMs: 0,
+  cls: 0,
+  ttfbMs: 11,
+  imageBytes: 632016
+}
+desktop /climbing {
+  lcpMs: 88,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fcard-destination-kilimanjaro-33a654e97b.webp&w=1920&q=75',
+  sampledInteractionMs: 0,
+  cls: 0,
+  ttfbMs: 7,
+  imageBytes: 379508
+}
+desktop /zanzibar {
+  lcpMs: 80,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fcard-destination-zanzibar-79f83192b0.webp&w=1920&q=75',
+  sampledInteractionMs: 0,
+  cls: 0,
+  ttfbMs: 5,
+  imageBytes: 329023
+}
+mobile / {
+  lcpMs: 1476,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fgiraffes-and-zebras-grazing-in-lush-african-landsc20260922143611utc2-a9dc02fd7e.webp&w=750&q=75',
+  sampledInteractionMs: 96,
+  cls: 0.0354,
+  ttfbMs: 101,
+  imageBytes: 258071
+}
+mobile /safaris {
+  lcpMs: 2592,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-eddd2038ad.webp&w=750&q=75',
+  sampledInteractionMs: 88,
+  cls: 0.0021,
+  ttfbMs: 101,
+  imageBytes: 165842
+}
+mobile /safaris/wildebeest-migration-mara-river-crossing {
+  lcpMs: 1500,
+  lcpElement: 'P Follow the herds to the Mara River in the northern Serengeti, with two full days',
+  sampledInteractionMs: 96,
+  cls: 0.0342,
+  ttfbMs: 101,
+  imageBytes: 17359
+}
+mobile /reviews {
+  lcpMs: 2600,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-da866be338.webp&w=750&q=75',
+  sampledInteractionMs: 88,
+  cls: 0.0592,
+  ttfbMs: 101,
+  imageBytes: 139597
+}
+mobile /about {
+  lcpMs: 4308,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-028312e08d.webp&w=750&q=75',
+  sampledInteractionMs: 88,
+  cls: 0.0023,
+  ttfbMs: 101,
+  imageBytes: 176416
+}
+mobile /climbing {
+  lcpMs: 1892,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fcard-destination-kilimanjaro-33a654e97b.webp&w=750&q=75',
+  sampledInteractionMs: 104,
+  cls: 0.0557,
+  ttfbMs: 101,
+  imageBytes: 28488
+}
+mobile /zanzibar {
+  lcpMs: 1464,
+  lcpElement: 'IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fcard-destination-zanzibar-79f83192b0.webp&w=750&q=75',
+  sampledInteractionMs: 104,
+  cls: 0.003,
+  ttfbMs: 101,
+  imageBytes: 108887
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "device": "desktop",
+    "path": "/",
+    "lcpMs": 356,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fgiraffes-and-zebras-grazing-in-lush-african-landsc20260922143611utc2-a9dc02fd7e.webp&w=1920&q=75",
+    "sampledInteractionMs": 72,
+    "cls": 0,
+    "ttfbMs": 46,
+    "imageBytes": 955419
+  },
+  {
+    "device": "desktop",
+    "path": "/safaris",
+    "lcpMs": 156,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-eddd2038ad.webp&w=1920&q=75",
+    "sampledInteractionMs": 0,
+    "cls": 0,
+    "ttfbMs": 81,
+    "imageBytes": 806998
+  },
+  {
+    "device": "desktop",
+    "path": "/safaris/wildebeest-migration-mara-river-crossing",
+    "lcpMs": 172,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-98514f3043.webp&w=1920&q=75",
+    "sampledInteractionMs": 0,
+    "cls": 0,
+    "ttfbMs": 17,
+    "imageBytes": 626379
+  },
+  {
+    "device": "desktop",
+    "path": "/reviews",
+    "lcpMs": 76,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-da866be338.webp&w=1920&q=75",
+    "sampledInteractionMs": 0,
+    "cls": 0,
+    "ttfbMs": 6,
+    "imageBytes": 650015
+  },
+  {
+    "device": "desktop",
+    "path": "/about",
+    "lcpMs": 88,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-028312e08d.webp&w=1920&q=75",
+    "sampledInteractionMs": 392,
+    "cls": 0,
+    "ttfbMs": 15,
+    "imageBytes": 632016
+  },
+  {
+    "device": "desktop",
+    "path": "/climbing",
+    "lcpMs": 96,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fcard-destination-kilimanjaro-33a654e97b.webp&w=1920&q=75",
+    "sampledInteractionMs": 0,
+    "cls": 0,
+    "ttfbMs": 8,
+    "imageBytes": 379508
+  },
+  {
+    "device": "desktop",
+    "path": "/zanzibar",
+    "lcpMs": 100,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fcard-destination-zanzibar-79f83192b0.webp&w=1920&q=75",
+    "sampledInteractionMs": 88,
+    "cls": 0,
+    "ttfbMs": 12,
+    "imageBytes": 329023
+  },
+  {
+    "device": "mobile",
+    "path": "/",
+    "lcpMs": 1492,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fgiraffes-and-zebras-grazing-in-lush-african-landsc20260922143611utc2-a9dc02fd7e.webp&w=750&q=75",
+    "sampledInteractionMs": 88,
+    "cls": 0.0354,
+    "ttfbMs": 102,
+    "imageBytes": 258071
+  },
+  {
+    "device": "mobile",
+    "path": "/safaris",
+    "lcpMs": 2488,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-eddd2038ad.webp&w=750&q=75",
+    "sampledInteractionMs": 120,
+    "cls": 0.0021,
+    "ttfbMs": 101,
+    "imageBytes": 165842
+  },
+  {
+    "device": "mobile",
+    "path": "/safaris/wildebeest-migration-mara-river-crossing",
+    "lcpMs": 1616,
+    "lcpElement": "P Follow the herds to the Mara River in the northern Serengeti, with two full days",
+    "sampledInteractionMs": 160,
+    "cls": 0.0342,
+    "ttfbMs": 101,
+    "imageBytes": 17977
+  },
+  {
+    "device": "mobile",
+    "path": "/reviews",
+    "lcpMs": 2512,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-da866be338.webp&w=750&q=75",
+    "sampledInteractionMs": 88,
+    "cls": 0.0592,
+    "ttfbMs": 102,
+    "imageBytes": 139597
+  },
+  {
+    "device": "mobile",
+    "path": "/about",
+    "lcpMs": 3748,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fhero-028312e08d.webp&w=750&q=75",
+    "sampledInteractionMs": 88,
+    "cls": 0.0023,
+    "ttfbMs": 101,
+    "imageBytes": 176416
+  },
+  {
+    "device": "mobile",
+    "path": "/climbing",
+    "lcpMs": 1820,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fcard-destination-kilimanjaro-33a654e97b.webp&w=750&q=75",
+    "sampledInteractionMs": 88,
+    "cls": 0.0557,
+    "ttfbMs": 101,
+    "imageBytes": 28488
+  },
+  {
+    "device": "mobile",
+    "path": "/zanzibar",
+    "lcpMs": 1468,
+    "lcpElement": "IMG http://127.0.0.1:3002/_next/image?url=%2Ffigma%2Fcard-destination-zanzibar-79f83192b0.webp&w=750&q=75",
+    "sampledInteractionMs": 112,
+    "cls": 0.003,
+    "ttfbMs": 101,
+    "imageBytes": 108887
+  }
+]

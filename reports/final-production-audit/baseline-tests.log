@@ -1,0 +1,32 @@
+
+> ekarua-wild-safaris@1.0.0 test
+> playwright test
+
+
+Running 15 tests using 4 workers
+
+(node:57560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57558) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57559) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57557) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 tests/site.spec.ts:6:3 › route /safaris renders its content and assets (2.6s)
+  ✓   2 tests/site.spec.ts:6:3 › route / renders its content and assets (3.1s)
+  ✓   5 tests/site.spec.ts:6:3 › route /about renders its content and assets (1.4s)
+  ✓   1 tests/site.spec.ts:6:3 › route /safaris/wildebeest-migration-mara-river-crossing renders its content and assets (4.1s)
+  ✓   6 tests/site.spec.ts:6:3 › route /climbing renders its content and assets (1.4s)
+  ✓   7 tests/site.spec.ts:6:3 › route /zanzibar renders its content and assets (1.2s)
+  ✓   4 tests/site.spec.ts:6:3 › route /reviews renders its content and assets (6.4s)
+  ✓  10 tests/site.spec.ts:69:1 › safari filters and sorting (1.8s)
+  ✓  12 tests/site.spec.ts:95:1 › server rejects invalid inquiries (182ms)
+  ✓   8 tests/site.spec.ts:26:1 › desktop menus, itinerary navigation and accordion (4.4s)
+  ✓  11 tests/site.spec.ts:81:1 › review filtering and gallery (2.2s)
+  ✓   9 tests/site.spec.ts:43:1 › mobile navigation, FAQ and inquiry feedback (5.3s)
+  ✓  13 tests/site.spec.ts:100:1 › keyboard skip link and accessibility inventory (4.6s)
+  ✓  15 tests/site.spec.ts:138:1 › itinerary map stops and inquiry success state (3.8s)
+  ✓  14 tests/site.spec.ts:110:1 › carousel, dropdown and link targets (5.7s)
+
+  15 passed (16.4s)

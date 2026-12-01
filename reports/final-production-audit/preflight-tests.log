@@ -1,0 +1,365 @@
+
+> ekarua-wild-safaris@1.0.0 test
+> playwright test
+
+
+Running 42 tests using 4 workers
+
+(node:65825) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:65822) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:65824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:65823) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 tests/audit.spec.ts:12:5 › complete controls desktop /safaris (22.9s)
+  ✓   3 tests/audit.spec.ts:12:5 › complete controls mobile /safaris (27.2s)
+  ✓   1 tests/audit.spec.ts:12:5 › complete controls mobile / (41.2s)
+  ✓   2 tests/audit.spec.ts:12:5 › complete controls desktop / (41.9s)
+  ✓   7 tests/audit.spec.ts:12:5 › complete controls desktop /reviews (25.6s)
+  ✓   8 tests/audit.spec.ts:12:5 › complete controls mobile /reviews (27.0s)
+  ✓   5 tests/audit.spec.ts:12:5 › complete controls desktop /safaris/wildebeest-migration-mara-river-crossing (57.7s)
+  ✓   6 tests/audit.spec.ts:12:5 › complete controls mobile /safaris/wildebeest-migration-mara-river-crossing (53.7s)
+  ✓   9 tests/audit.spec.ts:12:5 › complete controls desktop /about (21.9s)
+  ✓  10 tests/audit.spec.ts:12:5 › complete controls mobile /about (20.6s)
+  ✓  11 tests/audit.spec.ts:12:5 › complete controls desktop /climbing (23.5s)
+  ✓  13 tests/audit.spec.ts:12:5 › complete controls desktop /zanzibar (19.2s)
+  ✓  14 tests/audit.spec.ts:12:5 › complete controls mobile /zanzibar (20.9s)
+  ✓  16 tests/audit.spec.ts:159:1 › gallery navigation, form loading, errors, success and focus (2.5s)
+  ✓  15 tests/audit.spec.ts:127:1 › all catalog filters, combinations, reset and empty state (6.4s)
+  ✓  17 tests/audit.spec.ts:194:1 › server validation, origin, size, honeypot and missing service (184ms)
+  ✓  12 tests/audit.spec.ts:12:5 › complete controls mobile /climbing (30.1s)
+  ✘  19 tests/audit.spec.ts:203:3 › SEO and WCAG /safaris (4.7s)
+  ✘  21 tests/audit.spec.ts:203:3 › SEO and WCAG /reviews (4.5s)
+  ✘  18 tests/audit.spec.ts:203:3 › SEO and WCAG / (5.1s)
+  ✘  20 tests/audit.spec.ts:203:3 › SEO and WCAG /safaris/wildebeest-migration-mara-river-crossing (5.2s)
+(node:66054) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:66055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:66056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:66058) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 tests/audit.spec.ts:221:1 › unique metadata, sitemap, robots and response headers (1.5s)
+  ✘  22 tests/audit.spec.ts:203:3 › SEO and WCAG /about (5.2s)
+  ✓  26 tests/audit.spec.ts:244:1 › all review categories and catalog sort modes show the expected content (4.4s)
+  ✘  24 tests/audit.spec.ts:203:3 › SEO and WCAG /zanzibar (5.9s)
+  ✘  23 tests/audit.spec.ts:203:3 › SEO and WCAG /climbing (6.2s)
+(node:66102) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  27 tests/site.spec.ts:6:3 › route / renders its content and assets (1.0s)
+(node:66106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  29 tests/site.spec.ts:6:3 › route /reviews renders its content and assets (678ms)
+(node:66109) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  30 tests/site.spec.ts:6:3 › route /about renders its content and assets (741ms)
+  ✓  31 tests/site.spec.ts:6:3 › route /safaris renders its content and assets (1.3s)
+  ✘  28 tests/audit.spec.ts:272:1 › mobile submenu keyboard dismissal and modal keyboard containment (1.7s)
+  ✓  33 tests/site.spec.ts:6:3 › route /climbing renders its content and assets (1.6s)
+  ✓  32 tests/site.spec.ts:6:3 › route /safaris/wildebeest-migration-mara-river-crossing renders its content and assets (2.0s)
+  ✓  34 tests/site.spec.ts:6:3 › route /zanzibar renders its content and assets (1.9s)
+(node:66129) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  36 tests/site.spec.ts:69:1 › safari filters and sorting (1.8s)
+  ✓  39 tests/site.spec.ts:95:1 › server rejects invalid inquiries (55ms)
+  ✓  37 tests/site.spec.ts:81:1 › review filtering and gallery (1.8s)
+  ✓  35 tests/site.spec.ts:43:1 › mobile navigation, FAQ and inquiry feedback (5.5s)
+  ✓  38 tests/site.spec.ts:26:1 › desktop menus, itinerary navigation and accordion (3.5s)
+  ✘  40 tests/site.spec.ts:100:1 › keyboard skip link and accessibility inventory (3.9s)
+  ✓  41 tests/site.spec.ts:109:1 › carousel, dropdown and link targets (4.3s)
+  ✓  42 tests/site.spec.ts:137:1 › itinerary map stops and inquiry success state (2.1s)
+
+
+  1) tests/audit.spec.ts:203:3 › SEO and WCAG / ────────────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    +   "target-size",
+    + ]
+
+      215 |     const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      216 |     await info.attach('accessibility', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
+    > 217 |     expect(result.violations.map(violation => violation.id)).toEqual([]);
+          |                                                              ^
+      218 |   });
+      219 | }
+      220 |
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:217:62
+
+    Error Context: test-results/audit-SEO-and-WCAG-/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-SEO-and-WCAG-/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-SEO-and-WCAG-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/audit.spec.ts:203:3 › SEO and WCAG /safaris ─────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    +   "target-size",
+    + ]
+
+      215 |     const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      216 |     await info.attach('accessibility', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
+    > 217 |     expect(result.violations.map(violation => violation.id)).toEqual([]);
+          |                                                              ^
+      218 |   });
+      219 | }
+      220 |
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:217:62
+
+    Error Context: test-results/audit-SEO-and-WCAG-safaris/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-SEO-and-WCAG-safaris/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-SEO-and-WCAG-safaris/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/audit.spec.ts:203:3 › SEO and WCAG /safaris/wildebeest-migration-mara-river-crossing ────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "target-size",
+    + ]
+
+      215 |     const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      216 |     await info.attach('accessibility', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
+    > 217 |     expect(result.violations.map(violation => violation.id)).toEqual([]);
+          |                                                              ^
+      218 |   });
+      219 | }
+      220 |
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:217:62
+
+    Error Context: test-results/audit-SEO-and-WCAG-safaris-b2d49-gration-mara-river-crossing/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-SEO-and-WCAG-safaris-b2d49-gration-mara-river-crossing/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-SEO-and-WCAG-safaris-b2d49-gration-mara-river-crossing/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/audit.spec.ts:203:3 › SEO and WCAG /reviews ─────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "target-size",
+    + ]
+
+      215 |     const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      216 |     await info.attach('accessibility', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
+    > 217 |     expect(result.violations.map(violation => violation.id)).toEqual([]);
+          |                                                              ^
+      218 |   });
+      219 | }
+      220 |
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:217:62
+
+    Error Context: test-results/audit-SEO-and-WCAG-reviews/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-SEO-and-WCAG-reviews/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-SEO-and-WCAG-reviews/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests/audit.spec.ts:203:3 › SEO and WCAG /about ───────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    +   "target-size",
+    + ]
+
+      215 |     const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      216 |     await info.attach('accessibility', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
+    > 217 |     expect(result.violations.map(violation => violation.id)).toEqual([]);
+          |                                                              ^
+      218 |   });
+      219 | }
+      220 |
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:217:62
+
+    Error Context: test-results/audit-SEO-and-WCAG-about/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-SEO-and-WCAG-about/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-SEO-and-WCAG-about/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests/audit.spec.ts:203:3 › SEO and WCAG /climbing ────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    +   "target-size",
+    + ]
+
+      215 |     const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      216 |     await info.attach('accessibility', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
+    > 217 |     expect(result.violations.map(violation => violation.id)).toEqual([]);
+          |                                                              ^
+      218 |   });
+      219 | }
+      220 |
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:217:62
+
+    Error Context: test-results/audit-SEO-and-WCAG-climbing/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-SEO-and-WCAG-climbing/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-SEO-and-WCAG-climbing/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) tests/audit.spec.ts:203:3 › SEO and WCAG /zanzibar ────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    +   "target-size",
+    + ]
+
+      215 |     const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      216 |     await info.attach('accessibility', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
+    > 217 |     expect(result.violations.map(violation => violation.id)).toEqual([]);
+          |                                                              ^
+      218 |   });
+      219 | }
+      220 |
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:217:62
+
+    Error Context: test-results/audit-SEO-and-WCAG-zanzibar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-SEO-and-WCAG-zanzibar/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-SEO-and-WCAG-zanzibar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) tests/audit.spec.ts:272:1 › mobile submenu keyboard dismissal and modal keyboard containment ──
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      290 |   for (let index = 0; index < 10; index++) {
+      291 |     await page.keyboard.press('Tab');
+    > 292 |     expect(await dialog.evaluate(element => element.contains(document.activeElement))).toBe(true);
+          |                                                                                        ^
+      293 |   }
+      294 |   await dialog.getByRole('button', { name: 'Close inquiry' }).click();
+      295 |   await expect(dialog).not.toBeVisible();
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/audit.spec.ts:292:88
+
+    Error Context: test-results/audit-mobile-submenu-keybo-306f4--modal-keyboard-containment/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-mobile-submenu-keybo-306f4--modal-keyboard-containment/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-mobile-submenu-keybo-306f4--modal-keyboard-containment/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) tests/site.spec.ts:100:1 › keyboard skip link and accessibility inventory ─────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    + ]
+
+      104 |   const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      105 |   await info.attach('axe-results', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
+    > 106 |   expect(result.violations.map(violation => violation.id)).toEqual([]);
+          |                                                            ^
+      107 | });
+      108 |
+      109 | test('carousel, dropdown and link targets', async ({ page }, info) => {
+        at /Users/mac/Documents/ChatGPT/ekarua/tests/site.spec.ts:106:60
+
+    Error Context: test-results/site-keyboard-skip-link-and-accessibility-inventory/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-keyboard-skip-link-and-accessibility-inventory/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/site-keyboard-skip-link-and-accessibility-inventory/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9 failed
+    tests/audit.spec.ts:203:3 › SEO and WCAG / ─────────────────────────────────────────────────────
+    tests/audit.spec.ts:203:3 › SEO and WCAG /safaris ──────────────────────────────────────────────
+    tests/audit.spec.ts:203:3 › SEO and WCAG /safaris/wildebeest-migration-mara-river-crossing ─────
+    tests/audit.spec.ts:203:3 › SEO and WCAG /reviews ──────────────────────────────────────────────
+    tests/audit.spec.ts:203:3 › SEO and WCAG /about ────────────────────────────────────────────────
+    tests/audit.spec.ts:203:3 › SEO and WCAG /climbing ─────────────────────────────────────────────
+    tests/audit.spec.ts:203:3 › SEO and WCAG /zanzibar ─────────────────────────────────────────────
+    tests/audit.spec.ts:272:1 › mobile submenu keyboard dismissal and modal keyboard containment ───
+    tests/site.spec.ts:100:1 › keyboard skip link and accessibility inventory ──────────────────────
+  33 passed (2.3m)

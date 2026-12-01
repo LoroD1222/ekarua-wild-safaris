@@ -1,0 +1,7181 @@
+[
+  {
+    "route": "home",
+    "layers": [
+      {
+        "node": "78:965",
+        "name": null,
+        "tag": "H1",
+        "text": "Are you ready for a Tanzanian Adventure?",
+        "figma": "Are you ready for a Tanzanian Adventure?",
+        "result": "match"
+      },
+      {
+        "node": "87:1012",
+        "name": null,
+        "tag": "P",
+        "text": "Track the Great Migration across the Serengeti with guides who know every trail.",
+        "figma": "Track the Great Migration across the Serengeti with guides who know every trail.",
+        "result": "match"
+      },
+      {
+        "node": "87:1202",
+        "name": null,
+        "tag": "P",
+        "text": "Plan Your Trip",
+        "figma": "Plan Your Trip",
+        "result": "match"
+      },
+      {
+        "node": "90:266",
+        "name": null,
+        "tag": "P",
+        "text": "5.0",
+        "figma": "5.0",
+        "result": "match"
+      },
+      {
+        "node": "90:278",
+        "name": null,
+        "tag": "P",
+        "text": "Google reviews",
+        "figma": "Google reviews",
+        "result": "match"
+      },
+      {
+        "node": "90:290",
+        "name": null,
+        "tag": "P",
+        "text": "4.8",
+        "figma": "4.8",
+        "result": "match"
+      },
+      {
+        "node": "90:302",
+        "name": null,
+        "tag": "P",
+        "text": "Tripadvisor",
+        "figma": "Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "98:297",
+        "name": null,
+        "tag": "P",
+        "text": "View all experiences",
+        "figma": "View all experiences",
+        "result": "match"
+      },
+      {
+        "node": "I100:427;100:418",
+        "name": null,
+        "tag": "P",
+        "text": "01",
+        "figma": "01",
+        "result": "match"
+      },
+      {
+        "node": "I100:427;100:421",
+        "name": null,
+        "tag": "H2",
+        "text": "Wildlife Safaris",
+        "figma": "Wildlife Safaris",
+        "result": "match"
+      },
+      {
+        "node": "I100:427;100:422",
+        "name": null,
+        "tag": "P",
+        "text": "Game drives through Tanzania's great parks.",
+        "figma": "Game drives through Tanzania's great parks.",
+        "result": "match"
+      },
+      {
+        "node": "I100:439;100:418",
+        "name": null,
+        "tag": "P",
+        "text": "02",
+        "figma": "02",
+        "result": "match"
+      },
+      {
+        "node": "I100:439;100:421",
+        "name": null,
+        "tag": "H2",
+        "text": "Great Migration",
+        "figma": "Great Migration",
+        "result": "match"
+      },
+      {
+        "node": "I100:439;100:422",
+        "name": null,
+        "tag": "P",
+        "text": "Millions of wildebeest on the move.",
+        "figma": "Millions of wildebeest on the move.",
+        "result": "match"
+      },
+      {
+        "node": "I100:451;100:418",
+        "name": null,
+        "tag": "P",
+        "text": "03",
+        "figma": "03",
+        "result": "match"
+      },
+      {
+        "node": "I100:451;100:421",
+        "name": null,
+        "tag": "H2",
+        "text": "Kilimanjaro & Mount Meru",
+        "figma": "Kilimanjaro & Mount Meru",
+        "result": "match"
+      },
+      {
+        "node": "I100:451;100:422",
+        "name": null,
+        "tag": "P",
+        "text": "Climb Africa's highest peaks.",
+        "figma": "Climb Africa's highest peaks.",
+        "result": "match"
+      },
+      {
+        "node": "I100:463;100:418",
+        "name": null,
+        "tag": "P",
+        "text": "04",
+        "figma": "04",
+        "result": "match"
+      },
+      {
+        "node": "I100:463;100:421",
+        "name": null,
+        "tag": "H2",
+        "text": "Cultural Tours",
+        "figma": "Cultural Tours",
+        "result": "match"
+      },
+      {
+        "node": "I100:463;100:422",
+        "name": null,
+        "tag": "P",
+        "text": "Time with Maasai and local communities.",
+        "figma": "Time with Maasai and local communities.",
+        "result": "match"
+      },
+      {
+        "node": "I100:475;100:418",
+        "name": null,
+        "tag": "P",
+        "text": "05",
+        "figma": "05",
+        "result": "match"
+      },
+      {
+        "node": "I100:475;100:421",
+        "name": null,
+        "tag": "H2",
+        "text": "Honeymoons",
+        "figma": "Honeymoons",
+        "result": "match"
+      },
+      {
+        "node": "I100:475;100:422",
+        "name": null,
+        "tag": "P",
+        "text": "Romantic safaris and beach escapes.",
+        "figma": "Romantic safaris and beach escapes.",
+        "result": "match"
+      },
+      {
+        "node": "I100:487;100:418",
+        "name": null,
+        "tag": "P",
+        "text": "06",
+        "figma": "06",
+        "result": "match"
+      },
+      {
+        "node": "I100:487;100:421",
+        "name": null,
+        "tag": "H2",
+        "text": "Day Trips",
+        "figma": "Day Trips",
+        "result": "match"
+      },
+      {
+        "node": "I100:487;100:422",
+        "name": null,
+        "tag": "P",
+        "text": "Big experiences in a single day from Arusha.",
+        "figma": "Big experiences in a single day from Arusha.",
+        "result": "match"
+      },
+      {
+        "node": "I97:268;97:262",
+        "name": null,
+        "tag": "P",
+        "text": "Expert guides",
+        "figma": "Expert guides",
+        "result": "match"
+      },
+      {
+        "node": "95:340",
+        "name": null,
+        "tag": "P",
+        "text": "We're a Tanzania safari company based in Arusha. Every trip is planned by people who live here, with honest prices and a team that answers fast.",
+        "figma": "We're a Tanzania safari company based in Arusha. Every trip is planned by people who live here, with honest prices and a team that answers fast.",
+        "result": "match"
+      },
+      {
+        "node": "95:348",
+        "name": null,
+        "tag": "P",
+        "text": "15 years",
+        "figma": "15 years",
+        "result": "match"
+      },
+      {
+        "node": "95:349",
+        "name": null,
+        "tag": "P",
+        "text": "of guiding experience",
+        "figma": "of guiding experience",
+        "result": "match"
+      },
+      {
+        "node": "95:358",
+        "name": null,
+        "tag": "H2",
+        "text": "01",
+        "figma": "01",
+        "result": "match"
+      },
+      {
+        "node": "95:359",
+        "name": null,
+        "tag": "H3",
+        "text": "Expert local guides",
+        "figma": "Expert local guides",
+        "result": "match"
+      },
+      {
+        "node": "95:360",
+        "name": null,
+        "tag": "P",
+        "text": "Guides with 7 to 15 years of safari experience who know every track and season.",
+        "figma": "Guides with 7 to 15 years of safari experience who know every track and season.",
+        "result": "match"
+      },
+      {
+        "node": "95:368",
+        "name": null,
+        "tag": "H2",
+        "text": "02",
+        "figma": "02",
+        "result": "match"
+      },
+      {
+        "node": "95:369",
+        "name": null,
+        "tag": "H3",
+        "text": "Best Price Guarantee",
+        "figma": "Best Price Guarantee",
+        "result": "match"
+      },
+      {
+        "node": "95:370",
+        "name": null,
+        "tag": "P",
+        "text": "The best available rate when you book with us, with every cost confirmed upfront.",
+        "figma": "The best available rate when you book with us, with every cost confirmed upfront.",
+        "result": "match"
+      },
+      {
+        "node": "95:381",
+        "name": null,
+        "tag": "H2",
+        "text": "03",
+        "figma": "03",
+        "result": "match"
+      },
+      {
+        "node": "95:382",
+        "name": null,
+        "tag": "H3",
+        "text": "Easy & quick booking",
+        "figma": "Easy & quick booking",
+        "result": "match"
+      },
+      {
+        "node": "95:383",
+        "name": null,
+        "tag": "P",
+        "text": "A simple website and a friendly team that replies fast, by email or phone.",
+        "figma": "A simple website and a friendly team that replies fast, by email or phone.",
+        "result": "match"
+      },
+      {
+        "node": "95:391",
+        "name": null,
+        "tag": "H2",
+        "text": "04",
+        "figma": "04",
+        "result": "match"
+      },
+      {
+        "node": "95:392",
+        "name": null,
+        "tag": "H3",
+        "text": "Tailor-made itineraries",
+        "figma": "Tailor-made itineraries",
+        "result": "match"
+      },
+      {
+        "node": "95:393",
+        "name": null,
+        "tag": "P",
+        "text": "Every trip is built around your dates, budget and the wildlife you want to see.",
+        "figma": "Every trip is built around your dates, budget and the wildlife you want to see.",
+        "result": "match"
+      },
+      {
+        "node": "104:337",
+        "name": null,
+        "tag": "P",
+        "text": "Most guests fly into Kilimanjaro International Airport, close to our base in Arusha. We meet you there and handle every transfer and internal flight.",
+        "figma": "Most guests fly into Kilimanjaro International Airport, close to our base in Arusha. We meet you there and handle every transfer and internal flight.",
+        "result": "match"
+      },
+      {
+        "node": "104:339",
+        "name": null,
+        "tag": "P",
+        "text": "Explore destinations",
+        "figma": "Explore destinations",
+        "result": "match"
+      },
+      {
+        "node": "113:393",
+        "name": null,
+        "tag": "P",
+        "text": "Africa's highest peak",
+        "figma": "Africa's highest peak",
+        "result": "match"
+      },
+      {
+        "node": "113:394",
+        "name": null,
+        "tag": "H2",
+        "text": "Kilimanjaro",
+        "figma": "Kilimanjaro",
+        "result": "match"
+      },
+      {
+        "node": "113:404",
+        "name": null,
+        "tag": "P",
+        "text": "Island escape",
+        "figma": "Island escape",
+        "result": "match"
+      },
+      {
+        "node": "113:405",
+        "name": null,
+        "tag": "H2",
+        "text": "Zanzibar",
+        "figma": "Zanzibar",
+        "result": "match"
+      },
+      {
+        "node": "113:357",
+        "name": null,
+        "tag": "P",
+        "text": "National park",
+        "figma": "National park",
+        "result": "match"
+      },
+      {
+        "node": "113:358",
+        "name": null,
+        "tag": "H2",
+        "text": "Tarangire",
+        "figma": "Tarangire",
+        "result": "match"
+      },
+      {
+        "node": "113:347",
+        "name": null,
+        "tag": "P",
+        "text": "National park",
+        "figma": "National park",
+        "result": "match"
+      },
+      {
+        "node": "113:348",
+        "name": null,
+        "tag": "H2",
+        "text": "Serengeti",
+        "figma": "Serengeti",
+        "result": "match"
+      },
+      {
+        "node": "113:381",
+        "name": null,
+        "tag": "P",
+        "text": "Conservation area",
+        "figma": "Conservation area",
+        "result": "match"
+      },
+      {
+        "node": "113:382",
+        "name": null,
+        "tag": "H2",
+        "text": "Ngorongoro",
+        "figma": "Ngorongoro",
+        "result": "match"
+      },
+      {
+        "node": "113:370",
+        "name": null,
+        "tag": "P",
+        "text": "National park",
+        "figma": "National park",
+        "result": "match"
+      },
+      {
+        "node": "113:371",
+        "name": null,
+        "tag": "H2",
+        "text": "Lake Manyara",
+        "figma": "Lake Manyara",
+        "result": "match"
+      },
+      {
+        "node": "110:1858",
+        "name": null,
+        "tag": "P",
+        "text": "Handpicked journeys",
+        "figma": "Handpicked journeys",
+        "result": "match"
+      },
+      {
+        "node": "110:1859",
+        "name": null,
+        "tag": "H2",
+        "text": "Popular safaris",
+        "figma": "Popular safaris",
+        "result": "match"
+      },
+      {
+        "node": "127:341",
+        "name": null,
+        "tag": "P",
+        "text": "All trips",
+        "figma": "All trips",
+        "result": "match"
+      },
+      {
+        "node": "127:343",
+        "name": null,
+        "tag": "P",
+        "text": "Great Migration",
+        "figma": "Great Migration",
+        "result": "match"
+      },
+      {
+        "node": "127:345",
+        "name": null,
+        "tag": "P",
+        "text": "Wildlife",
+        "figma": "Wildlife",
+        "result": "match"
+      },
+      {
+        "node": "127:347",
+        "name": null,
+        "tag": "P",
+        "text": "Honeymoon",
+        "figma": "Honeymoon",
+        "result": "match"
+      },
+      {
+        "node": "127:349",
+        "name": null,
+        "tag": "P",
+        "text": "Cultural",
+        "figma": "Cultural",
+        "result": "match"
+      },
+      {
+        "node": "127:366",
+        "name": null,
+        "tag": "P",
+        "text": "7 days",
+        "figma": "7 days",
+        "result": "match"
+      },
+      {
+        "node": "127:369",
+        "name": null,
+        "tag": "P",
+        "text": "Great Migration",
+        "figma": "Great Migration",
+        "result": "match"
+      },
+      {
+        "node": "127:370",
+        "name": null,
+        "tag": "H3",
+        "text": "Wildebeest Migration: Mara River Crossing",
+        "figma": "Wildebeest Migration: Mara River Crossing",
+        "result": "match"
+      },
+      {
+        "node": "127:375",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha",
+        "figma": "Arusha",
+        "result": "match"
+      },
+      {
+        "node": "127:379",
+        "name": null,
+        "tag": "P",
+        "text": "Serengeti",
+        "figma": "Serengeti",
+        "result": "match"
+      },
+      {
+        "node": "127:383",
+        "name": null,
+        "tag": "P",
+        "text": "Mara River",
+        "figma": "Mara River",
+        "result": "match"
+      },
+      {
+        "node": "127:387",
+        "name": null,
+        "tag": "P",
+        "text": "From",
+        "figma": "From",
+        "result": "match"
+      },
+      {
+        "node": "127:389",
+        "name": null,
+        "tag": "H3",
+        "text": "$3,800",
+        "figma": "$3,800",
+        "result": "match"
+      },
+      {
+        "node": "127:390",
+        "name": null,
+        "tag": "P",
+        "text": "pp",
+        "figma": "pp",
+        "result": "match"
+      },
+      {
+        "node": "127:401",
+        "name": null,
+        "tag": "P",
+        "text": "7 days",
+        "figma": "7 days",
+        "result": "match"
+      },
+      {
+        "node": "127:404",
+        "name": null,
+        "tag": "P",
+        "text": "Wildlife",
+        "figma": "Wildlife",
+        "result": "match"
+      },
+      {
+        "node": "127:405",
+        "name": null,
+        "tag": "H3",
+        "text": "Serengeti & Ngorongoro Crater Fly-in",
+        "figma": "Serengeti & Ngorongoro Crater Fly-in",
+        "result": "match"
+      },
+      {
+        "node": "127:410",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha",
+        "figma": "Arusha",
+        "result": "match"
+      },
+      {
+        "node": "127:414",
+        "name": null,
+        "tag": "P",
+        "text": "Serengeti",
+        "figma": "Serengeti",
+        "result": "match"
+      },
+      {
+        "node": "127:418",
+        "name": null,
+        "tag": "P",
+        "text": "Ngorongoro",
+        "figma": "Ngorongoro",
+        "result": "match"
+      },
+      {
+        "node": "127:422",
+        "name": null,
+        "tag": "P",
+        "text": "From",
+        "figma": "From",
+        "result": "match"
+      },
+      {
+        "node": "127:424",
+        "name": null,
+        "tag": "H3",
+        "text": "$5,000",
+        "figma": "$5,000",
+        "result": "match"
+      },
+      {
+        "node": "127:425",
+        "name": null,
+        "tag": "P",
+        "text": "pp",
+        "figma": "pp",
+        "result": "match"
+      },
+      {
+        "node": "127:436",
+        "name": null,
+        "tag": "P",
+        "text": "7 days",
+        "figma": "7 days",
+        "result": "match"
+      },
+      {
+        "node": "127:439",
+        "name": null,
+        "tag": "P",
+        "text": "Honeymoon",
+        "figma": "Honeymoon",
+        "result": "match"
+      },
+      {
+        "node": "127:440",
+        "name": null,
+        "tag": "H3",
+        "text": "Romantic Safari and Beach Escape",
+        "figma": "Romantic Safari and Beach Escape",
+        "result": "match"
+      },
+      {
+        "node": "127:445",
+        "name": null,
+        "tag": "P",
+        "text": "Safari",
+        "figma": "Safari",
+        "result": "match"
+      },
+      {
+        "node": "127:449",
+        "name": null,
+        "tag": "P",
+        "text": "Zanzibar",
+        "figma": "Zanzibar",
+        "result": "match"
+      },
+      {
+        "node": "127:453",
+        "name": null,
+        "tag": "P",
+        "text": "From",
+        "figma": "From",
+        "result": "match"
+      },
+      {
+        "node": "127:455",
+        "name": null,
+        "tag": "H3",
+        "text": "$4,800",
+        "figma": "$4,800",
+        "result": "match"
+      },
+      {
+        "node": "127:456",
+        "name": null,
+        "tag": "P",
+        "text": "pp",
+        "figma": "pp",
+        "result": "match"
+      },
+      {
+        "node": "124:506",
+        "name": null,
+        "tag": "P",
+        "text": "View all safaris",
+        "figma": "View all safaris",
+        "result": "match"
+      },
+      {
+        "node": "I116:358;97:262",
+        "name": null,
+        "tag": "P",
+        "text": "Guest stories",
+        "figma": "Guest stories",
+        "result": "match"
+      },
+      {
+        "node": "I116:358;97:263",
+        "name": null,
+        "tag": "H2",
+        "text": "Loved by our guests",
+        "figma": "Loved by our guests",
+        "result": "match"
+      },
+      {
+        "node": "116:375",
+        "name": null,
+        "tag": "P",
+        "text": "5.0",
+        "figma": "5.0",
+        "result": "match"
+      },
+      {
+        "node": "116:387",
+        "name": null,
+        "tag": "P",
+        "text": "Google reviews",
+        "figma": "Google reviews",
+        "result": "match"
+      },
+      {
+        "node": "116:394",
+        "name": null,
+        "tag": "P",
+        "text": "4.8",
+        "figma": "4.8",
+        "result": "match"
+      },
+      {
+        "node": "116:410",
+        "name": null,
+        "tag": "P",
+        "text": "Tripadvisor",
+        "figma": "Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "116:341",
+        "name": null,
+        "tag": "P",
+        "text": "SB",
+        "figma": "SB",
+        "result": "match"
+      },
+      {
+        "node": "116:344",
+        "name": null,
+        "tag": "P",
+        "text": "5.0",
+        "figma": "5.0",
+        "result": "match"
+      },
+      {
+        "node": "116:356",
+        "name": null,
+        "tag": "P",
+        "text": "SafariBookings",
+        "figma": "SafariBookings",
+        "result": "match"
+      },
+      {
+        "node": "116:420",
+        "name": null,
+        "tag": "H3",
+        "text": "J",
+        "figma": "J",
+        "result": "match"
+      },
+      {
+        "node": "116:433",
+        "name": null,
+        "tag": "P",
+        "text": "John K / Brazil · Oct 2026",
+        "figma": "John K / Brazil · Oct 2026",
+        "result": "match"
+      },
+      {
+        "node": "116:434",
+        "name": null,
+        "tag": "H3",
+        "text": "“Best happy 60s birthday safari”",
+        "figma": "“Best happy 60s birthday safari”",
+        "result": "match"
+      },
+      {
+        "node": "116:435",
+        "name": null,
+        "tag": "P",
+        "text": "A five-day family safari to celebrate Mom's 60th birthday.",
+        "figma": "A five-day family safari to celebrate Mom's 60th birthday.",
+        "result": "match"
+      },
+      {
+        "node": "116:439",
+        "name": null,
+        "tag": "P",
+        "text": "READ REVIEW",
+        "figma": "READ REVIEW",
+        "result": "match"
+      },
+      {
+        "node": "116:443",
+        "name": null,
+        "tag": "P",
+        "text": "via Tripadvisor",
+        "figma": "via Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "116:451",
+        "name": null,
+        "tag": "H3",
+        "text": "A",
+        "figma": "A",
+        "result": "match"
+      },
+      {
+        "node": "116:464",
+        "name": null,
+        "tag": "P",
+        "text": "Aaron McVay / UK · Oct 2026",
+        "figma": "Aaron McVay / UK · Oct 2026",
+        "result": "match"
+      },
+      {
+        "node": "116:465",
+        "name": null,
+        "tag": "H3",
+        "text": "“Best honeymoon experience!”",
+        "figma": "“Best honeymoon experience!”",
+        "result": "match"
+      },
+      {
+        "node": "116:466",
+        "name": null,
+        "tag": "P",
+        "text": "A honeymoon safari with a guide who was flexible with the itinerary.",
+        "figma": "A honeymoon safari with a guide who was flexible with the itinerary.",
+        "result": "match"
+      },
+      {
+        "node": "116:470",
+        "name": null,
+        "tag": "P",
+        "text": "READ REVIEW",
+        "figma": "READ REVIEW",
+        "result": "match"
+      },
+      {
+        "node": "116:474",
+        "name": null,
+        "tag": "P",
+        "text": "via Tripadvisor",
+        "figma": "via Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "116:482",
+        "name": null,
+        "tag": "H3",
+        "text": "E",
+        "figma": "E",
+        "result": "match"
+      },
+      {
+        "node": "116:495",
+        "name": null,
+        "tag": "P",
+        "text": "elly m / Family safari · Feb 2026",
+        "figma": "elly m / Family safari · Feb 2026",
+        "result": "match"
+      },
+      {
+        "node": "116:496",
+        "name": null,
+        "tag": "H3",
+        "text": "“More than expectation adventure”",
+        "figma": "“More than expectation adventure”",
+        "result": "match"
+      },
+      {
+        "node": "116:497",
+        "name": null,
+        "tag": "P",
+        "text": "A four-day family safari, with a guide who kept the kids safe and entertained.",
+        "figma": "A four-day family safari, with a guide who kept the kids safe and entertained.",
+        "result": "match"
+      },
+      {
+        "node": "116:501",
+        "name": null,
+        "tag": "P",
+        "text": "READ REVIEW",
+        "figma": "READ REVIEW",
+        "result": "match"
+      },
+      {
+        "node": "116:505",
+        "name": null,
+        "tag": "P",
+        "text": "via Tripadvisor",
+        "figma": "via Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "116:508",
+        "name": null,
+        "tag": "P",
+        "text": "Read all reviews",
+        "figma": "Read all reviews",
+        "result": "match"
+      },
+      {
+        "node": "117:344",
+        "name": null,
+        "tag": "P",
+        "text": "Our team is online on WhatsApp",
+        "figma": "Our team is online on WhatsApp",
+        "result": "match"
+      },
+      {
+        "node": "117:346",
+        "name": null,
+        "tag": "P",
+        "text": "Based in Arusha",
+        "figma": "Based in Arusha",
+        "result": "match"
+      },
+      {
+        "node": "117:347",
+        "name": null,
+        "tag": "P",
+        "text": "Real people who live here plan every trip, not a call centre.",
+        "figma": "Real people who live here plan every trip, not a call centre.",
+        "result": "match"
+      },
+      {
+        "node": "117:352",
+        "name": null,
+        "tag": "P",
+        "text": "Tailor-made",
+        "figma": "Tailor-made",
+        "result": "match"
+      },
+      {
+        "node": "117:356",
+        "name": null,
+        "tag": "P",
+        "text": "Local guides",
+        "figma": "Local guides",
+        "result": "match"
+      },
+      {
+        "node": "117:360",
+        "name": null,
+        "tag": "P",
+        "text": "Fast replies",
+        "figma": "Fast replies",
+        "result": "match"
+      },
+      {
+        "node": "I117:362;97:265",
+        "name": null,
+        "tag": "P",
+        "text": "Let's get you to Tanzania",
+        "figma": "Let's get you to Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "117:365",
+        "name": null,
+        "tag": "P",
+        "text": "Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.",
+        "figma": "Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.",
+        "result": "match"
+      },
+      {
+        "node": "117:405",
+        "name": null,
+        "tag": "P",
+        "text": "Web form",
+        "figma": "Web form",
+        "result": "match"
+      },
+      {
+        "node": "117:406",
+        "name": null,
+        "tag": "P",
+        "text": "Get a tailor-made plan for your dates",
+        "figma": "Get a tailor-made plan for your dates",
+        "result": "match"
+      },
+      {
+        "node": "117:377",
+        "name": null,
+        "tag": "P",
+        "text": "RECOMMENDED",
+        "figma": "RECOMMENDED",
+        "result": "match"
+      },
+      {
+        "node": "117:374",
+        "name": null,
+        "tag": "P",
+        "text": "WhatsApp",
+        "figma": "WhatsApp",
+        "result": "match"
+      },
+      {
+        "node": "117:375",
+        "name": null,
+        "tag": "P",
+        "text": "Prefer to message? Chat with us",
+        "figma": "Prefer to message? Chat with us",
+        "result": "match"
+      },
+      {
+        "node": "117:418",
+        "name": null,
+        "tag": "P",
+        "text": "Prefer to talk face to face?",
+        "figma": "Prefer to talk face to face?",
+        "result": "match"
+      },
+      {
+        "node": "117:419",
+        "name": null,
+        "tag": "P",
+        "text": "Schedule a video call with our experts to go over your questions, preferences and any concerns.",
+        "figma": "Schedule a video call with our experts to go over your questions, preferences and any concerns.",
+        "result": "match"
+      },
+      {
+        "node": "117:421",
+        "name": null,
+        "tag": "P",
+        "text": "Book a meeting",
+        "figma": "Book a meeting",
+        "result": "match"
+      },
+      {
+        "node": "108:434",
+        "name": null,
+        "tag": "P",
+        "text": "Quick answers to what most guests ask us. Anything else, our team in Arusha replies fast by email or WhatsApp.",
+        "figma": "Quick answers to what most guests ask us. Anything else, our team in Arusha replies fast by email or WhatsApp.",
+        "result": "match"
+      },
+      {
+        "node": "108:436",
+        "name": null,
+        "tag": "P",
+        "text": "Ask a specialist",
+        "figma": "Ask a specialist",
+        "result": "match"
+      },
+      {
+        "node": "108:443",
+        "name": null,
+        "tag": "P",
+        "text": "Do I need a visa?",
+        "figma": "Do I need a visa?",
+        "result": "match"
+      },
+      {
+        "node": "108:447",
+        "name": null,
+        "tag": "P",
+        "text": "Most visitors need a visa for Tanzania. You can apply for an e-visa online before you travel, and we send you the steps once you book.",
+        "figma": "Most visitors need a visa for Tanzania. You can apply for an e-visa online before you travel, and we send you the steps once you book.",
+        "result": "match"
+      },
+      {
+        "node": "108:450",
+        "name": null,
+        "tag": "P",
+        "text": "Is Tanzania safe to visit?",
+        "figma": "Is Tanzania safe to visit?",
+        "result": "match"
+      },
+      {
+        "node": "108:457",
+        "name": null,
+        "tag": "P",
+        "text": "When is the best time to go on safari?",
+        "figma": "When is the best time to go on safari?",
+        "result": "match"
+      },
+      {
+        "node": "108:464",
+        "name": null,
+        "tag": "P",
+        "text": "What's included in the price?",
+        "figma": "What's included in the price?",
+        "result": "match"
+      },
+      {
+        "node": "108:471",
+        "name": null,
+        "tag": "P",
+        "text": "What should I pack?",
+        "figma": "What should I pack?",
+        "result": "match"
+      },
+      {
+        "node": "108:478",
+        "name": null,
+        "tag": "P",
+        "text": "How do I book and pay?",
+        "figma": "How do I book and pay?",
+        "result": "match"
+      },
+      {
+        "node": "122:463",
+        "name": null,
+        "tag": "P",
+        "text": "Karibu Tanzania!",
+        "figma": "Karibu Tanzania!",
+        "result": "match"
+      },
+      {
+        "node": "122:467",
+        "name": null,
+        "tag": "P",
+        "text": "Plan your trip",
+        "figma": "Plan your trip",
+        "result": "match"
+      },
+      {
+        "node": "122:475",
+        "name": null,
+        "tag": "P",
+        "text": "+255 741 431 612",
+        "figma": "+255 741 431 612",
+        "result": "match"
+      },
+      {
+        "node": "122:481",
+        "name": null,
+        "tag": "P",
+        "text": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "figma": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "result": "match"
+      },
+      {
+        "node": "122:496",
+        "name": null,
+        "tag": "P",
+        "text": "Top destinations",
+        "figma": "Top destinations",
+        "result": "match"
+      },
+      {
+        "node": "122:505",
+        "name": null,
+        "tag": "P",
+        "text": "Safari types",
+        "figma": "Safari types",
+        "result": "match"
+      },
+      {
+        "node": "122:514",
+        "name": null,
+        "tag": "P",
+        "text": "Quick links",
+        "figma": "Quick links",
+        "result": "match"
+      },
+      {
+        "node": "122:523",
+        "name": null,
+        "tag": "P",
+        "text": "Get in touch",
+        "figma": "Get in touch",
+        "result": "match"
+      },
+      {
+        "node": "122:531",
+        "name": null,
+        "tag": "P",
+        "text": "LOCATION",
+        "figma": "LOCATION",
+        "result": "match"
+      },
+      {
+        "node": "122:532",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha, Tanzania",
+        "figma": "Arusha, Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "122:539",
+        "name": null,
+        "tag": "P",
+        "text": "CALL US",
+        "figma": "CALL US",
+        "result": "match"
+      },
+      {
+        "node": "122:548",
+        "name": null,
+        "tag": "P",
+        "text": "EMAIL",
+        "figma": "EMAIL",
+        "result": "match"
+      },
+      {
+        "node": "122:552",
+        "name": null,
+        "tag": "P",
+        "text": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "figma": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "result": "match"
+      },
+      {
+        "node": "122:557",
+        "name": null,
+        "tag": "P",
+        "text": "Secure payments by Pesapal",
+        "figma": "Secure payments by Pesapal",
+        "result": "match"
+      },
+      {
+        "node": "122:558",
+        "name": null,
+        "tag": "P",
+        "text": "Terms & Conditions · Privacy",
+        "figma": "Terms & Conditions · Privacy",
+        "result": "match"
+      }
+    ]
+  },
+  {
+    "route": "safaris",
+    "layers": [
+      {
+        "node": "140:160",
+        "name": null,
+        "tag": "P",
+        "text": "/",
+        "figma": "/",
+        "result": "match"
+      },
+      {
+        "node": "I140:162;97:262",
+        "name": null,
+        "tag": "P",
+        "text": "Find your journey",
+        "figma": "Find your journey",
+        "result": "match"
+      },
+      {
+        "node": "I140:162;97:263",
+        "name": null,
+        "tag": "H1",
+        "text": "Safari itineraries",
+        "figma": "Safari itineraries",
+        "result": "match"
+      },
+      {
+        "node": "140:165",
+        "name": null,
+        "tag": "P",
+        "text": "Wildlife safaris, the Great Migration, Kilimanjaro climbs and beach escapes. Every trip is private and fully tailor-made around you.",
+        "figma": "Wildlife safaris, the Great Migration, Kilimanjaro climbs and beach escapes. Every trip is private and fully tailor-made around you.",
+        "result": "match"
+      },
+      {
+        "node": "140:218",
+        "name": null,
+        "tag": "P",
+        "text": "Search",
+        "figma": "Search",
+        "result": "match"
+      },
+      {
+        "node": "140:222",
+        "name": null,
+        "tag": "P",
+        "text": "All",
+        "figma": "All",
+        "result": "match"
+      },
+      {
+        "node": "140:224",
+        "name": null,
+        "tag": "P",
+        "text": "Wildlife",
+        "figma": "Wildlife",
+        "result": "match"
+      },
+      {
+        "node": "140:226",
+        "name": null,
+        "tag": "P",
+        "text": "Great Migration",
+        "figma": "Great Migration",
+        "result": "match"
+      },
+      {
+        "node": "140:228",
+        "name": null,
+        "tag": "P",
+        "text": "Kilimanjaro",
+        "figma": "Kilimanjaro",
+        "result": "match"
+      },
+      {
+        "node": "140:230",
+        "name": null,
+        "tag": "P",
+        "text": "Honeymoon",
+        "figma": "Honeymoon",
+        "result": "match"
+      },
+      {
+        "node": "140:232",
+        "name": null,
+        "tag": "P",
+        "text": "Cultural",
+        "figma": "Cultural",
+        "result": "match"
+      },
+      {
+        "node": "140:234",
+        "name": null,
+        "tag": "P",
+        "text": "Day trips",
+        "figma": "Day trips",
+        "result": "match"
+      },
+      {
+        "node": "140:246",
+        "name": null,
+        "tag": "P",
+        "text": "GREAT MIGRATION",
+        "figma": "GREAT MIGRATION",
+        "result": "match"
+      },
+      {
+        "node": "142:145",
+        "name": null,
+        "tag": "P",
+        "text": "7 Days",
+        "figma": "7 Days",
+        "result": "match"
+      },
+      {
+        "node": "140:251",
+        "name": null,
+        "tag": "H3",
+        "text": "Wildebeest Migration: Mara River Crossing",
+        "figma": "Wildebeest Migration: Mara River Crossing",
+        "result": "match"
+      },
+      {
+        "node": "140:256",
+        "name": null,
+        "tag": "P",
+        "text": "From $3,800 pp",
+        "figma": "From $3,800 pp",
+        "result": "match"
+      },
+      {
+        "node": "140:261",
+        "name": null,
+        "tag": "P",
+        "text": "Private guide & 4x4 · Full-board lodges",
+        "figma": "Private guide & 4x4 · Full-board lodges",
+        "result": "match"
+      },
+      {
+        "node": "140:264",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ITINERARY",
+        "figma": "VIEW ITINERARY",
+        "result": "match"
+      },
+      {
+        "node": "140:272",
+        "name": null,
+        "tag": "P",
+        "text": "WILDLIFE",
+        "figma": "WILDLIFE",
+        "result": "match"
+      },
+      {
+        "node": "142:150",
+        "name": null,
+        "tag": "P",
+        "text": "3 Days",
+        "figma": "3 Days",
+        "result": "match"
+      },
+      {
+        "node": "140:277",
+        "name": null,
+        "tag": "H3",
+        "text": "Serengeti & Ngorongoro Classic Safari",
+        "figma": "Serengeti & Ngorongoro Classic Safari",
+        "result": "match"
+      },
+      {
+        "node": "140:282",
+        "name": null,
+        "tag": "P",
+        "text": "From $2,500 pp",
+        "figma": "From $2,500 pp",
+        "result": "match"
+      },
+      {
+        "node": "140:287",
+        "name": null,
+        "tag": "P",
+        "text": "Private guide & 4x4 · Full-board lodges",
+        "figma": "Private guide & 4x4 · Full-board lodges",
+        "result": "match"
+      },
+      {
+        "node": "140:290",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ITINERARY",
+        "figma": "VIEW ITINERARY",
+        "result": "match"
+      },
+      {
+        "node": "140:298",
+        "name": null,
+        "tag": "P",
+        "text": "WILDLIFE",
+        "figma": "WILDLIFE",
+        "result": "match"
+      },
+      {
+        "node": "142:155",
+        "name": null,
+        "tag": "P",
+        "text": "4 Days",
+        "figma": "4 Days",
+        "result": "match"
+      },
+      {
+        "node": "140:303",
+        "name": null,
+        "tag": "H3",
+        "text": "Tanzania's Iconic Safari Circuit",
+        "figma": "Tanzania's Iconic Safari Circuit",
+        "result": "match"
+      },
+      {
+        "node": "140:308",
+        "name": null,
+        "tag": "P",
+        "text": "From $3,200 pp",
+        "figma": "From $3,200 pp",
+        "result": "match"
+      },
+      {
+        "node": "140:313",
+        "name": null,
+        "tag": "P",
+        "text": "Private guide & 4x4 · Full-board lodges",
+        "figma": "Private guide & 4x4 · Full-board lodges",
+        "result": "match"
+      },
+      {
+        "node": "140:316",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ITINERARY",
+        "figma": "VIEW ITINERARY",
+        "result": "match"
+      },
+      {
+        "node": "140:325",
+        "name": null,
+        "tag": "P",
+        "text": "WILDLIFE",
+        "figma": "WILDLIFE",
+        "result": "match"
+      },
+      {
+        "node": "142:160",
+        "name": null,
+        "tag": "P",
+        "text": "7 Days",
+        "figma": "7 Days",
+        "result": "match"
+      },
+      {
+        "node": "140:330",
+        "name": null,
+        "tag": "H3",
+        "text": "Serengeti & Ngorongoro Crater Fly-in Safari",
+        "figma": "Serengeti & Ngorongoro Crater Fly-in Safari",
+        "result": "match"
+      },
+      {
+        "node": "140:335",
+        "name": null,
+        "tag": "P",
+        "text": "From $5,000 pp",
+        "figma": "From $5,000 pp",
+        "result": "match"
+      },
+      {
+        "node": "140:340",
+        "name": null,
+        "tag": "P",
+        "text": "Private guide & 4x4 · Full-board lodges",
+        "figma": "Private guide & 4x4 · Full-board lodges",
+        "result": "match"
+      },
+      {
+        "node": "140:343",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ITINERARY",
+        "figma": "VIEW ITINERARY",
+        "result": "match"
+      },
+      {
+        "node": "140:351",
+        "name": null,
+        "tag": "P",
+        "text": "GREAT MIGRATION",
+        "figma": "GREAT MIGRATION",
+        "result": "match"
+      },
+      {
+        "node": "142:165",
+        "name": null,
+        "tag": "P",
+        "text": "8 Days",
+        "figma": "8 Days",
+        "result": "match"
+      },
+      {
+        "node": "140:356",
+        "name": null,
+        "tag": "H3",
+        "text": "Safari Wildebeest Calving (Ndutu Area)",
+        "figma": "Safari Wildebeest Calving (Ndutu Area)",
+        "result": "match"
+      },
+      {
+        "node": "140:361",
+        "name": null,
+        "tag": "P",
+        "text": "Price on request",
+        "figma": "Price on request",
+        "result": "match"
+      },
+      {
+        "node": "140:366",
+        "name": null,
+        "tag": "P",
+        "text": "Private guide & 4x4 · Full-board lodges",
+        "figma": "Private guide & 4x4 · Full-board lodges",
+        "result": "match"
+      },
+      {
+        "node": "140:369",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ITINERARY",
+        "figma": "VIEW ITINERARY",
+        "result": "match"
+      },
+      {
+        "node": "140:377",
+        "name": null,
+        "tag": "P",
+        "text": "HONEYMOON",
+        "figma": "HONEYMOON",
+        "result": "match"
+      },
+      {
+        "node": "142:170",
+        "name": null,
+        "tag": "P",
+        "text": "7 Days",
+        "figma": "7 Days",
+        "result": "match"
+      },
+      {
+        "node": "140:382",
+        "name": null,
+        "tag": "H3",
+        "text": "Romantic Safari and Beach Escape",
+        "figma": "Romantic Safari and Beach Escape",
+        "result": "match"
+      },
+      {
+        "node": "140:387",
+        "name": null,
+        "tag": "P",
+        "text": "From $4,800 pp",
+        "figma": "From $4,800 pp",
+        "result": "match"
+      },
+      {
+        "node": "140:392",
+        "name": null,
+        "tag": "P",
+        "text": "Private guide & 4x4 · Full-board lodges",
+        "figma": "Private guide & 4x4 · Full-board lodges",
+        "result": "match"
+      },
+      {
+        "node": "140:395",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ITINERARY",
+        "figma": "VIEW ITINERARY",
+        "result": "match"
+      },
+      {
+        "node": "140:404",
+        "name": null,
+        "tag": "P",
+        "text": "KILIMANJARO",
+        "figma": "KILIMANJARO",
+        "result": "match"
+      },
+      {
+        "node": "142:175",
+        "name": null,
+        "tag": "P",
+        "text": "8 Days",
+        "figma": "8 Days",
+        "result": "match"
+      },
+      {
+        "node": "140:409",
+        "name": null,
+        "tag": "H3",
+        "text": "Lemosho Route",
+        "figma": "Lemosho Route",
+        "result": "match"
+      },
+      {
+        "node": "140:414",
+        "name": null,
+        "tag": "P",
+        "text": "From $4,500 pp",
+        "figma": "From $4,500 pp",
+        "result": "match"
+      },
+      {
+        "node": "140:419",
+        "name": null,
+        "tag": "P",
+        "text": "Park fees · Airport transfers",
+        "figma": "Park fees · Airport transfers",
+        "result": "match"
+      },
+      {
+        "node": "140:422",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ITINERARY",
+        "figma": "VIEW ITINERARY",
+        "result": "match"
+      },
+      {
+        "node": "140:430",
+        "name": null,
+        "tag": "P",
+        "text": "KILIMANJARO",
+        "figma": "KILIMANJARO",
+        "result": "match"
+      },
+      {
+        "node": "142:180",
+        "name": null,
+        "tag": "P",
+        "text": "7 Days",
+        "figma": "7 Days",
+        "result": "match"
+      },
+      {
+        "node": "140:435",
+        "name": null,
+        "tag": "H3",
+        "text": "Machame Route",
+        "figma": "Machame Route",
+        "result": "match"
+      },
+      {
+        "node": "140:440",
+        "name": null,
+        "tag": "P",
+        "text": "From $3,800 pp",
+        "figma": "From $3,800 pp",
+        "result": "match"
+      },
+      {
+        "node": "140:445",
+        "name": null,
+        "tag": "P",
+        "text": "Park fees · Airport transfers",
+        "figma": "Park fees · Airport transfers",
+        "result": "match"
+      },
+      {
+        "node": "140:448",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ITINERARY",
+        "figma": "VIEW ITINERARY",
+        "result": "match"
+      },
+      {
+        "node": "140:456",
+        "name": null,
+        "tag": "P",
+        "text": "CULTURAL",
+        "figma": "CULTURAL",
+        "result": "match"
+      },
+      {
+        "node": "142:185",
+        "name": null,
+        "tag": "P",
+        "text": "4 Days",
+        "figma": "4 Days",
+        "result": "match"
+      },
+      {
+        "node": "140:461",
+        "name": null,
+        "tag": "H3",
+        "text": "Wildlife & Bushmen Experience",
+        "figma": "Wildlife & Bushmen Experience",
+        "result": "match"
+      },
+      {
+        "node": "140:466",
+        "name": null,
+        "tag": "P",
+        "text": "Price on request",
+        "figma": "Price on request",
+        "result": "match"
+      },
+      {
+        "node": "140:471",
+        "name": null,
+        "tag": "P",
+        "text": "Private guide & 4x4 · Full-board lodges",
+        "figma": "Private guide & 4x4 · Full-board lodges",
+        "result": "match"
+      },
+      {
+        "node": "140:474",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ITINERARY",
+        "figma": "VIEW ITINERARY",
+        "result": "match"
+      },
+      {
+        "node": "117:344",
+        "name": null,
+        "tag": "P",
+        "text": "Our team is online on WhatsApp",
+        "figma": "Our team is online on WhatsApp",
+        "result": "match"
+      },
+      {
+        "node": "117:346",
+        "name": null,
+        "tag": "P",
+        "text": "Based in Arusha",
+        "figma": "Based in Arusha",
+        "result": "match"
+      },
+      {
+        "node": "117:347",
+        "name": null,
+        "tag": "P",
+        "text": "Real people who live here plan every trip, not a call centre.",
+        "figma": "Real people who live here plan every trip, not a call centre.",
+        "result": "match"
+      },
+      {
+        "node": "117:352",
+        "name": null,
+        "tag": "P",
+        "text": "Tailor-made",
+        "figma": "Tailor-made",
+        "result": "match"
+      },
+      {
+        "node": "117:356",
+        "name": null,
+        "tag": "P",
+        "text": "Local guides",
+        "figma": "Local guides",
+        "result": "match"
+      },
+      {
+        "node": "117:360",
+        "name": null,
+        "tag": "P",
+        "text": "Fast replies",
+        "figma": "Fast replies",
+        "result": "match"
+      },
+      {
+        "node": "I117:362;97:265",
+        "name": null,
+        "tag": "P",
+        "text": "Let's get you to Tanzania",
+        "figma": "Let's get you to Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "117:365",
+        "name": null,
+        "tag": "P",
+        "text": "Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.",
+        "figma": "Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.",
+        "result": "match"
+      },
+      {
+        "node": "117:405",
+        "name": null,
+        "tag": "P",
+        "text": "Web form",
+        "figma": "Web form",
+        "result": "match"
+      },
+      {
+        "node": "117:406",
+        "name": null,
+        "tag": "P",
+        "text": "Get a tailor-made plan for your dates",
+        "figma": "Get a tailor-made plan for your dates",
+        "result": "match"
+      },
+      {
+        "node": "117:377",
+        "name": null,
+        "tag": "P",
+        "text": "RECOMMENDED",
+        "figma": "RECOMMENDED",
+        "result": "match"
+      },
+      {
+        "node": "117:374",
+        "name": null,
+        "tag": "P",
+        "text": "WhatsApp",
+        "figma": "WhatsApp",
+        "result": "match"
+      },
+      {
+        "node": "117:375",
+        "name": null,
+        "tag": "P",
+        "text": "Prefer to message? Chat with us",
+        "figma": "Prefer to message? Chat with us",
+        "result": "match"
+      },
+      {
+        "node": "117:418",
+        "name": null,
+        "tag": "P",
+        "text": "Prefer to talk face to face?",
+        "figma": "Prefer to talk face to face?",
+        "result": "match"
+      },
+      {
+        "node": "117:419",
+        "name": null,
+        "tag": "P",
+        "text": "Schedule a video call with our experts to go over your questions, preferences and any concerns.",
+        "figma": "Schedule a video call with our experts to go over your questions, preferences and any concerns.",
+        "result": "match"
+      },
+      {
+        "node": "117:421",
+        "name": null,
+        "tag": "P",
+        "text": "Book a meeting",
+        "figma": "Book a meeting",
+        "result": "match"
+      },
+      {
+        "node": "122:463",
+        "name": null,
+        "tag": "P",
+        "text": "Karibu Tanzania!",
+        "figma": "Karibu Tanzania!",
+        "result": "match"
+      },
+      {
+        "node": "122:467",
+        "name": null,
+        "tag": "P",
+        "text": "Plan your trip",
+        "figma": "Plan your trip",
+        "result": "match"
+      },
+      {
+        "node": "122:475",
+        "name": null,
+        "tag": "P",
+        "text": "+255 741 431 612",
+        "figma": "+255 741 431 612",
+        "result": "match"
+      },
+      {
+        "node": "122:481",
+        "name": null,
+        "tag": "P",
+        "text": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "figma": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "result": "match"
+      },
+      {
+        "node": "122:496",
+        "name": null,
+        "tag": "P",
+        "text": "Top destinations",
+        "figma": "Top destinations",
+        "result": "match"
+      },
+      {
+        "node": "122:505",
+        "name": null,
+        "tag": "P",
+        "text": "Safari types",
+        "figma": "Safari types",
+        "result": "match"
+      },
+      {
+        "node": "122:514",
+        "name": null,
+        "tag": "P",
+        "text": "Quick links",
+        "figma": "Quick links",
+        "result": "match"
+      },
+      {
+        "node": "122:523",
+        "name": null,
+        "tag": "P",
+        "text": "Get in touch",
+        "figma": "Get in touch",
+        "result": "match"
+      },
+      {
+        "node": "122:531",
+        "name": null,
+        "tag": "P",
+        "text": "LOCATION",
+        "figma": "LOCATION",
+        "result": "match"
+      },
+      {
+        "node": "122:532",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha, Tanzania",
+        "figma": "Arusha, Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "122:539",
+        "name": null,
+        "tag": "P",
+        "text": "CALL US",
+        "figma": "CALL US",
+        "result": "match"
+      },
+      {
+        "node": "122:548",
+        "name": null,
+        "tag": "P",
+        "text": "EMAIL",
+        "figma": "EMAIL",
+        "result": "match"
+      },
+      {
+        "node": "122:552",
+        "name": null,
+        "tag": "P",
+        "text": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "figma": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "result": "match"
+      },
+      {
+        "node": "122:557",
+        "name": null,
+        "tag": "P",
+        "text": "Secure payments by Pesapal",
+        "figma": "Secure payments by Pesapal",
+        "result": "match"
+      },
+      {
+        "node": "122:558",
+        "name": null,
+        "tag": "P",
+        "text": "Terms & Conditions · Privacy",
+        "figma": "Terms & Conditions · Privacy",
+        "result": "match"
+      }
+    ]
+  },
+  {
+    "route": "itinerary",
+    "layers": [
+      {
+        "node": "143:247",
+        "name": null,
+        "tag": "P",
+        "text": "Overview",
+        "figma": "Overview",
+        "result": "match"
+      },
+      {
+        "node": "143:249",
+        "name": null,
+        "tag": "P",
+        "text": "Itinerary",
+        "figma": "Itinerary",
+        "result": "match"
+      },
+      {
+        "node": "143:251",
+        "name": null,
+        "tag": "P",
+        "text": "What's included",
+        "figma": "What's included",
+        "result": "match"
+      },
+      {
+        "node": "143:253",
+        "name": null,
+        "tag": "P",
+        "text": "Reviews",
+        "figma": "Reviews",
+        "result": "match"
+      },
+      {
+        "node": "143:255",
+        "name": null,
+        "tag": "P",
+        "text": "FAQ",
+        "figma": "FAQ",
+        "result": "match"
+      },
+      {
+        "node": "143:258",
+        "name": null,
+        "tag": "P",
+        "text": "From",
+        "figma": "From",
+        "result": "match"
+      },
+      {
+        "node": "143:259",
+        "name": null,
+        "tag": "P",
+        "text": "$3,800",
+        "figma": "$3,800",
+        "result": "match"
+      },
+      {
+        "node": "143:261",
+        "name": null,
+        "tag": "P",
+        "text": "Start planning",
+        "figma": "Start planning",
+        "result": "match"
+      },
+      {
+        "node": "143:270",
+        "name": null,
+        "tag": "P",
+        "text": "This safari follows the wildebeest north to the Mara River, where the herds plunge through crocodile-filled water. You'll spend two full days in the northern Serengeti for the best chance of seeing a crossing, with lions, leopards and cheetahs never far behind.",
+        "figma": "This safari follows the wildebeest north to the Mara River, where the herds plunge through crocodile-filled water. You'll spend two full days in the northern Serengeti for the best chance of seeing a crossing, with lions, leopards and cheetahs never far behind.",
+        "result": "match"
+      },
+      {
+        "node": "143:271",
+        "name": null,
+        "tag": "P",
+        "text": "The trip starts and ends in Arusha, passes through the central Serengeti on the way north, and finishes with a night on the Ngorongoro Crater rim and a game drive on the crater floor.",
+        "figma": "The trip starts and ends in Arusha, passes through the central Serengeti on the way north, and finishes with a night on the Ngorongoro Crater rim and a game drive on the crater floor.",
+        "result": "match"
+      },
+      {
+        "node": "143:281",
+        "name": null,
+        "tag": "P",
+        "text": "DURATION",
+        "figma": "DURATION",
+        "result": "match"
+      },
+      {
+        "node": "143:282",
+        "name": null,
+        "tag": "P",
+        "text": "7 days / 6 nights",
+        "figma": "7 days / 6 nights",
+        "result": "match"
+      },
+      {
+        "node": "143:291",
+        "name": null,
+        "tag": "P",
+        "text": "TRIP TYPE",
+        "figma": "TRIP TYPE",
+        "result": "match"
+      },
+      {
+        "node": "143:292",
+        "name": null,
+        "tag": "P",
+        "text": "Private safari",
+        "figma": "Private safari",
+        "result": "match"
+      },
+      {
+        "node": "143:300",
+        "name": null,
+        "tag": "P",
+        "text": "START / END",
+        "figma": "START / END",
+        "result": "match"
+      },
+      {
+        "node": "143:301",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha",
+        "figma": "Arusha",
+        "result": "match"
+      },
+      {
+        "node": "143:310",
+        "name": null,
+        "tag": "P",
+        "text": "BEST TIME",
+        "figma": "BEST TIME",
+        "result": "match"
+      },
+      {
+        "node": "143:311",
+        "name": null,
+        "tag": "P",
+        "text": "July to October",
+        "figma": "July to October",
+        "result": "match"
+      },
+      {
+        "node": "143:319",
+        "name": null,
+        "tag": "P",
+        "text": "STAY",
+        "figma": "STAY",
+        "result": "match"
+      },
+      {
+        "node": "143:320",
+        "name": null,
+        "tag": "P",
+        "text": "Hotel, camps & lodge",
+        "figma": "Hotel, camps & lodge",
+        "result": "match"
+      },
+      {
+        "node": "143:327",
+        "name": null,
+        "tag": "P",
+        "text": "TRAVEL DATES",
+        "figma": "TRAVEL DATES",
+        "result": "match"
+      },
+      {
+        "node": "143:328",
+        "name": null,
+        "tag": "P",
+        "text": "Your choice",
+        "figma": "Your choice",
+        "result": "match"
+      },
+      {
+        "node": "143:339",
+        "name": null,
+        "tag": "P",
+        "text": "View all photos",
+        "figma": "View all photos",
+        "result": "match"
+      },
+      {
+        "node": "143:343",
+        "name": null,
+        "tag": "P",
+        "text": "Trip",
+        "figma": "Trip",
+        "result": "match"
+      },
+      {
+        "node": "143:344",
+        "name": null,
+        "tag": "P",
+        "text": "Highlights",
+        "figma": "Highlights",
+        "result": "match"
+      },
+      {
+        "node": "143:353",
+        "name": null,
+        "tag": "P",
+        "text": "Mara River crossings",
+        "figma": "Mara River crossings",
+        "result": "match"
+      },
+      {
+        "node": "143:361",
+        "name": null,
+        "tag": "P",
+        "text": "Two full days in the north",
+        "figma": "Two full days in the north",
+        "result": "match"
+      },
+      {
+        "node": "143:369",
+        "name": null,
+        "tag": "P",
+        "text": "Big Five & big cats",
+        "figma": "Big Five & big cats",
+        "result": "match"
+      },
+      {
+        "node": "143:377",
+        "name": null,
+        "tag": "P",
+        "text": "A night on the crater rim",
+        "figma": "A night on the crater rim",
+        "result": "match"
+      },
+      {
+        "node": "143:386",
+        "name": null,
+        "tag": "P",
+        "text": "Ngorongoro game drive",
+        "figma": "Ngorongoro game drive",
+        "result": "match"
+      },
+      {
+        "node": "144:169",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha",
+        "figma": "Arusha",
+        "result": "match"
+      },
+      {
+        "node": "144:167",
+        "name": null,
+        "tag": "P",
+        "text": "1",
+        "figma": "1",
+        "result": "match"
+      },
+      {
+        "node": "144:172",
+        "name": null,
+        "tag": "P",
+        "text": "2",
+        "figma": "2",
+        "result": "match"
+      },
+      {
+        "node": "144:174",
+        "name": null,
+        "tag": "P",
+        "text": "Central Serengeti",
+        "figma": "Central Serengeti",
+        "result": "match"
+      },
+      {
+        "node": "144:177",
+        "name": null,
+        "tag": "P",
+        "text": "3",
+        "figma": "3",
+        "result": "match"
+      },
+      {
+        "node": "144:179",
+        "name": null,
+        "tag": "P",
+        "text": "Kogatende",
+        "figma": "Kogatende",
+        "result": "match"
+      },
+      {
+        "node": "144:182",
+        "name": null,
+        "tag": "P",
+        "text": "4",
+        "figma": "4",
+        "result": "match"
+      },
+      {
+        "node": "144:184",
+        "name": null,
+        "tag": "P",
+        "text": "Ngorongoro",
+        "figma": "Ngorongoro",
+        "result": "match"
+      },
+      {
+        "node": "144:189",
+        "name": null,
+        "tag": "P",
+        "text": "Tap for a closer look",
+        "figma": "Tap for a closer look",
+        "result": "match"
+      },
+      {
+        "node": "144:191",
+        "name": null,
+        "tag": "P",
+        "text": "YOUR ROUTE",
+        "figma": "YOUR ROUTE",
+        "result": "match"
+      },
+      {
+        "node": "144:194",
+        "name": null,
+        "tag": "P",
+        "text": "1",
+        "figma": "1",
+        "result": "match"
+      },
+      {
+        "node": "144:195",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha",
+        "figma": "Arusha",
+        "result": "match"
+      },
+      {
+        "node": "144:197",
+        "name": null,
+        "tag": "P",
+        "text": "Day 1 & 7",
+        "figma": "Day 1 & 7",
+        "result": "match"
+      },
+      {
+        "node": "144:200",
+        "name": null,
+        "tag": "P",
+        "text": "2",
+        "figma": "2",
+        "result": "match"
+      },
+      {
+        "node": "144:201",
+        "name": null,
+        "tag": "P",
+        "text": "Central Serengeti",
+        "figma": "Central Serengeti",
+        "result": "match"
+      },
+      {
+        "node": "144:203",
+        "name": null,
+        "tag": "P",
+        "text": "Day 2",
+        "figma": "Day 2",
+        "result": "match"
+      },
+      {
+        "node": "144:206",
+        "name": null,
+        "tag": "P",
+        "text": "3",
+        "figma": "3",
+        "result": "match"
+      },
+      {
+        "node": "144:207",
+        "name": null,
+        "tag": "P",
+        "text": "Northern Serengeti (Kogatende)",
+        "figma": "Northern Serengeti (Kogatende)",
+        "result": "match"
+      },
+      {
+        "node": "144:209",
+        "name": null,
+        "tag": "P",
+        "text": "Days 3–5",
+        "figma": "Days 3–5",
+        "result": "match"
+      },
+      {
+        "node": "144:212",
+        "name": null,
+        "tag": "P",
+        "text": "4",
+        "figma": "4",
+        "result": "match"
+      },
+      {
+        "node": "144:215",
+        "name": null,
+        "tag": "P",
+        "text": "Days 6–7",
+        "figma": "Days 6–7",
+        "result": "match"
+      },
+      {
+        "node": "144:218",
+        "name": null,
+        "tag": "P",
+        "text": "Plan this trip",
+        "figma": "Plan this trip",
+        "result": "match"
+      },
+      {
+        "node": "144:219",
+        "name": null,
+        "tag": "P",
+        "text": "Make this safari yours",
+        "figma": "Make this safari yours",
+        "result": "match"
+      },
+      {
+        "node": "144:220",
+        "name": null,
+        "tag": "P",
+        "text": "Change the days, the lodges or the pace. A planner in Arusha will send you a first proposal.",
+        "figma": "Change the days, the lodges or the pace. A planner in Arusha will send you a first proposal.",
+        "result": "match"
+      },
+      {
+        "node": "144:222",
+        "name": null,
+        "tag": "P",
+        "text": "Request a quote",
+        "figma": "Request a quote",
+        "result": "match"
+      },
+      {
+        "node": "144:229",
+        "name": null,
+        "tag": "P",
+        "text": "Or chat with us on WhatsApp",
+        "figma": "Or chat with us on WhatsApp",
+        "result": "match"
+      },
+      {
+        "node": "144:236",
+        "name": null,
+        "tag": "P",
+        "text": "Expand all days",
+        "figma": "Expand all days",
+        "result": "match"
+      },
+      {
+        "node": "144:243",
+        "name": null,
+        "tag": "P",
+        "text": "DAY",
+        "figma": "DAY",
+        "result": "match"
+      },
+      {
+        "node": "144:244",
+        "name": null,
+        "tag": "P",
+        "text": "1",
+        "figma": "1",
+        "result": "match"
+      },
+      {
+        "node": "144:250",
+        "name": null,
+        "tag": "P",
+        "text": "Arrival in Arusha",
+        "figma": "Arrival in Arusha",
+        "result": "match"
+      },
+      {
+        "node": "144:255",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha",
+        "figma": "Arusha",
+        "result": "match"
+      },
+      {
+        "node": "144:258",
+        "name": null,
+        "tag": "P",
+        "text": "B",
+        "figma": "B",
+        "result": "match"
+      },
+      {
+        "node": "144:260",
+        "name": null,
+        "tag": "P",
+        "text": "L",
+        "figma": "L",
+        "result": "match"
+      },
+      {
+        "node": "144:262",
+        "name": null,
+        "tag": "P",
+        "text": "D",
+        "figma": "D",
+        "result": "match"
+      },
+      {
+        "node": "144:267",
+        "name": null,
+        "tag": "P",
+        "text": "Your guide meets you at Kilimanjaro International Airport and drives you to your hotel in Arusha.",
+        "figma": "Your guide meets you at Kilimanjaro International Airport and drives you to your hotel in Arusha.",
+        "result": "match"
+      },
+      {
+        "node": "144:268",
+        "name": null,
+        "tag": "P",
+        "text": "In the evening, enjoy dinner and a briefing on the safari ahead.",
+        "figma": "In the evening, enjoy dinner and a briefing on the safari ahead.",
+        "result": "match"
+      },
+      {
+        "node": "144:273",
+        "name": null,
+        "tag": "P",
+        "text": "Good to know: Share your flight times and we'll arrange the airport pickup.",
+        "figma": "Good to know: Share your flight times and we'll arrange the airport pickup.",
+        "result": "match"
+      },
+      {
+        "node": "144:282",
+        "name": null,
+        "tag": "P",
+        "text": "NIGHT 1 · ACCOMMODATION",
+        "figma": "NIGHT 1 · ACCOMMODATION",
+        "result": "match"
+      },
+      {
+        "node": "144:283",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha Serena Hotel",
+        "figma": "Arusha Serena Hotel",
+        "result": "match"
+      },
+      {
+        "node": "144:284",
+        "name": null,
+        "tag": "P",
+        "text": "Similar options available on request. Confirmed in your proposal.",
+        "figma": "Similar options available on request. Confirmed in your proposal.",
+        "result": "match"
+      },
+      {
+        "node": "144:288",
+        "name": null,
+        "tag": "P",
+        "text": "Dinner",
+        "figma": "Dinner",
+        "result": "match"
+      },
+      {
+        "node": "144:292",
+        "name": null,
+        "tag": "P",
+        "text": "DAY",
+        "figma": "DAY",
+        "result": "match"
+      },
+      {
+        "node": "144:293",
+        "name": null,
+        "tag": "P",
+        "text": "2",
+        "figma": "2",
+        "result": "match"
+      },
+      {
+        "node": "144:299",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha to Central Serengeti",
+        "figma": "Arusha to Central Serengeti",
+        "result": "match"
+      },
+      {
+        "node": "144:307",
+        "name": null,
+        "tag": "P",
+        "text": "B",
+        "figma": "B",
+        "result": "match"
+      },
+      {
+        "node": "144:309",
+        "name": null,
+        "tag": "P",
+        "text": "L",
+        "figma": "L",
+        "result": "match"
+      },
+      {
+        "node": "144:311",
+        "name": null,
+        "tag": "P",
+        "text": "D",
+        "figma": "D",
+        "result": "match"
+      },
+      {
+        "node": "144:318",
+        "name": null,
+        "tag": "P",
+        "text": "DAY",
+        "figma": "DAY",
+        "result": "match"
+      },
+      {
+        "node": "144:319",
+        "name": null,
+        "tag": "P",
+        "text": "3",
+        "figma": "3",
+        "result": "match"
+      },
+      {
+        "node": "144:325",
+        "name": null,
+        "tag": "P",
+        "text": "Central to Northern Serengeti",
+        "figma": "Central to Northern Serengeti",
+        "result": "match"
+      },
+      {
+        "node": "144:330",
+        "name": null,
+        "tag": "P",
+        "text": "Kogatende",
+        "figma": "Kogatende",
+        "result": "match"
+      },
+      {
+        "node": "144:333",
+        "name": null,
+        "tag": "P",
+        "text": "B",
+        "figma": "B",
+        "result": "match"
+      },
+      {
+        "node": "144:335",
+        "name": null,
+        "tag": "P",
+        "text": "L",
+        "figma": "L",
+        "result": "match"
+      },
+      {
+        "node": "144:337",
+        "name": null,
+        "tag": "P",
+        "text": "D",
+        "figma": "D",
+        "result": "match"
+      },
+      {
+        "node": "144:344",
+        "name": null,
+        "tag": "P",
+        "text": "DAY",
+        "figma": "DAY",
+        "result": "match"
+      },
+      {
+        "node": "144:345",
+        "name": null,
+        "tag": "P",
+        "text": "4",
+        "figma": "4",
+        "result": "match"
+      },
+      {
+        "node": "144:351",
+        "name": null,
+        "tag": "P",
+        "text": "Full day at the Mara River",
+        "figma": "Full day at the Mara River",
+        "result": "match"
+      },
+      {
+        "node": "144:356",
+        "name": null,
+        "tag": "P",
+        "text": "Northern Serengeti",
+        "figma": "Northern Serengeti",
+        "result": "match"
+      },
+      {
+        "node": "144:359",
+        "name": null,
+        "tag": "P",
+        "text": "B",
+        "figma": "B",
+        "result": "match"
+      },
+      {
+        "node": "144:361",
+        "name": null,
+        "tag": "P",
+        "text": "L",
+        "figma": "L",
+        "result": "match"
+      },
+      {
+        "node": "144:363",
+        "name": null,
+        "tag": "P",
+        "text": "D",
+        "figma": "D",
+        "result": "match"
+      },
+      {
+        "node": "144:368",
+        "name": null,
+        "tag": "P",
+        "text": "A full day in the northern Serengeti, waiting by the Mara River as the herds gather on the banks.",
+        "figma": "A full day in the northern Serengeti, waiting by the Mara River as the herds gather on the banks.",
+        "result": "match"
+      },
+      {
+        "node": "144:369",
+        "name": null,
+        "tag": "P",
+        "text": "When they cross, thousands of wildebeest plunge into crocodile-filled water. It's the moment this whole trip is built around.",
+        "figma": "When they cross, thousands of wildebeest plunge into crocodile-filled water. It's the moment this whole trip is built around.",
+        "result": "match"
+      },
+      {
+        "node": "144:378",
+        "name": null,
+        "tag": "P",
+        "text": "NIGHT 4 · ACCOMMODATION",
+        "figma": "NIGHT 4 · ACCOMMODATION",
+        "result": "match"
+      },
+      {
+        "node": "144:379",
+        "name": null,
+        "tag": "P",
+        "text": "Serengeti Safari Haven Migration Camp",
+        "figma": "Serengeti Safari Haven Migration Camp",
+        "result": "match"
+      },
+      {
+        "node": "144:380",
+        "name": null,
+        "tag": "P",
+        "text": "Similar options available on request. Confirmed in your proposal.",
+        "figma": "Similar options available on request. Confirmed in your proposal.",
+        "result": "match"
+      },
+      {
+        "node": "144:384",
+        "name": null,
+        "tag": "P",
+        "text": "Breakfast, Lunch, Dinner",
+        "figma": "Breakfast, Lunch, Dinner",
+        "result": "match"
+      },
+      {
+        "node": "144:388",
+        "name": null,
+        "tag": "P",
+        "text": "DAY",
+        "figma": "DAY",
+        "result": "match"
+      },
+      {
+        "node": "144:389",
+        "name": null,
+        "tag": "P",
+        "text": "5",
+        "figma": "5",
+        "result": "match"
+      },
+      {
+        "node": "144:395",
+        "name": null,
+        "tag": "P",
+        "text": "Northern Serengeti exploration",
+        "figma": "Northern Serengeti exploration",
+        "result": "match"
+      },
+      {
+        "node": "144:400",
+        "name": null,
+        "tag": "P",
+        "text": "Northern Serengeti",
+        "figma": "Northern Serengeti",
+        "result": "match"
+      },
+      {
+        "node": "144:403",
+        "name": null,
+        "tag": "P",
+        "text": "B",
+        "figma": "B",
+        "result": "match"
+      },
+      {
+        "node": "144:405",
+        "name": null,
+        "tag": "P",
+        "text": "L",
+        "figma": "L",
+        "result": "match"
+      },
+      {
+        "node": "144:407",
+        "name": null,
+        "tag": "P",
+        "text": "D",
+        "figma": "D",
+        "result": "match"
+      },
+      {
+        "node": "144:414",
+        "name": null,
+        "tag": "P",
+        "text": "DAY",
+        "figma": "DAY",
+        "result": "match"
+      },
+      {
+        "node": "144:415",
+        "name": null,
+        "tag": "P",
+        "text": "6",
+        "figma": "6",
+        "result": "match"
+      },
+      {
+        "node": "144:421",
+        "name": null,
+        "tag": "P",
+        "text": "Northern Serengeti to Ngorongoro",
+        "figma": "Northern Serengeti to Ngorongoro",
+        "result": "match"
+      },
+      {
+        "node": "144:426",
+        "name": null,
+        "tag": "P",
+        "text": "Ngorongoro Conservation Area",
+        "figma": "Ngorongoro Conservation Area",
+        "result": "match"
+      },
+      {
+        "node": "144:429",
+        "name": null,
+        "tag": "P",
+        "text": "B",
+        "figma": "B",
+        "result": "match"
+      },
+      {
+        "node": "144:431",
+        "name": null,
+        "tag": "P",
+        "text": "L",
+        "figma": "L",
+        "result": "match"
+      },
+      {
+        "node": "144:433",
+        "name": null,
+        "tag": "P",
+        "text": "D",
+        "figma": "D",
+        "result": "match"
+      },
+      {
+        "node": "144:440",
+        "name": null,
+        "tag": "P",
+        "text": "DAY",
+        "figma": "DAY",
+        "result": "match"
+      },
+      {
+        "node": "144:441",
+        "name": null,
+        "tag": "P",
+        "text": "7",
+        "figma": "7",
+        "result": "match"
+      },
+      {
+        "node": "144:446",
+        "name": null,
+        "tag": "P",
+        "text": "Ngorongoro Crater & departure",
+        "figma": "Ngorongoro Crater & departure",
+        "result": "match"
+      },
+      {
+        "node": "144:451",
+        "name": null,
+        "tag": "P",
+        "text": "Ngorongoro → Arusha",
+        "figma": "Ngorongoro → Arusha",
+        "result": "match"
+      },
+      {
+        "node": "144:454",
+        "name": null,
+        "tag": "P",
+        "text": "B",
+        "figma": "B",
+        "result": "match"
+      },
+      {
+        "node": "144:456",
+        "name": null,
+        "tag": "P",
+        "text": "L",
+        "figma": "L",
+        "result": "match"
+      },
+      {
+        "node": "144:458",
+        "name": null,
+        "tag": "P",
+        "text": "D",
+        "figma": "D",
+        "result": "match"
+      },
+      {
+        "node": "144:463",
+        "name": null,
+        "tag": "P",
+        "text": "Trip ends in Arusha on day 7. Itineraries can be changed to suit you.",
+        "figma": "Trip ends in Arusha on day 7. Itineraries can be changed to suit you.",
+        "result": "match"
+      },
+      {
+        "node": "145:158",
+        "name": null,
+        "tag": "P",
+        "text": "Included in the price",
+        "figma": "Included in the price",
+        "result": "match"
+      },
+      {
+        "node": "148:156",
+        "name": null,
+        "tag": "P",
+        "text": "Everything you need on the ground, from the airport and back.",
+        "figma": "Everything you need on the ground, from the airport and back.",
+        "result": "match"
+      },
+      {
+        "node": "148:166",
+        "name": null,
+        "tag": "H2",
+        "text": "01",
+        "figma": "01",
+        "result": "match"
+      },
+      {
+        "node": "148:167",
+        "name": null,
+        "tag": "P",
+        "text": "Stay & food",
+        "figma": "Stay & food",
+        "result": "match"
+      },
+      {
+        "node": "148:173",
+        "name": null,
+        "tag": "P",
+        "text": "Accommodation for 6 nights",
+        "figma": "Accommodation for 6 nights",
+        "result": "match"
+      },
+      {
+        "node": "148:178",
+        "name": null,
+        "tag": "P",
+        "text": "All meals as per the itinerary",
+        "figma": "All meals as per the itinerary",
+        "result": "match"
+      },
+      {
+        "node": "148:183",
+        "name": null,
+        "tag": "P",
+        "text": "Free WiFi",
+        "figma": "Free WiFi",
+        "result": "match"
+      },
+      {
+        "node": "148:192",
+        "name": null,
+        "tag": "H2",
+        "text": "02",
+        "figma": "02",
+        "result": "match"
+      },
+      {
+        "node": "148:193",
+        "name": null,
+        "tag": "P",
+        "text": "Getting around",
+        "figma": "Getting around",
+        "result": "match"
+      },
+      {
+        "node": "148:199",
+        "name": null,
+        "tag": "P",
+        "text": "4×4 safari vehicle",
+        "figma": "4×4 safari vehicle",
+        "result": "match"
+      },
+      {
+        "node": "148:204",
+        "name": null,
+        "tag": "P",
+        "text": "Professional guide throughout",
+        "figma": "Professional guide throughout",
+        "result": "match"
+      },
+      {
+        "node": "148:212",
+        "name": null,
+        "tag": "H2",
+        "text": "03",
+        "figma": "03",
+        "result": "match"
+      },
+      {
+        "node": "148:213",
+        "name": null,
+        "tag": "P",
+        "text": "Fees & activities",
+        "figma": "Fees & activities",
+        "result": "match"
+      },
+      {
+        "node": "148:219",
+        "name": null,
+        "tag": "P",
+        "text": "Park entry fees",
+        "figma": "Park entry fees",
+        "result": "match"
+      },
+      {
+        "node": "148:224",
+        "name": null,
+        "tag": "P",
+        "text": "Game drives in the northern Serengeti",
+        "figma": "Game drives in the northern Serengeti",
+        "result": "match"
+      },
+      {
+        "node": "145:208",
+        "name": null,
+        "tag": "P",
+        "text": "Not included",
+        "figma": "Not included",
+        "result": "match"
+      },
+      {
+        "node": "145:213",
+        "name": null,
+        "tag": "P",
+        "text": "International flights",
+        "figma": "International flights",
+        "result": "match"
+      },
+      {
+        "node": "145:217",
+        "name": null,
+        "tag": "P",
+        "text": "Travel insurance",
+        "figma": "Travel insurance",
+        "result": "match"
+      },
+      {
+        "node": "145:221",
+        "name": null,
+        "tag": "P",
+        "text": "Tips and personal expenses",
+        "figma": "Tips and personal expenses",
+        "result": "match"
+      },
+      {
+        "node": "145:225",
+        "name": null,
+        "tag": "P",
+        "text": "Alcoholic drinks",
+        "figma": "Alcoholic drinks",
+        "result": "match"
+      },
+      {
+        "node": "145:229",
+        "name": null,
+        "tag": "P",
+        "text": "Personal items",
+        "figma": "Personal items",
+        "result": "match"
+      },
+      {
+        "node": "145:231",
+        "name": null,
+        "tag": "P",
+        "text": "Want flights or insurance sorted too? Ask us and we'll point you in the right direction.",
+        "figma": "Want flights or insurance sorted too? Ask us and we'll point you in the right direction.",
+        "result": "match"
+      },
+      {
+        "node": "I145:233;97:262",
+        "name": null,
+        "tag": "P",
+        "text": "Guest stories",
+        "figma": "Guest stories",
+        "result": "match"
+      },
+      {
+        "node": "I145:233;97:263",
+        "name": null,
+        "tag": "H2",
+        "text": "Loved by our guests",
+        "figma": "Loved by our guests",
+        "result": "match"
+      },
+      {
+        "node": "145:247",
+        "name": null,
+        "tag": "P",
+        "text": "5.0",
+        "figma": "5.0",
+        "result": "match"
+      },
+      {
+        "node": "145:259",
+        "name": null,
+        "tag": "P",
+        "text": "Google reviews",
+        "figma": "Google reviews",
+        "result": "match"
+      },
+      {
+        "node": "145:266",
+        "name": null,
+        "tag": "P",
+        "text": "4.8",
+        "figma": "4.8",
+        "result": "match"
+      },
+      {
+        "node": "145:282",
+        "name": null,
+        "tag": "P",
+        "text": "Tripadvisor",
+        "figma": "Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "145:285",
+        "name": null,
+        "tag": "P",
+        "text": "SB",
+        "figma": "SB",
+        "result": "match"
+      },
+      {
+        "node": "145:288",
+        "name": null,
+        "tag": "P",
+        "text": "5.0",
+        "figma": "5.0",
+        "result": "match"
+      },
+      {
+        "node": "145:300",
+        "name": null,
+        "tag": "P",
+        "text": "SafariBookings",
+        "figma": "SafariBookings",
+        "result": "match"
+      },
+      {
+        "node": "145:310",
+        "name": null,
+        "tag": "H3",
+        "text": "J",
+        "figma": "J",
+        "result": "match"
+      },
+      {
+        "node": "145:323",
+        "name": null,
+        "tag": "P",
+        "text": "John K / Brazil · Oct 2026",
+        "figma": "John K / Brazil · Oct 2026",
+        "result": "match"
+      },
+      {
+        "node": "145:324",
+        "name": null,
+        "tag": "H3",
+        "text": "“Best happy 60s birthday safari”",
+        "figma": "“Best happy 60s birthday safari”",
+        "result": "match"
+      },
+      {
+        "node": "145:325",
+        "name": null,
+        "tag": "P",
+        "text": "A five-day family safari to celebrate Mom's 60th birthday.",
+        "figma": "A five-day family safari to celebrate Mom's 60th birthday.",
+        "result": "match"
+      },
+      {
+        "node": "145:329",
+        "name": null,
+        "tag": "P",
+        "text": "READ REVIEW",
+        "figma": "READ REVIEW",
+        "result": "match"
+      },
+      {
+        "node": "145:333",
+        "name": null,
+        "tag": "P",
+        "text": "via Tripadvisor",
+        "figma": "via Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "145:341",
+        "name": null,
+        "tag": "H3",
+        "text": "A",
+        "figma": "A",
+        "result": "match"
+      },
+      {
+        "node": "145:354",
+        "name": null,
+        "tag": "P",
+        "text": "Aaron McVay / UK · Oct 2026",
+        "figma": "Aaron McVay / UK · Oct 2026",
+        "result": "match"
+      },
+      {
+        "node": "145:355",
+        "name": null,
+        "tag": "H3",
+        "text": "“Best honeymoon experience!”",
+        "figma": "“Best honeymoon experience!”",
+        "result": "match"
+      },
+      {
+        "node": "145:356",
+        "name": null,
+        "tag": "P",
+        "text": "A honeymoon safari with a guide who was flexible with the itinerary.",
+        "figma": "A honeymoon safari with a guide who was flexible with the itinerary.",
+        "result": "match"
+      },
+      {
+        "node": "145:360",
+        "name": null,
+        "tag": "P",
+        "text": "READ REVIEW",
+        "figma": "READ REVIEW",
+        "result": "match"
+      },
+      {
+        "node": "145:364",
+        "name": null,
+        "tag": "P",
+        "text": "via Tripadvisor",
+        "figma": "via Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "145:372",
+        "name": null,
+        "tag": "H3",
+        "text": "E",
+        "figma": "E",
+        "result": "match"
+      },
+      {
+        "node": "145:385",
+        "name": null,
+        "tag": "P",
+        "text": "elly m / Family safari · Feb 2026",
+        "figma": "elly m / Family safari · Feb 2026",
+        "result": "match"
+      },
+      {
+        "node": "145:386",
+        "name": null,
+        "tag": "H3",
+        "text": "“More than expectation adventure”",
+        "figma": "“More than expectation adventure”",
+        "result": "match"
+      },
+      {
+        "node": "145:387",
+        "name": null,
+        "tag": "P",
+        "text": "A four-day family safari, with a guide who kept the kids safe and entertained.",
+        "figma": "A four-day family safari, with a guide who kept the kids safe and entertained.",
+        "result": "match"
+      },
+      {
+        "node": "145:391",
+        "name": null,
+        "tag": "P",
+        "text": "READ REVIEW",
+        "figma": "READ REVIEW",
+        "result": "match"
+      },
+      {
+        "node": "145:395",
+        "name": null,
+        "tag": "P",
+        "text": "via Tripadvisor",
+        "figma": "via Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "145:398",
+        "name": null,
+        "tag": "P",
+        "text": "Read all reviews",
+        "figma": "Read all reviews",
+        "result": "match"
+      },
+      {
+        "node": "145:408",
+        "name": null,
+        "tag": "P",
+        "text": "View all itineraries",
+        "figma": "View all itineraries",
+        "result": "match"
+      },
+      {
+        "node": "108:434",
+        "name": null,
+        "tag": "P",
+        "text": "Quick answers to what most guests ask us. Anything else, our team in Arusha replies fast by email or WhatsApp.",
+        "figma": "Quick answers to what most guests ask us. Anything else, our team in Arusha replies fast by email or WhatsApp.",
+        "result": "match"
+      },
+      {
+        "node": "108:436",
+        "name": null,
+        "tag": "P",
+        "text": "Ask a specialist",
+        "figma": "Ask a specialist",
+        "result": "match"
+      },
+      {
+        "node": "108:443",
+        "name": null,
+        "tag": "P",
+        "text": "Do I need a visa?",
+        "figma": "Do I need a visa?",
+        "result": "match"
+      },
+      {
+        "node": "108:447",
+        "name": null,
+        "tag": "P",
+        "text": "Most visitors need a visa for Tanzania. You can apply for an e-visa online before you travel, and we send you the steps once you book.",
+        "figma": "Most visitors need a visa for Tanzania. You can apply for an e-visa online before you travel, and we send you the steps once you book.",
+        "result": "match"
+      },
+      {
+        "node": "108:450",
+        "name": null,
+        "tag": "P",
+        "text": "Is Tanzania safe to visit?",
+        "figma": "Is Tanzania safe to visit?",
+        "result": "match"
+      },
+      {
+        "node": "108:457",
+        "name": null,
+        "tag": "P",
+        "text": "When is the best time to go on safari?",
+        "figma": "When is the best time to go on safari?",
+        "result": "match"
+      },
+      {
+        "node": "108:464",
+        "name": null,
+        "tag": "P",
+        "text": "What's included in the price?",
+        "figma": "What's included in the price?",
+        "result": "match"
+      },
+      {
+        "node": "108:471",
+        "name": null,
+        "tag": "P",
+        "text": "What should I pack?",
+        "figma": "What should I pack?",
+        "result": "match"
+      },
+      {
+        "node": "108:478",
+        "name": null,
+        "tag": "P",
+        "text": "How do I book and pay?",
+        "figma": "How do I book and pay?",
+        "result": "match"
+      },
+      {
+        "node": "122:463",
+        "name": null,
+        "tag": "P",
+        "text": "Karibu Tanzania!",
+        "figma": "Karibu Tanzania!",
+        "result": "match"
+      },
+      {
+        "node": "122:467",
+        "name": null,
+        "tag": "P",
+        "text": "Plan your trip",
+        "figma": "Plan your trip",
+        "result": "match"
+      },
+      {
+        "node": "122:475",
+        "name": null,
+        "tag": "P",
+        "text": "+255 741 431 612",
+        "figma": "+255 741 431 612",
+        "result": "match"
+      },
+      {
+        "node": "122:481",
+        "name": null,
+        "tag": "P",
+        "text": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "figma": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "result": "match"
+      },
+      {
+        "node": "122:496",
+        "name": null,
+        "tag": "P",
+        "text": "Top destinations",
+        "figma": "Top destinations",
+        "result": "match"
+      },
+      {
+        "node": "122:505",
+        "name": null,
+        "tag": "P",
+        "text": "Safari types",
+        "figma": "Safari types",
+        "result": "match"
+      },
+      {
+        "node": "122:514",
+        "name": null,
+        "tag": "P",
+        "text": "Quick links",
+        "figma": "Quick links",
+        "result": "match"
+      },
+      {
+        "node": "122:523",
+        "name": null,
+        "tag": "P",
+        "text": "Get in touch",
+        "figma": "Get in touch",
+        "result": "match"
+      },
+      {
+        "node": "122:531",
+        "name": null,
+        "tag": "P",
+        "text": "LOCATION",
+        "figma": "LOCATION",
+        "result": "match"
+      },
+      {
+        "node": "122:532",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha, Tanzania",
+        "figma": "Arusha, Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "122:539",
+        "name": null,
+        "tag": "P",
+        "text": "CALL US",
+        "figma": "CALL US",
+        "result": "match"
+      },
+      {
+        "node": "122:548",
+        "name": null,
+        "tag": "P",
+        "text": "EMAIL",
+        "figma": "EMAIL",
+        "result": "match"
+      },
+      {
+        "node": "122:552",
+        "name": null,
+        "tag": "P",
+        "text": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "figma": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "result": "match"
+      },
+      {
+        "node": "122:557",
+        "name": null,
+        "tag": "P",
+        "text": "Secure payments by Pesapal",
+        "figma": "Secure payments by Pesapal",
+        "result": "match"
+      },
+      {
+        "node": "122:558",
+        "name": null,
+        "tag": "P",
+        "text": "Terms & Conditions · Privacy",
+        "figma": "Terms & Conditions · Privacy",
+        "result": "match"
+      }
+    ]
+  },
+  {
+    "route": "reviews",
+    "layers": [
+      {
+        "node": "149:181",
+        "name": null,
+        "tag": "A",
+        "text": "Home",
+        "figma": "Home",
+        "result": "match"
+      },
+      {
+        "node": "149:182",
+        "name": null,
+        "tag": "P",
+        "text": "/",
+        "figma": "/",
+        "result": "match"
+      },
+      {
+        "node": "149:183",
+        "name": null,
+        "tag": "P",
+        "text": "Reviews",
+        "figma": "Reviews",
+        "result": "match"
+      },
+      {
+        "node": "149:185",
+        "name": null,
+        "tag": "P",
+        "text": "Guest stories",
+        "figma": "Guest stories",
+        "result": "match"
+      },
+      {
+        "node": "149:186",
+        "name": null,
+        "tag": "H1",
+        "text": "What our travellers say",
+        "figma": "What our travellers say",
+        "result": "match"
+      },
+      {
+        "node": "149:187",
+        "name": null,
+        "tag": "P",
+        "text": "Honest words from guests who've been on safari, climbed and explored Tanzania with us.",
+        "figma": "Honest words from guests who've been on safari, climbed and explored Tanzania with us.",
+        "result": "match"
+      },
+      {
+        "node": "149:203",
+        "name": null,
+        "tag": "H2",
+        "text": "5.0",
+        "figma": "5.0",
+        "result": "match"
+      },
+      {
+        "node": "149:216",
+        "name": null,
+        "tag": "P",
+        "text": "Read on Google",
+        "figma": "Read on Google",
+        "result": "match"
+      },
+      {
+        "node": "149:226",
+        "name": null,
+        "tag": "H2",
+        "text": "4.8",
+        "figma": "4.8",
+        "result": "match"
+      },
+      {
+        "node": "149:239",
+        "name": null,
+        "tag": "P",
+        "text": "Read on Tripadvisor",
+        "figma": "Read on Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "149:248",
+        "name": null,
+        "tag": "H2",
+        "text": "5.0",
+        "figma": "5.0",
+        "result": "match"
+      },
+      {
+        "node": "149:261",
+        "name": null,
+        "tag": "P",
+        "text": "Read on SafariBookings",
+        "figma": "Read on SafariBookings",
+        "result": "match"
+      },
+      {
+        "node": "149:268",
+        "name": null,
+        "tag": "P",
+        "text": "All reviews",
+        "figma": "All reviews",
+        "result": "match"
+      },
+      {
+        "node": "149:270",
+        "name": null,
+        "tag": "P",
+        "text": "Safaris",
+        "figma": "Safaris",
+        "result": "match"
+      },
+      {
+        "node": "149:272",
+        "name": null,
+        "tag": "P",
+        "text": "Kilimanjaro & Meru",
+        "figma": "Kilimanjaro & Meru",
+        "result": "match"
+      },
+      {
+        "node": "149:274",
+        "name": null,
+        "tag": "P",
+        "text": "Honeymoon",
+        "figma": "Honeymoon",
+        "result": "match"
+      },
+      {
+        "node": "149:276",
+        "name": null,
+        "tag": "P",
+        "text": "Family",
+        "figma": "Family",
+        "result": "match"
+      },
+      {
+        "node": "149:278",
+        "name": null,
+        "tag": "P",
+        "text": "Zanzibar",
+        "figma": "Zanzibar",
+        "result": "match"
+      },
+      {
+        "node": "149:303",
+        "name": null,
+        "tag": "P",
+        "text": "Tripadvisor",
+        "figma": "Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "149:304",
+        "name": null,
+        "tag": "H3",
+        "text": "“Best happy 60s birthday safari”",
+        "figma": "“Best happy 60s birthday safari”",
+        "result": "match"
+      },
+      {
+        "node": "149:305",
+        "name": null,
+        "tag": "P",
+        "text": "A five-day family safari to celebrate Mom's 60th, with praise for Victor and the team's hospitality and attention to detail.",
+        "figma": "A five-day family safari to celebrate Mom's 60th, with praise for Victor and the team's hospitality and attention to detail.",
+        "result": "match"
+      },
+      {
+        "node": "149:307",
+        "name": null,
+        "tag": "P",
+        "text": "Family · 5 days",
+        "figma": "Family · 5 days",
+        "result": "match"
+      },
+      {
+        "node": "149:312",
+        "name": null,
+        "tag": "P",
+        "text": "J",
+        "figma": "J",
+        "result": "match"
+      },
+      {
+        "node": "149:314",
+        "name": null,
+        "tag": "P",
+        "text": "John K",
+        "figma": "John K",
+        "result": "match"
+      },
+      {
+        "node": "149:315",
+        "name": null,
+        "tag": "P",
+        "text": "Brazil · Oct 2026",
+        "figma": "Brazil · Oct 2026",
+        "result": "match"
+      },
+      {
+        "node": "149:333",
+        "name": null,
+        "tag": "P",
+        "text": "Tripadvisor",
+        "figma": "Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "149:334",
+        "name": null,
+        "tag": "H3",
+        "text": "“Best honeymoon experience!”",
+        "figma": "“Best honeymoon experience!”",
+        "result": "match"
+      },
+      {
+        "node": "149:335",
+        "name": null,
+        "tag": "P",
+        "text": "An unforgettable honeymoon safari, with a brilliant guide who was flexible with the itinerary.",
+        "figma": "An unforgettable honeymoon safari, with a brilliant guide who was flexible with the itinerary.",
+        "result": "match"
+      },
+      {
+        "node": "149:337",
+        "name": null,
+        "tag": "P",
+        "text": "Honeymoon",
+        "figma": "Honeymoon",
+        "result": "match"
+      },
+      {
+        "node": "149:342",
+        "name": null,
+        "tag": "P",
+        "text": "A",
+        "figma": "A",
+        "result": "match"
+      },
+      {
+        "node": "149:344",
+        "name": null,
+        "tag": "P",
+        "text": "Aaron McVay",
+        "figma": "Aaron McVay",
+        "result": "match"
+      },
+      {
+        "node": "149:345",
+        "name": null,
+        "tag": "P",
+        "text": "United Kingdom · Oct 2026",
+        "figma": "United Kingdom · Oct 2026",
+        "result": "match"
+      },
+      {
+        "node": "149:363",
+        "name": null,
+        "tag": "P",
+        "text": "Tripadvisor",
+        "figma": "Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "149:364",
+        "name": null,
+        "tag": "H3",
+        "text": "“Adventure in Tanzania”",
+        "figma": "“Adventure in Tanzania”",
+        "result": "match"
+      },
+      {
+        "node": "149:365",
+        "name": null,
+        "tag": "P",
+        "text": "A three-day safari and a four-day Mount Meru hike with a friend, with pickups and everything in between handled.",
+        "figma": "A three-day safari and a four-day Mount Meru hike with a friend, with pickups and everything in between handled.",
+        "result": "match"
+      },
+      {
+        "node": "149:367",
+        "name": null,
+        "tag": "P",
+        "text": "Safari + Mount Meru",
+        "figma": "Safari + Mount Meru",
+        "result": "match"
+      },
+      {
+        "node": "149:372",
+        "name": null,
+        "tag": "P",
+        "text": "S",
+        "figma": "S",
+        "result": "match"
+      },
+      {
+        "node": "149:374",
+        "name": null,
+        "tag": "P",
+        "text": "Sammy L",
+        "figma": "Sammy L",
+        "result": "match"
+      },
+      {
+        "node": "149:375",
+        "name": null,
+        "tag": "P",
+        "text": "Sep 2026",
+        "figma": "Sep 2026",
+        "result": "match"
+      },
+      {
+        "node": "149:394",
+        "name": null,
+        "tag": "P",
+        "text": "Tripadvisor",
+        "figma": "Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "149:395",
+        "name": null,
+        "tag": "H3",
+        "text": "“Unexpected safari and Zanzibar Beach Experience”",
+        "figma": "“Unexpected safari and Zanzibar Beach Experience”",
+        "result": "match"
+      },
+      {
+        "node": "149:396",
+        "name": null,
+        "tag": "P",
+        "text": "Four days on safari followed by four days relaxing on Zanzibar's beaches.",
+        "figma": "Four days on safari followed by four days relaxing on Zanzibar's beaches.",
+        "result": "match"
+      },
+      {
+        "node": "149:398",
+        "name": null,
+        "tag": "P",
+        "text": "Safari + Zanzibar · 8 days",
+        "figma": "Safari + Zanzibar · 8 days",
+        "result": "match"
+      },
+      {
+        "node": "149:403",
+        "name": null,
+        "tag": "P",
+        "text": "M",
+        "figma": "M",
+        "result": "match"
+      },
+      {
+        "node": "149:405",
+        "name": null,
+        "tag": "P",
+        "text": "Michael M",
+        "figma": "Michael M",
+        "result": "match"
+      },
+      {
+        "node": "149:406",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha, Tanzania · Sep 2026",
+        "figma": "Arusha, Tanzania · Sep 2026",
+        "result": "match"
+      },
+      {
+        "node": "149:424",
+        "name": null,
+        "tag": "P",
+        "text": "Tripadvisor",
+        "figma": "Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "149:425",
+        "name": null,
+        "tag": "H3",
+        "text": "“Fantastic 6-Day Family Safari Experience!”",
+        "figma": "“Fantastic 6-Day Family Safari Experience!”",
+        "result": "match"
+      },
+      {
+        "node": "149:426",
+        "name": null,
+        "tag": "P",
+        "text": "A six-day family safari in June. Everything was well organized, with a friendly, knowledgeable guide.",
+        "figma": "A six-day family safari in June. Everything was well organized, with a friendly, knowledgeable guide.",
+        "result": "match"
+      },
+      {
+        "node": "149:428",
+        "name": null,
+        "tag": "P",
+        "text": "Family · 6 days",
+        "figma": "Family · 6 days",
+        "result": "match"
+      },
+      {
+        "node": "149:433",
+        "name": null,
+        "tag": "P",
+        "text": "S",
+        "figma": "S",
+        "result": "match"
+      },
+      {
+        "node": "149:435",
+        "name": null,
+        "tag": "P",
+        "text": "Suzy G",
+        "figma": "Suzy G",
+        "result": "match"
+      },
+      {
+        "node": "149:436",
+        "name": null,
+        "tag": "P",
+        "text": "Jun 2026",
+        "figma": "Jun 2026",
+        "result": "match"
+      },
+      {
+        "node": "149:454",
+        "name": null,
+        "tag": "P",
+        "text": "Tripadvisor",
+        "figma": "Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "149:455",
+        "name": null,
+        "tag": "H3",
+        "text": "“Our 7 day unforgettable wildlife encounters was fantastic”",
+        "figma": "“Our 7 day unforgettable wildlife encounters was fantastic”",
+        "result": "match"
+      },
+      {
+        "node": "149:456",
+        "name": null,
+        "tag": "P",
+        "text": "A seven-day Serengeti and Ngorongoro fly-in safari, with a guide who changed the route to follow the wildlife.",
+        "figma": "A seven-day Serengeti and Ngorongoro fly-in safari, with a guide who changed the route to follow the wildlife.",
+        "result": "match"
+      },
+      {
+        "node": "149:458",
+        "name": null,
+        "tag": "P",
+        "text": "Fly-in safari · 7 days",
+        "figma": "Fly-in safari · 7 days",
+        "result": "match"
+      },
+      {
+        "node": "149:463",
+        "name": null,
+        "tag": "P",
+        "text": "B",
+        "figma": "B",
+        "result": "match"
+      },
+      {
+        "node": "149:465",
+        "name": null,
+        "tag": "P",
+        "text": "Biagio F",
+        "figma": "Biagio F",
+        "result": "match"
+      },
+      {
+        "node": "149:466",
+        "name": null,
+        "tag": "P",
+        "text": "Jun 2026",
+        "figma": "Jun 2026",
+        "result": "match"
+      },
+      {
+        "node": "149:485",
+        "name": null,
+        "tag": "P",
+        "text": "Tripadvisor",
+        "figma": "Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "149:486",
+        "name": null,
+        "tag": "H3",
+        "text": "“Our 3 day Serengeti & Ngorongoro classic safari great experience”",
+        "figma": "“Our 3 day Serengeti & Ngorongoro classic safari great experience”",
+        "result": "match"
+      },
+      {
+        "node": "149:487",
+        "name": null,
+        "tag": "P",
+        "text": "A three-day safari to the Serengeti and Ngorongoro Crater. Well organized, with great hospitality.",
+        "figma": "A three-day safari to the Serengeti and Ngorongoro Crater. Well organized, with great hospitality.",
+        "result": "match"
+      },
+      {
+        "node": "149:489",
+        "name": null,
+        "tag": "P",
+        "text": "Safari · 3 days",
+        "figma": "Safari · 3 days",
+        "result": "match"
+      },
+      {
+        "node": "149:494",
+        "name": null,
+        "tag": "P",
+        "text": "E",
+        "figma": "E",
+        "result": "match"
+      },
+      {
+        "node": "149:496",
+        "name": null,
+        "tag": "P",
+        "text": "Edmund T",
+        "figma": "Edmund T",
+        "result": "match"
+      },
+      {
+        "node": "149:497",
+        "name": null,
+        "tag": "P",
+        "text": "Apr 2026",
+        "figma": "Apr 2026",
+        "result": "match"
+      },
+      {
+        "node": "149:515",
+        "name": null,
+        "tag": "P",
+        "text": "Tripadvisor",
+        "figma": "Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "149:516",
+        "name": null,
+        "tag": "H3",
+        "text": "“More than expectation adventure”",
+        "figma": "“More than expectation adventure”",
+        "result": "match"
+      },
+      {
+        "node": "149:517",
+        "name": null,
+        "tag": "P",
+        "text": "A four-day family safari that felt easy from the start, with a guide who kept the kids safe and entertained.",
+        "figma": "A four-day family safari that felt easy from the start, with a guide who kept the kids safe and entertained.",
+        "result": "match"
+      },
+      {
+        "node": "149:519",
+        "name": null,
+        "tag": "P",
+        "text": "Family · 4 days",
+        "figma": "Family · 4 days",
+        "result": "match"
+      },
+      {
+        "node": "149:524",
+        "name": null,
+        "tag": "P",
+        "text": "E",
+        "figma": "E",
+        "result": "match"
+      },
+      {
+        "node": "149:526",
+        "name": null,
+        "tag": "P",
+        "text": "elly m",
+        "figma": "elly m",
+        "result": "match"
+      },
+      {
+        "node": "149:527",
+        "name": null,
+        "tag": "P",
+        "text": "Feb 2026",
+        "figma": "Feb 2026",
+        "result": "match"
+      },
+      {
+        "node": "149:543",
+        "name": null,
+        "tag": "P",
+        "text": "SB",
+        "figma": "SB",
+        "result": "match"
+      },
+      {
+        "node": "149:544",
+        "name": null,
+        "tag": "P",
+        "text": "SafariBookings",
+        "figma": "SafariBookings",
+        "result": "match"
+      },
+      {
+        "node": "149:545",
+        "name": null,
+        "tag": "H3",
+        "text": "“Incredible & Friendly”",
+        "figma": "“Incredible & Friendly”",
+        "result": "match"
+      },
+      {
+        "node": "149:546",
+        "name": null,
+        "tag": "P",
+        "text": "A five-day joining safari, well organized from start to finish. It felt like travelling with friends.",
+        "figma": "A five-day joining safari, well organized from start to finish. It felt like travelling with friends.",
+        "result": "match"
+      },
+      {
+        "node": "149:548",
+        "name": null,
+        "tag": "P",
+        "text": "Joining safari · 5 days",
+        "figma": "Joining safari · 5 days",
+        "result": "match"
+      },
+      {
+        "node": "149:553",
+        "name": null,
+        "tag": "P",
+        "text": "K",
+        "figma": "K",
+        "result": "match"
+      },
+      {
+        "node": "149:555",
+        "name": null,
+        "tag": "P",
+        "text": "Keith",
+        "figma": "Keith",
+        "result": "match"
+      },
+      {
+        "node": "149:563",
+        "name": null,
+        "tag": "P",
+        "text": "Travelled with us?",
+        "figma": "Travelled with us?",
+        "result": "match"
+      },
+      {
+        "node": "149:564",
+        "name": null,
+        "tag": "H2",
+        "text": "We'd love to hear your story",
+        "figma": "We'd love to hear your story",
+        "result": "match"
+      },
+      {
+        "node": "149:570",
+        "name": null,
+        "tag": "P",
+        "text": "Review on Tripadvisor",
+        "figma": "Review on Tripadvisor",
+        "result": "match"
+      },
+      {
+        "node": "149:578",
+        "name": null,
+        "tag": "P",
+        "text": "Review on Google",
+        "figma": "Review on Google",
+        "result": "match"
+      },
+      {
+        "node": "122:463",
+        "name": null,
+        "tag": "P",
+        "text": "Karibu Tanzania!",
+        "figma": "Karibu Tanzania!",
+        "result": "match"
+      },
+      {
+        "node": "122:467",
+        "name": null,
+        "tag": "P",
+        "text": "Plan your trip",
+        "figma": "Plan your trip",
+        "result": "match"
+      },
+      {
+        "node": "122:475",
+        "name": null,
+        "tag": "P",
+        "text": "+255 741 431 612",
+        "figma": "+255 741 431 612",
+        "result": "match"
+      },
+      {
+        "node": "122:481",
+        "name": null,
+        "tag": "P",
+        "text": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "figma": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "result": "match"
+      },
+      {
+        "node": "122:496",
+        "name": null,
+        "tag": "P",
+        "text": "Top destinations",
+        "figma": "Top destinations",
+        "result": "match"
+      },
+      {
+        "node": "122:505",
+        "name": null,
+        "tag": "P",
+        "text": "Safari types",
+        "figma": "Safari types",
+        "result": "match"
+      },
+      {
+        "node": "122:514",
+        "name": null,
+        "tag": "P",
+        "text": "Quick links",
+        "figma": "Quick links",
+        "result": "match"
+      },
+      {
+        "node": "122:523",
+        "name": null,
+        "tag": "P",
+        "text": "Get in touch",
+        "figma": "Get in touch",
+        "result": "match"
+      },
+      {
+        "node": "122:531",
+        "name": null,
+        "tag": "P",
+        "text": "LOCATION",
+        "figma": "LOCATION",
+        "result": "match"
+      },
+      {
+        "node": "122:532",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha, Tanzania",
+        "figma": "Arusha, Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "122:539",
+        "name": null,
+        "tag": "P",
+        "text": "CALL US",
+        "figma": "CALL US",
+        "result": "match"
+      },
+      {
+        "node": "122:548",
+        "name": null,
+        "tag": "P",
+        "text": "EMAIL",
+        "figma": "EMAIL",
+        "result": "match"
+      },
+      {
+        "node": "122:552",
+        "name": null,
+        "tag": "P",
+        "text": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "figma": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "result": "match"
+      },
+      {
+        "node": "122:557",
+        "name": null,
+        "tag": "P",
+        "text": "Secure payments by Pesapal",
+        "figma": "Secure payments by Pesapal",
+        "result": "match"
+      },
+      {
+        "node": "122:558",
+        "name": null,
+        "tag": "P",
+        "text": "Terms & Conditions · Privacy",
+        "figma": "Terms & Conditions · Privacy",
+        "result": "match"
+      }
+    ]
+  },
+  {
+    "route": "about",
+    "layers": [
+      {
+        "node": "151:184",
+        "name": null,
+        "tag": "A",
+        "text": "Home",
+        "figma": "Home",
+        "result": "match"
+      },
+      {
+        "node": "151:185",
+        "name": null,
+        "tag": "P",
+        "text": "/",
+        "figma": "/",
+        "result": "match"
+      },
+      {
+        "node": "151:186",
+        "name": null,
+        "tag": "P",
+        "text": "About us",
+        "figma": "About us",
+        "result": "match"
+      },
+      {
+        "node": "151:188",
+        "name": null,
+        "tag": "P",
+        "text": "Tanzania! The land of safari & tours",
+        "figma": "Tanzania! The land of safari & tours",
+        "result": "match"
+      },
+      {
+        "node": "151:190",
+        "name": null,
+        "tag": "P",
+        "text": "Authentic, eco-friendly Tanzania safaris, planned by safari specialists in Arusha.",
+        "figma": "Authentic, eco-friendly Tanzania safaris, planned by safari specialists in Arusha.",
+        "result": "match"
+      },
+      {
+        "node": "151:200",
+        "name": null,
+        "tag": "P",
+        "text": "We're a Tanzania safari company based in Arusha. Every trip starts with you: we listen to what you'd love to see and do, then tailor the itinerary to fit, so your safari feels personal from the first game drive to the last sunset.",
+        "figma": "We're a Tanzania safari company based in Arusha. Every trip starts with you: we listen to what you'd love to see and do, then tailor the itinerary to fit, so your safari feels personal from the first game drive to the last sunset.",
+        "result": "match"
+      },
+      {
+        "node": "151:201",
+        "name": null,
+        "tag": "P",
+        "text": "Our expert guides and travel designers build custom journeys that balance adventure and relaxation. From the Serengeti and Kilimanjaro to Zanzibar's beaches, we arrange wildlife safaris, cultural tours and adventure experiences.",
+        "figma": "Our expert guides and travel designers build custom journeys that balance adventure and relaxation. From the Serengeti and Kilimanjaro to Zanzibar's beaches, we arrange wildlife safaris, cultural tours and adventure experiences.",
+        "result": "match"
+      },
+      {
+        "node": "151:202",
+        "name": null,
+        "tag": "P",
+        "text": "Whether it's a romantic getaway, a family holiday or a once-in-a-lifetime climb, we offer good prices and options from luxury lodges to budget-friendly camps.",
+        "figma": "Whether it's a romantic getaway, a family holiday or a once-in-a-lifetime climb, we offer good prices and options from luxury lodges to budget-friendly camps.",
+        "result": "match"
+      },
+      {
+        "node": "151:205",
+        "name": null,
+        "tag": "P",
+        "text": "Plan your trip",
+        "figma": "Plan your trip",
+        "result": "match"
+      },
+      {
+        "node": "151:210",
+        "name": null,
+        "tag": "P",
+        "text": "or call",
+        "figma": "or call",
+        "result": "match"
+      },
+      {
+        "node": "151:211",
+        "name": null,
+        "tag": "P",
+        "text": "+255 741 431 612",
+        "figma": "+255 741 431 612",
+        "result": "match"
+      },
+      {
+        "node": "154:894",
+        "name": null,
+        "tag": "H2",
+        "text": "7–15",
+        "figma": "7–15",
+        "result": "match"
+      },
+      {
+        "node": "154:895",
+        "name": null,
+        "tag": "P",
+        "text": "years of",
+        "figma": "years of",
+        "result": "match"
+      },
+      {
+        "node": "154:896",
+        "name": null,
+        "tag": "P",
+        "text": "GUIDING",
+        "figma": "GUIDING",
+        "result": "match"
+      },
+      {
+        "node": "151:229",
+        "name": null,
+        "tag": "P",
+        "text": "7–15 yrs",
+        "figma": "7–15 yrs",
+        "result": "match"
+      },
+      {
+        "node": "151:230",
+        "name": null,
+        "tag": "P",
+        "text": "Guide experience",
+        "figma": "Guide experience",
+        "result": "match"
+      },
+      {
+        "node": "151:238",
+        "name": null,
+        "tag": "P",
+        "text": "100%",
+        "figma": "100%",
+        "result": "match"
+      },
+      {
+        "node": "151:239",
+        "name": null,
+        "tag": "P",
+        "text": "Private & tailor-made",
+        "figma": "Private & tailor-made",
+        "result": "match"
+      },
+      {
+        "node": "151:248",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha",
+        "figma": "Arusha",
+        "result": "match"
+      },
+      {
+        "node": "151:249",
+        "name": null,
+        "tag": "P",
+        "text": "Local, Tanzanian team",
+        "figma": "Local, Tanzanian team",
+        "result": "match"
+      },
+      {
+        "node": "151:258",
+        "name": null,
+        "tag": "P",
+        "text": "5.0",
+        "figma": "5.0",
+        "result": "match"
+      },
+      {
+        "node": "151:259",
+        "name": null,
+        "tag": "P",
+        "text": "Rated on SafariBookings",
+        "figma": "Rated on SafariBookings",
+        "result": "match"
+      },
+      {
+        "node": "151:265",
+        "name": null,
+        "tag": "P",
+        "text": "From game drives to summit nights, every trip is built around you, with options from luxury lodges to budget-friendly camps.",
+        "figma": "From game drives to summit nights, every trip is built around you, with options from luxury lodges to budget-friendly camps.",
+        "result": "match"
+      },
+      {
+        "node": "I151:267;100:418",
+        "name": null,
+        "tag": "P",
+        "text": "01",
+        "figma": "01",
+        "result": "match"
+      },
+      {
+        "node": "I151:267;100:421",
+        "name": null,
+        "tag": "H3",
+        "text": "Wildlife safaris",
+        "figma": "Wildlife safaris",
+        "result": "match"
+      },
+      {
+        "node": "I151:267;100:422",
+        "name": null,
+        "tag": "P",
+        "text": "Game drives through the Serengeti and Ngorongoro.",
+        "figma": "Game drives through the Serengeti and Ngorongoro.",
+        "result": "match"
+      },
+      {
+        "node": "I151:279;100:418",
+        "name": null,
+        "tag": "P",
+        "text": "02",
+        "figma": "02",
+        "result": "match"
+      },
+      {
+        "node": "I151:279;100:421",
+        "name": null,
+        "tag": "H3",
+        "text": "Kilimanjaro & Meru",
+        "figma": "Kilimanjaro & Meru",
+        "result": "match"
+      },
+      {
+        "node": "I151:279;100:422",
+        "name": null,
+        "tag": "P",
+        "text": "Climbs on Tanzania's great peaks.",
+        "figma": "Climbs on Tanzania's great peaks.",
+        "result": "match"
+      },
+      {
+        "node": "I151:291;100:418",
+        "name": null,
+        "tag": "P",
+        "text": "03",
+        "figma": "03",
+        "result": "match"
+      },
+      {
+        "node": "I151:291;100:421",
+        "name": null,
+        "tag": "H3",
+        "text": "Cultural tours",
+        "figma": "Cultural tours",
+        "result": "match"
+      },
+      {
+        "node": "I151:291;100:422",
+        "name": null,
+        "tag": "P",
+        "text": "Time with local communities.",
+        "figma": "Time with local communities.",
+        "result": "match"
+      },
+      {
+        "node": "I151:303;100:418",
+        "name": null,
+        "tag": "P",
+        "text": "04",
+        "figma": "04",
+        "result": "match"
+      },
+      {
+        "node": "I151:303;100:421",
+        "name": null,
+        "tag": "H3",
+        "text": "Zanzibar beach",
+        "figma": "Zanzibar beach",
+        "result": "match"
+      },
+      {
+        "node": "I151:303;100:422",
+        "name": null,
+        "tag": "P",
+        "text": "White sand to end your trip.",
+        "figma": "White sand to end your trip.",
+        "result": "match"
+      },
+      {
+        "node": "I151:317;97:262",
+        "name": null,
+        "tag": "P",
+        "text": "Expert guides",
+        "figma": "Expert guides",
+        "result": "match"
+      },
+      {
+        "node": "151:318",
+        "name": null,
+        "tag": "P",
+        "text": "We're a Tanzania safari company based in Arusha. Every trip is planned by people who live here, with honest prices and a team that answers fast.",
+        "figma": "We're a Tanzania safari company based in Arusha. Every trip is planned by people who live here, with honest prices and a team that answers fast.",
+        "result": "match"
+      },
+      {
+        "node": "151:329",
+        "name": null,
+        "tag": "P",
+        "text": "15 years",
+        "figma": "15 years",
+        "result": "match"
+      },
+      {
+        "node": "151:330",
+        "name": null,
+        "tag": "P",
+        "text": "of guiding experience",
+        "figma": "of guiding experience",
+        "result": "match"
+      },
+      {
+        "node": "151:344",
+        "name": null,
+        "tag": "H2",
+        "text": "01",
+        "figma": "01",
+        "result": "match"
+      },
+      {
+        "node": "151:345",
+        "name": null,
+        "tag": "H3",
+        "text": "Expert local guides",
+        "figma": "Expert local guides",
+        "result": "match"
+      },
+      {
+        "node": "151:346",
+        "name": null,
+        "tag": "P",
+        "text": "Guides with 7 to 15 years of safari experience who know every track and season.",
+        "figma": "Guides with 7 to 15 years of safari experience who know every track and season.",
+        "result": "match"
+      },
+      {
+        "node": "151:355",
+        "name": null,
+        "tag": "H2",
+        "text": "02",
+        "figma": "02",
+        "result": "match"
+      },
+      {
+        "node": "151:356",
+        "name": null,
+        "tag": "H3",
+        "text": "Best Price Guarantee",
+        "figma": "Best Price Guarantee",
+        "result": "match"
+      },
+      {
+        "node": "151:357",
+        "name": null,
+        "tag": "P",
+        "text": "The best available rate when you book with us, with every cost confirmed upfront.",
+        "figma": "The best available rate when you book with us, with every cost confirmed upfront.",
+        "result": "match"
+      },
+      {
+        "node": "151:367",
+        "name": null,
+        "tag": "H2",
+        "text": "03",
+        "figma": "03",
+        "result": "match"
+      },
+      {
+        "node": "151:368",
+        "name": null,
+        "tag": "H3",
+        "text": "Easy & quick booking",
+        "figma": "Easy & quick booking",
+        "result": "match"
+      },
+      {
+        "node": "151:369",
+        "name": null,
+        "tag": "P",
+        "text": "A simple website and a friendly team that replies fast, by email or phone.",
+        "figma": "A simple website and a friendly team that replies fast, by email or phone.",
+        "result": "match"
+      },
+      {
+        "node": "151:378",
+        "name": null,
+        "tag": "H2",
+        "text": "04",
+        "figma": "04",
+        "result": "match"
+      },
+      {
+        "node": "151:379",
+        "name": null,
+        "tag": "H3",
+        "text": "Tailor-made itineraries",
+        "figma": "Tailor-made itineraries",
+        "result": "match"
+      },
+      {
+        "node": "151:380",
+        "name": null,
+        "tag": "P",
+        "text": "Every trip is built around your dates, budget and the wildlife you want to see.",
+        "figma": "Every trip is built around your dates, budget and the wildlife you want to see.",
+        "result": "match"
+      },
+      {
+        "node": "151:453",
+        "name": null,
+        "tag": "P",
+        "text": "Registered and licensed in Tanzania",
+        "figma": "Registered and licensed in Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "151:461",
+        "name": null,
+        "tag": "P",
+        "text": "TALA",
+        "figma": "TALA",
+        "result": "match"
+      },
+      {
+        "node": "151:462",
+        "name": null,
+        "tag": "P",
+        "text": "Tourism licence",
+        "figma": "Tourism licence",
+        "result": "match"
+      },
+      {
+        "node": "151:469",
+        "name": null,
+        "tag": "P",
+        "text": "TRA",
+        "figma": "TRA",
+        "result": "match"
+      },
+      {
+        "node": "151:470",
+        "name": null,
+        "tag": "P",
+        "text": "Tax registered",
+        "figma": "Tax registered",
+        "result": "match"
+      },
+      {
+        "node": "151:477",
+        "name": null,
+        "tag": "P",
+        "text": "BRELA",
+        "figma": "BRELA",
+        "result": "match"
+      },
+      {
+        "node": "151:478",
+        "name": null,
+        "tag": "P",
+        "text": "Business registered",
+        "figma": "Business registered",
+        "result": "match"
+      },
+      {
+        "node": "117:344",
+        "name": null,
+        "tag": "P",
+        "text": "Our team is online on WhatsApp",
+        "figma": "Our team is online on WhatsApp",
+        "result": "match"
+      },
+      {
+        "node": "117:346",
+        "name": null,
+        "tag": "P",
+        "text": "Based in Arusha",
+        "figma": "Based in Arusha",
+        "result": "match"
+      },
+      {
+        "node": "117:347",
+        "name": null,
+        "tag": "P",
+        "text": "Real people who live here plan every trip, not a call centre.",
+        "figma": "Real people who live here plan every trip, not a call centre.",
+        "result": "match"
+      },
+      {
+        "node": "117:352",
+        "name": null,
+        "tag": "P",
+        "text": "Tailor-made",
+        "figma": "Tailor-made",
+        "result": "match"
+      },
+      {
+        "node": "117:356",
+        "name": null,
+        "tag": "P",
+        "text": "Local guides",
+        "figma": "Local guides",
+        "result": "match"
+      },
+      {
+        "node": "117:360",
+        "name": null,
+        "tag": "P",
+        "text": "Fast replies",
+        "figma": "Fast replies",
+        "result": "match"
+      },
+      {
+        "node": "I117:362;97:265",
+        "name": null,
+        "tag": "P",
+        "text": "Let's get you to Tanzania",
+        "figma": "Let's get you to Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "117:365",
+        "name": null,
+        "tag": "P",
+        "text": "Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.",
+        "figma": "Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.",
+        "result": "match"
+      },
+      {
+        "node": "117:405",
+        "name": null,
+        "tag": "P",
+        "text": "Web form",
+        "figma": "Web form",
+        "result": "match"
+      },
+      {
+        "node": "117:406",
+        "name": null,
+        "tag": "P",
+        "text": "Get a tailor-made plan for your dates",
+        "figma": "Get a tailor-made plan for your dates",
+        "result": "match"
+      },
+      {
+        "node": "117:377",
+        "name": null,
+        "tag": "P",
+        "text": "RECOMMENDED",
+        "figma": "RECOMMENDED",
+        "result": "match"
+      },
+      {
+        "node": "117:374",
+        "name": null,
+        "tag": "P",
+        "text": "WhatsApp",
+        "figma": "WhatsApp",
+        "result": "match"
+      },
+      {
+        "node": "117:375",
+        "name": null,
+        "tag": "P",
+        "text": "Prefer to message? Chat with us",
+        "figma": "Prefer to message? Chat with us",
+        "result": "match"
+      },
+      {
+        "node": "117:418",
+        "name": null,
+        "tag": "P",
+        "text": "Prefer to talk face to face?",
+        "figma": "Prefer to talk face to face?",
+        "result": "match"
+      },
+      {
+        "node": "117:419",
+        "name": null,
+        "tag": "P",
+        "text": "Schedule a video call with our experts to go over your questions, preferences and any concerns.",
+        "figma": "Schedule a video call with our experts to go over your questions, preferences and any concerns.",
+        "result": "match"
+      },
+      {
+        "node": "117:421",
+        "name": null,
+        "tag": "P",
+        "text": "Book a meeting",
+        "figma": "Book a meeting",
+        "result": "match"
+      },
+      {
+        "node": "122:463",
+        "name": null,
+        "tag": "P",
+        "text": "Karibu Tanzania!",
+        "figma": "Karibu Tanzania!",
+        "result": "match"
+      },
+      {
+        "node": "122:467",
+        "name": null,
+        "tag": "P",
+        "text": "Plan your trip",
+        "figma": "Plan your trip",
+        "result": "match"
+      },
+      {
+        "node": "122:475",
+        "name": null,
+        "tag": "P",
+        "text": "+255 741 431 612",
+        "figma": "+255 741 431 612",
+        "result": "match"
+      },
+      {
+        "node": "122:481",
+        "name": null,
+        "tag": "P",
+        "text": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "figma": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "result": "match"
+      },
+      {
+        "node": "122:496",
+        "name": null,
+        "tag": "P",
+        "text": "Top destinations",
+        "figma": "Top destinations",
+        "result": "match"
+      },
+      {
+        "node": "122:505",
+        "name": null,
+        "tag": "P",
+        "text": "Safari types",
+        "figma": "Safari types",
+        "result": "match"
+      },
+      {
+        "node": "122:514",
+        "name": null,
+        "tag": "P",
+        "text": "Quick links",
+        "figma": "Quick links",
+        "result": "match"
+      },
+      {
+        "node": "122:523",
+        "name": null,
+        "tag": "P",
+        "text": "Get in touch",
+        "figma": "Get in touch",
+        "result": "match"
+      },
+      {
+        "node": "122:531",
+        "name": null,
+        "tag": "P",
+        "text": "LOCATION",
+        "figma": "LOCATION",
+        "result": "match"
+      },
+      {
+        "node": "122:532",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha, Tanzania",
+        "figma": "Arusha, Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "122:539",
+        "name": null,
+        "tag": "P",
+        "text": "CALL US",
+        "figma": "CALL US",
+        "result": "match"
+      },
+      {
+        "node": "122:548",
+        "name": null,
+        "tag": "P",
+        "text": "EMAIL",
+        "figma": "EMAIL",
+        "result": "match"
+      },
+      {
+        "node": "122:552",
+        "name": null,
+        "tag": "P",
+        "text": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "figma": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "result": "match"
+      },
+      {
+        "node": "122:557",
+        "name": null,
+        "tag": "P",
+        "text": "Secure payments by Pesapal",
+        "figma": "Secure payments by Pesapal",
+        "result": "match"
+      },
+      {
+        "node": "122:558",
+        "name": null,
+        "tag": "P",
+        "text": "Terms & Conditions · Privacy",
+        "figma": "Terms & Conditions · Privacy",
+        "result": "match"
+      }
+    ]
+  },
+  {
+    "route": "climbing",
+    "layers": [
+      {
+        "node": "154:239",
+        "name": null,
+        "tag": "A",
+        "text": "Home",
+        "figma": "Home",
+        "result": "match"
+      },
+      {
+        "node": "154:240",
+        "name": null,
+        "tag": "P",
+        "text": "/",
+        "figma": "/",
+        "result": "match"
+      },
+      {
+        "node": "154:241",
+        "name": null,
+        "tag": "P",
+        "text": "Climbing",
+        "figma": "Climbing",
+        "result": "match"
+      },
+      {
+        "node": "154:243",
+        "name": null,
+        "tag": "P",
+        "text": "Reach the roof of Africa",
+        "figma": "Reach the roof of Africa",
+        "result": "match"
+      },
+      {
+        "node": "154:244",
+        "name": null,
+        "tag": "H1",
+        "text": "Climb Kilimanjaro& Mount Meru",
+        "figma": "H1",
+        "result": "different"
+      },
+      {
+        "node": "154:245",
+        "name": null,
+        "tag": "P",
+        "text": "You don't need to be an expert climber to stand on the top of Africa. With a skilled guide and the right route, the summit is within reach.",
+        "figma": "You don't need to be an expert climber to stand on the top of Africa. With a skilled guide and the right route, the summit is within reach.",
+        "result": "match"
+      },
+      {
+        "node": "154:248",
+        "name": null,
+        "tag": "P",
+        "text": "5,895 m",
+        "figma": "5,895 m",
+        "result": "match"
+      },
+      {
+        "node": "154:249",
+        "name": null,
+        "tag": "P",
+        "text": "Kilimanjaro summit",
+        "figma": "Kilimanjaro summit",
+        "result": "match"
+      },
+      {
+        "node": "154:251",
+        "name": null,
+        "tag": "P",
+        "text": "4,566 m",
+        "figma": "4,566 m",
+        "result": "match"
+      },
+      {
+        "node": "154:252",
+        "name": null,
+        "tag": "P",
+        "text": "Mount Meru summit",
+        "figma": "Mount Meru summit",
+        "result": "match"
+      },
+      {
+        "node": "154:254",
+        "name": null,
+        "tag": "P",
+        "text": "3–9 days",
+        "figma": "3–9 days",
+        "result": "match"
+      },
+      {
+        "node": "154:255",
+        "name": null,
+        "tag": "P",
+        "text": "Climbs on offer",
+        "figma": "Climbs on offer",
+        "result": "match"
+      },
+      {
+        "node": "154:265",
+        "name": null,
+        "tag": "P",
+        "text": "Mount Kilimanjaro is the tallest mountain in Africa at 5,895 m (19,341 ft), and the highest free-standing mountain in the world. Climbing it is a memorable adventure, and you don't need to be an expert to reach the top with a skilled guide.",
+        "figma": "You don't need to be an expert climber to stand on the roof of Africa. With a skilled guide and the right route, either summit is within reach. Here's how the two compare.",
+        "result": "different"
+      },
+      {
+        "node": "154:290",
+        "name": null,
+        "tag": "P",
+        "text": "There are seven main routes up Kilimanjaro. Every climb includes park fees and airport pickup and transfer.",
+        "figma": "There are seven main routes up Kilimanjaro. Every climb includes park fees and airport pickup and transfer.",
+        "result": "match"
+      },
+      {
+        "node": "154:292",
+        "name": null,
+        "tag": "P",
+        "text": "Plan your climb",
+        "figma": "Plan your climb",
+        "result": "match"
+      },
+      {
+        "node": "154:301",
+        "name": null,
+        "tag": "P",
+        "text": "SCENIC",
+        "figma": "SCENIC",
+        "result": "match"
+      },
+      {
+        "node": "154:306",
+        "name": null,
+        "tag": "P",
+        "text": "8 Days",
+        "figma": "8 Days",
+        "result": "match"
+      },
+      {
+        "node": "154:311",
+        "name": null,
+        "tag": "P",
+        "text": "Highest success rate",
+        "figma": "Highest success rate",
+        "result": "match"
+      },
+      {
+        "node": "154:312",
+        "name": null,
+        "tag": "H3",
+        "text": "Lemosho Route",
+        "figma": "Lemosho Route",
+        "result": "match"
+      },
+      {
+        "node": "154:317",
+        "name": null,
+        "tag": "P",
+        "text": "From $4,500 pp",
+        "figma": "From $4,500 pp",
+        "result": "match"
+      },
+      {
+        "node": "154:322",
+        "name": null,
+        "tag": "P",
+        "text": "Park fees · Airport transfers",
+        "figma": "Park fees · Airport transfers",
+        "result": "match"
+      },
+      {
+        "node": "154:325",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ROUTE",
+        "figma": "VIEW ROUTE",
+        "result": "match"
+      },
+      {
+        "node": "154:333",
+        "name": null,
+        "tag": "P",
+        "text": "MOST POPULAR",
+        "figma": "MOST POPULAR",
+        "result": "match"
+      },
+      {
+        "node": "154:338",
+        "name": null,
+        "tag": "P",
+        "text": "7 Days",
+        "figma": "7 Days",
+        "result": "match"
+      },
+      {
+        "node": "154:343",
+        "name": null,
+        "tag": "P",
+        "text": "Most popular",
+        "figma": "Most popular",
+        "result": "match"
+      },
+      {
+        "node": "154:344",
+        "name": null,
+        "tag": "H3",
+        "text": "Machame Route",
+        "figma": "Machame Route",
+        "result": "match"
+      },
+      {
+        "node": "154:349",
+        "name": null,
+        "tag": "P",
+        "text": "From $3,800 pp",
+        "figma": "From $3,800 pp",
+        "result": "match"
+      },
+      {
+        "node": "154:354",
+        "name": null,
+        "tag": "P",
+        "text": "Park fees · Airport transfers",
+        "figma": "Park fees · Airport transfers",
+        "result": "match"
+      },
+      {
+        "node": "154:357",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ROUTE",
+        "figma": "VIEW ROUTE",
+        "result": "match"
+      },
+      {
+        "node": "154:365",
+        "name": null,
+        "tag": "P",
+        "text": "BEGINNER FRIENDLY",
+        "figma": "BEGINNER FRIENDLY",
+        "result": "match"
+      },
+      {
+        "node": "154:370",
+        "name": null,
+        "tag": "P",
+        "text": "6 Days",
+        "figma": "6 Days",
+        "result": "match"
+      },
+      {
+        "node": "154:375",
+        "name": null,
+        "tag": "P",
+        "text": "Best for beginners",
+        "figma": "Best for beginners",
+        "result": "match"
+      },
+      {
+        "node": "154:376",
+        "name": null,
+        "tag": "H3",
+        "text": "Marangu Route",
+        "figma": "Marangu Route",
+        "result": "match"
+      },
+      {
+        "node": "154:381",
+        "name": null,
+        "tag": "P",
+        "text": "From $3,800 pp",
+        "figma": "From $3,800 pp",
+        "result": "match"
+      },
+      {
+        "node": "154:386",
+        "name": null,
+        "tag": "P",
+        "text": "Park fees · Airport transfers",
+        "figma": "Park fees · Airport transfers",
+        "result": "match"
+      },
+      {
+        "node": "154:389",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ROUTE",
+        "figma": "VIEW ROUTE",
+        "result": "match"
+      },
+      {
+        "node": "154:398",
+        "name": null,
+        "tag": "P",
+        "text": "NORTHERN APPROACH",
+        "figma": "NORTHERN APPROACH",
+        "result": "match"
+      },
+      {
+        "node": "154:403",
+        "name": null,
+        "tag": "P",
+        "text": "7 Days",
+        "figma": "7 Days",
+        "result": "match"
+      },
+      {
+        "node": "154:408",
+        "name": null,
+        "tag": "P",
+        "text": "Good in rainy season",
+        "figma": "Good in rainy season",
+        "result": "match"
+      },
+      {
+        "node": "154:409",
+        "name": null,
+        "tag": "H3",
+        "text": "Rongai Route",
+        "figma": "Rongai Route",
+        "result": "match"
+      },
+      {
+        "node": "154:414",
+        "name": null,
+        "tag": "P",
+        "text": "Price on request",
+        "figma": "Price on request",
+        "result": "match"
+      },
+      {
+        "node": "154:419",
+        "name": null,
+        "tag": "P",
+        "text": "Park fees · Airport transfers",
+        "figma": "Park fees · Airport transfers",
+        "result": "match"
+      },
+      {
+        "node": "154:422",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ROUTE",
+        "figma": "VIEW ROUTE",
+        "result": "match"
+      },
+      {
+        "node": "154:430",
+        "name": null,
+        "tag": "P",
+        "text": "STEEP & DIRECT",
+        "figma": "STEEP & DIRECT",
+        "result": "match"
+      },
+      {
+        "node": "154:435",
+        "name": null,
+        "tag": "P",
+        "text": "6 Days",
+        "figma": "6 Days",
+        "result": "match"
+      },
+      {
+        "node": "154:440",
+        "name": null,
+        "tag": "P",
+        "text": "For expert hikers",
+        "figma": "For expert hikers",
+        "result": "match"
+      },
+      {
+        "node": "154:441",
+        "name": null,
+        "tag": "H3",
+        "text": "Umbwe Route",
+        "figma": "Umbwe Route",
+        "result": "match"
+      },
+      {
+        "node": "154:446",
+        "name": null,
+        "tag": "P",
+        "text": "Price on request",
+        "figma": "Price on request",
+        "result": "match"
+      },
+      {
+        "node": "154:451",
+        "name": null,
+        "tag": "P",
+        "text": "Park fees · Airport transfers",
+        "figma": "Park fees · Airport transfers",
+        "result": "match"
+      },
+      {
+        "node": "154:454",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ROUTE",
+        "figma": "VIEW ROUTE",
+        "result": "match"
+      },
+      {
+        "node": "154:462",
+        "name": null,
+        "tag": "P",
+        "text": "LONGEST ROUTE",
+        "figma": "LONGEST ROUTE",
+        "result": "match"
+      },
+      {
+        "node": "154:467",
+        "name": null,
+        "tag": "P",
+        "text": "9 Days",
+        "figma": "9 Days",
+        "result": "match"
+      },
+      {
+        "node": "154:472",
+        "name": null,
+        "tag": "P",
+        "text": "Highest success rate",
+        "figma": "Highest success rate",
+        "result": "match"
+      },
+      {
+        "node": "154:473",
+        "name": null,
+        "tag": "H3",
+        "text": "Northern Circuit Route",
+        "figma": "Northern Circuit Route",
+        "result": "match"
+      },
+      {
+        "node": "154:478",
+        "name": null,
+        "tag": "P",
+        "text": "Price on request",
+        "figma": "Price on request",
+        "result": "match"
+      },
+      {
+        "node": "154:483",
+        "name": null,
+        "tag": "P",
+        "text": "Park fees · Airport transfers",
+        "figma": "Park fees · Airport transfers",
+        "result": "match"
+      },
+      {
+        "node": "154:486",
+        "name": null,
+        "tag": "P",
+        "text": "VIEW ROUTE",
+        "figma": "VIEW ROUTE",
+        "result": "match"
+      },
+      {
+        "node": "154:681",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha National Park",
+        "figma": "Arusha National Park",
+        "result": "match"
+      },
+      {
+        "node": "154:686",
+        "name": null,
+        "tag": "P",
+        "text": "A stratovolcano inside Arusha National Park, rising to 4,566 m. Expect wildlife on the lower slopes, waterfalls and big views into the crater. It's a great warm-up for Kilimanjaro, and an adventure on its own.",
+        "figma": "A stratovolcano inside Arusha National Park, rising to 4,566 m. Expect wildlife on the lower slopes, waterfalls and big views into the crater. It's a great warm-up for Kilimanjaro, and an adventure on its own.",
+        "result": "match"
+      },
+      {
+        "node": "154:689",
+        "name": null,
+        "tag": "P",
+        "text": "4,566 m",
+        "figma": "4,566 m",
+        "result": "match"
+      },
+      {
+        "node": "154:691",
+        "name": null,
+        "tag": "P",
+        "text": "Stratovolcano",
+        "figma": "Stratovolcano",
+        "result": "match"
+      },
+      {
+        "node": "154:693",
+        "name": null,
+        "tag": "P",
+        "text": "Wildlife & waterfalls",
+        "figma": "Wildlife & waterfalls",
+        "result": "match"
+      },
+      {
+        "node": "154:697",
+        "name": null,
+        "tag": "P",
+        "text": "3",
+        "figma": "3",
+        "result": "match"
+      },
+      {
+        "node": "154:698",
+        "name": null,
+        "tag": "P",
+        "text": "DAYS",
+        "figma": "DAYS",
+        "result": "match"
+      },
+      {
+        "node": "154:700",
+        "name": null,
+        "tag": "P",
+        "text": "3 Days Mount Meru Climbing",
+        "figma": "3 Days Mount Meru Climbing",
+        "result": "match"
+      },
+      {
+        "node": "154:701",
+        "name": null,
+        "tag": "P",
+        "text": "Park fees · Airport transfers",
+        "figma": "Park fees · Airport transfers",
+        "result": "match"
+      },
+      {
+        "node": "154:708",
+        "name": null,
+        "tag": "P",
+        "text": "4",
+        "figma": "4",
+        "result": "match"
+      },
+      {
+        "node": "154:709",
+        "name": null,
+        "tag": "P",
+        "text": "DAYS",
+        "figma": "DAYS",
+        "result": "match"
+      },
+      {
+        "node": "154:711",
+        "name": null,
+        "tag": "P",
+        "text": "4 Days Mount Meru Climbing",
+        "figma": "4 Days Mount Meru Climbing",
+        "result": "match"
+      },
+      {
+        "node": "154:712",
+        "name": null,
+        "tag": "P",
+        "text": "Park fees · Airport transfers",
+        "figma": "Park fees · Airport transfers",
+        "result": "match"
+      },
+      {
+        "node": "154:646",
+        "name": null,
+        "tag": "H2",
+        "text": "01",
+        "figma": "01",
+        "result": "match"
+      },
+      {
+        "node": "154:647",
+        "name": null,
+        "tag": "P",
+        "text": "6–7 hours a day",
+        "figma": "6–7 hours a day",
+        "result": "match"
+      },
+      {
+        "node": "154:648",
+        "name": null,
+        "tag": "P",
+        "text": "Expect around 6 to 7 hours of walking each day on the mountain.",
+        "figma": "Expect around 6 to 7 hours of walking each day on the mountain.",
+        "result": "match"
+      },
+      {
+        "node": "154:656",
+        "name": null,
+        "tag": "H2",
+        "text": "02",
+        "figma": "02",
+        "result": "match"
+      },
+      {
+        "node": "154:657",
+        "name": null,
+        "tag": "P",
+        "text": "Train ahead",
+        "figma": "Train ahead",
+        "result": "match"
+      },
+      {
+        "node": "154:658",
+        "name": null,
+        "tag": "P",
+        "text": "Start long hikes a few months before your trip, including weekend hikes.",
+        "figma": "Start long hikes a few months before your trip, including weekend hikes.",
+        "result": "match"
+      },
+      {
+        "node": "154:665",
+        "name": null,
+        "tag": "H2",
+        "text": "03",
+        "figma": "03",
+        "result": "match"
+      },
+      {
+        "node": "154:666",
+        "name": null,
+        "tag": "P",
+        "text": "Breathe easy",
+        "figma": "Breathe easy",
+        "result": "match"
+      },
+      {
+        "node": "154:667",
+        "name": null,
+        "tag": "P",
+        "text": "Yoga and breathing exercises help your body handle the altitude.",
+        "figma": "Yoga and breathing exercises help your body handle the altitude.",
+        "result": "match"
+      },
+      {
+        "node": "154:674",
+        "name": null,
+        "tag": "H2",
+        "text": "04",
+        "figma": "04",
+        "result": "match"
+      },
+      {
+        "node": "154:675",
+        "name": null,
+        "tag": "P",
+        "text": "Every fitness level",
+        "figma": "Every fitness level",
+        "result": "match"
+      },
+      {
+        "node": "154:676",
+        "name": null,
+        "tag": "P",
+        "text": "There's a route for every level, and our guides set a steady pace.",
+        "figma": "There's a route for every level, and our guides set a steady pace.",
+        "result": "match"
+      },
+      {
+        "node": "154:496",
+        "name": null,
+        "tag": "P",
+        "text": "A quick guide to picking your route. Our team will help you choose based on your fitness, time and budget.",
+        "figma": "A quick guide to picking your route. Our team will help you choose based on your fitness, time and budget.",
+        "result": "match"
+      },
+      {
+        "node": "154:504",
+        "name": null,
+        "tag": "P",
+        "text": "FIRST CLIMB",
+        "figma": "FIRST CLIMB",
+        "result": "match"
+      },
+      {
+        "node": "154:505",
+        "name": null,
+        "tag": "P",
+        "text": "Marangu or Machame",
+        "figma": "Marangu or Machame",
+        "result": "match"
+      },
+      {
+        "node": "154:513",
+        "name": null,
+        "tag": "P",
+        "text": "BEST SCENERY",
+        "figma": "BEST SCENERY",
+        "result": "match"
+      },
+      {
+        "node": "154:514",
+        "name": null,
+        "tag": "P",
+        "text": "Lemosho or Machame",
+        "figma": "Lemosho or Machame",
+        "result": "match"
+      },
+      {
+        "node": "154:521",
+        "name": null,
+        "tag": "P",
+        "text": "ON A BUDGET",
+        "figma": "ON A BUDGET",
+        "result": "match"
+      },
+      {
+        "node": "154:522",
+        "name": null,
+        "tag": "P",
+        "text": "Marangu",
+        "figma": "Marangu",
+        "result": "match"
+      },
+      {
+        "node": "154:530",
+        "name": null,
+        "tag": "P",
+        "text": "EXPERIENCED HIKERS",
+        "figma": "EXPERIENCED HIKERS",
+        "result": "match"
+      },
+      {
+        "node": "154:531",
+        "name": null,
+        "tag": "P",
+        "text": "Umbwe",
+        "figma": "Umbwe",
+        "result": "match"
+      },
+      {
+        "node": "154:539",
+        "name": null,
+        "tag": "P",
+        "text": "RAINY SEASON",
+        "figma": "RAINY SEASON",
+        "result": "match"
+      },
+      {
+        "node": "154:540",
+        "name": null,
+        "tag": "P",
+        "text": "Rongai",
+        "figma": "Rongai",
+        "result": "match"
+      },
+      {
+        "node": "154:547",
+        "name": null,
+        "tag": "P",
+        "text": "BEST SUMMIT CHANCES",
+        "figma": "BEST SUMMIT CHANCES",
+        "result": "match"
+      },
+      {
+        "node": "154:548",
+        "name": null,
+        "tag": "P",
+        "text": "8-day Lemosho or 9-day Northern Circuit",
+        "figma": "8-day Lemosho or 9-day Northern Circuit",
+        "result": "match"
+      },
+      {
+        "node": "154:555",
+        "name": null,
+        "tag": "P",
+        "text": "There are two dry seasons for climbing. February is often called the best month, with warm weather and little rain.",
+        "figma": "There are two dry seasons for climbing. February is often called the best month, with warm weather and little rain.",
+        "result": "match"
+      },
+      {
+        "node": "154:558",
+        "name": null,
+        "tag": "P",
+        "text": "JAN",
+        "figma": "JAN",
+        "result": "match"
+      },
+      {
+        "node": "154:563",
+        "name": null,
+        "tag": "P",
+        "text": "FEB",
+        "figma": "FEB",
+        "result": "match"
+      },
+      {
+        "node": "154:568",
+        "name": null,
+        "tag": "P",
+        "text": "MAR",
+        "figma": "MAR",
+        "result": "match"
+      },
+      {
+        "node": "154:573",
+        "name": null,
+        "tag": "P",
+        "text": "APR",
+        "figma": "APR",
+        "result": "match"
+      },
+      {
+        "node": "154:578",
+        "name": null,
+        "tag": "P",
+        "text": "MAY",
+        "figma": "MAY",
+        "result": "match"
+      },
+      {
+        "node": "154:583",
+        "name": null,
+        "tag": "P",
+        "text": "JUN",
+        "figma": "JUN",
+        "result": "match"
+      },
+      {
+        "node": "154:587",
+        "name": null,
+        "tag": "P",
+        "text": "JUL",
+        "figma": "JUL",
+        "result": "match"
+      },
+      {
+        "node": "154:591",
+        "name": null,
+        "tag": "P",
+        "text": "AUG",
+        "figma": "AUG",
+        "result": "match"
+      },
+      {
+        "node": "154:595",
+        "name": null,
+        "tag": "P",
+        "text": "SEP",
+        "figma": "SEP",
+        "result": "match"
+      },
+      {
+        "node": "154:599",
+        "name": null,
+        "tag": "P",
+        "text": "OCT",
+        "figma": "OCT",
+        "result": "match"
+      },
+      {
+        "node": "154:603",
+        "name": null,
+        "tag": "P",
+        "text": "NOV",
+        "figma": "NOV",
+        "result": "match"
+      },
+      {
+        "node": "154:608",
+        "name": null,
+        "tag": "P",
+        "text": "DEC",
+        "figma": "DEC",
+        "result": "match"
+      },
+      {
+        "node": "154:616",
+        "name": null,
+        "tag": "P",
+        "text": "Best month",
+        "figma": "Best month",
+        "result": "match"
+      },
+      {
+        "node": "154:617",
+        "name": null,
+        "tag": "P",
+        "text": "February: warm weather, little rain",
+        "figma": "February: warm weather, little rain",
+        "result": "match"
+      },
+      {
+        "node": "154:621",
+        "name": null,
+        "tag": "P",
+        "text": "Dry & warm",
+        "figma": "Dry & warm",
+        "result": "match"
+      },
+      {
+        "node": "154:622",
+        "name": null,
+        "tag": "P",
+        "text": "December to March: clearer skies, less snow",
+        "figma": "December to March: clearer skies, less snow",
+        "result": "match"
+      },
+      {
+        "node": "154:626",
+        "name": null,
+        "tag": "P",
+        "text": "Dry & cold",
+        "figma": "Dry & cold",
+        "result": "match"
+      },
+      {
+        "node": "154:627",
+        "name": null,
+        "tag": "P",
+        "text": "June to October: colder and busier trails",
+        "figma": "June to October: colder and busier trails",
+        "result": "match"
+      },
+      {
+        "node": "154:631",
+        "name": null,
+        "tag": "P",
+        "text": "Rainy season",
+        "figma": "Rainy season",
+        "result": "match"
+      },
+      {
+        "node": "154:632",
+        "name": null,
+        "tag": "P",
+        "text": "Wet, slippery trails but fewer crowds",
+        "figma": "Wet, slippery trails but fewer crowds",
+        "result": "match"
+      },
+      {
+        "node": "117:344",
+        "name": null,
+        "tag": "P",
+        "text": "Our team is online on WhatsApp",
+        "figma": "Our team is online on WhatsApp",
+        "result": "match"
+      },
+      {
+        "node": "117:346",
+        "name": null,
+        "tag": "P",
+        "text": "Based in Arusha",
+        "figma": "Based in Arusha",
+        "result": "match"
+      },
+      {
+        "node": "117:347",
+        "name": null,
+        "tag": "P",
+        "text": "Real people who live here plan every trip, not a call centre.",
+        "figma": "Real people who live here plan every trip, not a call centre.",
+        "result": "match"
+      },
+      {
+        "node": "117:352",
+        "name": null,
+        "tag": "P",
+        "text": "Tailor-made",
+        "figma": "Tailor-made",
+        "result": "match"
+      },
+      {
+        "node": "117:356",
+        "name": null,
+        "tag": "P",
+        "text": "Local guides",
+        "figma": "Local guides",
+        "result": "match"
+      },
+      {
+        "node": "117:360",
+        "name": null,
+        "tag": "P",
+        "text": "Fast replies",
+        "figma": "Fast replies",
+        "result": "match"
+      },
+      {
+        "node": "I117:362;97:265",
+        "name": null,
+        "tag": "P",
+        "text": "Let's get you to Tanzania",
+        "figma": "Let's get you to Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "117:365",
+        "name": null,
+        "tag": "P",
+        "text": "Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.",
+        "figma": "Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.",
+        "result": "match"
+      },
+      {
+        "node": "117:405",
+        "name": null,
+        "tag": "P",
+        "text": "Web form",
+        "figma": "Web form",
+        "result": "match"
+      },
+      {
+        "node": "117:406",
+        "name": null,
+        "tag": "P",
+        "text": "Get a tailor-made plan for your dates",
+        "figma": "Get a tailor-made plan for your dates",
+        "result": "match"
+      },
+      {
+        "node": "117:377",
+        "name": null,
+        "tag": "P",
+        "text": "RECOMMENDED",
+        "figma": "RECOMMENDED",
+        "result": "match"
+      },
+      {
+        "node": "117:374",
+        "name": null,
+        "tag": "P",
+        "text": "WhatsApp",
+        "figma": "WhatsApp",
+        "result": "match"
+      },
+      {
+        "node": "117:375",
+        "name": null,
+        "tag": "P",
+        "text": "Prefer to message? Chat with us",
+        "figma": "Prefer to message? Chat with us",
+        "result": "match"
+      },
+      {
+        "node": "117:418",
+        "name": null,
+        "tag": "P",
+        "text": "Prefer to talk face to face?",
+        "figma": "Prefer to talk face to face?",
+        "result": "match"
+      },
+      {
+        "node": "117:419",
+        "name": null,
+        "tag": "P",
+        "text": "Schedule a video call with our experts to go over your questions, preferences and any concerns.",
+        "figma": "Schedule a video call with our experts to go over your questions, preferences and any concerns.",
+        "result": "match"
+      },
+      {
+        "node": "117:421",
+        "name": null,
+        "tag": "P",
+        "text": "Book a meeting",
+        "figma": "Book a meeting",
+        "result": "match"
+      },
+      {
+        "node": "122:463",
+        "name": null,
+        "tag": "P",
+        "text": "Karibu Tanzania!",
+        "figma": "Karibu Tanzania!",
+        "result": "match"
+      },
+      {
+        "node": "122:467",
+        "name": null,
+        "tag": "P",
+        "text": "Plan your trip",
+        "figma": "Plan your trip",
+        "result": "match"
+      },
+      {
+        "node": "122:475",
+        "name": null,
+        "tag": "P",
+        "text": "+255 741 431 612",
+        "figma": "+255 741 431 612",
+        "result": "match"
+      },
+      {
+        "node": "122:481",
+        "name": null,
+        "tag": "P",
+        "text": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "figma": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "result": "match"
+      },
+      {
+        "node": "122:496",
+        "name": null,
+        "tag": "P",
+        "text": "Top destinations",
+        "figma": "Top destinations",
+        "result": "match"
+      },
+      {
+        "node": "122:505",
+        "name": null,
+        "tag": "P",
+        "text": "Safari types",
+        "figma": "Safari types",
+        "result": "match"
+      },
+      {
+        "node": "122:514",
+        "name": null,
+        "tag": "P",
+        "text": "Quick links",
+        "figma": "Quick links",
+        "result": "match"
+      },
+      {
+        "node": "122:523",
+        "name": null,
+        "tag": "P",
+        "text": "Get in touch",
+        "figma": "Get in touch",
+        "result": "match"
+      },
+      {
+        "node": "122:531",
+        "name": null,
+        "tag": "P",
+        "text": "LOCATION",
+        "figma": "LOCATION",
+        "result": "match"
+      },
+      {
+        "node": "122:532",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha, Tanzania",
+        "figma": "Arusha, Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "122:539",
+        "name": null,
+        "tag": "P",
+        "text": "CALL US",
+        "figma": "CALL US",
+        "result": "match"
+      },
+      {
+        "node": "122:548",
+        "name": null,
+        "tag": "P",
+        "text": "EMAIL",
+        "figma": "EMAIL",
+        "result": "match"
+      },
+      {
+        "node": "122:552",
+        "name": null,
+        "tag": "P",
+        "text": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "figma": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "result": "match"
+      },
+      {
+        "node": "122:557",
+        "name": null,
+        "tag": "P",
+        "text": "Secure payments by Pesapal",
+        "figma": "Secure payments by Pesapal",
+        "result": "match"
+      },
+      {
+        "node": "122:558",
+        "name": null,
+        "tag": "P",
+        "text": "Terms & Conditions · Privacy",
+        "figma": "Terms & Conditions · Privacy",
+        "result": "match"
+      }
+    ]
+  },
+  {
+    "route": "zanzibar",
+    "layers": [
+      {
+        "node": "156:256",
+        "name": null,
+        "tag": "A",
+        "text": "Home",
+        "figma": "Home",
+        "result": "match"
+      },
+      {
+        "node": "156:257",
+        "name": null,
+        "tag": "P",
+        "text": "/",
+        "figma": "/",
+        "result": "match"
+      },
+      {
+        "node": "156:258",
+        "name": null,
+        "tag": "P",
+        "text": "Zanzibar",
+        "figma": "Zanzibar",
+        "result": "match"
+      },
+      {
+        "node": "156:260",
+        "name": null,
+        "tag": "P",
+        "text": "A paradise waiting for you",
+        "figma": "A paradise waiting for you",
+        "result": "match"
+      },
+      {
+        "node": "156:261",
+        "name": null,
+        "tag": "H1",
+        "text": "Zanzibar beachholidays",
+        "figma": "H1",
+        "result": "different"
+      },
+      {
+        "node": "156:262",
+        "name": null,
+        "tag": "P",
+        "text": "White sand, clear blue water and the spice-scented streets of Stone Town. The perfect way to unwind after safari, or a holiday on its own.",
+        "figma": "White sand, clear blue water and the spice-scented streets of Stone Town. The perfect way to unwind after safari, or a holiday on its own.",
+        "result": "match"
+      },
+      {
+        "node": "156:265",
+        "name": null,
+        "tag": "P",
+        "text": "Plan your beach escape",
+        "figma": "Plan your beach escape",
+        "result": "match"
+      },
+      {
+        "node": "156:273",
+        "name": null,
+        "tag": "P",
+        "text": "Warm all year · 24–28°C",
+        "figma": "Warm all year · 24–28°C",
+        "result": "match"
+      },
+      {
+        "node": "156:284",
+        "name": null,
+        "tag": "P",
+        "text": "A tropical island in the Indian Ocean, with beaches, history and food that make it the perfect end to a Tanzania trip.",
+        "figma": "A tropical island in the Indian Ocean, with beaches, history and food that make it the perfect end to a Tanzania trip.",
+        "result": "match"
+      },
+      {
+        "node": "156:295",
+        "name": null,
+        "tag": "P",
+        "text": "White sand beaches",
+        "figma": "White sand beaches",
+        "result": "match"
+      },
+      {
+        "node": "156:296",
+        "name": null,
+        "tag": "P",
+        "text": "Clear blue water, great for snorkelling and diving.",
+        "figma": "Clear blue water, great for snorkelling and diving.",
+        "result": "match"
+      },
+      {
+        "node": "156:304",
+        "name": null,
+        "tag": "P",
+        "text": "Stone Town",
+        "figma": "Stone Town",
+        "result": "match"
+      },
+      {
+        "node": "156:305",
+        "name": null,
+        "tag": "P",
+        "text": "Wander the historic buildings and narrow lanes.",
+        "figma": "Wander the historic buildings and narrow lanes.",
+        "result": "match"
+      },
+      {
+        "node": "156:312",
+        "name": null,
+        "tag": "P",
+        "text": "Spice farms",
+        "figma": "Spice farms",
+        "result": "match"
+      },
+      {
+        "node": "156:313",
+        "name": null,
+        "tag": "P",
+        "text": "See and taste where Zanzibar's famous spices grow.",
+        "figma": "See and taste where Zanzibar's famous spices grow.",
+        "result": "match"
+      },
+      {
+        "node": "156:322",
+        "name": null,
+        "tag": "P",
+        "text": "Local markets",
+        "figma": "Local markets",
+        "result": "match"
+      },
+      {
+        "node": "156:323",
+        "name": null,
+        "tag": "P",
+        "text": "Busy, colourful markets full of life.",
+        "figma": "Busy, colourful markets full of life.",
+        "result": "match"
+      },
+      {
+        "node": "156:331",
+        "name": null,
+        "tag": "P",
+        "text": "Island food",
+        "figma": "Island food",
+        "result": "match"
+      },
+      {
+        "node": "156:332",
+        "name": null,
+        "tag": "P",
+        "text": "Fresh seafood and local cuisine by the sea.",
+        "figma": "Fresh seafood and local cuisine by the sea.",
+        "result": "match"
+      },
+      {
+        "node": "156:340",
+        "name": null,
+        "tag": "P",
+        "text": "Ocean-view stays",
+        "figma": "Ocean-view stays",
+        "result": "match"
+      },
+      {
+        "node": "156:341",
+        "name": null,
+        "tag": "P",
+        "text": "From simple lodges to luxury beach resorts.",
+        "figma": "From simple lodges to luxury beach resorts.",
+        "result": "match"
+      },
+      {
+        "node": "156:348",
+        "name": null,
+        "tag": "P",
+        "text": "Short beach breaks you can book on their own or add to the end of your safari.",
+        "figma": "Short beach breaks you can book on their own or add to the end of your safari.",
+        "result": "match"
+      },
+      {
+        "node": "156:350",
+        "name": null,
+        "tag": "P",
+        "text": "View all trips",
+        "figma": "View all trips",
+        "result": "match"
+      },
+      {
+        "node": "156:358",
+        "name": null,
+        "tag": "P",
+        "text": "HONEYMOON",
+        "figma": "HONEYMOON",
+        "result": "match"
+      },
+      {
+        "node": "156:363",
+        "name": null,
+        "tag": "P",
+        "text": "4 Days",
+        "figma": "4 Days",
+        "result": "match"
+      },
+      {
+        "node": "156:365",
+        "name": null,
+        "tag": "H3",
+        "text": "Zanzibar Honeymoon Tour",
+        "figma": "Zanzibar Honeymoon Tour",
+        "result": "match"
+      },
+      {
+        "node": "156:371",
+        "name": null,
+        "tag": "P",
+        "text": "All accommodation",
+        "figma": "All accommodation",
+        "result": "match"
+      },
+      {
+        "node": "156:376",
+        "name": null,
+        "tag": "P",
+        "text": "24/7 service",
+        "figma": "24/7 service",
+        "result": "match"
+      },
+      {
+        "node": "156:379",
+        "name": null,
+        "tag": "P",
+        "text": "Price on request",
+        "figma": "Price on request",
+        "result": "match"
+      },
+      {
+        "node": "156:387",
+        "name": null,
+        "tag": "P",
+        "text": "BEACH",
+        "figma": "BEACH",
+        "result": "match"
+      },
+      {
+        "node": "156:392",
+        "name": null,
+        "tag": "P",
+        "text": "5 Days",
+        "figma": "5 Days",
+        "result": "match"
+      },
+      {
+        "node": "156:394",
+        "name": null,
+        "tag": "H3",
+        "text": "Zanzibar Beach Tour",
+        "figma": "Zanzibar Beach Tour",
+        "result": "match"
+      },
+      {
+        "node": "156:400",
+        "name": null,
+        "tag": "P",
+        "text": "All accommodation",
+        "figma": "All accommodation",
+        "result": "match"
+      },
+      {
+        "node": "156:405",
+        "name": null,
+        "tag": "P",
+        "text": "Breakfast included",
+        "figma": "Breakfast included",
+        "result": "match"
+      },
+      {
+        "node": "156:408",
+        "name": null,
+        "tag": "P",
+        "text": "Price on request",
+        "figma": "Price on request",
+        "result": "match"
+      },
+      {
+        "node": "156:416",
+        "name": null,
+        "tag": "P",
+        "text": "SHORT BREAK",
+        "figma": "SHORT BREAK",
+        "result": "match"
+      },
+      {
+        "node": "156:421",
+        "name": null,
+        "tag": "P",
+        "text": "3 Days",
+        "figma": "3 Days",
+        "result": "match"
+      },
+      {
+        "node": "156:423",
+        "name": null,
+        "tag": "H3",
+        "text": "Zanzibar Beach Vacation",
+        "figma": "Zanzibar Beach Vacation",
+        "result": "match"
+      },
+      {
+        "node": "156:429",
+        "name": null,
+        "tag": "P",
+        "text": "All accommodation",
+        "figma": "All accommodation",
+        "result": "match"
+      },
+      {
+        "node": "156:434",
+        "name": null,
+        "tag": "P",
+        "text": "Breakfast included",
+        "figma": "Breakfast included",
+        "result": "match"
+      },
+      {
+        "node": "156:437",
+        "name": null,
+        "tag": "P",
+        "text": "Price on request",
+        "figma": "Price on request",
+        "result": "match"
+      },
+      {
+        "node": "156:446",
+        "name": null,
+        "tag": "P",
+        "text": "The best of both",
+        "figma": "The best of both",
+        "result": "match"
+      },
+      {
+        "node": "156:447",
+        "name": null,
+        "tag": "H2",
+        "text": "Safari + Zanzibar",
+        "figma": "Safari + Zanzibar",
+        "result": "match"
+      },
+      {
+        "node": "156:448",
+        "name": null,
+        "tag": "P",
+        "text": "Watch lions in the Serengeti, then put your feet in the sand. Our Romantic Safari and Beach Escape combines both in 7 days.",
+        "figma": "Watch lions in the Serengeti, then put your feet in the sand. Our Romantic Safari and Beach Escape combines both in 7 days.",
+        "result": "match"
+      },
+      {
+        "node": "156:451",
+        "name": null,
+        "tag": "P",
+        "text": "View the trip",
+        "figma": "View the trip",
+        "result": "match"
+      },
+      {
+        "node": "156:456",
+        "name": null,
+        "tag": "P",
+        "text": "7 days from",
+        "figma": "7 days from",
+        "result": "match"
+      },
+      {
+        "node": "156:457",
+        "name": null,
+        "tag": "P",
+        "text": "$4,800",
+        "figma": "$4,800",
+        "result": "match"
+      },
+      {
+        "node": "156:465",
+        "name": null,
+        "tag": "P",
+        "text": "Zanzibar is warm all year. The dry seasons are the prime time to visit, and rain in the wet months usually comes in short showers.",
+        "figma": "Zanzibar is warm all year. The dry seasons are the prime time to visit, and rain in the wet months usually comes in short showers.",
+        "result": "match"
+      },
+      {
+        "node": "156:468",
+        "name": null,
+        "tag": "P",
+        "text": "JAN",
+        "figma": "JAN",
+        "result": "match"
+      },
+      {
+        "node": "156:473",
+        "name": null,
+        "tag": "P",
+        "text": "FEB",
+        "figma": "FEB",
+        "result": "match"
+      },
+      {
+        "node": "156:477",
+        "name": null,
+        "tag": "P",
+        "text": "28°C",
+        "figma": "28°C",
+        "result": "match"
+      },
+      {
+        "node": "156:479",
+        "name": null,
+        "tag": "P",
+        "text": "MAR",
+        "figma": "MAR",
+        "result": "match"
+      },
+      {
+        "node": "156:484",
+        "name": null,
+        "tag": "P",
+        "text": "APR",
+        "figma": "APR",
+        "result": "match"
+      },
+      {
+        "node": "156:489",
+        "name": null,
+        "tag": "P",
+        "text": "MAY",
+        "figma": "MAY",
+        "result": "match"
+      },
+      {
+        "node": "156:494",
+        "name": null,
+        "tag": "P",
+        "text": "JUN",
+        "figma": "JUN",
+        "result": "match"
+      },
+      {
+        "node": "156:499",
+        "name": null,
+        "tag": "P",
+        "text": "JUL",
+        "figma": "JUL",
+        "result": "match"
+      },
+      {
+        "node": "156:503",
+        "name": null,
+        "tag": "P",
+        "text": "24°C",
+        "figma": "24°C",
+        "result": "match"
+      },
+      {
+        "node": "156:505",
+        "name": null,
+        "tag": "P",
+        "text": "AUG",
+        "figma": "AUG",
+        "result": "match"
+      },
+      {
+        "node": "156:510",
+        "name": null,
+        "tag": "P",
+        "text": "SEP",
+        "figma": "SEP",
+        "result": "match"
+      },
+      {
+        "node": "156:515",
+        "name": null,
+        "tag": "P",
+        "text": "OCT",
+        "figma": "OCT",
+        "result": "match"
+      },
+      {
+        "node": "156:520",
+        "name": null,
+        "tag": "P",
+        "text": "NOV",
+        "figma": "NOV",
+        "result": "match"
+      },
+      {
+        "node": "156:525",
+        "name": null,
+        "tag": "P",
+        "text": "DEC",
+        "figma": "DEC",
+        "result": "match"
+      },
+      {
+        "node": "156:533",
+        "name": null,
+        "tag": "P",
+        "text": "Dry season",
+        "figma": "Dry season",
+        "result": "match"
+      },
+      {
+        "node": "156:534",
+        "name": null,
+        "tag": "P",
+        "text": "June to October & December to February",
+        "figma": "June to October & December to February",
+        "result": "match"
+      },
+      {
+        "node": "156:538",
+        "name": null,
+        "tag": "P",
+        "text": "Warmest month",
+        "figma": "Warmest month",
+        "result": "match"
+      },
+      {
+        "node": "156:539",
+        "name": null,
+        "tag": "P",
+        "text": "February, around 28°C",
+        "figma": "February, around 28°C",
+        "result": "match"
+      },
+      {
+        "node": "156:543",
+        "name": null,
+        "tag": "P",
+        "text": "Coolest month",
+        "figma": "Coolest month",
+        "result": "match"
+      },
+      {
+        "node": "156:544",
+        "name": null,
+        "tag": "P",
+        "text": "July, around 24°C",
+        "figma": "July, around 24°C",
+        "result": "match"
+      },
+      {
+        "node": "156:548",
+        "name": null,
+        "tag": "P",
+        "text": "Short rains",
+        "figma": "Short rains",
+        "result": "match"
+      },
+      {
+        "node": "156:549",
+        "name": null,
+        "tag": "P",
+        "text": "Mid-March to May & November. Showers often last under 30 minutes",
+        "figma": "Mid-March to May & November. Showers often last under 30 minutes",
+        "result": "match"
+      },
+      {
+        "node": "156:555",
+        "name": null,
+        "tag": "P",
+        "text": "Zanzibar has something for every budget. We'll match your stay to your style and the rest of your trip.",
+        "figma": "Zanzibar has something for every budget. We'll match your stay to your style and the rest of your trip.",
+        "result": "match"
+      },
+      {
+        "node": "156:562",
+        "name": null,
+        "tag": "P",
+        "text": "Simple lodges",
+        "figma": "Simple lodges",
+        "result": "match"
+      },
+      {
+        "node": "156:563",
+        "name": null,
+        "tag": "P",
+        "text": "Easy-going stays close to the beach, great value.",
+        "figma": "Easy-going stays close to the beach, great value.",
+        "result": "match"
+      },
+      {
+        "node": "156:570",
+        "name": null,
+        "tag": "P",
+        "text": "Bed & breakfast",
+        "figma": "Bed & breakfast",
+        "result": "match"
+      },
+      {
+        "node": "156:571",
+        "name": null,
+        "tag": "P",
+        "text": "Small, friendly lodges with a personal welcome.",
+        "figma": "Small, friendly lodges with a personal welcome.",
+        "result": "match"
+      },
+      {
+        "node": "156:577",
+        "name": null,
+        "tag": "P",
+        "text": "Luxury resorts",
+        "figma": "Luxury resorts",
+        "result": "match"
+      },
+      {
+        "node": "156:578",
+        "name": null,
+        "tag": "P",
+        "text": "Ocean-view resorts for a special stay or honeymoon.",
+        "figma": "Ocean-view resorts for a special stay or honeymoon.",
+        "result": "match"
+      },
+      {
+        "node": "117:344",
+        "name": null,
+        "tag": "P",
+        "text": "Our team is online on WhatsApp",
+        "figma": "Our team is online on WhatsApp",
+        "result": "match"
+      },
+      {
+        "node": "117:346",
+        "name": null,
+        "tag": "P",
+        "text": "Based in Arusha",
+        "figma": "Based in Arusha",
+        "result": "match"
+      },
+      {
+        "node": "117:347",
+        "name": null,
+        "tag": "P",
+        "text": "Real people who live here plan every trip, not a call centre.",
+        "figma": "Real people who live here plan every trip, not a call centre.",
+        "result": "match"
+      },
+      {
+        "node": "117:352",
+        "name": null,
+        "tag": "P",
+        "text": "Tailor-made",
+        "figma": "Tailor-made",
+        "result": "match"
+      },
+      {
+        "node": "117:356",
+        "name": null,
+        "tag": "P",
+        "text": "Local guides",
+        "figma": "Local guides",
+        "result": "match"
+      },
+      {
+        "node": "117:360",
+        "name": null,
+        "tag": "P",
+        "text": "Fast replies",
+        "figma": "Fast replies",
+        "result": "match"
+      },
+      {
+        "node": "I117:362;97:265",
+        "name": null,
+        "tag": "P",
+        "text": "Let's get you to Tanzania",
+        "figma": "Let's get you to Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "117:365",
+        "name": null,
+        "tag": "P",
+        "text": "Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.",
+        "figma": "Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.",
+        "result": "match"
+      },
+      {
+        "node": "117:405",
+        "name": null,
+        "tag": "P",
+        "text": "Web form",
+        "figma": "Web form",
+        "result": "match"
+      },
+      {
+        "node": "117:406",
+        "name": null,
+        "tag": "P",
+        "text": "Get a tailor-made plan for your dates",
+        "figma": "Get a tailor-made plan for your dates",
+        "result": "match"
+      },
+      {
+        "node": "117:377",
+        "name": null,
+        "tag": "P",
+        "text": "RECOMMENDED",
+        "figma": "RECOMMENDED",
+        "result": "match"
+      },
+      {
+        "node": "117:374",
+        "name": null,
+        "tag": "P",
+        "text": "WhatsApp",
+        "figma": "WhatsApp",
+        "result": "match"
+      },
+      {
+        "node": "117:375",
+        "name": null,
+        "tag": "P",
+        "text": "Prefer to message? Chat with us",
+        "figma": "Prefer to message? Chat with us",
+        "result": "match"
+      },
+      {
+        "node": "117:418",
+        "name": null,
+        "tag": "P",
+        "text": "Prefer to talk face to face?",
+        "figma": "Prefer to talk face to face?",
+        "result": "match"
+      },
+      {
+        "node": "117:419",
+        "name": null,
+        "tag": "P",
+        "text": "Schedule a video call with our experts to go over your questions, preferences and any concerns.",
+        "figma": "Schedule a video call with our experts to go over your questions, preferences and any concerns.",
+        "result": "match"
+      },
+      {
+        "node": "117:421",
+        "name": null,
+        "tag": "P",
+        "text": "Book a meeting",
+        "figma": "Book a meeting",
+        "result": "match"
+      },
+      {
+        "node": "122:463",
+        "name": null,
+        "tag": "P",
+        "text": "Karibu Tanzania!",
+        "figma": "Karibu Tanzania!",
+        "result": "match"
+      },
+      {
+        "node": "122:467",
+        "name": null,
+        "tag": "P",
+        "text": "Plan your trip",
+        "figma": "Plan your trip",
+        "result": "match"
+      },
+      {
+        "node": "122:475",
+        "name": null,
+        "tag": "P",
+        "text": "+255 741 431 612",
+        "figma": "+255 741 431 612",
+        "result": "match"
+      },
+      {
+        "node": "122:481",
+        "name": null,
+        "tag": "P",
+        "text": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "figma": "A Tanzania safari company based in Arusha, creating tailor-made wildlife safaris, Kilimanjaro and Mount Meru climbs, day trips and Zanzibar beach escapes.",
+        "result": "match"
+      },
+      {
+        "node": "122:496",
+        "name": null,
+        "tag": "P",
+        "text": "Top destinations",
+        "figma": "Top destinations",
+        "result": "match"
+      },
+      {
+        "node": "122:505",
+        "name": null,
+        "tag": "P",
+        "text": "Safari types",
+        "figma": "Safari types",
+        "result": "match"
+      },
+      {
+        "node": "122:514",
+        "name": null,
+        "tag": "P",
+        "text": "Quick links",
+        "figma": "Quick links",
+        "result": "match"
+      },
+      {
+        "node": "122:523",
+        "name": null,
+        "tag": "P",
+        "text": "Get in touch",
+        "figma": "Get in touch",
+        "result": "match"
+      },
+      {
+        "node": "122:531",
+        "name": null,
+        "tag": "P",
+        "text": "LOCATION",
+        "figma": "LOCATION",
+        "result": "match"
+      },
+      {
+        "node": "122:532",
+        "name": null,
+        "tag": "P",
+        "text": "Arusha, Tanzania",
+        "figma": "Arusha, Tanzania",
+        "result": "match"
+      },
+      {
+        "node": "122:539",
+        "name": null,
+        "tag": "P",
+        "text": "CALL US",
+        "figma": "CALL US",
+        "result": "match"
+      },
+      {
+        "node": "122:548",
+        "name": null,
+        "tag": "P",
+        "text": "EMAIL",
+        "figma": "EMAIL",
+        "result": "match"
+      },
+      {
+        "node": "122:552",
+        "name": null,
+        "tag": "P",
+        "text": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "figma": "© 2026 Ekarua Wild Safaris. All rights reserved.",
+        "result": "match"
+      },
+      {
+        "node": "122:557",
+        "name": null,
+        "tag": "P",
+        "text": "Secure payments by Pesapal",
+        "figma": "Secure payments by Pesapal",
+        "result": "match"
+      },
+      {
+        "node": "122:558",
+        "name": null,
+        "tag": "P",
+        "text": "Terms & Conditions · Privacy",
+        "figma": "Terms & Conditions · Privacy",
+        "result": "match"
+      }
+    ]
+  }
+]

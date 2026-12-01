@@ -1,0 +1,14 @@
+home desktop color-contrast=1,target-size=2
+home mobile color-contrast=1,target-size=2
+safaris desktop color-contrast=1,target-size=2
+safaris mobile color-contrast=1,target-size=2
+itinerary desktop target-size=2
+itinerary mobile target-size=2
+reviews desktop target-size=2
+reviews mobile target-size=2
+about desktop color-contrast=1,target-size=2
+about mobile color-contrast=1,target-size=2
+climbing desktop color-contrast=1,target-size=2
+climbing mobile color-contrast=1,target-size=2
+zanzibar desktop color-contrast=1,target-size=2
+zanzibar mobile color-contrast=1,target-size=2

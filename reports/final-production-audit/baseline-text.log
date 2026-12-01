@@ -1,0 +1,18 @@
+home 158 []
+safaris 97 []
+itinerary 194 []
+reviews 100 []
+about 89 []
+climbing 147 [
+  {
+    node: '154:244',
+    figma: 'H1',
+    actual: 'Climb Kilimanjaro& Mount Meru'
+  },
+  {
+    node: '154:265',
+    figma: "You don't need to be an expert climber to stand on the roof of Africa. With a skilled guide and the right route, either summit is within reach. Here's how the two compare.",
+    actual: "Mount Kilimanjaro is the tallest mountain in Africa at 5,895 m (19,341 ft), and the highest free-standing mountain in the world. Climbing it is a memorable adventure, and you don't need to be an expert to reach the top with a skilled guide."
+  }
+]
+zanzibar 108 [ { node: '156:261', figma: 'H1', actual: 'Zanzibar beachholidays' } ]

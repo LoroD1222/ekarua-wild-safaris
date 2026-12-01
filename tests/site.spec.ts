@@ -1,0 +1,156 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { pages, tripPath } from '../app/site';
+
+for (const { path } of pages) {
+  test(`route ${path} renders its content and assets`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    page.on('response', response => {
+      if (response.status() >= 400 && ['image', 'stylesheet', 'font', 'script'].includes(response.request().resourceType())) errors.push(`${response.status()} ${response.url()}`);
+    });
+    expect((await page.goto(path))?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
+    await page.evaluate(async () => {
+      [...document.images].forEach(image => image.loading = 'eager');
+      await Promise.all([...document.images].map(image => image.decode().catch(() => {})));
+    });
+    expect(await page.locator('img').evaluateAll(images => images.filter(image => !(image as HTMLImageElement).naturalWidth).length)).toBe(0);
+    await expect(page.locator('[data-missing-asset]')).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('desktop menus, itinerary navigation and accordion', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.desktop-nav summary').focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('link', { name: 'Safari itineraries' }).click();
+  await expect(page).toHaveURL('/safaris');
+  await page.getByRole('link', { name: /Wildebeest Migration: Mara River Crossing/ }).first().click();
+  await expect(page).toHaveURL(tripPath);
+  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('navigation', { name: 'Itinerary sections' }).getByText('Itinerary', { exact: true }).click();
+  await expect(page).toHaveURL(tripPath + '#itinerary');
+  await page.getByRole('button', { name: 'Expand all days' }).click();
+  await expect(page.locator('details.trip-day[open]')).toHaveCount(7);
+  await page.getByRole('button', { name: 'Collapse all days' }).click();
+  await expect(page.locator('details.trip-day[open]')).toHaveCount(0);
+});
+
+test('mobile navigation, FAQ and inquiry feedback', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await page.locator('.mobile-menu summary').first().click();
+  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByText('Reviews').click();
+  await expect(page).toHaveURL('/reviews');
+  await page.goto('/#faq');
+  const faq = page.locator('.faq-item').first();
+  await faq.locator('summary').click();
+  await expect(faq).not.toHaveAttribute('open', '');
+  await page.goto('/?trip=Tanzania#inquiry');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByLabel('Tell us about your trip')).toHaveValue(/Tanzania/);
+  await dialog.getByLabel('Your name').fill('Test Traveler');
+  await dialog.getByLabel('Email').fill('bad address');
+  await dialog.getByRole('button', { name: 'Send inquiry' }).click();
+  expect(await dialog.getByLabel('Email').evaluate(input => (input as HTMLInputElement).validity.typeMismatch)).toBe(true);
+  await dialog.getByLabel('Email').fill('test@example.com');
+  await page.route('**/api/inquiry', route => route.fulfill({ status: 503, json: { message: 'The inquiry form is currently unavailable.' } }));
+  await dialog.getByRole('button', { name: 'Send inquiry' }).click();
+  await expect(dialog.getByRole('status')).toContainText('currently unavailable');
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+});
+
+test('safari filters and sorting', async ({ page }) => {
+  await page.goto('/safaris?type=Great+Migration');
+  await expect(page.getByRole('status')).toHaveText('Showing 2 itineraries');
+  await page.getByRole('button', { name: 'Wildlife', exact: true }).click();
+  await expect(page.getByRole('status')).toHaveText('Showing 3 itineraries');
+  await page.getByLabel('Duration').selectOption('1–4 days');
+  await page.getByRole('button', { name: 'Search' }).click();
+  await expect(page.getByRole('status')).toHaveText('Showing 2 itineraries');
+  await page.getByLabel('Sort by:').selectOption('Price low to high');
+  await expect(page.locator('.catalog-grid a').first()).toContainText('Classic Safari');
+});
+
+test('review filtering and gallery', async ({ page }) => {
+  await page.goto('/reviews');
+  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
+  const list = page.locator('.catalog-grid');
+  await expect(page.getByRole('link', { name: 'Load more reviews' })).toHaveAttribute('href', /tripadvisor/);
+  await expect(list.locator('[data-name^="Card/Review"]')).toHaveCount(9);
+  await page.getByRole('button', { name: 'Family', exact: true }).click();
+  const photo = list.getByRole('button', { name: 'View all photos, enlarge Tanzania safari photo' }).first();
+  await photo.click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+});
+
+test('server rejects invalid inquiries', async ({ request }) => {
+  const response = await request.post('/api/inquiry', { form: { name: 'X', email: 'bad', message: 'Short' } });
+  expect(response.status()).toBe(400);
+});
+
+test('keyboard skip link and accessibility inventory', async ({ page }, info) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.getByText('Skip to content')).toBeFocused();
+  const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  await info.attach('axe-results', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
+  expect(result.violations.map(violation => violation.id)).toEqual([]);
+});
+
+test('carousel, dropdown and link targets', async ({ page }, info) => {
+  await page.goto('/');
+  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
+  const safari = page.locator('.desktop-nav .safari-menu');
+  await safari.locator('summary').click();
+  await expect(safari).toHaveAttribute('open', '');
+  await info.attach('safari-dropdown', { body: await page.screenshot(), contentType: 'image/png' });
+  await page.keyboard.press('Escape');
+  await expect(safari).not.toHaveAttribute('open', '');
+  const experiences = page.getByRole('region', { name: 'Safari experiences' });
+  await experiences.getByRole('button', { name: 'Next slide' }).click();
+  await expect.poll(() => experiences.locator('.carousel-viewport').evaluate(panel => panel.scrollLeft)).toBeGreaterThan(0);
+  await info.attach('experience-carousel', { body: await experiences.screenshot(), contentType: 'image/png' });
+
+  const internalPaths = new Set<string>(pages.map(page => page.path));
+  for (const route of pages) {
+    await page.goto(route.path);
+    const hrefs = await page.locator('a[href]').evaluateAll(links => links.map(link => (link as HTMLAnchorElement).href));
+    const ids = await page.locator('[id]').evaluateAll(nodes => nodes.map(node => node.id));
+    for (const href of hrefs) {
+      const url = new URL(href);
+      if (url.origin !== new URL(page.url()).origin) continue;
+      expect(internalPaths.has(url.pathname), href).toBe(true);
+      if (url.pathname === route.path && url.hash && url.hash !== '#inquiry') expect(ids, href).toContain(url.hash.slice(1));
+    }
+  }
+});
+
+test('itinerary map stops and inquiry success state', async ({ page }, info) => {
+  await page.goto(tripPath);
+  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
+  await page.locator('.route-map').scrollIntoViewIfNeeded();
+  await page.locator('.route-map-canvas[data-ready="true"]').waitFor();
+  await page.locator('.route-map').getByRole('button', { name: /3\. Northern Serengeti/ }).click();
+  await page.locator('.route-map .leaflet-popup').getByRole('link', { name: 'View day 4', exact: true }).click();
+  await expect(page).toHaveURL(tripPath + '#trip-day-4');
+  await expect(page.locator('#trip-day-4')).toHaveAttribute('open', '');
+  await info.attach('itinerary-stop', { body: await page.locator('#trip-day-4').screenshot(), contentType: 'image/png' });
+  await page.goto('/#inquiry');
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Your name').fill('Test Traveler');
+  await dialog.getByLabel('Email').fill('test@example.com');
+  await dialog.getByLabel('Tell us about your trip').fill('I would like to discuss a private safari.');
+  await page.route('**/api/inquiry', route => route.fulfill({ status: 200, json: { message: 'Your inquiry was sent.' } }));
+  await dialog.getByRole('button', { name: 'Send inquiry' }).click();
+  await expect(dialog.getByRole('status')).toContainText('Your inquiry was sent');
+  await info.attach('inquiry-success', { body: await dialog.screenshot(), contentType: 'image/png' });
+});
