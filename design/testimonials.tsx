@@ -1,4 +1,4 @@
-import { SafariBookingsMark, TripadvisorSource } from '../components/review-marks';
+import { SafariBookingsMark, TripadvisorSource, safariBookingsRating } from '../components/review-marks';
 import Image from 'next/image';
 
 export default function SectionTestimonials() {
@@ -100,9 +100,9 @@ export default function SectionTestimonials() {
           <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0" data-node-id="116:342" data-name="Frame">
             <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="116:343" data-name="Frame">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#f9f3e8] text-[1.125rem] whitespace-nowrap" data-node-id="116:344">
-                5.0
+                {safariBookingsRating}
               </p>
-              <div className="content-stretch flex gap-[3px] items-start overflow-clip relative shrink-0" data-node-id="116:345" data-name="Stars 5/5">
+              <div className="safaribookings-rating-stars content-stretch flex gap-[3px] items-start overflow-clip relative shrink-0" data-node-id="116:345" data-name="Stars" aria-hidden="true">
                 <div className="relative shrink-0 size-[13px]" data-node-id="116:346" data-name="Frame">
                   <Image src={"/figma/frame3-6f115bb551.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={13} height={13} unoptimized  />
                 </div>

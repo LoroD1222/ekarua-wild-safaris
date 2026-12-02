@@ -66,3 +66,17 @@ test('tablet section links reveal their section below the sticky bar', async ({ 
     expect(section!.y, `${label} is covered by the bar`).toBeGreaterThanOrEqual(bar!.y + bar!.height - 1);
   }
 });
+
+test('the itinerary quote and WhatsApp link are reachable in a short desktop viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(tripPath);
+  const sidebar = page.locator('#itinerary [data-name="Sidebar (sticky)"]');
+  const chat = sidebar.getByRole('link', { name: /chat with us/i });
+  await expect(sidebar).not.toHaveCSS('position', 'sticky');
+  await chat.scrollIntoViewIfNeeded();
+  await expect(chat).toBeInViewport({ ratio: 1 });
+  await chat.click({ trial: true });
+  await page.setViewportSize({ width: 1440, height: 1080 });
+  await expect(sidebar).toHaveCSS('position', 'sticky');
+});

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { itineraries, tripUrl } from '../content/itineraries';
 import { pages, tripPath } from '../app/site';
 
-const output = 'reports/final-production-audit/functional';
+const output = process.env.FUNCTIONAL_OUTPUT || 'reports/final-production-audit/functional';
 test.setTimeout(120_000);
 
 for (const route of pages) {
@@ -153,11 +153,15 @@ for (const route of pages) {
             const video = page.locator('.home-hero-video');
             await video.evaluate(clip => (clip as HTMLVideoElement).pause());
             await expect(button).toHaveText('Play safari video');
-            const toggle = () => device === 'mobile' ? button.tap({ position: { x: 20, y: 130 } }) : activate(button);
-            await toggle();
+            const bounds = (await button.boundingBox())!;
+            expect(bounds.width).toBeGreaterThanOrEqual(44);
+            expect(bounds.width).toBeLessThanOrEqual(56);
+            expect(bounds.height).toBeGreaterThanOrEqual(44);
+            expect(await button.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
+            await activate(button);
             await expect.poll(() => video.evaluate(clip => (clip as HTMLVideoElement).paused)).toBe(false);
             await expect(button).toHaveText('Pause safari video');
-            await toggle();
+            await activate(button);
             await expect.poll(() => video.evaluate(clip => (clip as HTMLVideoElement).paused)).toBe(true);
             await expect(button).toHaveText('Play safari video');
           } else if (name === 'Next slide' || name === 'Previous slide') {
@@ -267,6 +271,12 @@ for (const route of pages) {
     }
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
     expect(new URL(canonical!).href).toBe(new URL(route.path, 'https://ekaruawildsafaris.com').href);
+    const shareImage = new URL((await page.locator('meta[property="og:image"]').getAttribute('content'))!);
+    if (shareImage.origin === new URL(canonical!).origin) {
+      const image = await request.head(shareImage.pathname + shareImage.search);
+      expect(image.status(), shareImage.pathname).toBe(200);
+      expect(image.headers()['content-type']).toMatch(/^image\//);
+    }
     const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
     for (const schema of schemas) expect(JSON.parse(schema)['@context']).toBe('https://schema.org');
     const robots = await request.get('/robots.txt');

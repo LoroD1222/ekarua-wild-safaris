@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
+import sharp from 'sharp';
 import { captureRegion } from './region.mjs';
 import { captureStates } from './states.mjs';
 
@@ -15,8 +16,28 @@ const selected = (arg, options) => {
 const output = path.resolve(process.env.AUDIT_OUTPUT || 'reports/section-visual-audit', cycle);
 const base = process.env.PREVIEW_URL || 'http://localhost:3001';
 const jobs = selected(pages,Object.keys(manifest)).flatMap(name => selected(sizes,viewports).map(size => ({name,size})));
+const workers = Math.max(1, Number(process.env.AUDIT_WORKERS) || 4);
+const reuseViewports = process.env.AUDIT_REUSE_VIEWPORTS === '1';
 const results = [];
 const browser = await chromium.launch();
+
+async function cropFromViewports(raster, dir, stem, {start,end,left,right}, height) {
+  const files = [];
+  const crop = async (file, top, bottom) => {
+    await sharp(raster.data,{raw:raster.info}).extract({left,top,width:right-left,height:bottom-top})
+      .jpeg({quality:90}).toFile(path.join(dir,file));
+    files.push(file);
+  };
+  await crop(stem+'.jpg',start,end);
+  if(end-start>height*1.2) {
+    for(let top=start, part=1; top<end; top+=height-64, part++) {
+      const bottom=Math.min(top+height,end);
+      await crop(stem+'-part-'+part+'.jpg',top,bottom);
+      if(bottom===end) break;
+    }
+  }
+  return files;
+}
 
 async function inspect({name,size}) {
   const {route,sections} = manifest[name];
@@ -31,7 +52,12 @@ async function inspect({name,size}) {
   page.on('console', msg => {if(msg.type()!=='error') return;
     if(row.mockingInquiry && new URL(msg.location().url || base).pathname==='/api/inquiry' && msg.text().includes('503')) row.expectedConsole.push(msg.text());
     else row.console.push(msg.text());});
-  page.on('response', r => {if(r.status()>=400 && ['image','font','script','stylesheet'].includes(r.request().resourceType())) row.console.push(r.status()+' '+r.url());});
+  const criticalResource = request => ['image','font','script','stylesheet','media'].includes(request.resourceType());
+  page.on('response', r => {if(r.status()>=400 && criticalResource(r.request())) row.console.push(r.status()+' '+r.url());});
+  page.on('requestfailed', request => {
+    const error = request.failure()?.errorText;
+    if(criticalResource(request) && error !== 'net::ERR_ABORTED' && !page.isClosed()) row.console.push(error+' '+request.url());
+  });
   try {
     const response = await page.goto(base+route,{waitUntil:'domcontentloaded'});
     if(response.status()!==200) throw Error('Page returned '+response.status());
@@ -83,6 +109,8 @@ async function inspect({name,size}) {
     if(info.missing||info.uncovered.length||info.broken.length||info.width>width)row.errors.push('Coverage, image or overflow check failed. See inventory.');
     await captureRegion(page,dir,'full-page-'+size,{start:0,end:info.height,left:0,right:width},{parts:false});
     row.full='full-page-'+size+'.jpg';
+    const raster=reuseViewports ? await sharp(path.join(dir,row.full)).raw().toBuffer({resolveWithObject:true}) : undefined;
+    if(raster) row.captureMode='section crops from painted viewport tiles';
     for(const section of sections) {
       const b=info.boxes[section.selector];
       const entry={name:section.name,selector:section.selector,node:section.node,...b,files:[]};
@@ -91,7 +119,17 @@ async function inspect({name,size}) {
         if(b.error||!b.w||!b.h) throw Error(b.error||'No rendered area');
         const start=Math.max(0,b.y-12),end=Math.min(info.height,b.y+b.h+12);
         const left=Math.max(0,b.x-12),right=Math.min(width,b.x+b.w+12);
-        entry.files=await captureRegion(page,dir,name+'-'+section.name+'-'+size,{start,end,left,right});
+        const stem=name+'-'+section.name+'-'+size;
+        if(name==='itinerary' && section.name==='plan-this-trip' && width>=921) {
+          // Capture the card itself, since its sticky ancestor moves while the viewport scrolls.
+          const file=stem+'.jpg';
+          await page.locator(section.selector).screenshot({path:path.join(dir,file),quality:90,animations:'disabled'});
+          entry.files=[file];
+        } else if(raster) {
+          entry.files=await cropFromViewports(raster,dir,stem,{start,end,left,right},height);
+        } else {
+          entry.files=await captureRegion(page,dir,stem,{start,end,left,right});
+        }
       } catch(e) {entry.error=e.message;row.errors.push(section.name+': '+e.message);}
     }
     if([375,1440].includes(width))await captureStates(page,row,dir);
@@ -104,7 +142,7 @@ async function inspect({name,size}) {
   }
 }
 try {
-  await Promise.all(Array.from({length:Math.min(4,jobs.length)},async()=>{while(jobs.length)await inspect(jobs.shift());}));
+  await Promise.all(Array.from({length:Math.min(workers,jobs.length)},async()=>{while(jobs.length)await inspect(jobs.shift());}));
 } finally {
   await browser.close();
   await fs.mkdir(output,{recursive:true});

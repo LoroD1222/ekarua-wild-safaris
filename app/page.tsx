@@ -33,7 +33,7 @@ export default function Home() {
         <div className="home-hero page-hero">
           <div className="home-hero-media">
             <HomeArt mobilePoster={mobilePoster} />
-            {heroVideo && <MobileHeroVideo src={heroVideo} />}
+            {heroVideo && <MobileHeroVideo src={heroVideo} poster={mobilePoster} />}
             <HomeOverlay />
           </div>
           <HomeNavigation />

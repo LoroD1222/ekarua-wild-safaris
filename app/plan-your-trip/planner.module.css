@@ -63,7 +63,7 @@
 .choice:has(:checked) .tick { background: var(--cta-orange); color: var(--white); border-color: var(--cta-orange); }
 .pills .choice { border-radius: 999px; min-height: 3rem; }
 .pills .choiceLabel { padding: .7rem 1.1rem; }
-.details .choice { min-height: 8.25rem; padding: 1.6rem .85rem .9rem; }
+.details .choice { justify-content: flex-start; min-height: 8.25rem; padding: 1.6rem .85rem .9rem; }
 .details .choiceLabel { padding: .25rem 0; }
 .details .tick { width: 1.25rem; height: 1.25rem; font-size: .75rem; }
 .choiceIcon {
@@ -72,21 +72,35 @@
   color: var(--accent-small); background: #f6e5d1;
 }
 .choiceIcon svg { width: 1.35rem; height: 1.35rem; }
+.pills .choice:has(> .choiceIcon) {
+  flex-direction: row; align-items: center; gap: .55rem; max-width: 100%; padding-inline: .65rem .9rem;
+}
+.pills .choiceIcon { flex: none; width: 1.875rem; height: 1.875rem; margin-bottom: 0; }
+.pills .choiceIcon svg { width: 1rem; height: 1rem; }
+.pills .choiceIcon + .choiceLabel { padding: .6rem 0; }
 .fields, .counters { display: grid; gap: .75rem; clear: both; }
 .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 42rem; margin: 1.5rem auto 0; }
 .fields label, .phoneField, .notes { display: grid; gap: .5rem; font-size: .9375rem; font-weight: 600; }
-.fields :is(input, select), .phoneCodeValue, .notes textarea {
+.fields :is(input, select), .phoneCodeButton, .notes textarea {
   width: 100%; min-width: 0; min-height: 3rem; padding: .7rem .9rem;
   border: 1px solid #a99a89; border-radius: .7rem; color: var(--ink); background: var(--white);
   font-size: 1rem; font-weight: 400;
 }
-.fields select, .phoneCodeValue { font-family: Poppins, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
-.phoneControls { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .5rem; }
-.phoneCode { position: relative; min-width: 0; }
-.phoneCode select { position: absolute; inset: 0; opacity: 0; }
-.phoneCodeValue { display: flex; align-items: center; justify-content: space-between; gap: .25rem; padding-inline: .65rem; white-space: nowrap; }
-.phoneCodeValue::after { content: ''; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-.1rem) rotate(45deg); }
-.phoneCode:has(select:focus-visible) .phoneCodeValue { outline: 3px solid var(--espresso); outline-offset: 2px; box-shadow: 0 0 0 6px var(--white); }
+.fields select, .phoneCodeButton, .phoneCodeList { font-family: Poppins, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.phoneControls { position: relative; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: stretch; gap: .5rem; }
+.phoneCodeButton { display: flex; align-items: center; justify-content: space-between; gap: .25rem; height: 100%; padding-inline: .65rem; white-space: nowrap; }
+.phoneCodeButton::after { content: ''; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-.1rem) rotate(45deg); }
+.phoneCodeButton[aria-expanded="true"]::after { transform: translateY(.1rem) rotate(225deg); }
+.phoneCodeList {
+  position: absolute; z-index: 31; inset: calc(100% + .4rem) 0 auto; max-height: min(17rem, 45dvh);
+  overflow-y: auto; overscroll-behavior: contain; scroll-margin-bottom: .75rem; margin: 0; padding: .25rem; list-style: none;
+  border: 1px solid #a99a89; border-radius: .7rem; background: var(--white); box-shadow: 0 .5rem 1.5rem #2a1d1326; font-weight: 400;
+}
+.phoneCodeList li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .35rem .65rem; border-radius: .4rem; cursor: pointer; scroll-margin-top: 0; }
+.phoneCodeList li > :last-child { color: var(--ink-body); white-space: nowrap; }
+.phoneCodeList li:hover { background: var(--cream); }
+.phoneCodeList li[data-active="true"] { background: #f6e5d1; }
+.phoneCodeList li[aria-selected="true"] { font-weight: 600; }
 .counters { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 44rem; margin-inline: auto; }
 .counter { display: flex; flex-direction: column; align-items: center; gap: .75rem; text-align: center; }
 .counter small { display: block; font-size: .8125rem; color: var(--ink-body); }
@@ -105,7 +119,7 @@
 .confirmationHeading { margin-top: 1.75rem; text-align: center; font-size: 1.25rem; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; justify-content: flex-end; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px dashed #cbbba7; }
 .primary, .secondary { min-height: 3rem; padding: .65rem 1.25rem; border-radius: 999px; font-weight: 700; }
-.primary { background: var(--cta-background); color: var(--white); }
+.primary { background: var(--cta-background); color: var(--cta-label); }
 .primary:hover:enabled { background: var(--cta-hover); }
 .primary:disabled { background: #e0d3c1; color: #594b3d; }
 .secondary { border: 1px solid #a99a89; background: var(--white); color: var(--ink); }

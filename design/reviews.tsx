@@ -1,4 +1,4 @@
-import { SafariBookingsMark } from '../components/review-marks';
+import { SafariBookingsMark, safariBookingsRating } from '../components/review-marks';
 import Link from 'next/link';
 import { Navigation } from '../components/navigation';
 import { FilterCollection, FilterTab, SortTrips, ReviewResults } from '../components/catalog';
@@ -140,9 +140,9 @@ export default function EkaruaReviews() {
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[4px] items-start min-w-px overflow-clip relative" data-node-id="149:246" data-name="Frame">
               <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="149:247" data-name="Frame">
                 <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[2rem] whitespace-nowrap" data-node-id="149:248">
-                  5.0
+                  {safariBookingsRating}
                 </p>
-                <div className="content-stretch flex gap-[2px] items-start overflow-clip relative shrink-0" data-node-id="149:249" data-name="Stars 5/5">
+                <div className="safaribookings-rating-stars content-stretch flex gap-[2px] items-start overflow-clip relative shrink-0" data-node-id="149:249" data-name="Stars" aria-hidden="true">
                   <div className="relative shrink-0 size-[16px]" data-node-id="149:250" data-name="Frame">
                     <Image src={"/figma/frame2-fdaa279909.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
                   </div>

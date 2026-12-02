@@ -29,12 +29,12 @@ function shouldPlay() {
     !networkConnection()?.saveData;
 }
 
-export function MobileHeroVideo({ src }: { src: string }) {
+export function MobileHeroVideo({ src, poster }: { src: string; poster?: string }) {
   const eligible = useSyncExternalStore(subscribe, shouldPlay, () => false);
-  return eligible ? <HeroVideo key={src} src={src} /> : null;
+  return eligible ? <HeroVideo key={src} src={src} poster={poster} /> : null;
 }
 
-function HeroVideo({ src }: { src: string }) {
+function HeroVideo({ src, poster }: { src: string; poster?: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [hasFrame, setHasFrame] = useState(false);
@@ -72,6 +72,7 @@ function HeroVideo({ src }: { src: string }) {
         aria-hidden="true"
         data-has-frame={hasFrame}
         src={src}
+        poster={poster}
         muted
         autoPlay
         loop
@@ -82,8 +83,9 @@ function HeroVideo({ src }: { src: string }) {
         onPause={() => setPlaying(false)}
         onError={() => setFailed(true)}
       />
-      <button type="button" className="home-hero-playback" onClick={togglePlayback}>
-        <span>{playing ? 'Pause safari video' : 'Play safari video'}</span>
+      <button type="button" className="home-hero-playback" data-playing={playing} onClick={togglePlayback}>
+        <span className="home-hero-playback-icon" aria-hidden="true" />
+        <span className="sr-only">{playing ? 'Pause safari video' : 'Play safari video'}</span>
       </button>
     </>
   );

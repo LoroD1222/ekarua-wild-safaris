@@ -32,7 +32,7 @@ async function cropReference(file, bounds, target) {
   const left=Math.max(0,Math.floor(x)-12),top=Math.max(0,Math.floor(y)-12);
   await sharp(file).extract({left,top,width:Math.min(width,Math.ceil(x+w)+12)-left,height:Math.min(height,Math.ceil(y+h)+12)-top}).jpeg({quality:92}).toFile(target);
 }
-let html='<h1>Section screenshot audit</h1><p>Compare each browser capture with the original design and the December 1 Figma export. Open the numbered links to inspect overlapping viewport slices at full resolution. Each section identifies its 1440 px overlay reference.</p>';
+let html='<h1>Section screenshot audit</h1><p>Compare each browser capture with the Figma export and the earlier archived design. Open the numbered links to inspect overlapping viewport slices at full resolution. Each section identifies its 1440 px overlay reference.</p>';
 html+='<nav aria-label="Audited pages">'+Object.keys(manifest).map(name=>'<a href="#page-'+name+'">'+name+'</a>').join(' · ')+'</nav>';
 let total=0,full=0,states=0,parts=0,failures=0,geometryFlags=0;
 const diagnostics=[];
@@ -56,9 +56,8 @@ for(const [name,m] of Object.entries(manifest)){
     const liveBounds=liveFrame?.sizes[sec.node];
     if(sec.reference)await cropReference(refPath,sec.reference,refFile);
     if(liveBounds)await cropReference(path.join(liveReferenceDir,name+'.png'),liveBounds,liveFile);
-    const useLive=liveBounds&&name==='zanzibar'&&sec.name==='highlights'&&files.some(row=>row?.designVersion==='island-stories');
-    const comparisonRef=useLive?liveFile:sec.reference?refFile:null;
-    const approval=useLive?'Live':'Original';
+    const comparisonRef=liveBounds?liveFile:sec.reference?refFile:null;
+    const approval=liveBounds?'Figma':'Archived';
     const imgs=[sec.reference?refFile:null,liveBounds?liveFile:null];
     const link='figma/'+name+'/'+sec.name;
     const references=[sec.reference&&`<a href="${link}.jpg">Original design</a>`,liveBounds&&`<a href="${link}-live.jpg">Live design</a>`].filter(Boolean);

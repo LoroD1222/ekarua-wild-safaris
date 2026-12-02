@@ -53,7 +53,7 @@ for (const method of ['mouse', 'touch', 'keyboard'] as const) {
           }
         }
       }
-      const output = 'reports/color-interaction-audit/evidence/map-actions';
+      const output = process.env.MAP_ACTION_OUTPUT || 'reports/color-interaction-audit/evidence/map-actions';
       await fs.mkdir(output, { recursive: true });
       await fs.writeFile(output + '/' + method + '.json', JSON.stringify(results));
     });

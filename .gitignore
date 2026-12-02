@@ -24,3 +24,4 @@ reports/section-visual-audit/[0-9][0-9]-*/
 
 # Reproducible browser evidence for the color and interaction audit
 reports/color-interaction-audit/evidence/
+reports/ekarua-final-acceptance/evidence/

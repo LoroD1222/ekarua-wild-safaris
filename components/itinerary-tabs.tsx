@@ -18,7 +18,16 @@ export function ItineraryTabs() {
     if (!nav) return;
     const bar = nav;
     const targets = sections.map(([id]) => document.getElementById(id));
+    const sidebar = document.querySelector<HTMLElement>('#itinerary [data-name="Sidebar (sticky)"]');
     let frame = 0;
+    function measureSidebar() {
+      if (!sidebar) return;
+      const offset = Number.parseFloat(getComputedStyle(sidebar).getPropertyValue('--sidebar-sticky-top'));
+      const bounds = sidebar.getBoundingClientRect();
+      // A scaled stage also scales the sidebar's sticky offset.
+      const scale = sidebar.offsetWidth ? bounds.width / sidebar.offsetWidth : 1;
+      sidebar.toggleAttribute('data-sticky-fit', Number.isFinite(offset) && bounds.height + offset * scale + 12 <= innerHeight);
+    }
     function measure() {
       frame = 0;
       const sticky = getComputedStyle(bar).position === 'sticky';
@@ -27,15 +36,20 @@ export function ItineraryTabs() {
       setActive(current?.id || 'overview');
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
-    const resize = new ResizeObserver(schedule);
+    const resize = new ResizeObserver(() => { measureSidebar(); schedule(); });
     targets.forEach(el => { if (el) resize.observe(el); });
     resize.observe(nav);
+    if (sidebar) resize.observe(sidebar);
+    window.addEventListener('resize', measureSidebar);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('hashchange', schedule);
+    measureSidebar();
     measure();
     return () => {
       resize.disconnect();
       cancelAnimationFrame(frame);
+      sidebar?.removeAttribute('data-sticky-fit');
+      window.removeEventListener('resize', measureSidebar);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('hashchange', schedule);
     };

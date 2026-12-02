@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { HeadingScriptTitle } from '../components/section-heading';
 import { Navigation } from '../components/navigation';
 import Image from 'next/image';
+import { safariBookingsRating } from '../components/review-marks';
+import { phone } from '../app/site';
 
 const imgRectangle52 = "/figma/rectangle52-9ec1122e6f.svg";
 export default function EkaruaAboutUs() {
@@ -10,7 +12,7 @@ export default function EkaruaAboutUs() {
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="151:159" data-name="Ekarua – About us">
       <div className="page-hero content-stretch flex flex-col gap-[120px] items-start overflow-clip pb-[180px] relative shrink-0 w-full" data-node-id="151:160" data-name="Hero">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
-          <Image src={"/figma/hero-028312e08d.webp"} alt={"Tanzanian safari landscape"} className={"absolute max-w-none object-cover size-full"} width={1650} height={2200} sizes="100vw" fetchPriority="high" preload />
+          <Image src={"/figma/hero-028312e08d.webp"} alt={"Tanzanian safari landscape"} className={"absolute max-w-none object-cover size-full"} width={1650} height={2200} quality={65} sizes="100vw" fetchPriority="high" preload />
           <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.4) 0%, rgba(42, 29, 19, 0.4) 100%)" }} />
         </div>
         <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" />
@@ -72,9 +74,9 @@ from Arusha"
               <p className="font-[Poppins] font-normal relative shrink-0 text-[0.9375rem] text-[rgba(42,29,19,0.6)]" data-node-id="151:210">
                 or call
               </p>
-              <p className="font-[Sigmar] relative shrink-0 text-[#2a1d13] text-[1.0625rem]" data-node-id="151:211">
+              <a href={`tel:${phone}`} className="font-[Sigmar] relative shrink-0 text-[#2a1d13] text-[1.0625rem]" data-node-id="151:211">
                 +255 741 431 612
-              </p>
+              </a>
             </div>
           </div>
         </div>
@@ -162,7 +164,7 @@ from Arusha"
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="151:257" data-name="Frame">
               <p className="font-[Sigmar] relative shrink-0 text-[#f9f3e8] text-[1.875rem]" data-node-id="151:258">
-                5.0
+                {safariBookingsRating}
               </p>
               <p className="font-[Poppins] font-medium relative shrink-0 text-[0.8125rem] text-[rgba(249,243,232,0.7)]" data-node-id="151:259">
                 Rated on SafariBookings

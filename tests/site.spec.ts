@@ -42,7 +42,7 @@ test('the desktop homepage hero fits above the experiences and uses the heading 
   await expect(hero.locator('.site-plan')).toHaveCSS('background-color', orange);
   await expect(hero.locator('.home-hero-primary')).toHaveCSS('background-color', orange);
   await expect(page.locator('#experiences [data-name^="Button/"]')).toHaveCSS('background-color', orange);
-  await expect(hero.locator('.home-hero-label')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(hero.locator('.home-hero-label')).toHaveCSS('color', 'rgb(42, 29, 19)');
   await expect(hero.locator('.home-hero-label')).toHaveCSS('text-shadow', 'none');
 });
 

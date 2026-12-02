@@ -1,5 +1,8 @@
 import Image from 'next/image';
 
+// https://www.safaribookings.com/p6833
+export const safariBookingsRating = '4.8';
+
 export function SafariBookingsMark() {
   return (
     <span className="safaribookings-mark">

@@ -186,7 +186,7 @@ test('route controls and stops remain available if map tiles are unavailable', a
 });
 
 test('desktop itinerary sidebar follows the page without its own scrolling region', async ({ page }) => {
-  await page.setViewportSize({ width: 1146, height: 969 });
+  await page.setViewportSize({ width: 1146, height: 1100 });
   await loadMap(page);
   await page.getByRole('button', { name: 'Expand all days' }).click();
   const sidebar = page.locator('#itinerary [data-name="Sidebar (sticky)"]');

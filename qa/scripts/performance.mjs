@@ -24,12 +24,23 @@ try {
         await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
       }
       await page.addInitScript(() => {
-        window.ekaruaVitals = { lcp: 0, lcpElement: '', interaction: 0, cls: 0, sessionValue: 0, sessionStart: 0, lastShift: 0 };
+        window.ekaruaVitals = { lcp: 0, lcpElement: '', interaction: 0, interactionBreakdown: null, cls: 0, sessionValue: 0, sessionStart: 0, lastShift: 0 };
         const vitals = window.ekaruaVitals;
         new PerformanceObserver(list => {
           for (const entry of list.getEntries()) { vitals.lcp = entry.startTime; vitals.lcpElement = entry.element?.tagName + ' ' + (entry.url || entry.element?.textContent?.slice(0, 80) || ''); }
         }).observe({ type: 'largest-contentful-paint', buffered: true });
-        new PerformanceObserver(list => { for (const entry of list.getEntries()) if (entry.interactionId) vitals.interaction = Math.max(vitals.interaction, entry.duration); }).observe({ type: 'event', buffered: true, durationThreshold: 16 });
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) {
+            if (!entry.interactionId || entry.duration <= vitals.interaction) continue;
+            vitals.interaction = entry.duration;
+            vitals.interactionBreakdown = {
+              event: entry.name,
+              inputDelayMs: Math.round(entry.processingStart - entry.startTime),
+              processingMs: Math.round(entry.processingEnd - entry.processingStart),
+              presentationMs: Math.max(0, Math.round(entry.startTime + entry.duration - entry.processingEnd)),
+            };
+          }
+        }).observe({ type: 'event', buffered: true, durationThreshold: 16 });
         new PerformanceObserver(list => {
           for (const entry of list.getEntries()) {
             if (entry.hadRecentInput) continue;
@@ -55,6 +66,7 @@ try {
           lcpMs: Math.round(window.ekaruaVitals.lcp),
           lcpElement: window.ekaruaVitals.lcpElement,
           sampledInteractionMs: window.ekaruaVitals.interaction,
+          interactionBreakdown: window.ekaruaVitals.interactionBreakdown,
           cls: Number(window.ekaruaVitals.cls.toFixed(4)),
           ttfbMs: Math.round(nav.responseStart),
           imageBytes: images.reduce((bytes, image) => bytes + image.transferSize, 0),

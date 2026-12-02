@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { PhoneCountryPicker } from './phone-country-picker';
 import { email, whatsappUrl } from '../app/site';
 import {
   accommodations, climbChoices, contactOptions, countries, dateFlexOptions, durationOptions,
@@ -18,11 +19,24 @@ const stepTitles = [
 const draftKey = 'ekarua-trip-planner-v1';
 const contactDefaults = { firstName: '', country: '', email: '', phoneCountry: '', phone: '', method: 'Email' };
 
+const durationIcons = [
+  <path key="short" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2" />,
+  <path key="standard" d="M7 3v4m10-4v4M4 10h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm4 10h4" />,
+  <path key="long" d="M7 3v4m10-4v4M4 10h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm3 9h1m4 0h1m-6 4h1m4 0h1" />,
+  <path key="extended" d="M7 3v4m10-4v4M4 10h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm6 8v5m-2.5-2.5h5" />,
+];
+
 const accommodationIcons: Record<(typeof accommodations)[number][0], ReactNode> = {
   Budget: <path d="M3 21h18L12 4 3 21Zm5 0 4-7 4 7" />,
   'Mid-range': <path d="M3 18v3m18-3v3M3 11h18a1 1 0 0 1 1 1v6H2v-6a1 1 0 0 1 1-1Zm2 0V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M12 8v3" />,
   Luxury: <path d="m12 22 9-11-4-6H7l-4 6 9 11Zm0 0 3-11-2-6m-1 17L9 11l2-6m10 6H3" />,
   'Not sure yet': <><circle cx="12" cy="12" r="9" /><path d="M9.3 9a2.75 2.75 0 1 1 4.4 2.2c-1 .7-1.7 1.2-1.7 2.3m0 3h.01" /></>,
+};
+
+const climbIcons: Record<(typeof climbChoices)[number], ReactNode> = {
+  'Group climb': <><circle cx="9" cy="8" r="3" /><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m4 9v-2a4 4 0 0 0-3-3.9" /></>,
+  'Private climb': <><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2" /></>,
+  'Not sure yet': accommodationIcons['Not sure yet'],
 };
 
 function localDate() {
@@ -284,7 +298,7 @@ export function TripPlanner() {
       </>;
       case 4: return values.trips.map(trip => (
         <Choices key={trip} name={`duration-${trip}`} legend={experiences[trip].label} layout="details" selected={values.durations[trip] || ''}
-          choices={durationOptions[trip].map(([value, description]) => ({ value, label: value, description }))}
+          choices={durationOptions[trip].map(([value, description], index) => ({ value, label: value, description, icon: durationIcons[index] }))}
           onChange={value => update('durations', { ...values.durations, [trip]: value })} />
       ));
       case 5: return <>
@@ -292,7 +306,8 @@ export function TripPlanner() {
           choices={accommodations.map(([value, description]) => ({ value, label: value, description, icon: accommodationIcons[value] }))}
           selected={values.accommodation} onChange={value => update('accommodation', value)} />}
         {values.trips.includes('kilimanjaro') && <Choices name="climb" legend="Would you prefer a group or private climb?"
-          choices={labeled(climbChoices)} selected={values.climb} onChange={value => update('climb', value)} />}
+          choices={climbChoices.map(value => ({ value, label: value, icon: climbIcons[value] }))}
+          selected={values.climb} onChange={value => update('climb', value)} />}
       </>;
       case 6: return <>
         <p className={styles.intro}>An estimate in US dollars is enough. Please exclude international flights.</p>
@@ -318,14 +333,7 @@ export function TripPlanner() {
             <div className={styles.phoneField}>
               <label htmlFor="planner-phone">Phone number{contact.method === 'Email' && ' (optional)'}</label>
               <div className={styles.phoneControls}>
-                <div className={styles.phoneCode}>
-                  <span className={styles.phoneCodeValue} aria-hidden="true">{phoneCountry ? `${phoneCountry.flag} ${phoneCountry.callingCode}` : 'Code'}</span>
-                  <select aria-label="Phone country calling code" value={phoneCountry?.code ?? ''}
-                    onChange={event => updateContact('phoneCountry', event.target.value)}>
-                    <option value="" disabled>Choose country code</option>
-                    {phoneCountries.map(option => <option key={option.code} value={option.code}>{option.name} {option.flag} ({option.callingCode})</option>)}
-                  </select>
-                </div>
+                <PhoneCountryPicker value={phoneCountry} onChange={country => updateContact('phoneCountry', country)} />
                 <input id="planner-phone" type="tel" autoComplete="tel-national" required={contact.method !== 'Email'} maxLength={30}
                   placeholder="Phone number" value={contact.phone} onChange={event => updateContact('phone', event.target.value)} onBlur={splitInternationalPhone} />
               </div>

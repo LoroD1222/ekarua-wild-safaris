@@ -5,7 +5,7 @@ import { pages, tripPath } from '../app/site';
 
 test.use({trace:'off'});
 
-const output = 'reports/color-interaction-audit/evidence/actions';
+const output = process.env.COLOR_OUTPUT || 'reports/color-interaction-audit/evidence/actions';
 const sizes = [[320,568],[375,812],[430,932],[768,1024],[1024,1366],[1366,768],[1440,900],[1920,1080]];
 const paths = pages.map(p => p.path);
 const slug = (url: string) => url === '/' ? 'home' : url === tripPath ? 'itinerary' : url.slice(1);
@@ -124,7 +124,7 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
       await page.keyboard.press('Escape');if(width<1200)await page.keyboard.press('Escape');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const cta=page.locator('.site-plan').first(); if(await cta.isVisible()){
-        await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');
+        await expect(cta).toHaveCSS('color','rgb(42, 29, 19)');
         await expect(cta).toHaveCSS('background-color','rgb(254, 142, 1)');
       }
     }
@@ -144,7 +144,10 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
     await page.keyboard.press('Escape');await expect(form).not.toBeVisible();
     await page.emulateMedia({ contrast: 'more' });
     const cta=page.locator('.site-plan').first();
-    if(await cta.isVisible()) await expect(cta).toHaveCSS('background-color','rgb(175, 80, 0)');
+    if(await cta.isVisible()) {
+      await expect(cta).toHaveCSS('background-color','rgb(175, 80, 0)');
+      await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');
+    }
   }finally{await ctx.close();}
 });
 
