@@ -35,6 +35,7 @@ button:disabled { cursor: default; }
 .stage.policy-page { overflow: visible; }
 .home-about-band { margin: 141px 0 131px; }
 .home-reviews-band { position: relative; }
+.trip-reviews-band [data-name="Review cards"] [data-name="Body"] { flex: 1 1 auto; }
 
 .site-header {
   position: relative;

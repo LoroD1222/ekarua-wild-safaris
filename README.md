@@ -18,11 +18,13 @@ Copy `.env.example` to `.env.local` to set the public canonical domain and inqui
 | `SITE_URL` | Canonical public origin |
 | `HOME_HERO_VIDEO_SRC` | Optional override for the bundled portrait hero video. Set to an empty value to use the still on every screen. |
 | `HOME_HERO_VIDEO_POSTER` | Optional path to the matching portrait poster |
-| `RESEND_API_KEY` | Resend API key for the inquiry endpoint |
-| `INQUIRY_FROM` | Sender on a verified Resend domain |
-| `INQUIRY_TO` | Inbox for inquiries. Defaults to the business email in the design |
+| `RESEND_API_KEY` | Server-only, sending-access key for the verified Resend domain |
+| `INQUIRY_FROM` | Verified sender, such as `Ekarua Wild Safaris <inquiries@ekaruawildsafaris.com>` |
+| `INQUIRY_TO` | Inbox for both forms. Defaults to `info@ekaruawildsafaris.com` |
 
-The inquiry form validates on the server and has a honeypot. Without the mail configuration it displays an availability message and provides the business email and WhatsApp as contact options.
+The trip planner and inquiry dialog submit to `/api/inquiry`. The server validates the submission, assigns a form-specific email subject and tag, and sets the guest’s email as the reply address. Resend handles safe retries with an idempotency key. On Vercel, the route also limits sends per client IP and function instance. For a limit shared across instances, use a Vercel Firewall rate limit scoped to `POST /api/inquiry`. [Vercel Firewall rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)
+
+For a Resend smoke test, use synthetic trip details and set `INQUIRY_TO=delivered@resend.dev` in a preview or local environment only. Submit once through each form and check the `inquiry` and `planner` tags in Resend. The Playwright delivery tests intercept Resend and require no live credentials. [Resend test addresses](https://resend.com/docs/dashboard/emails/send-test-emails)
 
 The phone hero ships with a 720 × 1280 H.264 MP4 and a matching WebP under `public/videos/`. The loop plays [Majestic Giraffe Walking in African Savanna by Joolsmagools](https://www.pexels.com/video/majestic-giraffe-walking-in-african-savanna-36698656/) followed by [A Lion Walkin in a Field by lifeofhicham](https://www.pexels.com/video/a-lion-walkin-in-a-field-11528208/). Both clips use the [Pexels License](https://www.pexels.com/license/). To replace the bundled assets, set both hero media variables before building. Export the replacement MP4 without audio and with fast start enabled.
 
@@ -43,7 +45,7 @@ See [design inventory](qa/design-inventory.md), [visual QA](qa/visual-qa.md), an
 
 ## Deploy to Vercel
 
-Import the GitHub repository as a Next.js project, configure the environment variables above, and set `SITE_URL` to the final public origin. Verify the sitemap, page metadata, optimized images, and an actual inquiry after connecting the verified sender domain.
+Import the GitHub repository as a Next.js project and set `SITE_URL` to the final public origin. Verify the sending domain in Resend, add the three inquiry settings to the intended Vercel environment, and redeploy so the settings take effect. Set the API key as sensitive and keep it out of source control. Verify the sitemap, page metadata, optimized images, and the two form routes. [Resend domain verification](https://resend.com/docs/dashboard/domains/introduction)
 
 Confirm the publication details listed in the QA report before launch.
 

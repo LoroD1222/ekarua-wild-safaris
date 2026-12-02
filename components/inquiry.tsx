@@ -12,6 +12,7 @@ export function InquiryLink({ children, className, trip, dataName, local }: {
 
 export function InquiryDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const sending = useRef(false);
   const lastRequest = useRef<{ signature: string; key: string } | null>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const [status, setStatus] = useState('');
@@ -49,11 +50,13 @@ export function InquiryDialog() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending) return;
+    if (sending.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
+    data.set('source', 'inquiry');
     const signature = JSON.stringify(Array.from(data.entries()));
     if (lastRequest.current?.signature !== signature) lastRequest.current = { signature, key: crypto.randomUUID() };
+    sending.current = true;
     setPending(true);
     setStatus('');
     try {
@@ -64,6 +67,7 @@ export function InquiryDialog() {
     } catch {
       setStatus('We could not send your inquiry. Please try again or email us directly.');
     } finally {
+      sending.current = false;
       setPending(false);
     }
   }

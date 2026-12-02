@@ -1,6 +1,23 @@
 import type { NextConfig } from 'next';
 import itineraries from './content/itineraries.json';
 
+const development = process.env.NODE_ENV === 'development';
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // Next.js streams inline bootstrap scripts even on statically rendered pages.
+  "script-src 'self' 'unsafe-inline'" + (development ? " 'unsafe-eval'" : ''),
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  "connect-src 'self'" + (development ? ' ws: wss:' : ''),
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "frame-src 'none'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
 const config: NextConfig = {
   poweredByHeader: false,
   images: {
@@ -24,7 +41,7 @@ const config: NextConfig = {
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         { key: 'X-Frame-Options', value: 'DENY' },
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-        { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'" },
+        { key: 'Content-Security-Policy', value: contentSecurityPolicy },
       ],
     }];
   },

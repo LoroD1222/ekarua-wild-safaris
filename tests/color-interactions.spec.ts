@@ -125,7 +125,7 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const cta=page.locator('.site-plan').first(); if(await cta.isVisible()){
         await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');
-        await expect(cta).toHaveCSS('background-color','rgb(175, 80, 0)');
+        await expect(cta).toHaveCSS('background-color','rgb(254, 142, 1)');
       }
     }
     await page.goto('/safaris');
@@ -142,6 +142,9 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
     await expect(form.locator('input[name=name]:invalid')).toHaveCount(1);
     await page.screenshot({path:path.join(dir,'invalid.jpg')});
     await page.keyboard.press('Escape');await expect(form).not.toBeVisible();
+    await page.emulateMedia({ contrast: 'more' });
+    const cta=page.locator('.site-plan').first();
+    if(await cta.isVisible()) await expect(cta).toHaveCSS('background-color','rgb(175, 80, 0)');
   }finally{await ctx.close();}
 });
 

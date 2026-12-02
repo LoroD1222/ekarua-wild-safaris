@@ -55,6 +55,7 @@ test('planner combines experiences and sends a retryable inquiry with country an
   await page.route('**/api/inquiry', async route => {
     const payload = route.request().postData() || '';
     expect(payload).toMatch(/name="name"\r?\n\r?\nTravel\r?\n/);
+    expect(payload).toMatch(/name="source"\r?\n\r?\nplanner\r?\n/);
     expect(payload).toContain('Wildlife safari: 7–9 days');
     expect(payload).toContain('Luxury · Private climb');
     expect(payload).toContain('With a group · 3 adults, 1 child');

@@ -188,6 +188,7 @@ export function TripPlanner() {
       `Country of residence: ${country.name}`, `Preferred contact: ${contact.method}`, number && `Phone: ${number}`,
     ].filter(Boolean).join('\n');
     const body = new FormData();
+    body.set('source', 'planner');
     body.set('name', firstName);
     body.set('email', contact.email.trim());
     body.set('message', message);

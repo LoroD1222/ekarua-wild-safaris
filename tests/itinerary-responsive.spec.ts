@@ -3,6 +3,7 @@ import { tripPath } from '../app/site';
 
 test('itinerary navigation, gallery and quote remain usable across mobile, tablet and desktop', async ({ page }) => {
   test.setTimeout(90_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [320,375,430,768,900,901,1021,1024,1199,1366,1440,1920]) {
     await page.setViewportSize({ width, height: 969 });
     await page.goto(tripPath);
@@ -33,6 +34,14 @@ test('itinerary navigation, gallery and quote remain usable across mobile, table
     const arrow = (await quote.locator('[data-node-id="144:223"]').boundingBox())!;
     expect(label.x + label.width, `quote arrow collision at ${width}`).toBeLessThanOrEqual(arrow.x - 2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(false);
+    if (width >= 1200) {
+      const reviewLinks = page.locator('#guest-reviews').getByRole('link', { name: 'Read review on Tripadvisor' });
+      await expect(reviewLinks).toHaveCount(3);
+      for (const review of await reviewLinks.all()) {
+        await review.evaluate(link => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await review.click({ trial: true, timeout: 4000 });
+      }
+    }
   }
 });
 

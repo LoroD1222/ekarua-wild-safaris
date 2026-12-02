@@ -1,16 +1,59 @@
+import { isIP } from 'node:net';
 import { NextResponse } from 'next/server';
 import { email } from '../../site';
 
-function result(message: string, status: number) {
-  return NextResponse.json({ message }, { status });
+const maxBodyBytes = 16_384;
+const sendWindowMs = 10 * 60_000;
+const sendLimit = 6;
+const maxClients = 4096;
+const attempts = new Map<string, { count: number; resetAt: number }>();
+let sweepAt = 0;
+const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+const emailAddress = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+const unavailable = 'The inquiry form is currently unavailable. Please contact us by email or WhatsApp.';
+const sendFailed = 'We could not send your inquiry. Please try again or email us directly.';
+
+function result(message: string, status: number, retryAfter?: number) {
+  const headers = new Headers({ 'Cache-Control': 'no-store' });
+  if (retryAfter) headers.set('Retry-After', String(retryAfter));
+  return NextResponse.json({ message }, { status, headers });
+}
+
+function secondsUntilRetry(request: Request) {
+  // Only trust the proxy-provided IP on Vercel. This limit is local to each instance.
+  const ip = request.headers.get('x-vercel-forwarded-for');
+  if (process.env.VERCEL !== '1' || !ip || !isIP(ip)) return 0;
+
+  const now = Date.now();
+  if (now >= sweepAt) {
+    for (const [client, entry] of attempts) if (entry.resetAt <= now) attempts.delete(client);
+    sweepAt = now + 60_000;
+  }
+
+  const entry = attempts.get(ip);
+  if (entry && entry.resetAt > now) {
+    if (entry.count >= sendLimit) return Math.ceil((entry.resetAt - now) / 1000);
+    entry.count += 1;
+    return 0;
+  }
+  if (!entry && attempts.size >= maxClients) return 60;
+  attempts.set(ip, { count: 1, resetAt: now + sendWindowMs });
+  return 0;
 }
 
 export async function POST(request: Request) {
   const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin) return result('Please submit your inquiry from this website.', 403);
-  if (Number(request.headers.get('content-length')) > 16_384) return result('Your inquiry is too large.', 413);
+  const site = request.headers.get('sec-fetch-site');
+  const url = new URL(request.url);
+  const host = request.headers.get('host');
+  const browserOrigin = host && `${process.env.VERCEL === '1' ? 'https:' : url.protocol}//${host}`;
+  // Next can use its internal server address for the URL behind a proxy.
+  if (site === 'cross-site' || site === 'same-site' || (origin && origin !== url.origin && origin !== browserOrigin)) {
+    return result('Please submit your inquiry from this website.', 403);
+  }
+  if (Number(request.headers.get('content-length')) > maxBodyBytes) return result('Your inquiry is too large.', 413);
   const contentType = request.headers.get('content-type') || '';
-  if (!/^(multipart\/form-data|application\/x-www-form-urlencoded)/i.test(contentType)) {
+  if (!/^(multipart\/form-data|application\/x-www-form-urlencoded)(?:\s*;|$)/i.test(contentType)) {
     return result('Use the inquiry form to send your message.', 415);
   }
 
@@ -24,7 +67,7 @@ export async function POST(request: Request) {
       const { value, done } = await reader.read();
       if (done) break;
       length += value.byteLength;
-      if (length > 16_384) {
+      if (length > maxBodyBytes) {
         await reader.cancel();
         return result('Your inquiry is too large.', 413);
       }
@@ -47,13 +90,15 @@ export async function POST(request: Request) {
   const message = read('message');
   if (read('company')) return result('Your inquiry was sent.', 200);
 
-  if (!name || name.length > 100 || replyTo.length > 254 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo) || message.length < 10 || message.length > 3000) {
+  if (!name || name.length > 100 || /[\r\n\0]/.test(name) || replyTo.length > 254 ||
+      !emailAddress.test(replyTo) || message.length < 10 || message.length > 3000) {
     return result('Enter your name, a valid email address, and at least 10 characters about your trip.', 400);
   }
 
   const requestId = request.headers.get('Idempotency-Key');
-  if (requestId && !/^[a-f0-9-]{36}$/i.test(requestId)) return result('Please reopen the form and try again.', 400);
+  if (requestId && !uuid.test(requestId)) return result('Please reopen the form and try again.', 400);
+  const source = read('source');
+  if (source && source !== 'inquiry' && source !== 'planner') return result('Use the inquiry form to send your message.', 400);
 
   const destinations = [...new Set(fields.getAll('destination'))].filter(value =>
     typeof value === 'string' && ['Serengeti', 'Ngorongoro', 'Tarangire', 'Zanzibar'].includes(value));
@@ -69,25 +114,38 @@ export async function POST(request: Request) {
     /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? `Travel month: ${month}` : '',
   ].filter(Boolean).join('\n');
 
-  const { RESEND_API_KEY, INQUIRY_FROM, INQUIRY_TO } = process.env;
-  if (!RESEND_API_KEY || !INQUIRY_FROM) {
-    return result('The inquiry form is currently unavailable. Please contact us by email or WhatsApp.', 503);
-  }
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.INQUIRY_FROM?.trim();
+  const to = process.env.INQUIRY_TO?.trim() || email;
+  if (!apiKey || !from || !emailAddress.test(to)) return result(unavailable, 503);
+
+  const retryAfter = secondsUntilRetry(request);
+  if (retryAfter) return result('You’ve sent several requests. Please wait a few minutes or email our team.', 429, retryAfter);
 
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json', ...(requestId ? { 'Idempotency-Key': requestId } : {}) },
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', ...(requestId ? { 'Idempotency-Key': requestId } : {}) },
       body: JSON.stringify({
-        from: INQUIRY_FROM, to: [INQUIRY_TO || email], reply_to: replyTo,
-        subject: 'New Ekarua safari inquiry', text: `From: ${name}\nEmail: ${replyTo}\n\n${[preferences, message].filter(Boolean).join('\n\n')}`,
+        from, to: [to], reply_to: replyTo,
+        subject: source === 'planner' ? 'New Ekarua trip planner request' : 'New Ekarua safari inquiry',
+        tags: [{ name: 'form', value: source || 'inquiry' }],
+        text: `From: ${name}\nEmail: ${replyTo}\n\n${[preferences, message].filter(Boolean).join('\n\n')}`,
       }),
       signal: AbortSignal.timeout(8000),
     });
-    if (response.ok) return result('Your inquiry was sent.', 200);
+    if (response.ok) {
+      const receipt = await response.json();
+      if (typeof receipt?.id === 'string' && receipt.id) return result('Your inquiry was sent.', 200);
+      console.warn('Resend returned no email ID.');
+    } else {
+      await response.body?.cancel();
+      console.warn('Resend did not accept an inquiry.', { status: response.status });
+      if ([401, 403, 429].includes(response.status)) return result(unavailable, 503);
+    }
   } catch {
-    return result('We could not send your inquiry. Please try again or email us directly.', 502);
+    console.warn('Unable to complete the Resend request.');
   }
 
-  return result('We could not send your inquiry. Please try again or email us directly.', 502);
+  return result(sendFailed, 502);
 }
