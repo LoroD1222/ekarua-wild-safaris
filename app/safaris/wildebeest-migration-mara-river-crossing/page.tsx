@@ -83,7 +83,7 @@ export default async function Itinerary() {
         <JumpLinks trip={trip} />
         <Overview trip={trip} managed={managed} />
         <Highlights />
-        <Days days={days} stops={managed ? trip.routeStops ?? [] : undefined} />
+        <Days title={maraHeading(trip)} days={days} stops={managed ? trip.routeStops ?? [] : undefined} />
         <Included included={managed ? trip.included : undefined} excluded={managed ? trip.excluded : undefined} />
         <div className="trip-reviews-band"><ReviewsArt /><Reviews /></div>
         <Related />

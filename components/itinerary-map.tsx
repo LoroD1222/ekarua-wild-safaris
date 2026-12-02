@@ -2,30 +2,36 @@
 
 import 'leaflet/dist/leaflet.css';
 import Image from 'next/image';
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { Map as LeafletMap, Marker } from 'leaflet';
 import { keepDialogFocus } from './dialog-keyboard';
-import { itinerarySelectionEvent, itineraryStops, revealItineraryDay, stopForDay, type ItinerarySelection, type RouteStop } from './itinerary-route';
+import { itinerarySelectionEvent, itineraryStops, itineraryVisits, revealItineraryDay, stopForDay, type ItinerarySelection, type RouteStop } from './itinerary-route';
 
 type Focus = { index: number | null; revision: number };
+type DayDescriptions = readonly (readonly string[])[];
 type MapProps = {
   focus: Focus;
   stops: readonly RouteStop[];
+  route?: readonly RouteStop[];
   path: 'loop' | 'open' | 'markers';
+  dayDescriptions: DayDescriptions;
   onSelect: (index: number) => void;
   onNavigate: (day: number) => void;
   expanded?: boolean;
 };
 
-function focusMap(instance: LeafletMap, markers: Marker[], focus: Focus, stops: readonly RouteStop[]) {
+function focusMap(instance: LeafletMap, markers: Marker[], focus: Focus, stops: readonly RouteStop[], route: readonly RouteStop[], expanded: boolean) {
   instance.stop();
   markers.forEach((marker, index) => {
     marker.getElement()?.classList.toggle('is-selected', index === focus.index);
     marker.getElement()?.setAttribute('aria-pressed', String(index === focus.index));
+    marker.setZIndexOffset(index === focus.index ? 500 : 0);
   });
   if (focus.index === null) {
     instance.closePopup();
-    instance.fitBounds(stops.map(stop => [...stop.coordinates] as [number, number]), { padding: [28, 36], maxZoom: 8, animate: false });
+    instance.fitBounds(route.map(stop => [...stop.coordinates] as [number, number]), {
+      padding: expanded ? [42, 42] : [28, 36], maxZoom: 8, animate: false,
+    });
   } else {
     const stop = stops[focus.index];
     instance.setView([...stop.coordinates], 8, { animate: false });
@@ -46,7 +52,37 @@ function focusMap(instance: LeafletMap, markers: Marker[], focus: Focus, stops: 
   }
 }
 
-function MapCanvas({ focus, stops, path, onSelect, onNavigate, expanded = false }: MapProps) {
+function markerOffsets(stops: readonly RouteStop[]) {
+  const groups = new Map<string, number[]>();
+  stops.forEach((stop, index) => {
+    const key = stop.coordinates.join(',');
+    const group = groups.get(key);
+    if (group) group.push(index);
+    else groups.set(key, [index]);
+  });
+  const offsets: [number, number][] = [];
+  // Separate overlapping pins on screen while keeping their geographic positions.
+  for (const group of groups.values()) {
+    const columns = Math.min(group.length, 3);
+    const rows = Math.ceil(group.length / columns);
+    group.forEach((index, position) => {
+      const row = Math.floor(position / columns);
+      const count = Math.min(columns, group.length - row * columns);
+      offsets[index] = [(position % columns - (count - 1) / 2) * 38, (row - (rows - 1) / 2) * 38];
+    });
+  }
+  return offsets;
+}
+
+function stopExcerpt(stop: RouteStop, dayDescriptions: DayDescriptions) {
+  const paragraphs = dayDescriptions[(stop.targetDay ?? stop.days[0]) - 1] ?? [];
+  const sentences = paragraphs.join(' ').trim().split(/(?<=[.!?])\s+/);
+  const name = stop.name.toLowerCase().split(' (')[0];
+  const sentence = sentences.find(text => text.toLowerCase().includes(name)) ?? sentences[0];
+  return sentence.length <= 128 ? sentence : `${sentence.slice(0, 128).replace(/\s+\S*$/, '')}…`;
+}
+
+function MapCanvas({ focus, stops, route = stops, path, dayDescriptions, onSelect, onNavigate, expanded = false }: MapProps) {
   const canvas = useRef<HTMLDivElement>(null);
   const instance = useRef<LeafletMap | null>(null);
   const markers = useRef<Marker[]>([]);
@@ -105,14 +141,19 @@ function MapCanvas({ focus, stops, path, onSelect, onNavigate, expanded = false 
         }).addTo(map);
         tiles.on('tileerror', () => { if (!disposed) setTilesFailed(true); });
 
-        const coordinates = stops.map(stop => [...stop.coordinates] as [number, number]);
-        if (path !== 'markers') L.polyline(path === 'loop' ? [...coordinates, coordinates[0]] : coordinates, { color: '#fe8e01', weight: 3, dashArray: '6 7', lineCap: 'round' }).addTo(map);
+        const coordinates = route.map(stop => [...stop.coordinates] as [number, number]);
+        const accent = getComputedStyle(element).getPropertyValue('--orange').trim();
+        if (path !== 'markers') L.polyline(path === 'loop' ? [...coordinates, coordinates[0]] : coordinates, {
+          color: accent, weight: expanded ? 5 : 4, dashArray: '9 10', lineCap: 'round', interactive: false,
+        }).addTo(map);
+        const offsets = expanded ? markerOffsets(stops) : undefined;
         markers.current = stops.map((stop, index) => {
           const pin = document.createElement('span');
           pin.className = 'route-map-pin';
           pin.textContent = String(index + 1);
+          const [x, y] = offsets?.[index] ?? [0, 0];
           const marker = L.marker([...stop.coordinates], {
-            icon: L.divIcon({ html: pin, className: `route-map-marker${index === 0 ? ' is-start' : ''}`, iconSize: [32, 32], iconAnchor: [16, 16] }),
+            icon: L.divIcon({ html: pin, className: 'route-map-marker', iconSize: [32, 32], iconAnchor: [16 - x, 16 - y], popupAnchor: [x, y], tooltipAnchor: [x, y] }),
             keyboard: true, title: `${index + 1}. ${stop.name}, ${stop.dayLabel}`, riseOnHover: true,
           });
           marker.on('add', () => {
@@ -133,6 +174,7 @@ function MapCanvas({ focus, stops, path, onSelect, onNavigate, expanded = false 
           const title = document.createElement('strong');
           title.textContent = stop.name;
           const days = document.createElement('p');
+          days.className = 'route-map-stop-day';
           days.textContent = stop.dayLabel;
           const links = document.createElement('div');
           links.className = 'route-map-days';
@@ -152,7 +194,14 @@ function MapCanvas({ focus, stops, path, onSelect, onNavigate, expanded = false 
           close.textContent = '×';
           close.setAttribute('aria-label', 'Close stop');
           close.addEventListener('click', () => map.closePopup());
-          popup.append(close, title, days, links);
+          popup.append(close, title, days);
+          const excerpt = stopExcerpt(stop, dayDescriptions);
+          if (excerpt) {
+            const description = document.createElement('p');
+            description.textContent = excerpt;
+            popup.append(description);
+          }
+          popup.append(links);
           marker.bindPopup(popup, { maxWidth: Math.max(160, Math.min(220, element.clientWidth - 60)), minWidth: 160,
             autoPan: false, closeButton: false, offset: [0, -12] });
           marker.on('click', () => current.current.onSelect(index));
@@ -164,9 +213,15 @@ function MapCanvas({ focus, stops, path, onSelect, onNavigate, expanded = false 
           element.dataset.center = `${center.lat.toFixed(4)},${center.lng.toFixed(4)}`;
         };
         map.on('moveend zoomend', recordView);
-        focusMap(map, markers.current, current.current.focus, stops);
+        focusMap(map, markers.current, current.current.focus, stops, route, expanded);
         recordView();
-        resize = new ResizeObserver(() => map.invalidateSize({ pan: false }));
+        let size = map.getSize();
+        resize = new ResizeObserver(() => {
+          map.invalidateSize({ pan: false });
+          const nextSize = map.getSize();
+          if (expanded && !size.equals(nextSize)) focusMap(map, markers.current, current.current.focus, stops, route, expanded);
+          size = nextSize;
+        });
         resize.observe(element);
         setPhase('ready');
       } catch {
@@ -189,11 +244,11 @@ function MapCanvas({ focus, stops, path, onSelect, onNavigate, expanded = false 
       instance.current = null;
       markers.current = [];
     };
-  }, [attempt, expanded, stops, path]);
+  }, [attempt, expanded, stops, route, path, dayDescriptions]);
 
   useEffect(() => {
-    if (instance.current) focusMap(instance.current, markers.current, focus, stops);
-  }, [focus, stops]);
+    if (instance.current) focusMap(instance.current, markers.current, focus, stops, route, expanded);
+  }, [focus, stops, route, expanded]);
 
   return <>
     <div ref={canvas} className="route-map-canvas" role="region" aria-label={expanded ? 'Expanded safari route map' : 'Interactive safari route map'}
@@ -207,16 +262,37 @@ function MapCanvas({ focus, stops, path, onSelect, onNavigate, expanded = false 
   </>;
 }
 
-export function ItineraryMap({ stops = itineraryStops, path = 'loop', caption = 'Arusha · Serengeti · Ngorongoro · Arusha' }: {
-  stops?: readonly RouteStop[]; path?: MapProps['path']; caption?: string;
-} = {}) {
+export function ItineraryMap({ title, dayDescriptions, stops = itineraryStops, path = 'loop' }: {
+  title: string; dayDescriptions: DayDescriptions; stops?: readonly RouteStop[]; path?: MapProps['path'];
+}) {
   const [focus, setFocus] = useState<Focus>({ index: null, revision: 0 });
+  const [expandedFocus, setExpandedFocus] = useState<Focus>({ index: null, revision: 0 });
   const [expanded, setExpanded] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  const stopList = useRef<HTMLOListElement>(null);
+  const destinationCard = useRef<HTMLElement>(null);
   const navigationTarget = useRef<number | null>(null);
   const headingId = useId();
+  const visits = useMemo(() => itineraryVisits(stops), [stops]);
+  const activeVisit = expandedFocus.index === null ? undefined : visits[expandedFocus.index];
   const select = useCallback((index: number | null) => setFocus(previous => ({ index, revision: previous.revision + 1 })), []);
+  const selectExpanded = useCallback((index: number | null) => {
+    setExpandedFocus(previous => ({ index, revision: previous.revision + 1 }));
+    if (index !== null) select(visits[index].stopIndex);
+  }, [select, visits]);
+
+  useEffect(() => {
+    if (destinationCard.current) destinationCard.current.scrollTop = 0;
+    const list = stopList.current;
+    const index = expandedFocus.index;
+    if (!expanded || !list || index === null) return;
+    const row = list.children[index] as HTMLElement | undefined;
+    if (!row) return;
+    const bottom = row.offsetTop + row.offsetHeight;
+    if (row.offsetTop < list.scrollTop) list.scrollTop = row.offsetTop;
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+  }, [expanded, expandedFocus.index]);
 
   useEffect(() => {
     const onSelection = (event: Event) => select(stopForDay((event as CustomEvent<ItinerarySelection>).detail, stops));
@@ -242,9 +318,17 @@ export function ItineraryMap({ stops = itineraryStops, path = 'loop', caption = 
 
   return <>
     <div className="route-map" data-node-id="144:150" data-name="Map (interactive in build)">
-      <MapCanvas stops={stops} path={path} focus={focus} onSelect={select} onNavigate={navigate} />
+      <MapCanvas stops={stops} path={path} dayDescriptions={dayDescriptions} focus={focus} onSelect={select} onNavigate={navigate} />
       <div className="route-map-toolbar">
-        <button ref={opener} className="route-map-expand" type="button" aria-haspopup="dialog" onClick={() => { navigationTarget.current = null; setExpanded(true); dialog.current?.showModal(); }}>
+        <button ref={opener} className="route-map-expand" type="button" aria-haspopup="dialog" onClick={() => {
+          navigationTarget.current = null;
+          selectExpanded(null);
+          setExpanded(true);
+          if (dialog.current) {
+            dialog.current.showModal();
+            dialog.current.scrollTop = 0;
+          }
+        }}>
           <Image src="/figma/frame-8d14d48857.svg" width={14} height={14} alt="" unoptimized />
           Expand map
         </button>
@@ -264,15 +348,44 @@ export function ItineraryMap({ stops = itineraryStops, path = 'loop', caption = 
         navigationTarget.current = null;
       } else opener.current?.focus({ preventScroll: true });
     }}>
-      <div className="route-map-dialog-header">
-        <div><h2 id={headingId}>Your safari route</h2><p>{caption}</p></div>
+      <header className="route-map-dialog-header">
+        <div><p className="route-map-dialog-label">Itinerary map</p><h2 id={headingId}>{title}</h2></div>
         <button type="button" className="route-map-close" onClick={() => dialog.current?.close()}>Close map <span aria-hidden="true">×</span></button>
+      </header>
+      <div className="route-map-dialog-body">
+        <div className="route-map-expanded">
+          {expanded && <MapCanvas stops={visits} route={stops} path={path} dayDescriptions={dayDescriptions}
+            focus={expandedFocus} onSelect={selectExpanded} onNavigate={navigate} expanded />}
+          <div className="route-map-toolbar"><button type="button" className="route-map-fit" onClick={() => selectExpanded(null)}>Fit route</button></div>
+        </div>
+        <aside className="route-map-sidebar" aria-label="Itinerary stops and details">
+          <h3>Route stops</h3>
+          <ol ref={stopList} className="route-map-stop-list">
+            {visits.map((visit, index) => (
+              <li key={`${visit.stopIndex}-${visit.visitIndex}`}>
+                <button type="button" className="route-map-stop-row" aria-pressed={index === expandedFocus.index}
+                  onClick={() => selectExpanded(index)}>
+                  <span className="route-map-row-number">{index + 1}</span>
+                  <span className="route-map-row-label"><strong>{visit.name}</strong><span>{visit.dayLabel}</span></span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <section ref={destinationCard} className="route-map-destination" aria-label="Selected destination" tabIndex={activeVisit ? 0 : undefined}>
+            {activeVisit ? <>
+              <p className="route-map-destination-day">{activeVisit.dayLabel}</p>
+              <h3>{activeVisit.name}</h3>
+              {activeVisit.days.map(day => (
+                <div className="route-map-destination-description" key={day}>
+                  {activeVisit.days.length > 1 && <h4>Day {day}</h4>}
+                  {dayDescriptions[day - 1]?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                  <a href={`#trip-day-${day}`} onClick={() => { revealItineraryDay(day, activeVisit.name); navigate(day); }}>View itinerary day {day}</a>
+                </div>
+              ))}
+            </> : <p>Select a stop to see its itinerary details.</p>}
+          </section>
+        </aside>
       </div>
-      <div className="route-map-expanded">
-        {expanded && <MapCanvas stops={stops} path={path} focus={focus} onSelect={select} onNavigate={navigate} expanded />}
-        <div className="route-map-toolbar"><button type="button" className="route-map-fit" onClick={() => select(null)}>Fit route</button></div>
-      </div>
-      <p className="route-map-caption">Select a numbered stop to explore its days. Route positions are approximate.</p>
     </dialog>
   </>;
 }

@@ -72,15 +72,50 @@ for (const width of [320, 1021, 1366, 1440]) {
     await expand.click();
     const dialog = page.locator('.route-map-dialog');
     await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('heading', { level: 2 })).toContainText('Mara River Crossing');
     const canvas = dialog.locator('.route-map-canvas');
     await expect(canvas).toHaveAttribute('data-ready', 'true');
     const bounds = await dialog.boundingBox();
     expect(bounds!.x).toBeGreaterThanOrEqual(0);
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width + 1);
+    const mapBounds = (await canvas.boundingBox())!;
+    const sidebar = dialog.getByRole('complementary');
+    const sidebarBounds = (await sidebar.boundingBox())!;
+    expect(sidebarBounds.x + sidebarBounds.width).toBeLessThanOrEqual(bounds!.x + bounds!.width);
+    if (width <= 760) {
+      expect(sidebarBounds.y).toBeGreaterThan(mapBounds.y + mapBounds.height);
+    } else {
+      expect(sidebarBounds.x).toBeGreaterThan(mapBounds.x + mapBounds.width);
+      expect(mapBounds.width / (mapBounds.width + sidebarBounds.width)).toBeGreaterThan(.7);
+    }
+    const markers = dialog.locator('.route-map-marker');
+    await expect(markers).toHaveCount(5);
+    for (const marker of await markers.all()) {
+      const box = (await marker.boundingBox())!;
+      expect(box.x).toBeGreaterThan(mapBounds.x);
+      expect(box.y).toBeGreaterThan(mapBounds.y);
+      expect(box.x + box.width).toBeLessThan(mapBounds.x + mapBounds.width);
+      expect(box.y + box.height).toBeLessThan(mapBounds.y + mapBounds.height);
+    }
     await dialog.getByRole('button', { name: 'Zoom in', exact: true }).click();
     await dialog.getByRole('button', { name: 'Fit route', exact: true }).click();
-    await dialog.getByRole('button', { name: /2\. Central Serengeti/ }).click();
-    await expect(dialog.locator('.leaflet-popup')).toContainText('Day 2');
+    const centralMarker = dialog.getByRole('button', { name: /2\. Central Serengeti/ });
+    const centralRow = sidebar.getByRole('button', { name: /2\s+Central Serengeti\s+Day 2/ });
+    const card = sidebar.getByRole('region', { name: 'Selected destination' });
+    await centralMarker.click();
+    await expect(centralRow).toHaveAttribute('aria-pressed', 'true');
+    await expect(card.getByRole('heading')).toHaveText('Central Serengeti');
+    const popup = dialog.locator('.leaflet-popup');
+    await expect(popup).toContainText('Day 2');
+    const description = (await page.locator('#trip-day-2 p').allTextContents()).find(paragraph => paragraph.length > 100);
+    expect(description).toBeTruthy();
+    await expect(card).toContainText(description!);
+    expect((await popup.locator('.route-map-stop > p').last().textContent())!.length).toBeLessThanOrEqual(129);
+    if (width === 1366) {
+      const result = await new AxeBuilder({ page }).include('.route-map-dialog')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(result.violations.map(violation => violation.id)).toEqual([]);
+    }
     await info.attach('expanded-map', { body: await dialog.screenshot(), contentType: 'image/png' });
     await canvas.focus();
     await page.keyboard.press('Escape');
@@ -88,13 +123,37 @@ for (const width of [320, 1021, 1366, 1440]) {
     await expect(expand).toBeFocused();
     await expand.click();
     await expect(dialog.locator('.route-map-canvas')).toHaveAttribute('data-ready', 'true');
-    await dialog.getByRole('button', { name: /2\. Central Serengeti/ }).click();
+    await centralRow.click();
+    await expect(centralMarker).toHaveAttribute('aria-pressed', 'true');
+    await expect(card.getByRole('link', { name: 'View itinerary day 2' })).toHaveAttribute('href', '#trip-day-2');
+    await canvas.scrollIntoViewIfNeeded();
     await dialog.locator('.leaflet-popup').getByRole('link', { name: 'View day 2', exact: true }).click();
     await expect(dialog).not.toBeVisible();
     await expect(page.locator('#trip-day-2')).toHaveAttribute('open', '');
     await expect(page.locator('#trip-day-2 > summary')).toBeFocused();
   });
 }
+
+test('Arusha outbound and return visits have distinct selectable markers and details', async ({ page }) => {
+  const map = await loadMap(page);
+  await map.getByRole('button', { name: 'Expand map' }).click();
+  const dialog = page.getByRole('dialog');
+  const first = dialog.getByRole('button', { name: '1. Arusha, Day 1', exact: true });
+  const last = dialog.getByRole('button', { name: '5. Arusha, Day 7', exact: true });
+  const card = dialog.getByRole('region', { name: 'Selected destination' });
+  await first.click();
+  const sidebar = dialog.getByRole('complementary');
+  await expect(sidebar.getByRole('button', { name: /1\s+Arusha\s+Day 1/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.getByRole('link')).toHaveAttribute('href', '#trip-day-1');
+  await dialog.getByRole('button', { name: 'Fit route' }).click();
+  await last.click();
+  await expect(sidebar.getByRole('button', { name: /5\s+Arusha\s+Day 7/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(first).toHaveAttribute('aria-pressed', 'false');
+  await expect(dialog.locator('.leaflet-popup')).toContainText('Day 7');
+  await card.getByRole('link', { name: 'View itinerary day 7' }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(page.locator('#trip-day-7 > summary')).toBeFocused();
+});
 
 test('meal badges match the Figma dimensions and actual included meal states', async ({ page }) => {
   await page.setViewportSize({ width: 1021, height: 969 });

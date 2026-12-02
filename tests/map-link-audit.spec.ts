@@ -1,7 +1,7 @@
 import { test, expect, type Locator } from '@playwright/test';
 import fs from 'node:fs/promises';
 import { tripPath } from '../app/site';
-import { itineraryStops } from '../components/itinerary-route';
+import { itineraryStops, itineraryVisits } from '../components/itinerary-route';
 
 for (const method of ['mouse', 'touch', 'keyboard'] as const) {
   test.describe(method, () => {
@@ -27,7 +27,8 @@ for (const method of ['mouse', 'touch', 'keyboard'] as const) {
       }
 
       for (const expanded of [false, true]) {
-        for (const [index, stop] of itineraryStops.entries()) {
+        const stops = expanded ? itineraryVisits(itineraryStops) : itineraryStops;
+        for (const [index, stop] of stops.entries()) {
           for (const day of stop.days) {
             const details = page.locator('#trip-day-' + day);
             if (await details.getAttribute('open') !== null) await activate(details.locator('summary'));

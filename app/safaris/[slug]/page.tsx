@@ -82,7 +82,7 @@ export default async function ItineraryPage(props: Props) {
         <div className={styles.columns}>
           <aside className={styles.sidebar}>
             {stops.length > 1 && <div className={styles.mapCard}>
-              <ItineraryMap stops={stops} path={mapPath} caption={stops.map(stop => stop.name).join(' · ')} />
+              <ItineraryMap title={trip.title} stops={stops} path={mapPath} dayDescriptions={trip.stages.map(stage => stage.paragraphs)} />
               <p>Explore the numbered stops to see their itinerary days.</p>
             </div>}
             <div className={styles.plan}>

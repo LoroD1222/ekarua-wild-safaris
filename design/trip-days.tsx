@@ -7,8 +7,9 @@ import { ExpandDays, ItineraryStop } from '../components/controls';
 import { whatsappUrl } from '../app/site';
 import Image from 'next/image';
 
-export default function SectionItinerary({ days, stops = itineraryStops }: {
-  days?: MigrationDay[];
+export default function SectionItinerary({ title, days, stops = itineraryStops }: {
+  title: string;
+  days: MigrationDay[];
   stops?: readonly RouteStop[];
 }) {
   return (
@@ -16,7 +17,7 @@ export default function SectionItinerary({ days, stops = itineraryStops }: {
       <div className="content-stretch flex gap-[56px] items-start overflow-clip relative shrink-0 w-full" data-node-id="144:147" data-name="Columns">
         <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-[400px]" data-node-id="144:148" data-name="Sidebar (sticky)">
           {!!stops.length && <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-col gap-[14px] items-start overflow-clip pb-[20px] pt-[14px] px-[14px] relative rounded-[28px] shrink-0 w-full" data-node-id="144:149" data-name="Route map card">
-            <ItineraryMap stops={stops} caption={stops.map(stop => stop.name).join(' · ')} />
+            <ItineraryMap title={title} stops={stops} dayDescriptions={days.map(day => day.paragraphs)} />
             <div className="content-stretch flex flex-col gap-[10px] items-start overflow-clip px-[8px] relative shrink-0 w-full" data-node-id="144:190" data-name="Your route">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-[rgba(42,29,19,0.5)] tracking-[1.32px] whitespace-nowrap" data-node-id="144:191">
                 YOUR ROUTE
