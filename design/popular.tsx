@@ -148,7 +148,7 @@ export default function SectionPopularSafaris() {
           </a></FeaturedTrip>
           <FeaturedTrip category="Wildlife"><a href={"/safaris/7-days-luxury-fly-in-safari"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col h-full items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Trip – Wildlife"} >
             <div className="content-stretch flex h-[280px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="127:396" data-name="Photo">
-              <Image src={"/figma/photo1-64172186c4.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
+              <Image src="/figma/hero-eddd2038ad.webp" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full" width={2400} height={1950} sizes="(max-width: 760px) 100vw, 660px" />
               <div className="backdrop-blur-[6px] bg-[rgba(255,255,255,0.25)] border border-[rgba(255,255,255,0.5)] border-solid content-stretch flex gap-[6px] items-center overflow-clip px-[12px] py-[7px] relative rounded-[999px] shrink-0" data-node-id="127:397" data-name="Days chip">
                 <div className="relative shrink-0 size-[14px]" data-node-id="127:398" data-name="Frame">
                   <Image src={"/figma/frame2-d141db1255.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />

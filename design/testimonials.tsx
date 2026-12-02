@@ -129,14 +129,6 @@ export default function SectionTestimonials() {
       <div className="h-[56px] relative shrink-0 w-[10px]" data-node-id="116:411" data-name="Frame" />
       <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="116:412" data-name="Review cards">
         <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="116:413" data-name="Card/Review – John K (Tripadvisor)">
-          <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="116:414" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="116:415" data-name="Photo">
-              <Image src={"/figma/card-destination-serengeti-b77f6bb0e7.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="116:416" data-name="Photo">
-              <Image src={"/figma/photo1-4e4308144c.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-          </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="116:417" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="116:418" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="116:419" data-name="Avatar (initial)">
@@ -186,15 +178,7 @@ export default function SectionTestimonials() {
             </div>
           </div>
         </div>
-        <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col h-[514px] items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px]" data-node-id="116:444" data-name="Card/Review – Aaron McVay (Tripadvisor)">
-          <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="116:445" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="116:446" data-name="Photo">
-              <Image src={"/figma/photo2-07abf0b5f8.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="116:447" data-name="Photo">
-              <Image src={"/figma/photo3-1b40720302.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-          </div>
+        <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="116:444" data-name="Card/Review – Aaron McVay (Tripadvisor)">
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="116:448" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="116:449" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="116:450" data-name="Avatar (initial)">
@@ -247,14 +231,6 @@ export default function SectionTestimonials() {
           </div>
         </div>
         <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="116:475" data-name="Card/Review – elly m (Tripadvisor)">
-          <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="116:476" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="116:477" data-name="Photo">
-              <Image src={"/figma/photo4-d6d4354be9.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="116:478" data-name="Photo">
-              <Image src={"/figma/photo5-5146186ca0.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-          </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="116:479" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="116:480" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="116:481" data-name="Avatar (initial)">

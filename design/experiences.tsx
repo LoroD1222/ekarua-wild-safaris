@@ -47,7 +47,6 @@ export default function SectionExperiences() {
             </div>
           </a>
           <a href={"/safaris?type=Great+Migration"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
-            <Image src={"/figma/card-experience-category1-8a108cdf4c.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1807} sizes={experienceImageSizes}  />
             <Image src={"/figma/card-experience-category2-a2e381dfdf.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1390} sizes={experienceImageSizes}  />
             <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(transparent 65%, rgb(42 29 19 / 84%))" }} data-name="Shade" aria-hidden="true" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:439;100:417" data-name="Number pill">

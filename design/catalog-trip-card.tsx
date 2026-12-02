@@ -1,14 +1,9 @@
 import Image from 'next/image';
+import { maraCover, maraSlug } from '../content/mara-river';
 import { tripCover, tripPrice, tripUrl, type ItineraryCard } from '../content/itineraries';
 
-const covers: Record<string, string> = {
-  'wildebeest-migration-mara-river-crossing': '/figma/card-itinerary-wildebeest-migration-mara-river-crossing-a8c945bee0.webp',
-  '8-days-safari-wildebeest-calving-ndutu-area': '/figma/card-itinerary-safari-wildebeest-calving-ndutu-area-6ad329f72c.webp',
-  '4-days-wildlife-bushmen-experience': '/figma/card-itinerary-wildlife-bushmen-experience-a34ab8b425.webp',
-};
-
 export function CatalogTripCard({ trip }: { trip: ItineraryCard }) {
-  const cover = trip.cover?.src || covers[trip.slug] || tripCover(trip).src;
+  const cover = (trip.slug === maraSlug ? trip.cover ?? maraCover : tripCover(trip)).src;
   return (<a href={tripUrl(trip)} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={'Card/Itinerary – ' + trip.title} >
               <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
                 <Image src={cover} alt="" className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />

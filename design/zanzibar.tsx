@@ -172,7 +172,7 @@ holidays"
           </a>
           <a href={"/safaris/5-days-zanzibar-beach-tour"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Package – Zanzibar Beach Tour"} >
             <div className="content-stretch flex h-[270px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="156:385" data-name="Photo">
-              <Image src={"/figma/card-destination-zanzibar-79f83192b0.webp"} alt={"Zanzibar coastline"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1507} sizes="(max-width: 760px) 100vw, 1440px" fetchPriority="high" preload />
+              <Image src="/itinerary/zanzibar-stone-town-dhow.webp" alt="A dhow off the coast of Stone Town" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" width={1000} height={427} sizes="(max-width: 760px) 100vw, 660px" />
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[34px] items-center overflow-clip px-[14px] relative rounded-[999px] shrink-0" data-node-id="156:386" data-name="Frame">
                 <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="156:387">
                   BEACH
@@ -296,11 +296,11 @@ holidays"
         <div className="bg-[#2a1d13] content-stretch flex flex-[1_0_0] gap-[40px] items-center min-w-px overflow-clip pl-[56px] pr-[40px] py-[48px] relative rounded-[40px]" data-node-id="156:443" data-name="Frame">
           <div className="absolute inset-0 overflow-clip" data-node-id="166:221" data-name="Photo blend">
             <div className="absolute h-[396px] left-[471.2px] top-0 w-[768.8px]" data-node-id="166:222" data-name="Zanzibar photo">
-              <Image src={"/figma/card-destination-zanzibar-79f83192b0.webp"} alt={"Zanzibar coastline"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1507} sizes="(max-width: 760px) 100vw, 1440px" fetchPriority="high" preload />
+              <Image src="/itinerary/zanzibar-muyuni-landscape.webp" alt="A traditional boat at Muyuni Beach, Zanzibar" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" width={1400} height={933} sizes="(max-width: 760px) 100vw, 800px" />
             </div>
             <div className="absolute contents left-0 top-0" data-node-id="166:225" data-name="Safari (faded)">
               <div className="absolute h-[396px] left-0 mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-size-[818.4px_396px] top-0 w-[818.4px]" data-node-id="166:224" style={{ maskImage: `url("${imgSafariPhoto}")` }} data-name="Safari photo">
-                <Image src={"/figma/audit-safari-photo1-98ae6efefb.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1600} sizes="(max-width: 760px) 100vw, 660px"  />
+                <Image src="/itinerary/serengeti-herd-landscape.webp" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" width={1400} height={933} sizes="(max-width: 760px) 100vw, 660px" />
               </div>
             </div>
             <div className="absolute h-[396px] left-0 top-0 w-[1240px]" data-node-id="166:226" style={{ backgroundImage: "linear-gradient(90deg, rgba(42, 29, 19, 0.9) 0%, rgba(42, 29, 19, 0.6) 45%, rgba(42, 29, 19, 0.05) 75%, rgba(42, 29, 19, 0) 100%)" }} data-name="Text shade" />

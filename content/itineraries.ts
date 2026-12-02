@@ -64,13 +64,22 @@ const routeCovers: Record<string, ItineraryPhoto> = {
   '3-days-serengeti-ngorongoro-classic-safari': { src: '/figma/card-itinerary-serengeti-ngorongoro-classic-safari-440d095232.webp', alt: 'A pride of lions near a safari vehicle' },
   '4-days-tanzanias-iconic-safari-circuit': { src: '/figma/card-itinerary-tanzanias-iconic-safari-circuit-ffbb0317d8.webp', alt: 'Travelers arriving at the entrance to Serengeti National Park' },
   '7-days-romantic-safari-and-beach-escape': { src: '/figma/card-destination-zanzibar-79f83192b0.webp', alt: 'Dhows by a white-sand beach in Zanzibar' },
-  '7-days-luxury-fly-in-safari': { src: '/figma/card-destination-ngorongoro-98ae6efefb.webp', alt: 'Herds grazing on the Ngorongoro Crater floor' },
+  '7-days-luxury-fly-in-safari': { src: '/figma/hero-eddd2038ad.webp', alt: 'An elephant beneath an acacia on the Tanzanian savanna' },
   '8-days-lemosho-route': { src: '/figma/card-route-lemosho-route-c5bc775cb9.webp', alt: 'Trekkers at the Uhuru Peak summit sign' },
   '7-days-machame-route': { src: '/figma/card-itinerary-machame-route-7f4a06f276.webp', alt: 'Trekkers with the Tanzanian flag at the Uhuru Peak summit sign' },
   '6-days-marangu-route': { src: '/figma/card-route-marangu-route-17029fc4cd.webp', alt: 'Trekkers beside mountain huts on Kilimanjaro' },
   '6-days-umbwe-route-kilimanjaro-trek': { src: '/figma/card-route-umbwe-route-d891fca4ab.webp', alt: 'Kilimanjaro rising above the foothills' },
   '7-days-rongai-route': { src: '/figma/card-route-rongai-route-0dea9714c2.webp', alt: 'Kilimanjaro’s snow-covered summit above the clouds' },
   '9-days-northern-circuit-route': { src: '/figma/card-route-northern-circuit-route-e2ffa3f33c.webp', alt: 'Hikers on the moorland trail below Kilimanjaro' },
+  '3-days-longido-maasai-cultural-tours': { src: '/figma/card-experience-category4-f9ccf5c33d.webp', alt: 'Maasai hosts and visitors standing together' },
+  '4-days-tanzania-cultural-adventure-tour': { src: '/figma/card-itinerary-wildlife-bushmen-experience-a34ab8b425.webp', alt: 'Travelers meeting local hosts during a cultural visit' },
+  '4-days-wildlife-bushmen-experience': { src: '/figma/card-destination-tarangire-a4f320f7c5.webp', alt: photoLabels['tarangire-guests'] },
+  '4-days-tanzania-safari': { src: '/figma/card-destination-ngorongoro-98ae6efefb.webp', alt: 'Herds grazing on the Ngorongoro Crater floor' },
+  'exclusive-9-day-wildebeest-river-crossing-safari': { src: '/figma/photo-05d389f384.webp', alt: 'Wildebeest wading across a river during the Great Migration' },
+  '6-day-dream-honeymoon-safari': { src: '/figma/card-experience-category1-8a108cdf4c.webp', alt: 'A safari vehicle on the plains in the early morning light' },
+  '7-day-honeymoon-safari-adventure': { src: photoUrl('ngorongoro-elephant'), alt: photoLabels['ngorongoro-elephant'] },
+  '4-days-zanzibar-honeymoon-tour': { src: '/figma/island-story-beaches.webp', alt: 'Aerial view of a beach on Zanzibar with turquoise water' },
+  '5-days-zanzibar-beach-tour': { src: photoUrl('zanzibar-stone-town-dhow'), alt: photoLabels['zanzibar-stone-town-dhow'] },
 };
 
 export function tripCover(trip: ItineraryCard): ItineraryPhoto {
@@ -115,7 +124,7 @@ export function tripStops(trip: Itinerary): RouteStop[] {
 }
 
 const stagePhotoMatches: [RegExp, readonly string[]][] = [
-  [/arrival and tarangire/i, ['tarangire-guests']], [/lake eyasi.*hadza/i, ['eyasi-visit']],
+  [/arrival and tarangire/i, ['tarangire-guests', 'tarangire-elephants']], [/lake eyasi.*hadza/i, ['eyasi-visit']],
   [/stone town/i, ['zanzibar-stone-town-dhow']], [/zanzibar|beach relaxation/i, ['zanzibar-muyuni-landscape']],
   [/ngorongoro/i, ['ngorongoro-elephant']], [/tarangire/i, ['tarangire-elephants']], [/manyara/i, ['lake-manyara-flamingos']],
   [/serengeti/i, ['serengeti-giraffe', 'serengeti-herd-landscape']],
