@@ -26,9 +26,9 @@ for (const { path } of pages) {
 
 test('desktop menus, itinerary navigation and accordion', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.desktop-nav summary').focus();
+  await page.locator('.desktop-nav .safari-menu > summary').focus();
   await page.keyboard.press('Enter');
-  await page.getByRole('link', { name: 'Safari itineraries' }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'View all safaris' }).click();
   await expect(page).toHaveURL('/safaris');
   await page.getByRole('link', { name: /Wildebeest Migration: Mara River Crossing/ }).first().click();
   await expect(page).toHaveURL(tripPath);
@@ -65,6 +65,37 @@ test('mobile navigation, FAQ and inquiry feedback', async ({ page }) => {
   await expect(dialog.getByRole('status')).toContainText('currently unavailable');
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
+});
+
+test('the mobile menu fits a short screen and keeps the trip planner visible', async ({ page }) => {
+  await page.setViewportSize({ width: 402, height: 424 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
+
+  const toggle = page.locator('.mobile-menu > summary');
+  const nav = page.getByRole('navigation', { name: 'Mobile navigation' });
+  const planner = nav.getByRole('link', { name: 'Plan Your Trip' });
+  const chat = page.getByRole('link', { name: 'Chat with us on WhatsApp — Ekarua Wild Safaris' });
+  await expect(chat).toBeInViewport({ ratio: 1 });
+  await toggle.click();
+  await expect(nav).toBeInViewport({ ratio: 1 });
+  await expect(nav.getByRole('link', { name: 'Contact', exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(planner).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.home-hero-primary')).toBeHidden();
+  await expect(chat).toBeHidden();
+
+  const safaris = nav.locator('.safari-menu > summary');
+  await safaris.press('Enter');
+  await nav.getByRole('link', { name: 'View all safaris' }).focus();
+  await expect(nav.getByRole('link', { name: 'View all safaris' })).toBeInViewport({ ratio: 1 });
+  await expect(planner).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press('Escape');
+  await expect(safaris).toBeFocused();
+  await expect(nav.getByRole('link', { name: 'View all safaris' })).toBeHidden();
+  await planner.click();
+  await expect(page).toHaveURL('/plan-your-trip');
+  await expect(chat).toBeInViewport({ ratio: 1 });
 });
 
 test('safari filters and sorting', async ({ page }) => {

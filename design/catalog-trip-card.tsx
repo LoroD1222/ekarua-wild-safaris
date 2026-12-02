@@ -3,13 +3,7 @@ import { tripCover, tripPrice, tripUrl, type ItineraryCard } from '../content/it
 
 const covers: Record<string, string> = {
   'wildebeest-migration-mara-river-crossing': '/figma/card-itinerary-wildebeest-migration-mara-river-crossing-a8c945bee0.webp',
-  '3-days-serengeti-ngorongoro-classic-safari': '/figma/card-itinerary-serengeti-ngorongoro-classic-safari-440d095232.webp',
-  '4-days-tanzanias-iconic-safari-circuit': '/figma/card-itinerary-tanzanias-iconic-safari-circuit-ffbb0317d8.webp',
-  '7-days-luxury-fly-in-safari': '/figma/photo1-64172186c4.webp',
   '8-days-safari-wildebeest-calving-ndutu-area': '/figma/card-itinerary-safari-wildebeest-calving-ndutu-area-6ad329f72c.webp',
-  '7-days-romantic-safari-and-beach-escape': '/figma/card-itinerary-romantic-safari-and-beach-escape-386b99fd3d.webp',
-  '8-days-lemosho-route': '/figma/card-route-lemosho-route-c5bc775cb9.webp',
-  '7-days-machame-route': '/figma/card-itinerary-machame-route-7f4a06f276.webp',
   '4-days-wildlife-bushmen-experience': '/figma/card-itinerary-wildlife-bushmen-experience-a34ab8b425.webp',
 };
 

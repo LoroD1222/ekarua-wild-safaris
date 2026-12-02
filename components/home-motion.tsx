@@ -19,12 +19,9 @@ export function HomeMotion() {
     }
     function removeHeroListeners() {
       hero?.removeEventListener('focusin', settleKeyboardFocus);
-      hero?.removeEventListener('click', settleHero);
     }
     if (hero.querySelector(':focus-visible')) settleHero();
     hero.addEventListener('focusin', settleKeyboardFocus);
-    // Let a pointer click land before moving the hero controls to their final position.
-    hero.addEventListener('click', settleHero, { once: true });
 
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
     if (!motion.matches) settleHero();

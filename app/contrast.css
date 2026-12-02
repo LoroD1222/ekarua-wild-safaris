@@ -1,8 +1,6 @@
 /* Targeted contrast corrections from the production accessibility audit. */
 .home .w-\[541px\] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
 .home .w-\[541px\] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.home p[data-node-id="110:1858"],
-.home [data-node-id="110:1859"] > span:nth-child(2),
 .home p[data-node-id="127:369"],
 .home p[data-node-id="127:404"],
 .home p[data-node-id="127:439"],
@@ -223,8 +221,7 @@
 /* Use the existing burnt orange on large type against a light surface. */
 .stage [data-node-id="I117:362;97:265"],
 .stage [data-node-id="I117:362;97:266"] .text-\[\#fe8e01\],
-.home :is([data-node-id="110:1858"],[data-node-id="127:369"],[data-node-id="127:404"],[data-node-id="127:439"]),
-.home [data-node-id="110:1859"] .text-\[\#fe8e01\],
+.home :is([data-node-id="127:369"],[data-node-id="127:404"],[data-node-id="127:439"]),
 .about [data-node-id="151:453"] { color: var(--accent-heading); }
 
 /* Keep the Figma foregrounds over photography. Shift only the shade underneath
@@ -242,8 +239,7 @@
 .stage [data-name^="Card/Package"] [data-name="Photo"] > [class*="backdrop-blur"] { background-color: var(--photo-chip); }
 .stage [data-name="Best for"] p,
 .stage [data-name="Your route"] [class*="bg-[#fe8e01]"] p,
-.stage [data-name^="Meru/"] [class*="bg-[#fe8e01]"] p,
-.stage [data-name="Guest"] [class*="bg-[#fe8e01]"] > p { color: var(--on-accent); }
+.stage [data-name^="Meru/"] [class*="bg-[#fe8e01]"] p { color: var(--on-accent); }
 .climbing [data-name^="Card/Route"] p[data-node-id="154:317"],
 .climbing [data-name^="Card/Route"] p[data-node-id="154:349"] { color: var(--on-photo); }
 .island-story::before { background: linear-gradient(180deg, transparent, rgb(26 18 11 / 76%) 38%, rgb(26 18 11 / 89%) 100%); }
@@ -257,16 +253,15 @@
   .single-trip { --hero-copy-shade: linear-gradient(100deg, rgb(26 18 11 / 74%), rgb(26 18 11 / 64%) 55%, transparent 95%); }
 }
 @media (max-width:1199px) {
-  .mobile-menu .safari-menu:is([open], :hover) > summary { background: #efe3cf; color: var(--ink); }
   .stage [data-name="Section/Safari + beach"] [data-name="Text shade"] {
     background-image: linear-gradient(90deg, rgb(26 18 11 / 90%), rgb(26 18 11 / 72%)) !important;
   }
 }
 
-.stage .inquiry-dialog :is(input,textarea) { color: var(--ink); border-color: var(--ink-muted); }
-.stage .inquiry-dialog :is(input,textarea)::placeholder { color: var(--ink-muted); opacity: 1; }
-.stage .inquiry-dialog :user-invalid { border: 2px solid var(--accent-small); }
-.stage .inquiry-dialog button:disabled { color: var(--ink); background: #efe3cf; opacity: 1; }
+.inquiry-dialog :is(input,textarea,select) { color: var(--ink); border-color: var(--ink-muted); }
+.inquiry-dialog :is(input,textarea,select)::placeholder { color: var(--ink-muted); opacity: 1; }
+.inquiry-dialog :user-invalid { border: 2px solid var(--accent-small); }
+.inquiry-dialog button:disabled { color: var(--ink); background: #efe3cf; opacity: 1; }
 .stage :is(a,button,summary,select):focus-visible { outline: 3px solid var(--espresso); outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--white); }
-.stage :is(.safari-options a, footer a, .filter-select select):hover { text-decoration: underline; }
+.stage :is(footer a, .filter-select select):hover { text-decoration: underline; }
 .stage :is(.site-plan,[data-name^="Button/"],[data-name^="Tab/"],.expand-days):active:not(:disabled) { box-shadow: inset 0 0 0 2px currentColor; }

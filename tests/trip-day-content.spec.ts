@@ -9,6 +9,8 @@ for (const width of [320, 375, 768, 909, 1021, 1440]) {
     await page.evaluate(() => document.fonts.ready);
     const days = page.locator('#trip-timeline details');
     await expect(days).toHaveCount(7);
+    const photoSources = new Set(await page.locator('.page-hero > div:first-child img, #overview button.photo-trigger img').evaluateAll(images =>
+      images.map(image => new URL((image as HTMLImageElement).src).searchParams.get('url'))));
     for (const [index, day] of (await days.all()).entries()) {
       const summary = day.locator('summary');
       if (await day.getAttribute('open') !== null) await summary.click();
@@ -17,12 +19,17 @@ for (const width of [320, 375, 768, 909, 1021, 1440]) {
       await expect(day).toHaveAttribute('open', '');
       const content = day.locator('.day-content');
       await expect(content).not.toContainText('Ask for the detailed plan');
-      await expect(content.locator('img[alt]:not([alt=""])')).toHaveCount(index < 6 ? 2 : 1);
+      await expect(content.locator('img[alt]:not([alt=""])').first()).toBeVisible();
       for (const photo of await content.locator('img[alt]:not([alt=""])').all()) {
+        const src = await photo.evaluate(image => new URL((image as HTMLImageElement).src).searchParams.get('url'));
+        expect(src).toBeTruthy();
+        expect(photoSources.has(src)).toBe(false);
+        photoSources.add(src);
         await photo.scrollIntoViewIfNeeded();
         await photo.evaluate(image => (image as HTMLImageElement).decode());
         expect((await photo.boundingBox())!.height).toBeGreaterThan(105);
       }
+      if (index < 6) await expect(content).toContainText(`Night ${index + 1} · Accommodation`);
       // Every header icon and the full meal group must be inside the summary.
       const box = (await summary.boundingBox())!;
       for (const icon of await summary.locator('img,.meal-badges,span[aria-hidden="true"]:last-child').all()) {

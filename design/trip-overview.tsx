@@ -4,10 +4,10 @@ import Image from 'next/image';
 import type { Itinerary } from '../content/itineraries';
 import { maraOverview } from '../content/mara-river';
 
-const gallery = [
+export const maraGallery = [
   { src: '/figma/photo1-d0246ce1d3.webp', label: 'Safari vehicles at the Serengeti entrance' },
-  { src: '/figma/photo1-4e4308144c.webp', label: 'Travelers beside a safari vehicle' },
-  { src: '/figma/photo5-5146186ca0.webp', label: 'Safari vehicle on the Serengeti plains' },
+  { src: '/figma/photo1-4e4308144c.webp', label: 'Travelers picnicking in the park' },
+  { src: '/figma/photo5-5146186ca0.webp', label: 'Lions beside a safari vehicle' },
 ];
 
 export default function SectionOverview({ trip, managed }: { trip: Itinerary; managed: boolean }) {
@@ -132,15 +132,15 @@ on earth"
         </div>
       </div>
       <div className="content-stretch flex flex-col gap-[12px] items-start overflow-clip relative shrink-0 w-[520px]" data-node-id="143:329" data-name="Gallery">
-        <Photo gallery={gallery} className={"content-stretch flex flex-col h-[360px] items-start justify-end pb-[16px] pl-[16px] relative rounded-[28px] shrink-0 w-full"} src={"/figma/photo1-d0246ce1d3.webp"} label={"Serengeti itinerary photo"}>
-          <Image src={"/figma/photo1-d0246ce1d3.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
+        <Photo gallery={maraGallery} className={"content-stretch flex flex-col h-[360px] items-start justify-end pb-[16px] pl-[16px] relative rounded-[28px] shrink-0 w-full"} src={maraGallery[0].src} label={"Serengeti itinerary photo"}>
+          <Image src={maraGallery[0].src} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
         </Photo>
         <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="143:331" data-name="Frame">
-          <Photo gallery={gallery} className={"content-stretch flex flex-[1_0_0] flex-col h-[220px] items-end justify-end min-w-px pb-[14px] pr-[14px] relative rounded-[24px]"} src={"/figma/photo1-4e4308144c.webp"} label={"Serengeti itinerary photo"}>
-            <Image src={"/figma/photo1-4e4308144c.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
+          <Photo gallery={maraGallery} className={"content-stretch flex flex-[1_0_0] flex-col h-[220px] items-end justify-end min-w-px pb-[14px] pr-[14px] relative rounded-[24px]"} src={maraGallery[1].src} label={"Serengeti itinerary photo"}>
+            <Image src={maraGallery[1].src} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
           </Photo>
-          <Photo gallery={gallery} className={"content-stretch flex flex-[1_0_0] flex-col h-[220px] items-end justify-end min-w-px overflow-clip pb-[14px] pr-[14px] relative rounded-[24px]"} src={"/figma/photo5-5146186ca0.webp"} label={"Serengeti itinerary photo"}>
-            <Image src={"/figma/photo5-5146186ca0.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
+          <Photo gallery={maraGallery} className={"content-stretch flex flex-[1_0_0] flex-col h-[220px] items-end justify-end min-w-px overflow-clip pb-[14px] pr-[14px] relative rounded-[24px]"} src={maraGallery[2].src} label={"Serengeti itinerary photo"}>
+            <Image src={maraGallery[2].src} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.25)] border border-[rgba(255,255,255,0.5)] border-solid content-stretch flex gap-[8px] items-center overflow-clip px-[14px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="143:334" data-name="View photos">
               <div className="relative shrink-0 size-[16px]" data-node-id="143:335" data-name="Frame">
                 <Image src={"/figma/frame6-93beab070f.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />

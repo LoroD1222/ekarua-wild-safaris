@@ -7,6 +7,8 @@
   --cream: #f9f3e8;
   --ink: #2a1d13;
   --orange: #fe8e01;
+  --cta-orange: #af5000;
+  --cta-hover: #984500;
   --espresso: #1a120b;
   --white: #fff;
   --ink-muted: #7a6d5c;
@@ -29,6 +31,7 @@ button:disabled { cursor: default; }
 .skip-link { position: fixed; top: 8px; left: 8px; padding: 12px 20px; background: white; z-index: 60; transform: translateY(-150%); }
 .skip-link:focus { transform: translateY(0); }
 .stage { width: 1440px; max-width: 100%; margin-inline: auto; overflow: clip; }
+.stage.policy-page { overflow: visible; }
 .home-band { position: absolute; inset: 0; display: contents; pointer-events: none; }
 .home-about-band { margin: 141px 0 131px; }
 .home-reviews-band { position: relative; }
@@ -47,84 +50,45 @@ button:disabled { cursor: default; }
 }
 .site-logo { position: relative; display: block; flex: none; width: 195px; height: 68px; overflow: hidden; }
 .site-logo img { position: absolute; top: -20.7468px; max-width: none; }
-.desktop-nav { display: flex; align-items: center; gap: 4px; padding: 10px; border: 1.2px solid #ffffff73; border-radius: 100px; background: var(--photo-chip); backdrop-filter: blur(8px); }
-.desktop-nav > a, .safari-menu > summary { padding: 14px 22px; display: flex; align-items: center; gap: 6px; border-radius: 100px; font-weight: 500; white-space: nowrap; }
-.desktop-nav > a:hover, .safari-menu > summary:hover, .safari-menu[open] > summary { background: var(--espresso); }
-.desktop-nav > [aria-current="page"] { background: white; color: #1a120b; font-weight: 600; }
-.desktop-nav > [aria-current="page"]:hover { background: white; }
-.safari-menu { position: relative; }
+.desktop-nav { display: flex; align-items: center; gap: 2px; padding: 8px; border: 1px solid #ffffff73; border-radius: 100px; background: rgb(26 18 11 / 65%); backdrop-filter: blur(12px); }
+.desktop-nav > a, .desktop-nav details > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 100px;
+  padding: 13px 11px;
+  font-size: .875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.desktop-nav > a:hover, .desktop-nav details > summary:hover, .desktop-nav details[open] > summary { background: rgb(255 255 255 / 18%); }
+.desktop-nav > a[aria-current="page"], .desktop-nav summary[aria-current="page"] { background: white; color: var(--espresso); font-weight: 600; }
+.desktop-nav summary[aria-current="page"] img { filter: brightness(0); }
+.desktop-nav details { position: relative; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
-.safari-options { position: absolute; top: calc(100% + 10px); left: 0; z-index: 10; min-width: 250px; display: grid; padding: 8px; border-radius: 20px; color: var(--ink); background: var(--cream); box-shadow: 0 12px 35px #1a120b35; }
-.safari-options a { padding: 10px 14px; border-radius: 12px; }
-.safari-options a:hover { background: #efe3cf; }
-.site-plan { display: inline-flex; align-items: center; gap: 14px; flex: none; border: 0; border-radius: 999px; background: var(--orange); color: var(--on-accent); padding: 6px 6px 6px 22px; font: 1rem/1.2 "Sigmar One", Sigmar, sans-serif; }
-.site-plan span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: white; }
-.site-plan:hover { background: #df7800; }
-.site-header-actions { display: flex; flex: none; align-items: center; gap: 10px; }
-.site-share {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid #ffffff80;
-  border-radius: 50%;
-  background: var(--photo-chip);
-  color: var(--white);
-}
-.site-share:hover { background: var(--espresso); }
-.site-share:focus-visible { outline-color: var(--white); }
-.share-dialog {
-  width: min(28rem, calc(100% - 2rem));
-  max-height: calc(100dvh - 2rem);
-  margin: auto;
-  padding: clamp(18px, 4vw, 28px);
+.safari-options {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  z-index: 10;
+  width: 17rem;
   border-radius: 24px;
-  background: var(--cream);
   color: var(--ink);
+  background: var(--cream);
+  box-shadow: 0 12px 35px #1a120b35;
 }
-.share-dialog::backdrop { background: #1a120bb0; }
-.share-dialog h2 {
-  margin: 0 52px 20px 0;
-  font: clamp(1.5rem, 6vw, 2rem)/1.1 var(--font-sigmar), sans-serif;
-}
-.share-options { display: flex; flex-wrap: wrap; gap: 8px; }
-.share-options > :is(a, button) {
-  display: flex;
-  flex: 1 1 8rem;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 8px 12px;
-  border: 1px solid #2a1d1329;
-  border-radius: 14px;
-  background: var(--white);
-  font-weight: 600;
-}
-.share-options > :is(a, button):hover { background: #efe3cf; }
-.share-options svg { flex: none; }
-.share-link { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.share-link input {
-  flex: 1 1 120px;
-  min-width: 0;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid #927e6d;
-  border-radius: 10px;
-  background: white;
-}
-.share-link button {
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: var(--orange);
-  color: var(--on-accent);
-  font-weight: 600;
-}
-.share-link button:hover { background: #df7800; }
-.share-feedback { min-height: 1.5em; margin-top: 8px; font-size: .875rem; }
+.safari-options-links { display: grid; gap: 3px; padding: 10px; }
+.safari-options a { display: grid; gap: 3px; padding: 10px 14px; border-radius: 14px; }
+.safari-options strong { font-size: .9375rem; font-weight: 600; }
+.safari-options span { color: var(--ink-muted); font-size: .8125rem; }
+.safari-options .nav-featured { background: #f6e5d1; }
+.safari-options a:hover { background: #efe3cf; }
+.safari-options .nav-more { display: flex; align-items: center; gap: 8px; color: var(--accent-small); font-size: .9375rem; font-weight: 600; }
+.site-plan { display: inline-flex; align-items: center; gap: 14px; flex: none; border: 0; border-radius: 999px; background: var(--cta-orange); color: var(--white); padding: 6px 6px 6px 22px; font: 1rem/1.2 "Sigmar One", Sigmar, sans-serif; }
+.site-plan span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: white; }
+.site-plan:hover { background: var(--cta-hover); }
+.site-header-actions { display: flex; flex: none; align-items: center; gap: 10px; }
 .mobile-menu { display: none; }
 
 [data-name="Heading/Script title"] h2 { overflow-wrap: normal; }
@@ -146,12 +110,19 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 .filter-select { display: grid; gap: 1px; flex: 1; min-width: 0; }
 .filter-select span { color: var(--ink-muted); font-size: 0.625rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; }
 .filter-select select { color: var(--ink); font-size: 0.9375rem; width: 100%; }
-.inquiry-dialog { width: min(540px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 28px; border-radius: 24px; background: var(--cream); color: var(--ink); }
+.inquiry-dialog { width: min(36rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: clamp(18px, 5vw, 32px); border-radius: 24px; background: var(--cream); color: var(--ink); }
 .inquiry-dialog::backdrop { background: #1a120bb0; }
 .inquiry-dialog h2 { font: 2rem/1.1 Sigmar, sans-serif; padding-right: 36px; }
 .inquiry-dialog form, .inquiry-dialog label:not([hidden]) { display: grid; gap: 8px; }
 .inquiry-dialog form { gap: 16px; margin-top: 24px; }
-.inquiry-dialog input, .inquiry-dialog textarea { border: 1px solid #927e6d; background: white; padding: 12px; border-radius: 10px; width: 100%; }
+.inquiry-dialog :is(input:not([type="checkbox"]), textarea, select) { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #927e6d; border-radius: 10px; background: white; }
+.inquiry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 12px; }
+.inquiry-grid label { min-width: 0; }
+.inquiry-destinations legend { margin-bottom: 8px; }
+.inquiry-destinations > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.inquiry-destinations label:not([hidden]) { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 1px solid #927e6d; border-radius: 999px; background: white; cursor: pointer; }
+.inquiry-destinations label:has(:checked) { background: #f6e5d1; border-color: var(--cta-orange); }
+.inquiry-destinations input { accent-color: var(--cta-orange); }
 .inquiry-dialog form button { justify-self: start; padding: 12px 20px; }
 .inquiry-dialog a { overflow-wrap: anywhere; text-decoration: underline; }
 .inquiry-close { width: 44px; height: 44px; position: absolute; right: 14px; top: 14px; border-radius: 50%; background: #efe3cf; font-size: 1.625rem; }
@@ -169,12 +140,39 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .site-header { padding-inline: var(--gutter); }
   .desktop-nav { display: none; }
   .site-header-actions { margin-inline-start: auto; }
-  .mobile-menu { display: block; }
+  .mobile-menu { display: block; --mobile-menu-gap: .375rem; --mobile-menu-top-space: 7rem; }
   .mobile-menu > summary { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #ffffff80; background: #1a120b63; border-radius: 50%; }
-  .mobile-menu > nav { position: absolute; top: calc(100% - 5px); right: var(--gutter); left: var(--gutter); background: var(--cream); color: var(--ink); display: grid; padding: 12px; border-radius: 20px; box-shadow: 0 12px 35px #1a120b44; }
-  .mobile-menu a, .mobile-menu .safari-menu > summary { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; }
+  .mobile-menu > nav {
+    position: absolute;
+    inset: calc(100% + var(--mobile-menu-gap)) var(--gutter) auto;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    max-inline-size: 26rem;
+    max-block-size: min(26.25rem, calc(100dvh - var(--mobile-menu-top-space) - max(.75rem, env(safe-area-inset-bottom))));
+    margin-inline-start: auto;
+    padding: .375rem .5rem .5rem;
+    border-radius: 1.25rem;
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 0 12px 35px #1a120b44;
+  }
+  .mobile-menu-links { display: grid; align-content: start; padding: .375rem; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
+  .mobile-menu-links > a, .mobile-menu-links > details > summary, .mobile-menu > nav > .mobile-plan {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-block-size: 2.75rem;
+    padding: .375rem .625rem;
+    border-radius: .75rem;
+    line-height: 1.3;
+  }
+  .mobile-menu-links > details > summary { justify-content: space-between; }
+  .mobile-menu nav details > summary img { filter: brightness(0); }
+  .mobile-menu nav details[open] > summary { background: #efe3cf; }
+  .mobile-menu > nav > .mobile-plan { justify-content: center; border-radius: 999px; background: var(--cta-orange); color: white; font-family: var(--font-sigmar-one), sans-serif; text-align: center; }
   .mobile-menu nav [aria-current="page"] { font-weight: 700; }
-  .mobile-menu .safari-options { position: static; box-shadow: none; background: #efe3cf; }
+  .mobile-menu .safari-options { position: static; width: 100%; box-shadow: none; }
+  .site-header:has(.mobile-menu[open]) .site-plan { visibility: hidden; }
   .stage :is([class*="px-[100px]"],[class*="p-[100px]"]) { padding-inline: var(--gutter); }
   .stage :is([class*="py-[120px]"],[class*="py-[90px]"],[class*="p-[100px]"]) { padding-block: clamp(44px, 7vw, 86px); }
   .stage :is([class*="pb-[110px]"],[class*="pb-[120px]"],[class*="pb-[170px]"],[class*="pb-[180px]"],[class*="pb-[240px]"]) { padding-bottom: clamp(44px, 7vw, 86px); }
@@ -201,6 +199,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 
 @media (max-width: 760px) {
   .site-header { min-height: 76px; }
+  .mobile-menu { --mobile-menu-top-space: 6rem; }
   .site-logo { width: 150px; height: 56px; }
   .site-logo img { width: 150px; height: auto; top: -16px; }
   .site-header-actions .site-plan { display: none; }
@@ -217,6 +216,11 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .stage [data-name^="Filter/"] { flex-basis: 100%; }
   .stage [data-name^="Hero"] [class*="text-[1.375rem]"] { font-size: 1.0625rem; }
   .stage [class*="leading-[0]"] { overflow-wrap: anywhere; }
+}
+
+@media (360px <= width <= 1199px) and (max-height: 560px) {
+  .mobile-menu-links { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .375rem; }
+  .mobile-menu-links > details[open] { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -254,7 +258,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .home [data-name="Section/Experiences"] { min-height: 842px; }
   .home [data-name="Section/Why travel with us"] { min-height: 606px; }
   .home [data-name="Section/Testimonials"] { padding-bottom: 92px; }
-  .home [data-name="Section/Plan your trip CTA"] { margin-top: -56px; }
+  .home [data-name="Section/Plan your trip CTA"] { z-index: 1; margin-top: -18px; padding-top: 0; }
   .home [data-name="Section/FAQ"] { margin-top: -92px; }
   .stage.home + .site-footer [data-name^="safari-footer"] { margin-top: -87px; height: 365px; }
   .about [data-name="Section/What we offer"] { min-height: 893px; }
@@ -379,7 +383,97 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .stage .catalog-grid [data-name^="Card/Itinerary"] { height: 420px; padding: 16px; }
 }
 
-.site-plan, [data-name^="Button/"][class*="bg-[#fe8e01]"] p { color: #2a1d13; }
+.stage :is(a,button)[data-name^="Button/"][class*="bg-[#fe8e01]"] { background-color: var(--cta-orange); color: var(--white); }
+.stage :is(a,button)[data-name^="Button/"][class*="bg-[#fe8e01]"] p { color: var(--white); }
+.stage :is(a,button)[data-name^="Button/"][class*="bg-[#fe8e01]"]:hover { background-color: var(--cta-hover); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-plan, .desktop-nav > a, .desktop-nav summary, .safari-options a,
+  [data-name^="Button/"][class*="bg-[#fe8e01]"], #contact [data-name^="Option/"] {
+    transition: background-color .2s ease, border-color .2s ease, translate .2s ease;
+  }
+  #contact [data-name^="Option/"]:hover { translate: 0 -2px; border-color: var(--cta-orange); }
+}
+
+.site-header details[open] > summary img { rotate: 180deg; }
+.mobile-menu[open] > summary { background-color: var(--espresso); }
+.mobile-menu > summary path { transform-origin: center; }
+.mobile-menu[open] > summary path:first-child { transform: rotate(45deg) translateY(6px); }
+.mobile-menu[open] > summary path:nth-child(2) { opacity: 0; }
+.mobile-menu[open] > summary path:last-child { transform: rotate(-45deg) translateY(-6px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header details {
+    --menu-duration: .2s;
+    --menu-easing: cubic-bezier(.4, 0, 1, 1);
+  }
+  .site-header details[open] {
+    --menu-duration: .38s;
+    --menu-easing: cubic-bezier(.2, .75, .2, 1);
+  }
+
+  .site-header details > summary img { transition: rotate var(--menu-duration) var(--menu-easing); }
+  .mobile-menu > summary { transition: background-color .2s ease; }
+  .mobile-menu > summary path {
+    transition: transform var(--menu-duration) var(--menu-easing), opacity .16s ease;
+  }
+
+  .site-header details > :is(nav, .safari-options) { transform-origin: 1.75rem top; }
+  .site-header .mobile-menu > nav { transform-origin: right top; }
+
+  @supports selector(details::details-content) {
+    .site-header details::details-content {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--menu-duration) var(--menu-easing), content-visibility var(--menu-duration) allow-discrete;
+    }
+
+    .site-header details[open]::details-content { opacity: 1; pointer-events: auto; }
+    .site-header details > :is(nav, .safari-options) {
+      transform: translateY(-12px) scale(.95);
+      transition: transform var(--menu-duration) var(--menu-easing);
+    }
+    .site-header details[open] > :is(nav, .safari-options) { transform: none; }
+
+    .site-header :is(.mobile-menu, .mobile-menu details)::details-content {
+      transform: translateY(-12px) scale(.95);
+      transition-property: opacity, transform, content-visibility;
+      transition-duration: var(--menu-duration);
+      transition-timing-function: var(--menu-easing);
+      transition-behavior: allow-discrete;
+    }
+    .site-header :is(.mobile-menu, .mobile-menu details)[open]::details-content { transform: none; }
+
+    .site-header .mobile-menu::details-content {
+      position: absolute;
+      inset: calc(100% + var(--mobile-menu-gap)) var(--gutter) auto;
+      transform-origin: right top;
+    }
+    .site-header .mobile-menu > nav { position: static; transform: none; }
+
+    .site-header .mobile-menu details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transform-origin: 1.75rem top;
+      transition-property: opacity, transform, grid-template-rows, content-visibility;
+    }
+    .site-header .mobile-menu details[open]::details-content { grid-template-rows: 1fr; }
+    .site-header .mobile-menu details:has(.safari-options:focus-within)::details-content { transition: none; }
+    .site-header .mobile-menu details > .safari-options { min-block-size: 0; overflow: clip; transform: none; }
+  }
+
+  @supports not selector(details::details-content) {
+    .site-header details[open] > :is(nav, .safari-options) {
+      animation: nav-panel-enter var(--menu-duration) var(--menu-easing);
+    }
+  }
+}
+
+@keyframes nav-panel-enter {
+  from { opacity: 0; transform: translateY(-12px) scale(.95); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-contrast: more) {
   .stage :is([class*="text-[rgba(42,29,19,0.4"],[class*="text-[rgba(42,29,19,0.5"],[class*="text-[rgba(42,29,19,0.6"]) { color: #5b4637; }
   .stage :is([data-name="CTA card"],[data-name="Section/FAQ"],[data-name="Section/Experiences"],[data-name="Section/Destinations"],[data-name="Section/Popular safaris"]) [class*="text-[#fe8e01]"] { color: #914300; }
@@ -389,10 +483,8 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 
 @media (min-width: 1200px) {
   .home [data-name="Section/Destinations"] { margin-left: -14px; }
-  .home [data-name="Section/Why travel with us"] { margin-left: -9px; }
   .home [data-name="Section/Popular safaris"] { margin-top: -46px; }
   .home .home-reviews-band { margin-top: -24px; }
-  .home [data-name="Section/Plan your trip CTA"] { margin-left: -5px; }
   .single-trip [data-name="Section/Testimonials"] { padding-bottom: 46px; }
   .single-trip [data-name="Section/FAQ"] { padding-top: 120px; padding-bottom: 24px; }
   .climbing [data-name="Section/How to prepare"] { padding-bottom: 128px; }
@@ -442,7 +534,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 .faq-symbol::before { content: '+'; color: #2a1d13; font-size: 1.4375rem; }
 .faq-item[open] .faq-symbol { background: #fe8e01; }
 .faq-item[open] .faq-symbol::before { content: '−'; }
-.safari-menu > summary[aria-current="page"] { background: white; color: #1a120b; }
 @media (min-width: 1200px) {
   .climbing [data-name="Section/Intro"] { height: 598px; }
   .climbing [data-name="Section/Intro"] > :first-child { flex: none; width: 588px; }
@@ -801,6 +892,8 @@ button:disabled { cursor: default; opacity: .65; }
   .single-trip [data-name="Plan card"] { padding: 24px; }
 }
 
+#guest-reviews [data-name="Review cards"] > div { min-height: 0; }
+
 @media (max-width: 1199px) {
   #guest-reviews { align-items: center; }
   #related-itineraries { padding-top: clamp(48px, 7vw, 80px); }
@@ -833,12 +926,6 @@ button:disabled { cursor: default; opacity: .65; }
 }
 @media (min-width: 641px) and (max-width: 980px) {
   #guest-reviews [data-name="Review cards"], #related-itineraries > [data-name="Row"] { grid-template-columns: 1fr; }
-  #guest-reviews [data-name="Review cards"] > div {
-    display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1fr); gap: 20px; padding: 16px;
-  }
-  #guest-reviews [data-name="Review cards"] [data-name^="Photos"] { align-self: stretch; height: 100%; min-height: 195px; gap: 8px; }
-  #guest-reviews [data-name^="Photos"] > div { height: 100%; }
-  #guest-reviews [data-name="Review cards"] [data-name="Body"] { padding: 8px 6px 8px 0; }
   #related-itineraries > [data-name="Row"] > a {
     display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1fr); height: auto; min-height: 215px;
     padding: 0; gap: 0; background: #2a1d13; align-items: stretch;
@@ -883,6 +970,12 @@ button:disabled { cursor: default; opacity: .65; }
   .stage [data-name="Footer body"] [data-name^="Contact/"] > :last-child { min-width: 0; flex-shrink: 1; overflow-wrap: anywhere; }
 }
 
+@media (761px <= width <= 1199px) {
+  .site-footer [data-name="Bottom bar"] {
+    padding-inline-end: max(0px, calc(5.375rem + env(safe-area-inset-right) - var(--gutter)));
+  }
+}
+
 @media (min-width: 921px) and (max-width: 1199px) {
   .stage section[data-name="Section/Why travel with us"],
   .stage section[data-name="Section/Who we are"],
@@ -915,10 +1008,6 @@ button:disabled { cursor: default; opacity: .65; }
   }
   .reviews [data-name="Hero content"] { align-items: center; text-align: center; }
   .reviews [data-name="Hero content"] [data-name="Heading/Script title"] { align-items: center; }
-}
-
-@media (max-width: 1199px) {
-  .mobile-menu > nav { max-height: calc(100dvh - 96px); overflow-y: auto; overscroll-behavior: contain; }
 }
 
 .island-stories {
@@ -1050,12 +1139,12 @@ button:disabled { cursor: default; opacity: .65; }
     display: none;
   }
 
-  .stage :is(.home-about-band, .home-reviews-band, .climb-finder-band, .trip-reviews-band, .island-stays-band, .about [data-name="Section/Why travel with us"]) {
+  .stage :is(.home-reviews-band, .climb-finder-band, .trip-reviews-band, .island-stays-band, .about [data-name="Section/Why travel with us"]) {
     position: relative;
     isolation: isolate;
   }
 
-  .stage :is(.home-about-band, .home-reviews-band, .climb-finder-band, .trip-reviews-band, .island-stays-band, .about [data-name="Section/Why travel with us"])::before {
+  .stage :is(.home-reviews-band, .climb-finder-band, .trip-reviews-band, .island-stays-band, .about [data-name="Section/Why travel with us"])::before {
     content: "";
     position: absolute;
     inset: var(--band-inset, -5rem 0);
@@ -1063,11 +1152,6 @@ button:disabled { cursor: default; opacity: .65; }
     background: var(--band-color, var(--espresso)) var(--band-texture, none) center / 100% 100% no-repeat;
     mask: var(--band-mask) center / 100% 100% no-repeat;
     pointer-events: none;
-  }
-
-  .home-about-band {
-    --band-mask: url('/figma/rectangle52-57f39b61cc.svg');
-    --band-texture: url('/figma/group-6060b6c351.svg');
   }
 
   .home-reviews-band {
@@ -1215,3 +1299,9 @@ button:disabled { cursor: default; opacity: .65; }
     min-height: 4.25rem;
   }
 }
+
+.safaribookings-mark { position: relative; width: 66%; aspect-ratio: 35.5 / 30; overflow: hidden; }
+.safaribookings-mark img { position: absolute; inset: 0 auto auto -1.43%; width: 585.71%; max-width: none; height: 100%; }
+.review-source { display: inline-flex; align-items: center; gap: 6px; }
+.tripadvisor-mark { display: grid; place-items: center; border-radius: 50%; width: 24px; height: 24px; background: #34e0a1; }
+.stage [data-name="Guest"] [class*="bg-[#fe8e01]"] { background-color: var(--cta-orange); }

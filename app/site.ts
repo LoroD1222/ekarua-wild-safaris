@@ -2,6 +2,10 @@ export const name = 'Ekarua Wild Safaris';
 export const siteUrl = new URL(process.env.SITE_URL || 'https://ekaruawildsafaris.com');
 export const email = 'info@ekaruawildsafaris.com';
 export const phone = '+255741431612';
+export const whatsappNumber = phone.replace(/\D/g, '');
+export const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+export const whatsappMessage = "Hello Ekarua Wild Safaris! I'd like help planning a trip to Tanzania.";
+export const plannerPath = '/plan-your-trip';
 export const tripPath = '/safaris/wildebeest-migration-mara-river-crossing';
 
 export const pages = [
@@ -12,4 +16,7 @@ export const pages = [
   { path: '/about', title: 'About Our Tanzania Safari Company', description: 'Meet the Arusha-based team behind private Tanzania safaris, Kilimanjaro and Mount Meru climbs, and Zanzibar escapes.' },
   { path: '/climbing', title: 'Climb Kilimanjaro and Mount Meru', description: 'Compare Kilimanjaro trekking routes and explore Mount Meru climbs, preparation and the best times to go.' },
   { path: '/zanzibar', title: 'Zanzibar Beach Holidays', description: 'Explore Zanzibar beach holidays, Stone Town, island experiences and ways to combine a beach stay with a Tanzania safari.' },
+  { path: '/terms-conditions', title: 'Terms & Conditions', description: 'Read Ekarua Wild Safaris booking terms, including deposits, payments, changes, cancellations and travel insurance.' },
+  { path: plannerPath, title: 'Plan Your Tanzania Trip', description: 'Build a Tanzania safari, Kilimanjaro climb or Zanzibar trip and send your preferences to the Ekarua travel team.' },
+  { path: '/privacy', title: 'Privacy', description: 'Contact Ekarua Wild Safaris with questions or requests about your personal information.' },
 ] as const;

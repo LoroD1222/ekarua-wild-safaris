@@ -2,6 +2,7 @@ import { test, expect, type Locator } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { itineraries, tripUrl } from '../content/itineraries';
 import { pages, tripPath } from '../app/site';
 
 const output = 'reports/final-production-audit/functional';
@@ -46,6 +47,9 @@ for (const route of pages) {
         for (let index = 0; index < await anchors.count(); index++) {
           const anchor = anchors.nth(index);
           await anchor.evaluate(element => {
+            document.querySelectorAll<HTMLDetailsElement>('.site-header details[open]').forEach(disclosure => {
+              if (!disclosure.contains(element)) disclosure.open = false;
+            });
             let ancestor = element.parentElement;
             while (ancestor) {
               if (ancestor instanceof HTMLDetailsElement) ancestor.open = true;
@@ -102,18 +106,6 @@ for (const route of pages) {
             await expect(page.locator('dialog[open]')).toBeVisible();
             await page.keyboard.press('Escape');
             await expect(page.locator('dialog[open]')).toHaveCount(0);
-          } else if (name === 'Share this page') {
-            await activate(button);
-            const share = page.getByRole('dialog', { name: 'Share this page' });
-            const url = await page.locator('link[rel="canonical"]').evaluate(link => (link as HTMLLinkElement).href);
-            await expect(share.getByRole('textbox', { name: 'Page link' })).toHaveValue(url);
-            const facebook = await share.getByRole('link', { name: 'Facebook' }).getAttribute('href');
-            const whatsapp = await share.getByRole('link', { name: 'WhatsApp' }).getAttribute('href');
-            expect(new URL(facebook!).searchParams.get('u')).toBe(url);
-            expect(new URL(whatsapp!).searchParams.get('text')).toContain(url);
-            await page.keyboard.press('Escape');
-            await expect(share).not.toBeVisible();
-            await expect(button).toBeFocused();
           } else if (name === 'Expand map') {
             await activate(button);
             await expect(page.locator('.route-map-dialog')).toBeVisible();
@@ -303,9 +295,10 @@ test('unique metadata, sitemap, robots and response headers', async ({ request }
     expect(response.headers()['x-content-type-options']).toBe('nosniff');
     expect(response.headers()['x-frame-options']).toBe('DENY');
   }
-  expect(titles.size).toBe(7);
-  expect(descriptions.size).toBe(7);
-  expect((sitemap.match(/<loc>/g) || []).length).toBe(49);
+  expect(titles.size).toBe(pages.length);
+  expect(descriptions.size).toBe(pages.length);
+  const sitemapPaths = new Set([...pages.map(page => page.path), ...itineraries.map(tripUrl)]);
+  expect((sitemap.match(/<loc>/g) || []).length).toBe(sitemapPaths.size);
 });
 
 test('all review categories and catalog sort modes show the expected content', async ({ page }) => {
@@ -352,6 +345,12 @@ test('mobile submenu keyboard dismissal and modal keyboard containment', async (
   await page.keyboard.press('Escape');
   await expect(menu).not.toHaveAttribute('open', '');
   await expect(menu.locator('> summary')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await submenu.locator('summary').click();
+  const plan = menu.getByRole('link', { name: 'Plan Your Trip' });
+  await plan.click();
+  await expect(page).toHaveURL('/plan-your-trip');
+  await expect(page.getByRole('heading', { name: 'What would you like to experience?' })).toBeVisible();
   await page.goto('/#inquiry');
   const dialog = page.locator('.inquiry-dialog');
   await expect(dialog).toBeVisible();

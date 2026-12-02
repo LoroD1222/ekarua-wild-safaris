@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { poppins, sigmar, sigmarOne, kaushan } from './fonts';
 import { email, name, phone, siteUrl } from './site';
 import { StandardFooter } from '../design/standard-footer';
+import { InquiryDialog } from '../components/inquiry';
+import { WhatsAppChat } from '../components/whatsapp-chat';
 import './globals.css';
 import './contrast.css';
 
@@ -22,6 +24,8 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
         <StandardFooter />
+        <InquiryDialog />
+        <WhatsAppChat />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       </body>
     </html>

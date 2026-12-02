@@ -117,15 +117,15 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
       if(url==='/') await page.screenshot({path:path.join(dir,'focus.jpg')});
       await activate(item,method);
       if(width<1200)await activate(page.locator('.mobile-menu .safari-menu > summary'),method);
-      const go=page.getByRole('link',{name:'Safari itineraries',exact:true});
+      const go=page.getByRole('navigation',{name:width<1200?'Mobile navigation':'Main navigation'}).getByRole('link',{name:'View all safaris',exact:true});
       await expect(go).toBeVisible();
       expect((await go.boundingBox())!.height).toBeGreaterThanOrEqual(24);
       if(url==='/')await page.screenshot({path:path.join(dir,'menu-open.jpg')});
       await page.keyboard.press('Escape');if(width<1200)await page.keyboard.press('Escape');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const cta=page.locator('.site-plan').first(); if(await cta.isVisible()){
-        await expect(cta).toHaveCSS('color','rgb(42, 29, 19)');
-        await expect(cta).toHaveCSS('background-color','rgb(254, 142, 1)');
+        await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');
+        await expect(cta).toHaveCSS('background-color','rgb(175, 80, 0)');
       }
     }
     await page.goto('/safaris');

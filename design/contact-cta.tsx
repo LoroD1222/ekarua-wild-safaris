@@ -1,4 +1,4 @@
-import { InquiryLink } from '../components/inquiry';
+import { plannerPath, whatsappUrl } from '../app/site';
 import Image from 'next/image';
 
 const spacing = {
@@ -80,7 +80,7 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
           </div>
           <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.75)] w-full" data-node-id="117:365">{`Let us craft your dream adventure! Pick the way you like to talk, and we'll start shaping your safari.`}</p>
           <div className="content-stretch flex flex-col gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="117:366" data-name="Contact options">
-            <InquiryLink dataName="Option/Web form" className={"bg-[rgba(254,142,1,0.08)] border border-[rgba(254,142,1,0.7)] border-solid content-stretch flex gap-[18px] items-center overflow-clip pl-[14px] pr-[16px] py-[14px] relative rounded-[24px] shrink-0 w-full"} >
+            <a data-name="Option/Web form" href={plannerPath} className={"bg-[rgba(254,142,1,0.08)] border border-[rgba(254,142,1,0.7)] border-solid content-stretch flex gap-[18px] items-center overflow-clip pl-[14px] pr-[16px] py-[14px] relative rounded-[24px] shrink-0 w-full"} >
               <div className="bg-white border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[64px]" data-node-id="117:398" data-name="Stamp/Web form">
                 <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[50px]" data-node-id="117:399" data-name="Frame">
                   <div className="relative shrink-0 size-[30px]" data-node-id="117:400" data-name="Frame">
@@ -106,8 +106,8 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
                   <Image src={"/figma/frame3-fc3170582e.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
                 </div>
               </div>
-            </InquiryLink>
-            <a href={"https://wa.me/255741431612"} className={"bg-[#f9f3e8] border border-[rgba(42,29,19,0.08)] border-solid content-stretch flex gap-[18px] items-center overflow-clip pl-[14px] pr-[16px] py-[14px] relative rounded-[24px] shrink-0 w-full"} data-name={"Option/WhatsApp"} >
+            </a>
+            <a href={whatsappUrl} className={"bg-[#f9f3e8] border border-[rgba(42,29,19,0.08)] border-solid content-stretch flex gap-[18px] items-center overflow-clip pl-[14px] pr-[16px] py-[14px] relative rounded-[24px] shrink-0 w-full"} data-name={"Option/WhatsApp"} >
               <div className="bg-white border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[64px]" data-node-id="117:368" data-name="Stamp/WhatsApp">
                 <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[50px]" data-node-id="117:369" data-name="Frame">
                   <div className="relative shrink-0 size-[30px]" data-node-id="117:370" data-name="Frame">

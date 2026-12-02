@@ -1,3 +1,4 @@
+import { SafariBookingsMark } from '../components/review-marks';
 import Link from 'next/link';
 import { Navigation } from '../components/navigation';
 import { FilterCollection, FilterTab, SortTrips, ReviewResults } from '../components/catalog';
@@ -12,7 +13,7 @@ export default function EkaruaReviews() {
           <Image src={"/figma/hero-da866be338.webp"} alt={"Safari landscape in Tanzania"} className={"absolute max-w-none object-cover size-full"} width={2400} height={1800} sizes="100vw" fetchPriority="high" preload />
           <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.45) 0%, rgba(42, 29, 19, 0.45) 100%)" }} />
         </div>
-        <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" tracking={false} />
+        <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" />
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[20px] items-center not-italic overflow-clip relative shrink-0 w-full" data-node-id="149:179" data-name="Hero content">
           <div className="content-stretch flex gap-[10px] items-start leading-[normal] overflow-clip relative shrink-0 text-[0.875rem] whitespace-nowrap" data-node-id="149:180" data-name="Frame">
             <Link href="/" className="font-[Poppins] font-medium relative shrink-0 text-[rgba(249,243,232,0.75)]" data-node-id="149:181">
@@ -804,10 +805,8 @@ export default function EkaruaReviews() {
                     </div>
                   </div>
                   <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="149:541" data-name="Source">
-                    <div className="bg-[#eaf4ec] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[24px]" data-node-id="149:542" data-name="logo/SafariBookings (swap)">
-                      <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#1e7b3e] text-[0.54rem] whitespace-nowrap" data-node-id="149:543">
-                        SB
-                      </p>
+                    <div className="bg-[#ea4729] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[24px]" data-node-id="149:542" data-name="logo/SafariBookings (swap)">
+                      <SafariBookingsMark />
                     </div>
                     <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.55)] whitespace-nowrap" data-node-id="149:544">
                       SafariBookings

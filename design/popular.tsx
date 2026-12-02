@@ -1,3 +1,4 @@
+import { plannerPath } from '../app/site';
 import Link from 'next/link';
 import { CarouselDirection, CarouselViewport } from '../components/carousel';
 import { FeaturedTrip, FeaturedEmptyState, FilterCollection, FilterTab } from '../components/catalog';
@@ -314,7 +315,7 @@ export default function SectionPopularSafaris() {
             </div>
           </div>
         </a>
-        <a href="#inquiry" className="[text-underline-position:from-font] [word-break:break-word] decoration-from-font decoration-solid font-['Kaushan_Script'] leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[1.625rem] underline whitespace-nowrap">
+        <a href={plannerPath} className="[text-underline-position:from-font] [word-break:break-word] decoration-from-font decoration-solid font-['Kaushan_Script'] leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[1.625rem] underline whitespace-nowrap">
           or let us build one around you
         </a>
       </div>

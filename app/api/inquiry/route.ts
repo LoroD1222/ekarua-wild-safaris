@@ -55,6 +55,20 @@ export async function POST(request: Request) {
   const requestId = request.headers.get('Idempotency-Key');
   if (requestId && !/^[a-f0-9-]{36}$/i.test(requestId)) return result('Please reopen the form and try again.', 400);
 
+  const destinations = [...new Set(fields.getAll('destination'))].filter(value =>
+    typeof value === 'string' && ['Serengeti', 'Ngorongoro', 'Tarangire', 'Zanzibar'].includes(value));
+  const days = read('days');
+  const travellers = read('travellers');
+  const lodge = read('lodge');
+  const month = read('month');
+  const preferences = [
+    destinations.length ? `Destinations: ${destinations.join(', ')}` : '',
+    /^[1-9]\d{0,2}$/.test(days) && Number(days) <= 365 ? `Days: ${days}` : '',
+    /^[1-9]\d{0,2}$/.test(travellers) ? `Travellers: ${travellers}` : '',
+    ['Budget', 'Mid-range', 'Luxury'].includes(lodge) ? `Lodge style: ${lodge}` : '',
+    /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? `Travel month: ${month}` : '',
+  ].filter(Boolean).join('\n');
+
   const { RESEND_API_KEY, INQUIRY_FROM, INQUIRY_TO } = process.env;
   if (!RESEND_API_KEY || !INQUIRY_FROM) {
     return result('The inquiry form is currently unavailable. Please contact us by email or WhatsApp.', 503);
@@ -66,7 +80,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json', ...(requestId ? { 'Idempotency-Key': requestId } : {}) },
       body: JSON.stringify({
         from: INQUIRY_FROM, to: [INQUIRY_TO || email], reply_to: replyTo,
-        subject: 'New Ekarua safari inquiry', text: `From: ${name}\nEmail: ${replyTo}\n\n${message}`,
+        subject: 'New Ekarua safari inquiry', text: `From: ${name}\nEmail: ${replyTo}\n\n${[preferences, message].filter(Boolean).join('\n\n')}`,
       }),
       signal: AbortSignal.timeout(8000),
     });

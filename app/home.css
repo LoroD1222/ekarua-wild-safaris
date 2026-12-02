@@ -1,5 +1,6 @@
 .home-hero {
   position: relative;
+  z-index: 2;
   isolation: isolate;
   min-height: 824px;
   color: var(--white);
@@ -84,7 +85,7 @@
 }
 
 .home-hero .desktop-nav {
-  background: rgb(255 255 255 / 11%);
+  background: rgb(26 18 11 / 55%);
 }
 
 .home-copy {
@@ -118,9 +119,10 @@
 }
 
 .home-hero-lead {
-  max-width: 519px;
+  max-width: 38rem;
   font-size: 1.375rem;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .home-hero-primary {
@@ -131,11 +133,13 @@
   gap: 18px;
   padding: 8px 8px 8px 30px;
   border-radius: 999px;
-  background: var(--orange);
-  color: var(--on-accent);
+  background: var(--cta-orange);
+  color: var(--white);
   font: 1.125rem/1.2 var(--font-sigmar-one), sans-serif;
   pointer-events: auto;
 }
+
+.home-hero-primary:hover { background: var(--cta-hover); }
 
 .home-hero-arrow {
   display: grid;
@@ -185,6 +189,8 @@
   .home-hero .site-header {
     inset-inline: 0;
   }
+
+  .home-hero:has(.mobile-menu[open]) .home-hero-primary { visibility: hidden; }
 
   .home-hero-poster {
     height: 100%;
@@ -281,7 +287,18 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .home-hero {
-    animation: home-hero-expand 2.1s .45s cubic-bezier(.42,.05,.36,1) backwards;
+    --hero-growth: 2.1s .45s cubic-bezier(.42,.05,.36,1) backwards;
+    transform-origin: top center;
+    animation: home-hero-grow var(--hero-growth);
+  }
+
+  .home-hero-media {
+    animation: home-hero-clip var(--hero-growth);
+  }
+
+  .home-hero .site-header {
+    --header-fade: home-hero-fade 1.25s .45s cubic-bezier(.22,.65,.3,1) backwards;
+    animation: var(--header-fade);
   }
 
   .home-hero-lead {
@@ -313,13 +330,40 @@
 
   .home-hero:is(:has(:focus-visible), [data-hero-settled]),
   .home-hero:is(:has(:focus-visible), [data-hero-settled]) :is(
-    .home-hero-lead, .home-hero-line > span,
-    .home-hero-primary, .home-hero-label, .home-hero-arrow
+    .home-hero-media, .site-header, .home-hero-lead, .home-hero-line > span,
+    .home-hero-primary, .home-hero-label, .home-hero-arrow, .home-trust
   ) {
     clip-path: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .home-trust { animation: home-hero-fade .65s 1.75s ease-out backwards; }
+}
+
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .home-hero { animation: none; }
+  .home-hero-media {
+    transform-origin: top center;
+    animation: home-hero-grow var(--hero-growth), home-hero-clip var(--hero-growth);
+  }
+
+  .home-hero .site-header {
+    transform-origin: top center;
+    animation: var(--header-fade), home-hero-grow var(--hero-growth);
+  }
+}
+
+@keyframes home-hero-grow {
+  from { transform: scale(.74); }
+  to { transform: scale(1); }
+}
+
+@keyframes home-hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -342,10 +386,43 @@
   }
 }
 
-@keyframes home-hero-expand {
-  /* Reveal downward so the navigation and media share the same top edge. */
-  from { transform: scale(.74); clip-path: inset(0 0 16% round 32px); }
-  to { transform: scale(1); clip-path: inset(0); }
+#destinations a[data-name^="Card/Destination"]:hover { filter: none; }
+
+#destinations [data-name^="Card/Destination"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--orange);
+  border-radius: inherit;
+  opacity: var(--destination-highlight, 0);
+  pointer-events: none;
+}
+
+#destinations [data-name^="Card/Destination"]:focus-visible { --destination-highlight: 1; }
+
+@media (hover: hover) {
+  #destinations [data-name^="Card/Destination"]:hover { --destination-highlight: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #destinations .destination-photo {
+    scale: calc(1 + .055 * var(--destination-highlight, 0));
+    filter: brightness(calc(1 + .08 * var(--destination-highlight, 0)));
+    transition: scale .55s cubic-bezier(.22,.68,.3,1), filter .3s ease;
+  }
+
+  #destinations [data-name^="Stamp/"] {
+    rotate: calc(-6deg * var(--destination-highlight, 0));
+    transition: rotate .3s ease;
+  }
+
+  #destinations [data-name^="Card/Destination"]::after { transition: opacity .25s ease; }
+}
+
+@keyframes home-hero-clip {
+  /* Clip the image without clipping the navigation. */
+  from { clip-path: inset(0 0 16% round 32px); }
+  to { clip-path: inset(0); }
 }
 
 @keyframes home-hero-fade-up {
@@ -372,4 +449,42 @@
 @keyframes home-scroll-reveal {
   from { opacity: 0; translate: 0 22px; }
   to { opacity: 1; translate: 0 0; }
+}
+
+.home-about-band {
+  padding-block: clamp(4rem, 7.5vw, 7.5rem);
+}
+
+@media (min-width: 1200px) {
+  .home-about-band {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(7rem, 9.5vw, 9rem);
+    margin-block: 3rem 4rem;
+  }
+  .home-about-band::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--espresso) url('/figma/group-6060b6c351.svg') center / 100% 100% no-repeat;
+    mask: url('/figma/rectangle52-57f39b61cc.svg') center / 106% 100% no-repeat;
+  }
+
+  @container (width > 120rem) {
+    .home-about-band::before { inset-inline: calc((120rem - 100cqw) / 2); }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-hero-primary { transition: background-color .2s ease; }
+  .home-hero-arrow { transition: translate .2s ease; }
+  .home-hero-primary:hover .home-hero-arrow { translate: -3px 0; }
+}
+
+@media (prefers-contrast: no-preference) {
+  .home p[data-node-id="110:1858"],
+  .home [data-node-id="110:1859"] > span:last-child {
+    color: #d27100;
+  }
 }

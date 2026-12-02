@@ -1,5 +1,5 @@
+import { plannerPath } from '../app/site';
 import Image from 'next/image';
-import Link from 'next/link';
 
 export default function HomeHeroCopy() {
   return (
@@ -10,14 +10,14 @@ export default function HomeHeroCopy() {
         <span className="home-hero-line"><span>Adventure?</span></span>
       </h1>
       <p className="home-hero-lead" data-node-id="87:1012">
-        Track the Great Migration across the Serengeti with guides who know every trail.
+        Explore Tanzania with our Arusha team, from Great Migration safaris in the Serengeti to Kilimanjaro climbs and Zanzibar beach stays.
       </p>
-      <Link href="/#contact" className="home-hero-primary" data-node-id="87:1201" data-name="Button/Plan your trip">
+      <a href={plannerPath} className="home-hero-primary" data-node-id="87:1201" data-name="Button/Plan your trip">
         <span className="home-hero-label" data-node-id="87:1202">Plan Your Trip</span>
         <span className="home-hero-arrow" data-node-id="87:1203">
           <Image src="/figma/frame-94bd66e3a9.svg" alt="" width={18} height={18} unoptimized />
         </span>
-      </Link>
+      </a>
     </div>
   );
 }

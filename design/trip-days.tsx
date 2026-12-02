@@ -4,6 +4,7 @@ import { itineraryStops, type RouteStop } from '../components/itinerary-route';
 import type { MigrationDay } from './migration-days';
 import { HeadingScriptTitle } from '../components/section-heading';
 import { ExpandDays, ItineraryStop } from '../components/controls';
+import { whatsappUrl } from '../app/site';
 import Image from 'next/image';
 
 export default function SectionItinerary({ days, stops = itineraryStops }: {
@@ -58,7 +59,7 @@ export default function SectionItinerary({ days, stops = itineraryStops }: {
                 </div>
               </div>
             </a>
-            <a href="https://wa.me/255741431612" className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0 min-h-[44px]" data-node-id="144:226" data-name="WhatsApp link">
+            <a href={whatsappUrl} className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0 min-h-[44px]" data-node-id="144:226" data-name="WhatsApp link">
               <div className="relative shrink-0 size-[18px]" data-node-id="144:227" data-name="Frame">
                 <Image src={"/figma/frame2-e2013a9b23.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
               </div>

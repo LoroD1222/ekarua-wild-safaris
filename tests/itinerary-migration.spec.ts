@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { itineraries, tripUrl } from '../content/itineraries';
+import { classicSafariSlug, itineraries, tripUrl } from '../content/itineraries';
 
 test('all 43 published itineraries resolve through their old URLs and appear in the sitemap', async ({ request }) => {
   test.setTimeout(90_000);
@@ -50,4 +50,17 @@ test('Wildlife and Bushmen route opens the right day, fits mobile, and sends the
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await page.getByRole('link', { name: 'Request a quote' }).click();
   await expect(page.getByLabel('Tell us about your trip')).toHaveValue(/Wildlife & Bushmen Experience/);
+});
+
+test('Classic Safari map includes the return to Arusha and opens the departure day', async ({ page }) => {
+  await page.goto(tripUrl({ slug: classicSafariSlug }));
+  const map = page.getByRole('region', { name: 'Interactive safari route map' });
+  const route = map.locator('.leaflet-overlay-pane path');
+  await expect(route).toHaveAttribute('d', /^M([^L]+)(?:L[^L]+){2}L\1$/);
+  await map.getByRole('button', { name: '1. Arusha, Days 1 & 3' }).click();
+  const popup = map.locator('.leaflet-popup');
+  await expect(popup.getByRole('link', { name: 'View day 1' })).toBeVisible();
+  await popup.getByRole('link', { name: 'View day 3' }).click();
+  await expect(page.locator('#trip-day-3')).toHaveAttribute('open', '');
+  await expect(page.locator('#trip-day-3')).toContainText('return to Arusha');
 });

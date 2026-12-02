@@ -13,7 +13,7 @@ export default function EkaruaAboutUs() {
           <Image src={"/figma/hero-028312e08d.webp"} alt={"Tanzanian safari landscape"} className={"absolute max-w-none object-cover size-full"} width={1650} height={2200} sizes="100vw" fetchPriority="high" preload />
           <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.4) 0%, rgba(42, 29, 19, 0.4) 100%)" }} />
         </div>
-        <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" tracking={false} />
+        <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" />
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[18px] items-start not-italic overflow-clip px-[100px] relative shrink-0 w-full" data-node-id="151:182" data-name="Hero content">
           <div className="content-stretch flex gap-[10px] items-start leading-[normal] overflow-clip relative shrink-0 text-[0.875rem] whitespace-nowrap" data-node-id="151:183" data-name="Frame">
             <Link href="/" className="font-[Poppins] font-medium relative shrink-0 text-[rgba(249,243,232,0.75)]" data-node-id="151:184">

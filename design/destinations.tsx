@@ -32,7 +32,7 @@ wild places"
           <a href={"/climbing"} className={"content-stretch flex flex-[1_0_0] flex-col h-[420px] items-start justify-between min-w-px overflow-clip pb-[34px] pt-[28px] px-[36px] relative rounded-[28px]"} data-name={"Card/Destination – Kilimanjaro"} >
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
               <div className="absolute inset-0 overflow-hidden rounded-[28px]">
-                <Image src={"/figma/card-destination-kilimanjaro-33a654e97b.webp"} alt={"Kilimanjaro"} className={"absolute h-[144.64%] left-0 max-w-none top-[-40.01%] w-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
+                <Image src={"/figma/card-destination-kilimanjaro-33a654e97b.webp"} alt={"Kilimanjaro"} className={"destination-photo absolute h-[144.64%] left-0 max-w-none top-[-40.01%] w-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
               </div>
               <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
             </div>
@@ -58,7 +58,7 @@ wild places"
           </a>
           <a href={"/zanzibar"} className={"content-stretch flex flex-col h-[420px] items-start justify-between overflow-clip pb-[34px] pt-[28px] px-[36px] relative rounded-[28px] shrink-0 w-[410px]"} data-name={"Card/Destination – Zanzibar"} >
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-              <Image src={"/figma/card-destination-zanzibar-79f83192b0.webp"} alt={"Zanzibar"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1507} sizes="(max-width: 760px) 100vw, 660px"  />
+              <Image src={"/figma/card-destination-zanzibar-79f83192b0.webp"} alt={"Zanzibar"} className={"destination-photo absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1507} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
             </div>
             <div className="content-stretch flex items-start justify-end overflow-clip relative shrink-0 w-full" data-node-id="113:396" data-name="Top">
@@ -87,7 +87,7 @@ wild places"
         <div className="content-stretch flex gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="113:338" data-name="Row 1">
           <a href={"/safaris?destination=Tarangire"} className={"content-stretch flex flex-col h-[420px] items-start justify-between overflow-clip pb-[34px] pt-[28px] px-[36px] relative rounded-[28px] shrink-0 w-[410px]"} data-name={"Card/Destination – Tarangire"} >
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-              <Image src={"/figma/card-destination-tarangire-a4f320f7c5.webp"} alt={"Tarangire"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
+              <Image src={"/figma/card-destination-tarangire-a4f320f7c5.webp"} alt={"Tarangire"} className={"destination-photo absolute max-w-none object-cover rounded-[28px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
             </div>
             <div className="content-stretch flex items-start justify-end overflow-clip relative shrink-0 w-full" data-node-id="113:350" data-name="Top">
@@ -114,7 +114,7 @@ wild places"
           </a>
           <a href={"/safaris?destination=Serengeti"} className={"content-stretch flex flex-[1_0_0] flex-col h-[420px] items-start justify-between min-w-px overflow-clip pb-[34px] pt-[28px] px-[36px] relative rounded-[28px]"} data-name={"Card/Destination – Serengeti"} >
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-              <Image src={"/figma/card-destination-serengeti-b77f6bb0e7.webp"} alt={"Serengeti"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
+              <Image src={"/figma/card-destination-serengeti-b77f6bb0e7.webp"} alt={"Serengeti"} className={"destination-photo absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
             </div>
             <div className="content-stretch flex items-start justify-end overflow-clip relative shrink-0 w-full" data-node-id="113:340" data-name="Top">
@@ -143,7 +143,7 @@ wild places"
         <div className="content-stretch flex gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="113:359" data-name="Row 2">
           <a href={"/safaris?destination=Ngorongoro"} className={"content-stretch flex flex-[1_0_0] flex-col h-[420px] items-start justify-between min-w-px overflow-clip pb-[34px] pt-[28px] px-[36px] relative rounded-[28px]"} data-name={"Card/Destination – Ngorongoro"} >
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-              <Image src={"/figma/card-destination-ngorongoro-98ae6efefb.webp"} alt={"Ngorongoro"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1600} sizes="(max-width: 760px) 100vw, 660px"  />
+              <Image src={"/figma/card-destination-ngorongoro-98ae6efefb.webp"} alt={"Ngorongoro"} className={"destination-photo absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1600} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
             </div>
             <div className="content-stretch flex items-start justify-end overflow-clip relative shrink-0 w-full" data-node-id="113:373" data-name="Top">
@@ -170,7 +170,7 @@ wild places"
           </a>
           <a href={"/safaris?destination=Lake+Manyara"} className={"content-stretch flex flex-col h-[420px] items-start justify-between overflow-clip pb-[34px] pt-[28px] px-[36px] relative rounded-[28px] shrink-0 w-[410px]"} data-name={"Card/Destination – Lake Manyara"} >
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-              <Image src={"/figma/card-destination-lake-manyara-ae3ff34a8f.webp"} alt={"Lake Manyara"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
+              <Image src={"/figma/card-destination-lake-manyara-ae3ff34a8f.webp"} alt={"Lake Manyara"} className={"destination-photo absolute max-w-none object-cover rounded-[28px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
               <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
             </div>
             <div className="content-stretch flex items-start justify-end overflow-clip relative shrink-0 w-full" data-node-id="113:361" data-name="Top">

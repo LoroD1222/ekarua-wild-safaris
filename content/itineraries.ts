@@ -30,6 +30,7 @@ export type Itinerary = ItineraryCard & {
 };
 
 export const itineraries = records satisfies Itinerary[];
+export const classicSafariSlug = '3-days-serengeti-ngorongoro-classic-safari';
 export const tripUrl = (trip: Pick<ItineraryCard, 'slug'>) => '/safaris/' + trip.slug;
 export const tripDuration = (trip: Pick<ItineraryCard, 'days'>) => trip.days + (trip.days === 1 ? ' day' : ' days');
 export const tripPrice = (trip: Pick<ItineraryCard, 'price'>) => trip.price ? 'From $' + trip.price.toLocaleString('en-US') + ' pp' : 'Price on request';
@@ -59,9 +60,22 @@ export const photoLabels: Record<string, string> = {
   'zanzibar-muyuni-landscape': 'Muyuni Beach on Zanzibar',
 };
 
+const routeCovers: Record<string, ItineraryPhoto> = {
+  '3-days-serengeti-ngorongoro-classic-safari': { src: '/figma/card-itinerary-serengeti-ngorongoro-classic-safari-440d095232.webp', alt: 'A pride of lions near a safari vehicle' },
+  '4-days-tanzanias-iconic-safari-circuit': { src: '/figma/card-itinerary-tanzanias-iconic-safari-circuit-ffbb0317d8.webp', alt: 'Travelers arriving at the entrance to Serengeti National Park' },
+  '7-days-romantic-safari-and-beach-escape': { src: '/figma/card-destination-zanzibar-79f83192b0.webp', alt: 'Dhows by a white-sand beach in Zanzibar' },
+  '7-days-luxury-fly-in-safari': { src: '/figma/card-destination-ngorongoro-98ae6efefb.webp', alt: 'Herds grazing on the Ngorongoro Crater floor' },
+  '8-days-lemosho-route': { src: '/figma/card-route-lemosho-route-c5bc775cb9.webp', alt: 'Trekkers at the Uhuru Peak summit sign' },
+  '7-days-machame-route': { src: '/figma/card-itinerary-machame-route-7f4a06f276.webp', alt: 'Trekkers with the Tanzanian flag at the Uhuru Peak summit sign' },
+  '6-days-marangu-route': { src: '/figma/card-route-marangu-route-17029fc4cd.webp', alt: 'Trekkers beside mountain huts on Kilimanjaro' },
+  '6-days-umbwe-route-kilimanjaro-trek': { src: '/figma/card-route-umbwe-route-d891fca4ab.webp', alt: 'Kilimanjaro rising above the foothills' },
+  '7-days-rongai-route': { src: '/figma/card-route-rongai-route-0dea9714c2.webp', alt: 'Kilimanjaro’s snow-covered summit above the clouds' },
+  '9-days-northern-circuit-route': { src: '/figma/card-route-northern-circuit-route-e2ffa3f33c.webp', alt: 'Hikers on the moorland trail below Kilimanjaro' },
+};
+
 export function tripCover(trip: ItineraryCard): ItineraryPhoto {
   const key = trip.hero || 'serengeti-herd-landscape';
-  return trip.cover ?? { src: photoUrl(key), alt: photoLabels[key] || trip.title };
+  return trip.cover ?? routeCovers[trip.slug] ?? { src: photoUrl(key), alt: photoLabels[key] || trip.title };
 }
 
 const locations: [string, RegExp, [number, number]][] = [
@@ -82,6 +96,11 @@ const locations: [string, RegExp, [number, number]][] = [
 
 export function tripStops(trip: Itinerary): RouteStop[] {
   if (trip.routeStops) return trip.routeStops;
+  if (trip.slug === classicSafariSlug && trip.days === 3) return [
+    { name: 'Arusha', coordinates: [-3.3869, 36.683], dayLabel: 'Days 1 & 3', days: [1, 3] },
+    { name: 'Central Serengeti', coordinates: [-2.4426, 34.8218], dayLabel: 'Days 1–3', days: [1, 2, 3] },
+    { name: 'Ngorongoro Crater', coordinates: [-3.2028, 35.4788], dayLabel: 'Day 3', days: [3] },
+  ];
   if (trip.slug === '4-days-wildlife-bushmen-experience') return [
     { name: 'Tarangire National Park', coordinates: [-3.8333, 36], dayLabel: 'Days 1–2', days: [1, 2] },
     { name: 'Lake Eyasi', coordinates: [-3.65, 35.05], dayLabel: 'Days 3–4', days: [3, 4] },
@@ -95,16 +114,18 @@ export function tripStops(trip: Itinerary): RouteStop[] {
   return result.sort((a, b) => a.days[0] - b.days[0]);
 }
 
-const stagePhotos: [RegExp, string][] = [
-  [/arrival and tarangire/i, 'tarangire-guests'], [/lake eyasi.*hadza/i, 'eyasi-visit'],
-  [/stone town/i, 'zanzibar-stone-town-dhow'], [/zanzibar|beach relaxation/i, 'zanzibar-muyuni-landscape'],
-  [/ngorongoro/i, 'ngorongoro-elephant'], [/tarangire/i, 'tarangire-elephants'], [/manyara/i, 'lake-manyara-flamingos'],
-  [/serengeti|grumeti|ndutu/i, 'serengeti-giraffe'], [/ruaha/i, 'ruaha-elephants'], [/nyerere|selous/i, 'nyerere-waterhole-wildlife'],
-  [/mikumi/i, 'mikumi-vulture'], [/horombo/i, 'kilimanjaro-horombo'], [/uhuru|shira|barranco/i, 'kilimanjaro-hikers'],
-  [/miriakamba|saddle hut/i, 'mount-meru-hikers'], [/arusha/i, 'arusha-mount-meru'],
+const stagePhotoMatches: [RegExp, readonly string[]][] = [
+  [/arrival and tarangire/i, ['tarangire-guests']], [/lake eyasi.*hadza/i, ['eyasi-visit']],
+  [/stone town/i, ['zanzibar-stone-town-dhow']], [/zanzibar|beach relaxation/i, ['zanzibar-muyuni-landscape']],
+  [/ngorongoro/i, ['ngorongoro-elephant']], [/tarangire/i, ['tarangire-elephants']], [/manyara/i, ['lake-manyara-flamingos']],
+  [/serengeti/i, ['serengeti-giraffe', 'serengeti-herd-landscape']],
+  [/ruaha/i, ['ruaha-elephants']], [/nyerere|selous/i, ['nyerere-waterhole-wildlife']],
+  [/mikumi/i, ['mikumi-vulture']], [/horombo/i, ['kilimanjaro-horombo']], [/uhuru|shira|barranco/i, ['kilimanjaro-hikers']],
+  [/miriakamba|saddle hut/i, ['mount-meru-hikers']], [/arusha/i, ['arusha-mount-meru']],
 ];
 
-export function stagePhoto(name: string) {
+export function stagePhotoOptions(name: string): ItineraryPhoto[] {
   const destination = name.split(/\s+to\s+|\s+–\s+/i).at(-1) || name;
-  return stagePhotos.find(([pattern]) => pattern.test(destination))?.[1];
+  const keys = stagePhotoMatches.find(([pattern]) => pattern.test(destination))?.[1] ?? [];
+  return keys.map(key => ({ src: photoUrl(key), alt: photoLabels[key] }));
 }

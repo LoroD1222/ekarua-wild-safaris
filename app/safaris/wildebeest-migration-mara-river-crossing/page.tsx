@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Hero from '../../../design/trip-hero';
 import JumpLinks from '../../../design/trip-nav';
-import Overview from '../../../design/trip-overview';
+import Overview, { maraGallery } from '../../../design/trip-overview';
 import Highlights from '../../../design/trip-highlights';
 import Days from '../../../design/trip-days';
 import Included from '../../../design/trip-included';
@@ -12,6 +12,8 @@ import Faq from '../../../design/faq';
 import { pageMetadata } from '../../metadata';
 import { siteUrl, tripPath } from '../../site';
 import { maraCover, maraHeading, maraSlug } from '../../../content/mara-river';
+import { uniqueStagePhotos } from '../../../content/itinerary-photos';
+import { migrationDays } from '../../../design/migration-days';
 import { getItineraryBySlug } from '../../../sanity/itineraries';
 import { sanityProjectId } from '../../../sanity/env';
 
@@ -37,16 +39,23 @@ export async function generateMetadata() {
 export default async function Itinerary() {
   const trip = await loadTrip();
   const managed = Boolean(sanityProjectId);
-  const days = managed ? trip.stages.map((stage, index) => ({
+  const stageDays = managed ? trip.stages.map((stage, index) => ({
     number: index + 1,
     title: stage.name,
     place: stage.place || '',
     meals: stage.meals || [],
     paragraphs: stage.paragraphs,
-    photo: stage.photo,
+    // Replace the old local Day 5 export, a second crop of the overview scene.
+    photo: stage.photo?.src === '/figma/day-photo1-942d53b191.webp'
+      ? migrationDays[4].photo
+      : stage.photo,
     note: stage.note,
     stay: stage.stay,
-  })) : undefined;
+  })) : migrationDays;
+  const days = uniqueStagePhotos(stageDays, [
+    (trip.cover ?? maraCover).src,
+    ...maraGallery.map(photo => photo.src),
+  ]);
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [

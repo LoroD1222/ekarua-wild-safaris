@@ -1,0 +1,125 @@
+export const experiences = {
+  safari: { label: 'Wildlife safari', photo: '/figma/card-experience-category-d6274f9d32.webp' },
+  kilimanjaro: { label: 'Kilimanjaro trek', photo: '/figma/card-destination-kilimanjaro-33a654e97b.webp' },
+  zanzibar: { label: 'Zanzibar beach', photo: '/figma/card-destination-zanzibar-79f83192b0.webp' },
+  other: { label: 'Other tours', photo: '/figma/card-experience-category4-f9ccf5c33d.webp' },
+} as const;
+
+export type Experience = keyof typeof experiences;
+
+export const parties = [
+  { value: 'solo', label: 'Solo', photo: '/figma/photo-guide-with-guest-0c2a682b78.webp' },
+  { value: 'partner', label: 'With a partner', photo: '/figma/card-itinerary-romantic-safari-and-beach-escape-386b99fd3d.webp' },
+  { value: 'family', label: 'As a family', photo: '/figma/photo1-4e4308144c.webp' },
+  { value: 'group', label: 'With a group', photo: '/figma/photo2-d18613cf9c.webp' },
+] as const;
+
+export const durationOptions = {
+  safari: [['2–3 days', 'A short safari escape'], ['4–6 days', 'The highlights of Tanzania'], ['7–9 days', 'Time to explore more'], ['10+ days', 'An extended safari']],
+  kilimanjaro: [['5 days', 'A shorter mountain itinerary'], ['6 days', 'An extra day on the mountain'], ['7 days', 'More time to acclimatise'], ['8 days', 'A longer mountain experience']],
+  zanzibar: [['2–5 days', 'A taste of island life'], ['6–9 days', 'Time to unwind'], ['10+ days', 'An extended island stay']],
+  other: [['2–5 days', 'A short getaway'], ['6–9 days', 'Time for more experiences'], ['10+ days', 'An extended adventure']],
+} as const;
+
+export const accommodations = [
+  ['Budget', 'Simple stays that keep costs down'],
+  ['Mid-range', 'Comfortable lodges and tented camps'],
+  ['Luxury', 'Exceptional stays in standout locations'],
+  ['Not sure yet', 'Compare options with your planner'],
+] as const;
+export const climbChoices = ['Group climb', 'Private climb', 'Not sure yet'] as const;
+export const dateFlexOptions = ['Exact dates', '± 1 day', '± 2 days', '± 3 days', '± 7 days'] as const;
+export const contactOptions = ['Email', 'WhatsApp', 'Phone call'] as const;
+export const monthNames = Array.from({ length: 12 }, (_, month) => new Intl.DateTimeFormat('en-GB', {
+  month: 'long', timeZone: 'UTC',
+}).format(new Date(Date.UTC(2026, month, 1))));
+
+export type Preferences = {
+  trips: Experience[];
+  party: string;
+  adults: number;
+  teenagers: number;
+  children: number;
+  dateMode: string;
+  month: number;
+  start: string;
+  end: string;
+  flexibility: string;
+  durations: Partial<Record<Experience, string>>;
+  accommodation: string;
+  climb: string;
+  budget: string;
+  notes: string;
+};
+
+export const emptyPreferences: Preferences = {
+  trips: [], party: '', adults: 1, teenagers: 0, children: 0,
+  dateMode: '', month: 0, start: '', end: '', flexibility: 'Exact dates',
+  durations: {}, accommodation: '', climb: '', budget: '', notes: '',
+};
+
+export function listBudgets(trips: readonly Experience[]) {
+  const brackets = trips.length >= 3
+    ? ['Under $6,000', '$6,000–$8,000', '$8,000–$10,000', '$10,000+']
+    : ['Under $2,500', '$2,500–$4,000', '$4,000–$6,000', '$6,000+'];
+  return [...brackets, 'Not sure yet'];
+}
+
+export function needsAccommodation(trips: readonly Experience[]) {
+  return trips.some(trip => trip !== 'kilimanjaro');
+}
+
+export function validStep(step: number, values: Preferences, today: string) {
+  const currentYear = Number(today.slice(0, 4));
+  switch (step) {
+    case 1: return values.trips.length > 0;
+    case 2:
+      return parties.some(party => party.value === values.party)
+        && [values.adults, values.teenagers, values.children].every((count, index) =>
+          Number.isInteger(count) && count >= (index === 0 ? 1 : 0) && count <= 99);
+    case 3:
+      if (values.dateMode === 'flexible') return true;
+      if (values.dateMode === 'specific') return /^\d{4}-\d{2}-\d{2}$/.test(values.start)
+        && /^\d{4}-\d{2}-\d{2}$/.test(values.end) && values.start >= today && values.end >= values.start;
+      return /^\d{4}$/.test(values.dateMode) && Number(values.dateMode) >= currentYear
+        && Number(values.dateMode) <= currentYear + 2 && Number.isInteger(values.month)
+        && values.month >= (Number(values.dateMode) === currentYear ? Number(today.slice(5, 7)) : 1) && values.month <= 12;
+    case 4:
+      return values.trips.every(trip => durationOptions[trip].some(([duration]) => duration === values.durations[trip]));
+    case 5:
+      return (!needsAccommodation(values.trips) || accommodations.some(([label]) => label === values.accommodation))
+        && (!values.trips.includes('kilimanjaro') || climbChoices.some(climb => climb === values.climb));
+    case 6: return listBudgets(values.trips).includes(values.budget);
+    default: return true;
+  }
+}
+
+export function firstIncompleteStep(values: Preferences, today: string) {
+  return [1, 2, 3, 4, 5, 6].find(step => !validStep(step, values, today));
+}
+
+export function tripSummary(values: Preferences) {
+  const dates = values.dateMode === 'flexible' ? 'Flexible dates' : values.dateMode === 'specific'
+    ? [`${values.start} to ${values.end}`, values.flexibility !== 'Exact dates' ? values.flexibility : ''].filter(Boolean).join(' · ')
+    : `${monthNames[values.month - 1]} ${values.dateMode}`;
+  const group = [
+    [values.adults, 'adult', 'adults'],
+    [values.teenagers, 'teenager', 'teenagers'],
+    [values.children, 'child', 'children'],
+  ] as const;
+  const party = parties.find(item => item.value === values.party)?.label;
+  const travellers = group.filter(([count]) => count > 0).map(([count, single, plural]) => `${count} ${count === 1 ? single : plural}`).join(', ');
+  const preferences = [
+    needsAccommodation(values.trips) ? values.accommodation : '',
+    values.trips.includes('kilimanjaro') ? values.climb : '',
+  ].filter(Boolean).join(' · ');
+  return [
+    { step: 1, label: 'Experiences', value: values.trips.map(trip => experiences[trip].label).join(', ') },
+    { step: 2, label: 'Travellers', value: [party, travellers].filter(Boolean).join(' · ') },
+    { step: 3, label: 'Dates', value: dates },
+    { step: 4, label: 'Duration', value: values.trips.map(trip => `${experiences[trip].label}: ${values.durations[trip]}`).join(' · ') },
+    { step: 5, label: 'Preferences', value: preferences },
+    { step: 6, label: 'Budget', value: values.budget === 'Not sure yet' ? values.budget : `${values.budget} per person` },
+    { step: 7, label: 'Trip notes', value: values.notes.trim() || 'No additional preferences' },
+  ];
+}

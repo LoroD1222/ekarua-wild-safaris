@@ -29,8 +29,9 @@
 .plan .script { color: #fe8e01; }
 .plan h2 { margin: 0 0 14px; font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
 .cta, .expand { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; border-radius: 999px; font-weight: 700; }
-.cta { margin-top: 18px; background: #fe8e01; color: #2a1d13; padding: 8px 8px 8px 20px; }
-.cta span { background: white; border-radius: 50%; width: 35px; height: 35px; display: grid; place-items: center; }
+.cta { margin-top: 18px; background: var(--cta-orange); color: var(--white); padding: 8px 8px 8px 20px; }
+.cta:hover { background: var(--cta-hover); }
+.cta span { background: var(--white); color: var(--accent-small); border-radius: 50%; width: 35px; height: 35px; display: grid; place-items: center; }
 .sectionHeader { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
 .expand { padding: 8px 15px; background: white; border: 1px solid #d9cfbf; font-size: .85rem; }
 .timeline { display: grid; gap: 12px; }

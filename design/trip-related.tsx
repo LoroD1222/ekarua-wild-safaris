@@ -20,7 +20,7 @@ export default function SectionYouMightAlsoLike() {
       <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="145:412" data-name="Row">
         <a href={"/safaris/7-days-luxury-fly-in-safari"} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Itinerary – Serengeti & Ngorongoro Crater Fly-in Safari"} >
           <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-            <Image src={"/figma/photo1-64172186c4.webp"} alt={"Serengeti & Ngorongoro Crater Fly-in Safari"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image src={"/figma/hero-eddd2038ad.webp"} alt="" className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1950} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
           </div>
           <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="145:414" data-name="Frame">
@@ -69,7 +69,7 @@ export default function SectionYouMightAlsoLike() {
         </a>
         <a href={"/safaris/8-days-safari-wildebeest-calving-ndutu-area"} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Itinerary – Safari Wildebeest Calving (Ndutu Area)"} >
           <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-            <Image src={"/figma/card-itinerary-safari-wildebeest-calving-ndutu-area-6ad329f72c.webp"} alt={"Safari Wildebeest Calving (Ndutu Area)"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image src={"/figma/card-experience-category2-a2e381dfdf.webp"} alt="" className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
           </div>
           <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="145:442" data-name="Frame">

@@ -1,3 +1,4 @@
+import { plannerPath } from '../app/site';
 import Image from 'next/image';
 
 export default function SectionPageFinish() {
@@ -15,7 +16,7 @@ export default function SectionPageFinish() {
             </h2>
           </div>
           <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="122:465" data-name="Frame">
-            <a href={"/#contact"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
+            <a href={plannerPath} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
               <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="122:467">
                 Plan your trip
               </p>
@@ -207,11 +208,13 @@ export default function SectionPageFinish() {
             <div className="relative shrink-0 size-[16px]" data-node-id="122:554" data-name="Frame">
               <Image src={"/figma/frame8-b3aaea3b6f.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
             </div>
-            <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[0.8125rem] whitespace-nowrap" data-node-id="122:557">
+            <a href="/terms-conditions#payment-terms" className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#fe8e01] text-[0.8125rem] whitespace-nowrap" data-node-id="122:557">
               Secure payments by Pesapal
-            </p>
+            </a>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(249,243,232,0.55)] whitespace-pre" data-node-id="122:558"><a href="https://ekaruawildsafaris.com/terms-conditions/">Terms &amp; Conditions</a><span aria-hidden="true">   ·   </span><span>Privacy</span></p>
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(249,243,232,0.55)] whitespace-pre" data-node-id="122:558">
+            <a href="/terms-conditions">Terms &amp; Conditions</a><span aria-hidden="true">   ·   </span><a href="/privacy">Privacy</a>
+          </p>
         </div>
       </div>
     </div>

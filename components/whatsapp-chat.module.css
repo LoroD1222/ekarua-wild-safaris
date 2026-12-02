@@ -1,0 +1,105 @@
+.link {
+  --whatsapp-green: #25d366;
+  --chat-size: 3.875rem;
+  position: fixed;
+  z-index: 30;
+  inset-block-end: max(1.125rem, calc(env(safe-area-inset-bottom) + .75rem));
+  right: max(1.125rem, calc(env(safe-area-inset-right) + .75rem));
+  display: grid;
+  place-items: center;
+  inline-size: var(--chat-size);
+  block-size: var(--chat-size);
+  isolation: isolate;
+  border-radius: 50%;
+  background: var(--whatsapp-green);
+  color: var(--white);
+  box-shadow: 0 .375rem 1.125rem rgb(17 75 40 / 30%);
+}
+
+.link svg {
+  inline-size: 50%;
+  block-size: 50%;
+  fill: currentColor;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--espresso);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--white), 0 .375rem 1.125rem rgb(17 75 40 / 30%);
+}
+
+.prompt {
+  display: none;
+  position: absolute;
+  right: 0;
+  inset-block-end: calc(100% + .625rem);
+  padding: .5rem .875rem;
+  border-radius: 2rem;
+  background: var(--espresso);
+  color: var(--white);
+  font-size: .8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+:global(body:has(dialog[open])) .link {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1199px) {
+  :global(body:has(.mobile-menu[open])) .link {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .link { --chat-size: 3.25rem; }
+}
+
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .prompt {
+    display: block;
+    animation: chat-prompt 6.6s .8s ease both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prompt { animation: chat-prompt-still 6.2s .8s steps(1, end) forwards; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .link::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -1px;
+    border-radius: inherit;
+    border: 2px solid var(--whatsapp-green);
+    opacity: 0;
+    pointer-events: none;
+    animation: chat-pulse 2.4s ease-out 2;
+  }
+}
+
+@keyframes chat-pulse {
+  from { opacity: .45; scale: 1; }
+  80%, to { opacity: 0; scale: 1.26; }
+}
+
+@keyframes chat-prompt {
+  from { opacity: 0; visibility: visible; translate: 0 .5rem; }
+  5%, 94% { opacity: 1; visibility: visible; translate: 0 0; }
+  to { opacity: 0; visibility: hidden; translate: 0 0; }
+}
+
+@keyframes chat-prompt-still {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}

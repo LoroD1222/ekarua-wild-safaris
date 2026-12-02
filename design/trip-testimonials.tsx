@@ -1,3 +1,4 @@
+import { SafariBookingsMark, TripadvisorSource } from '../components/review-marks';
 import Image from 'next/image';
 
 export default function SectionTestimonials() {
@@ -93,10 +94,8 @@ export default function SectionTestimonials() {
           </a>
         </div>
         <a href="https://www.safaribookings.com/p6833" className="backdrop-blur-[6px] bg-[rgba(255,255,255,0.1)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[10px] pr-[20px] py-[10px] relative rounded-[999px] shrink-0" data-name="SafariBookings pill">
-          <div className="bg-white content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[40px]" data-node-id="145:284" data-name="logo/SafariBookings (swap for real logo)">
-            <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#1e7b3e] text-[0.8125rem] whitespace-nowrap" data-node-id="145:285">
-              SB
-            </p>
+          <div className="bg-[#ea4729] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[40px]" data-node-id="145:284" data-name="logo/SafariBookings (swap for real logo)">
+            <SafariBookingsMark />
           </div>
           <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0" data-node-id="145:286" data-name="Frame">
             <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="145:287" data-name="Frame">
@@ -130,14 +129,6 @@ export default function SectionTestimonials() {
       <div className="h-[56px] relative shrink-0 w-[10px]" data-node-id="145:301" data-name="Frame" />
       <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="145:302" data-name="Review cards">
         <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="145:303" data-name="Card/Review – John K (Tripadvisor)">
-          <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="145:304" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="145:305" data-name="Photo">
-              <Image src={"/figma/card-destination-serengeti-b77f6bb0e7.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="145:306" data-name="Photo">
-              <Image src={"/figma/photo1-4e4308144c.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-          </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="145:307" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="145:308" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="145:309" data-name="Avatar (initial)">
@@ -183,21 +174,11 @@ export default function SectionTestimonials() {
                   <Image src={"/figma/frame5-6e0fcef204.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
                 </div>
               </a>
-              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="145:333">
-                via Tripadvisor
-              </p>
+              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="145:333"><TripadvisorSource /></p>
             </div>
           </div>
         </div>
-        <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col h-[514px] items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px]" data-node-id="145:334" data-name="Card/Review – Aaron McVay (Tripadvisor)">
-          <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="145:335" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="145:336" data-name="Photo">
-              <Image src={"/figma/photo2-07abf0b5f8.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="145:337" data-name="Photo">
-              <Image src={"/figma/photo3-1b40720302.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-          </div>
+        <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="145:334" data-name="Card/Review – Aaron McVay (Tripadvisor)">
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="145:338" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="145:339" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="145:340" data-name="Avatar (initial)">
@@ -245,21 +226,11 @@ export default function SectionTestimonials() {
                   <Image src={"/figma/frame7-4ca5d42a87.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
                 </div>
               </a>
-              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="145:364">
-                via Tripadvisor
-              </p>
+              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="145:364"><TripadvisorSource /></p>
             </div>
           </div>
         </div>
         <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="145:365" data-name="Card/Review – elly m (Tripadvisor)">
-          <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="145:366" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="145:367" data-name="Photo">
-              <Image src={"/figma/photo4-d6d4354be9.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-            <div className="flex-[1_0_0] h-[180px] min-w-px relative rounded-[22px]" data-node-id="145:368" data-name="Photo">
-              <Image src={"/figma/photo5-5146186ca0.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[22px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
-            </div>
-          </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="145:369" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="145:370" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="145:371" data-name="Avatar (initial)">
@@ -307,9 +278,7 @@ export default function SectionTestimonials() {
                   <Image src={"/figma/frame5-6e0fcef204.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
                 </div>
               </a>
-              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="145:395">
-                via Tripadvisor
-              </p>
+              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="145:395"><TripadvisorSource /></p>
             </div>
           </div>
         </div>

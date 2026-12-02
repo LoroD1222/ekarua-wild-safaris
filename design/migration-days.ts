@@ -32,7 +32,7 @@ export const migrationDays: MigrationDay[] = [
     ],
     note: "Share your flight times and we'll arrange the airport pickup.",
     photo: { src: '/figma/day-photo-30aa01f212.webp', alt: 'Dinner around the table on an Ekarua safari', position: '50% 58%' },
-    stay: { lodge: 'Arusha Serena Hotel', area: 'Arusha', caption: 'The Arusha landscape', photo: { src: '/itinerary/arusha-mount-meru.webp', alt: 'Mount Meru rising above wooded hills in the evening light' } },
+    stay: { lodge: 'Arusha Serena Hotel', area: 'Arusha', caption: 'Mountain landscape', photo: { src: '/itinerary/arusha-mount-meru.webp', alt: 'A mountain rising above wooded hills in the evening light' } },
   },
   {
     number: 2, title: 'Arusha to Central Serengeti', place: 'Serengeti National Park', meals: fullBoard, mealNode: 305,
@@ -41,7 +41,7 @@ export const migrationDays: MigrationDay[] = [
       'Watch the open grassland for giraffes and elephants, then scan the shade for resting cats. Spend the night in the central plains before heading north.',
     ],
     photo: { src: '/itinerary/serengeti-giraffe.webp', alt: 'Giraffe stepping across the open Serengeti grassland', position: '50% 75%' },
-    stay: { lodge: 'Serengeti Heritage Camp (Central)', area: 'Central Serengeti', caption: 'The central plains', photo: { src: '/itinerary/serengeti-herd-landscape.webp', alt: 'Zebras and wildebeest grazing among grasses and acacia trees' } },
+    stay: { lodge: 'Serengeti Heritage Camp (Central)', area: 'Central Serengeti' },
   },
   {
     number: 3, title: 'Central to Northern Serengeti', place: 'Kogatende', meals: fullBoard, mealNode: 331,
@@ -65,7 +65,7 @@ export const migrationDays: MigrationDay[] = [
       'Spend a second full day in the north. Your guide can revisit a crossing point if the herds gather or follow their movement across the grassland.',
       'Between river stops, look for lions, leopards and cheetahs in the surrounding country. Return to the migration camp for your final night in Kogatende.',
     ],
-    photo: { src: '/figma/day-photo1-942d53b191.webp', alt: 'Lions resting in the grass beside an Ekarua safari vehicle', position: '50% 65%' }, stay: northernCamp,
+    photo: { src: '/figma/photo-8d0fe69398.webp', alt: 'Two safari vehicles out on a game drive' }, stay: northernCamp,
   },
   {
     number: 6, title: 'Northern Serengeti to Ngorongoro', place: 'Ngorongoro Conservation Area', meals: fullBoard, mealNode: 427,
@@ -82,6 +82,6 @@ export const migrationDays: MigrationDay[] = [
       'Descend from the rim for a half-day game drive on the Ngorongoro Crater floor. Look for elephants and lions in the grassland, flamingos by the water and, with luck, a black rhino.',
       'After lunch, leave the crater and drive back to Arusha for your onward flight.',
     ],
-    photo: { src: '/itinerary/ngorongoro-elephant.webp', alt: 'An elephant and white egrets in green grass at Ngorongoro', position: '50% 70%' },
+    photo: { src: '/itinerary/ngorongoro-elephant.webp', alt: 'A young elephant and white egrets in green grass', position: '50% 70%' },
   },
 ];

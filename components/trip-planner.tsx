@@ -1,0 +1,345 @@
+'use client';
+
+import Image from 'next/image';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { email, whatsappUrl } from '../app/site';
+import {
+  accommodations, climbChoices, contactOptions, dateFlexOptions, durationOptions,
+  emptyPreferences, experiences, firstIncompleteStep, listBudgets, monthNames,
+  needsAccommodation, parties, tripSummary, validStep, type Experience, type Preferences,
+} from '../content/trip-planner';
+import styles from '../app/plan-your-trip/planner.module.css';
+
+const stepTitles = [
+  'What would you like to experience?', 'Who are you travelling with?', 'When would you like to travel?',
+  'How long would you like to stay?', 'A few more details', 'What’s your budget per person?',
+  'Tell us about your ideal trip', 'Your trip at a glance',
+];
+const draftKey = 'ekarua-trip-planner-v1';
+const contactDefaults = { firstName: '', lastName: '', email: '', phone: '', method: 'Email' };
+
+function localDate() {
+  const today = new Date();
+  return [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
+}
+
+function restoreDraft(today: string) {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(draftKey) || 'null');
+    const values = { ...emptyPreferences, ...saved?.values } as Preferences;
+    if (!saved || !Array.isArray(values.trips) || !values.durations || typeof values.durations !== 'object'
+      || Object.entries(emptyPreferences).some(([key, value]) => typeof values[key as keyof Preferences] !== typeof value)) return null;
+    values.trips = [...new Set(values.trips.filter(trip => Object.hasOwn(experiences, trip)))];
+    values.notes = values.notes.slice(0, 2000);
+    const step = Math.min(Math.max(Math.trunc(Number(saved.step)) || 1, 1), firstIncompleteStep(values, today) ?? 8);
+    return { values, step };
+  } catch {
+    return null;
+  }
+}
+
+type Choice = { value: string; label: string; photo?: string; description?: string; disabled?: boolean };
+
+function Choices({ legend, name, choices, selected, onChange, multiple = false, layout = 'pills', hideLegend = false }: {
+  legend: string; name: string; choices: readonly Choice[]; selected: string | readonly string[];
+  onChange: (value: string) => void; multiple?: boolean; layout?: 'pills' | 'photos' | 'details'; hideLegend?: boolean;
+}) {
+  return (
+    <fieldset className={styles.fieldset}>
+      <legend className={hideLegend ? 'sr-only' : undefined}>{legend}</legend>
+      <div className={styles[layout]}>
+        {choices.map(choice => (
+          <label key={choice.value} className={styles.choice}>
+            <input type={multiple ? 'checkbox' : 'radio'} name={name} value={choice.value} disabled={choice.disabled}
+              checked={typeof selected === 'string' ? selected === choice.value : selected.includes(choice.value)}
+              onChange={() => onChange(choice.value)} />
+            {choice.photo && <span className={styles.photo}>
+              <Image src={choice.photo} alt="" fill sizes="(max-width: 600px) 45vw, 250px" />
+            </span>}
+            <span className={styles.choiceLabel}>{choice.label}</span>
+            {choice.description && <span className={styles.choiceDescription}>{choice.description}</span>}
+            {layout !== 'pills' && <span className={styles.tick} aria-hidden="true">✓</span>}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+const labeled = (values: readonly string[]): Choice[] => values.map(value => ({ value, label: value }));
+
+export function TripPlanner() {
+  const [values, setValues] = useState(emptyPreferences);
+  const [step, setStep] = useState(1);
+  const [contact, setContact] = useState(contactDefaults);
+  const [today, setToday] = useState('');
+  const [editing, setEditing] = useState(false);
+  const [error, setError] = useState('');
+  const [unsent, setUnsent] = useState('');
+  const [pending, setPending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const sending = useRef(false);
+  const lastRequest = useRef<{ key: string; signature: string } | null>(null);
+  const summary = tripSummary(values);
+  const currentYear = Number(today.slice(0, 4));
+  const showCounters = values.party === 'family' || values.party === 'group';
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const date = localDate();
+      const draft = restoreDraft(date);
+      if (draft) {
+        setValues(draft.values);
+        setStep(draft.step);
+      }
+      setToday(date);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    if (!today || sent) return;
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify({ values, step }));
+    } catch {
+      // The planner still works without browser storage.
+    }
+  }, [values, step, today, sent]);
+
+  function update<K extends keyof Preferences>(key: K, value: Preferences[K]) {
+    setValues(previous => ({ ...previous, [key]: value }));
+    setError('');
+  }
+
+  function updateContact(key: keyof typeof contactDefaults, value: string) {
+    setContact(previous => ({ ...previous, [key]: value }));
+    setError('');
+  }
+
+  function goTo(nextStep: number) {
+    setStep(nextStep);
+    setError('');
+    requestAnimationFrame(() => heading.current?.focus());
+  }
+
+  function selectExperience(trip: Experience) {
+    const trips = values.trips.includes(trip) ? values.trips.filter(value => value !== trip) : [...values.trips, trip];
+    const durations = Object.fromEntries(Object.entries(values.durations).filter(([key]) => trips.includes(key as Experience)));
+    setValues(previous => ({
+      ...previous, trips, durations, budget: listBudgets(trips).includes(previous.budget) ? previous.budget : '',
+    }));
+  }
+
+  function selectParty(party: string) {
+    setValues(previous => {
+      if (party === 'solo' || party === 'partner') return { ...previous, party, adults: party === 'solo' ? 1 : 2, teenagers: 0, children: 0 };
+      return { ...previous, party, adults: Math.max(2, previous.adults) };
+    });
+  }
+
+  function selectDateMode(dateMode: string) {
+    const month = Number(dateMode) === currentYear && values.month < Number(today.slice(5, 7)) ? 0 : values.month;
+    setValues(previous => ({ ...previous, dateMode, month }));
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!today || sending.current || !validStep(step, values, today)) return;
+    if (step < 8) {
+      goTo(step + 1);
+      return;
+    }
+    const incomplete = firstIncompleteStep(values, today);
+    if (incomplete) {
+      goTo(incomplete);
+      return;
+    }
+
+    const firstName = contact.firstName.trim();
+    const lastName = contact.lastName.trim();
+    const number = contact.phone.trim();
+    if (!firstName || !lastName) {
+      setError('Enter your first and last name.');
+      return;
+    }
+    if ((number || contact.method !== 'Email') && !/^\+[1-9]\d{6,14}$/.test(number.replace(/[\s()-]/g, ''))) {
+      setError('Enter a phone number with its international calling code, such as +255.');
+      return;
+    }
+
+    const message = [
+      'Trip planner request', ...summary.map(row => `${row.label}: ${row.value}`),
+      `Preferred contact: ${contact.method}`, number && `Phone: ${number}`,
+    ].filter(Boolean).join('\n');
+    const body = new FormData();
+    body.set('name', `${firstName} ${lastName}`);
+    body.set('email', contact.email.trim());
+    body.set('message', message);
+    body.set('company', String(new FormData(event.currentTarget).get('company') ?? ''));
+    const signature = JSON.stringify([...body]);
+    if (lastRequest.current?.signature !== signature) lastRequest.current = { signature, key: crypto.randomUUID() };
+
+    sending.current = true;
+    setPending(true);
+    setError('');
+    setUnsent('');
+    try {
+      const response = await fetch('/api/inquiry', {
+        method: 'POST', headers: { 'Idempotency-Key': lastRequest.current.key }, body,
+      });
+      const result = await response.json() as { message: string };
+      if (!response.ok) {
+        setError(result.message);
+        if (response.status >= 500) setUnsent(message);
+        return;
+      }
+      setSent(true);
+      try { sessionStorage.removeItem(draftKey); } catch { /* Storage is optional. */ }
+      requestAnimationFrame(() => heading.current?.focus());
+    } catch {
+      setError('We couldn’t send your trip request. Try again or contact our team directly.');
+      setUnsent(message);
+    } finally {
+      sending.current = false;
+      setPending(false);
+    }
+  }
+
+  function downloadSummary() {
+    const contents = ['Ekarua Wild Safaris trip request', ...summary.map(row => `${row.label}: ${row.value}`)].join('\n');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([contents], { type: 'text/plain' }));
+    link.download = 'ekarua-trip-request.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  function renderStep() {
+    switch (step) {
+      case 1: return <>
+        <p className={styles.intro}>Choose one experience or combine a few.</p>
+        <Choices name="experiences" legend="Experiences" hideLegend layout="photos" multiple selected={values.trips}
+          choices={Object.entries(experiences).map(([value, option]) => ({ value, ...option }))}
+          onChange={value => selectExperience(value as Experience)} />
+      </>;
+      case 2: return <>
+        <Choices name="party" legend="Travel companions" hideLegend layout="photos" selected={values.party} choices={parties} onChange={selectParty} />
+        {showCounters && <fieldset className={styles.fieldset}>
+          <legend>How many people are travelling?</legend>
+          <div className={styles.counters}>
+            {([['adults', 'Adults', '18 and over', 1], ['teenagers', 'Teenagers', '12–17 years', 0], ['children', 'Children', 'Under 12', 0]] as const)
+              .map(([name, label, age, min]) => (
+                <div key={name} className={styles.counter}>
+                  <span><strong>{label}</strong><small>{age}</small></span>
+                  <div>
+                    <button type="button" aria-label={`Remove ${label.toLowerCase()}`} disabled={values[name] <= min} onClick={() => update(name, values[name] - 1)}>−</button>
+                    <output aria-label={label}>{values[name]}</output>
+                    <button type="button" aria-label={`Add ${label.toLowerCase()}`} disabled={values[name] >= 99} onClick={() => update(name, values[name] + 1)}>+</button>
+                  </div>
+                </div>
+              ))}
+          </div>
+        </fieldset>}
+      </>;
+      case 3: return <>
+        <Choices name="dateMode" legend="Travel date options" hideLegend selected={values.dateMode} onChange={selectDateMode}
+          choices={[{ value: 'specific', label: 'Specific dates' }, ...labeled([0, 1, 2].map(offset => String(currentYear + offset))), { value: 'flexible', label: 'I’m flexible' }]} />
+        {values.dateMode === 'specific' && <>
+          <div className={styles.fields}>
+            <label>Trip start<input type="date" value={values.start} min={today} required onChange={event => update('start', event.target.value)} /></label>
+            <label>Trip end<input type="date" value={values.end} min={values.start || today} required onChange={event => update('end', event.target.value)} /></label>
+          </div>
+          <Choices name="flexibility" legend="How flexible are your dates?" selected={values.flexibility} onChange={value => update('flexibility', value)} choices={labeled(dateFlexOptions)} />
+        </>}
+        {/^[0-9]{4}$/.test(values.dateMode) && <Choices name="month" legend="Select a month" selected={String(values.month)} onChange={value => update('month', Number(value))}
+          choices={monthNames.map((label, index) => ({ label, value: String(index + 1), disabled: Number(values.dateMode) === currentYear && index + 1 < Number(today.slice(5, 7)) }))} />}
+      </>;
+      case 4: return values.trips.map(trip => (
+        <Choices key={trip} name={`duration-${trip}`} legend={experiences[trip].label} layout="details" selected={values.durations[trip] || ''}
+          choices={durationOptions[trip].map(([value, description]) => ({ value, label: value, description }))}
+          onChange={value => update('durations', { ...values.durations, [trip]: value })} />
+      ));
+      case 5: return <>
+        {needsAccommodation(values.trips) && <Choices name="accommodation" legend="What kind of accommodation do you prefer?" layout="details"
+          choices={accommodations.map(([value, description]) => ({ value, label: value, description }))}
+          selected={values.accommodation} onChange={value => update('accommodation', value)} />}
+        {values.trips.includes('kilimanjaro') && <Choices name="climb" legend="Would you prefer a group or private climb?"
+          choices={labeled(climbChoices)} selected={values.climb} onChange={value => update('climb', value)} />}
+      </>;
+      case 6: return <>
+        <p className={styles.intro}>An estimate in US dollars is enough. Please exclude international flights.</p>
+        <Choices name="budget" legend="Budget in US dollars" hideLegend choices={labeled(listBudgets(values.trips))}
+          selected={values.budget} onChange={value => update('budget', value)} />
+      </>;
+      case 7: return <label className={styles.notes}>Your ideas <span>(optional)</span>
+        <textarea value={values.notes} maxLength={2000} onChange={event => update('notes', event.target.value)}
+          placeholder="A special occasion, a place you want to see, or a pace that suits you." />
+      </label>;
+      case 8: return <>
+        <dl className={styles.summary}>
+          {summary.map(row => <div key={row.label}>
+            <dt>{row.label}</dt><dd>{row.value}</dd>
+            <button type="button" aria-label={`Edit ${row.label.toLowerCase()}`} onClick={() => { setEditing(true); goTo(row.step); }}>Edit</button>
+          </div>)}
+        </dl>
+        <fieldset className={styles.fieldset}>
+          <legend>Your contact details</legend>
+          <div className={styles.fields}>
+            <label>First name<input required maxLength={49} autoComplete="given-name" value={contact.firstName} onChange={event => updateContact('firstName', event.target.value)} /></label>
+            <label>Last name<input required maxLength={50} autoComplete="family-name" value={contact.lastName} onChange={event => updateContact('lastName', event.target.value)} /></label>
+            <label>Email address<input required type="email" maxLength={254} autoComplete="email" value={contact.email} onChange={event => updateContact('email', event.target.value)} /></label>
+            <label>Phone number{contact.method === 'Email' && ' (optional)'}
+              <input type="tel" autoComplete="tel" required={contact.method !== 'Email'} maxLength={24} placeholder="+255…" value={contact.phone} onChange={event => updateContact('phone', event.target.value)} />
+            </label>
+          </div>
+        </fieldset>
+        <Choices name="method" legend="How should we get in touch?" choices={labeled(contactOptions)} selected={contact.method}
+          onChange={method => updateContact('method', method)} />
+      </>;
+    }
+  }
+
+  if (sent) return (
+    <section className={styles.planner}>
+      <p className={styles.kicker}>Request received</p>
+      <h1 ref={heading} tabIndex={-1}>Thank you, {contact.firstName.trim()}!</h1>
+      <p className={styles.intro}>Our Arusha team will use these details to shape a safari proposal and get in touch by {contact.method.toLowerCase()}.</p>
+      <h2 className={styles.confirmationHeading}>Your trip at a glance</h2>
+      <dl className={`${styles.summary} ${styles.confirmed}`}>
+        {summary.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
+      </dl>
+      <button type="button" className={styles.primary} onClick={downloadSummary}>Download your trip summary</button>
+    </section>
+  );
+
+  return (
+    <section className={styles.planner} aria-label="Trip planner">
+      <div className={styles.progressLabel}>
+        <p className={styles.kicker}>Plan your trip</p>
+        <p>Step {step} of {stepTitles.length}</p>
+      </div>
+      <progress className={styles.progress} max={stepTitles.length} value={step} aria-label="Trip planner progress" />
+      <h1 ref={heading} tabIndex={-1}>{stepTitles[step - 1]}</h1>
+      <form onSubmit={submit} aria-busy={pending}>
+        <fieldset className={styles.formContents} disabled={pending}>
+          {renderStep()}
+          <label hidden>Company<input name="company" tabIndex={-1} autoComplete="off" /></label>
+          {error && <div className={styles.error}>
+            <p role="alert">{error}</p>
+            {unsent && <a href={`${whatsappUrl}?text=${encodeURIComponent(unsent)}`}>Share these trip details on WhatsApp</a>}
+          </div>}
+          <div className={styles.actions}>
+            {step > 1 && <button type="button" className={styles.secondary} onClick={() => goTo(step - 1)}>Back</button>}
+            {editing && step < 8 && !firstIncompleteStep(values, today) &&
+              <button type="button" className={styles.secondary} onClick={() => { setEditing(false); goTo(8); }}>Return to summary</button>}
+            <button type="submit" className={styles.primary} disabled={!today || !validStep(step, values, today)}>
+              {pending ? 'Sending…' : step === 8 ? 'Send my trip request' : 'Next'}
+            </button>
+          </div>
+        </fieldset>
+      </form>
+      <p className={styles.help}>Prefer to talk? <a href={whatsappUrl}>Chat on WhatsApp</a> or <a href={`mailto:${email}`}>email our team</a>.</p>
+    </section>
+  );
+}

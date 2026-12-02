@@ -1,3 +1,4 @@
+import { SafariBookingsMark, TripadvisorSource } from '../components/review-marks';
 import Image from 'next/image';
 
 export default function SectionTestimonials() {
@@ -93,10 +94,8 @@ export default function SectionTestimonials() {
           </a>
         </div>
         <a href="https://www.safaribookings.com/p6833" className="backdrop-blur-[6px] bg-[rgba(255,255,255,0.1)] border border-[rgba(255,255,255,0.25)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[10px] pr-[20px] py-[10px] relative rounded-[999px] shrink-0" data-name="SafariBookings pill">
-          <div className="bg-white content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[40px]" data-node-id="116:340" data-name="logo/SafariBookings (swap for real logo)">
-            <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#1e7b3e] text-[0.8125rem] whitespace-nowrap" data-node-id="116:341">
-              SB
-            </p>
+          <div className="bg-[#ea4729] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[40px]" data-node-id="116:340" data-name="logo/SafariBookings (swap for real logo)">
+            <SafariBookingsMark />
           </div>
           <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0" data-node-id="116:342" data-name="Frame">
             <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="116:343" data-name="Frame">
@@ -183,9 +182,7 @@ export default function SectionTestimonials() {
                   <Image src={"/figma/frame5-6e0fcef204.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
                 </div>
               </a>
-              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="116:443">
-                via Tripadvisor
-              </p>
+              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="116:443"><TripadvisorSource /></p>
             </div>
           </div>
         </div>
@@ -245,9 +242,7 @@ export default function SectionTestimonials() {
                   <Image src={"/figma/frame7-4ca5d42a87.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
                 </div>
               </a>
-              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="116:474">
-                via Tripadvisor
-              </p>
+              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="116:474"><TripadvisorSource /></p>
             </div>
           </div>
         </div>
@@ -307,9 +302,7 @@ export default function SectionTestimonials() {
                   <Image src={"/figma/frame5-6e0fcef204.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
                 </div>
               </a>
-              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="116:505">
-                via Tripadvisor
-              </p>
+              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.45)] whitespace-nowrap" data-node-id="116:505"><TripadvisorSource /></p>
             </div>
           </div>
         </div>
