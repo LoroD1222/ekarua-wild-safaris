@@ -2,13 +2,15 @@
   position: relative;
   z-index: 2;
   isolation: isolate;
-  min-height: 824px;
-  min-height: max(824px, 100svh);
+  min-height: 48rem;
+  min-height: clamp(48rem, 84svh, 56rem);
   color: var(--white);
 }
 
 @supports (min-height: calc(100svh / (100vw / 1440px))) {
-  .home-hero { min-height: max(824px, calc(100svh / var(--stage-scale, 1))); }
+  .home-hero {
+    min-height: clamp(48rem, calc(84svh / var(--stage-scale, 1)), calc(56rem / var(--stage-scale, 1)));
+  }
 }
 
 .home-hero-media,
@@ -91,10 +93,6 @@
   pointer-events: auto;
 }
 
-.home-hero .desktop-nav {
-  background: rgb(26 18 11 / 55%);
-}
-
 .home-copy {
   position: absolute;
   z-index: 4;
@@ -140,8 +138,7 @@
   gap: 18px;
   padding: 8px 8px 8px 30px;
   border-radius: 999px;
-  background: var(--orange);
-  text-shadow: var(--cta-label-shadow);
+  background: var(--cta-background);
   color: var(--white);
   font: 1.125rem/1.2 var(--font-sigmar-one), sans-serif;
   pointer-events: auto;
@@ -472,6 +469,18 @@
 }
 
 @media (min-width: 1200px) {
+  .home-reviews-band { isolation: isolate; }
+
+  .home-reviews-band::before {
+    content: "";
+    position: absolute;
+    inset: -5rem 0;
+    z-index: -1;
+    background: var(--espresso);
+    mask: url('/figma/rectangle52-bce8c1be8e.svg') center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
   .home-about-band {
     position: relative;
     isolation: isolate;
@@ -496,6 +505,58 @@
   .home-hero-primary { transition: background-color .2s ease; }
   .home-hero-arrow { transition: translate .2s ease; }
   .home-hero-primary:hover .home-hero-arrow { translate: -3px 0; }
+}
+
+#popular [data-name^="Card/Trip"]:is(:hover, :focus-visible) {
+  border-color: var(--orange);
+  filter: none;
+}
+
+#popular [data-name^="Card/Trip"]:is(:hover, :focus-visible) h3 {
+  color: var(--accent-small);
+}
+
+#popular [data-name^="Card/Trip"]:is(:hover, :focus-visible) [data-name="Open"] {
+  background: var(--ink);
+}
+
+#popular [data-name="Tabs"] > :not([aria-pressed="true"]):is(:hover, :focus-visible),
+#popular [data-name="Slider arrows"] > button:enabled:is(:hover, :focus-visible) {
+  background: #fff0db;
+  border-color: var(--orange);
+}
+
+#popular [data-name="Slider arrows"] > button:enabled:last-child:is(:hover, :focus-visible) {
+  background: var(--ink);
+}
+
+#popular [data-name="Tabs"] > [aria-pressed="true"]:is(:hover, :focus-visible) {
+  background: var(--cta-hover);
+}
+
+#popular :is([data-name^="Card/Trip"], [data-name="Tabs"] > *, [data-name="Slider arrows"] > button, [data-name="Footer"] > a):focus-visible {
+  outline-offset: -3px;
+}
+
+#popular [data-name="Footer"] > a:last-child:is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .22em;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #popular :is([data-name^="Card/Trip"], [data-name="Tabs"] > *, [data-name="Slider arrows"] > button, [data-name="Open"], h3) {
+    transition: border-color .24s ease, background-color .24s ease, color .24s ease;
+  }
+
+  #popular [data-name="Photo"] > img { transition: scale .45s cubic-bezier(.2,.65,.3,1); }
+  #popular [data-name^="Card/Trip"]:is(:hover, :focus-visible) [data-name="Photo"] > img { scale: 1.045; }
+
+  #popular :is([data-name="Open"], [data-name="Slider arrows"], [data-name="Footer"]) img { transition: translate .24s ease; }
+  #popular [data-name^="Card/Trip"]:is(:hover, :focus-visible) [data-name="Open"] img,
+  #popular [data-name="Footer"] > a:first-child:is(:hover, :focus-visible) img { translate: 2px -2px; }
+  #popular [data-name="Slider arrows"] > button:enabled:is(:hover, :focus-visible) img { translate: -3px 0; }
+  #popular [data-name="Slider arrows"] > button:enabled:last-child:is(:hover, :focus-visible) img { translate: 3px 0; }
 }
 
 @media (prefers-contrast: no-preference) {

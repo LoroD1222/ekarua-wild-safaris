@@ -92,9 +92,8 @@
   min-height: 2.75rem;
   padding-inline: 1rem;
   border-radius: 2rem;
-  background: var(--orange);
+  background: var(--cta-background);
   color: var(--white);
-  text-shadow: var(--cta-label-shadow);
   font-weight: 600;
 }
 

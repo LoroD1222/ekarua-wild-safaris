@@ -24,20 +24,26 @@ for (const { path } of pages) {
   });
 }
 
-test('the desktop homepage hero fills the first screen and uses the heading orange for its CTAs', async ({ page }) => {
+test('the desktop homepage hero fits above the experiences and uses the heading orange for its CTAs', async ({ page }) => {
   await page.setViewportSize({ width: 1206, height: 1065 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
 
   const hero = page.locator('.home-hero');
-  expect((await hero.boundingBox())!.height).toBeGreaterThanOrEqual(1064);
+  const heroHeight = (await hero.boundingBox())!.height;
+  expect(heroHeight).toBeGreaterThan(820);
+  expect(heroHeight).toBeLessThan(950);
   await expect(hero.locator('.home-hero-poster')).toBeInViewport({ ratio: 1 });
   await expect(hero.locator('.home-hero-primary')).toBeInViewport({ ratio: 1 });
+  await expect(hero.locator('.desktop-nav')).toHaveCSS('background-color', 'rgba(255, 255, 255, 0.11)');
+  await expect(hero.locator('.desktop-nav')).toHaveCSS('backdrop-filter', 'blur(8px)');
 
   const orange = await hero.locator('.home-hero-accent').evaluate(el => getComputedStyle(el).color);
   await expect(hero.locator('.site-plan')).toHaveCSS('background-color', orange);
   await expect(hero.locator('.home-hero-primary')).toHaveCSS('background-color', orange);
   await expect(page.locator('#experiences [data-name^="Button/"]')).toHaveCSS('background-color', orange);
+  await expect(hero.locator('.home-hero-label')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(hero.locator('.home-hero-label')).toHaveCSS('text-shadow', 'none');
 });
 
 test('desktop menus, itinerary navigation and accordion', async ({ page }) => {

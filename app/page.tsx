@@ -7,7 +7,6 @@ import Experiences from '../design/experiences';
 import WhyTravel from '../design/why-travel';
 import Destinations from '../design/destinations';
 import Popular from '../design/popular';
-import ReviewsArt from '../design/reviews-art';
 import Testimonials from '../design/testimonials';
 import Contact from '../design/contact-cta';
 import Faq from '../design/faq';
@@ -45,7 +44,6 @@ export default function Home() {
         <div className="home-about-band"><WhyTravel /></div>
         <Destinations />
         <Popular />
-        <div className="home-band"><ReviewsArt /></div>
         <div className="home-reviews-band"><Testimonials /></div>
         <Contact />
         <Faq />

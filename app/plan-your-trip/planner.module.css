@@ -80,7 +80,7 @@
 .confirmationHeading { margin-top: 1.75rem; text-align: center; font-size: 1.25rem; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; justify-content: flex-end; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px dashed #cbbba7; }
 .primary, .secondary { min-height: 3rem; padding: .65rem 1.25rem; border-radius: 999px; font-weight: 700; }
-.primary { background: var(--orange); color: var(--white); text-shadow: var(--cta-label-shadow); }
+.primary { background: var(--cta-background); color: var(--white); }
 .primary:hover:enabled { background: var(--cta-hover); }
 .primary:disabled { background: #e0d3c1; color: #594b3d; }
 .secondary { border: 1px solid #a99a89; background: var(--white); color: var(--ink); }
