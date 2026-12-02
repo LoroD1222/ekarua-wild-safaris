@@ -47,7 +47,7 @@ export async function POST(request: Request) {
   const message = read('message');
   if (read('company')) return result('Your inquiry was sent.', 200);
 
-  if (name.length < 2 || name.length > 100 || replyTo.length > 254 ||
+  if (!name || name.length > 100 || replyTo.length > 254 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo) || message.length < 10 || message.length > 3000) {
     return result('Enter your name, a valid email address, and at least 10 characters about your trip.', 400);
   }

@@ -11,7 +11,7 @@ export const parties = [
   { value: 'solo', label: 'Solo', photo: '/figma/photo-guide-with-guest-0c2a682b78.webp' },
   { value: 'partner', label: 'With a partner', photo: '/figma/card-itinerary-romantic-safari-and-beach-escape-386b99fd3d.webp' },
   { value: 'family', label: 'As a family', photo: '/figma/photo1-4e4308144c.webp' },
-  { value: 'group', label: 'With a group', photo: '/figma/photo2-d18613cf9c.webp' },
+  { value: 'group', label: 'With a group', photo: '/figma/photo1-92f6220992.webp' },
 ] as const;
 
 export const durationOptions = {
@@ -29,7 +29,25 @@ export const accommodations = [
 ] as const;
 export const climbChoices = ['Group climb', 'Private climb', 'Not sure yet'] as const;
 export const dateFlexOptions = ['Exact dates', '± 1 day', '± 2 days', '± 3 days', '± 7 days'] as const;
-export const contactOptions = ['Email', 'WhatsApp', 'Phone call'] as const;
+export const contactOptions = ['Email', 'WhatsApp'] as const;
+
+const countryCodes = `
+  AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ
+  CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR
+  GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP
+  KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT
+  MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW
+  SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG
+  UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW
+`.trim().split(/\s+/);
+const countryNames = new Intl.DisplayNames('en', { type: 'region' });
+const countrySort = new Intl.Collator('en');
+
+export const countries = countryCodes.map(code => ({
+  code,
+  name: countryNames.of(code) ?? code,
+  flag: String.fromCodePoint(...Array.from(code, letter => 0x1f1e6 + letter.charCodeAt(0) - 65)),
+})).sort((left, right) => countrySort.compare(left.name, right.name));
 export const monthNames = Array.from({ length: 12 }, (_, month) => new Intl.DateTimeFormat('en-GB', {
   month: 'long', timeZone: 'UTC',
 }).format(new Date(Date.UTC(2026, month, 1))));
@@ -60,9 +78,9 @@ export const emptyPreferences: Preferences = {
 
 export function listBudgets(trips: readonly Experience[]) {
   const brackets = trips.length >= 3
-    ? ['Under $6,000', '$6,000–$8,000', '$8,000–$10,000', '$10,000+']
-    : ['Under $2,500', '$2,500–$4,000', '$4,000–$6,000', '$6,000+'];
-  return [...brackets, 'Not sure yet'];
+    ? ['$2,000–$6,000', '$6,000–$8,000', '$8,000–$10,000', '$10,000+']
+    : ['$2,000–$4,000', '$4,000–$6,000', '$6,000+'];
+  return ['Under $2,000', ...brackets, 'Not sure yet'];
 }
 
 export function needsAccommodation(trips: readonly Experience[]) {
@@ -114,12 +132,12 @@ export function tripSummary(values: Preferences) {
     values.trips.includes('kilimanjaro') ? values.climb : '',
   ].filter(Boolean).join(' · ');
   return [
-    { step: 1, label: 'Experiences', value: values.trips.map(trip => experiences[trip].label).join(', ') },
-    { step: 2, label: 'Travellers', value: [party, travellers].filter(Boolean).join(' · ') },
-    { step: 3, label: 'Dates', value: dates },
-    { step: 4, label: 'Duration', value: values.trips.map(trip => `${experiences[trip].label}: ${values.durations[trip]}`).join(' · ') },
-    { step: 5, label: 'Preferences', value: preferences },
-    { step: 6, label: 'Budget', value: values.budget === 'Not sure yet' ? values.budget : `${values.budget} per person` },
-    { step: 7, label: 'Trip notes', value: values.notes.trim() || 'No additional preferences' },
+    { label: 'Experiences', value: values.trips.map(trip => experiences[trip].label).join(', ') },
+    { label: 'Travellers', value: [party, travellers].filter(Boolean).join(' · ') },
+    { label: 'Dates', value: dates },
+    { label: 'Duration', value: values.trips.map(trip => `${experiences[trip].label}: ${values.durations[trip]}`).join(' · ') },
+    { label: 'Preferences', value: preferences },
+    { label: 'Budget', value: values.budget === 'Not sure yet' ? values.budget : `${values.budget} per person` },
+    { label: 'Trip notes', value: values.notes.trim() || 'No additional preferences' },
   ];
 }

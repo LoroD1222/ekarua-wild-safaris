@@ -1,10 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { email, whatsappUrl } from '../app/site';
 import {
-  accommodations, climbChoices, contactOptions, dateFlexOptions, durationOptions,
+  accommodations, climbChoices, contactOptions, countries, dateFlexOptions, durationOptions,
   emptyPreferences, experiences, firstIncompleteStep, listBudgets, monthNames,
   needsAccommodation, parties, tripSummary, validStep, type Experience, type Preferences,
 } from '../content/trip-planner';
@@ -13,10 +13,17 @@ import styles from '../app/plan-your-trip/planner.module.css';
 const stepTitles = [
   'What would you like to experience?', 'Who are you travelling with?', 'When would you like to travel?',
   'How long would you like to stay?', 'A few more details', 'What’s your budget per person?',
-  'Tell us about your ideal trip', 'Your trip at a glance',
+  'Tell us about your ideal trip', 'How can we reach you?',
 ];
 const draftKey = 'ekarua-trip-planner-v1';
-const contactDefaults = { firstName: '', lastName: '', email: '', phone: '', method: 'Email' };
+const contactDefaults = { firstName: '', country: '', email: '', phone: '', method: 'Email' };
+
+const accommodationIcons: Record<(typeof accommodations)[number][0], ReactNode> = {
+  Budget: <path d="M3 21h18L12 4 3 21Zm5 0 4-7 4 7" />,
+  'Mid-range': <path d="M3 18v3m18-3v3M3 11h18a1 1 0 0 1 1 1v6H2v-6a1 1 0 0 1 1-1Zm2 0V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M12 8v3" />,
+  Luxury: <path d="m12 22 9-11-4-6H7l-4 6 9 11Zm0 0 3-11-2-6m-1 17L9 11l2-6m10 6H3" />,
+  'Not sure yet': <><circle cx="12" cy="12" r="9" /><path d="M9.3 9a2.75 2.75 0 1 1 4.4 2.2c-1 .7-1.7 1.2-1.7 2.3m0 3h.01" /></>,
+};
 
 function localDate() {
   const today = new Date();
@@ -38,7 +45,7 @@ function restoreDraft(today: string) {
   }
 }
 
-type Choice = { value: string; label: string; photo?: string; description?: string; disabled?: boolean };
+type Choice = { value: string; label: string; photo?: string; icon?: ReactNode; description?: string; disabled?: boolean };
 
 function Choices({ legend, name, choices, selected, onChange, multiple = false, layout = 'pills', hideLegend = false }: {
   legend: string; name: string; choices: readonly Choice[]; selected: string | readonly string[];
@@ -55,6 +62,11 @@ function Choices({ legend, name, choices, selected, onChange, multiple = false, 
               onChange={() => onChange(choice.value)} />
             {choice.photo && <span className={styles.photo}>
               <Image src={choice.photo} alt="" fill sizes="(max-width: 600px) 45vw, 250px" />
+            </span>}
+            {choice.icon && <span className={styles.choiceIcon} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                {choice.icon}
+              </svg>
             </span>}
             <span className={styles.choiceLabel}>{choice.label}</span>
             {choice.description && <span className={styles.choiceDescription}>{choice.description}</span>}
@@ -73,7 +85,6 @@ export function TripPlanner() {
   const [step, setStep] = useState(1);
   const [contact, setContact] = useState(contactDefaults);
   const [today, setToday] = useState('');
-  const [editing, setEditing] = useState(false);
   const [error, setError] = useState('');
   const [unsent, setUnsent] = useState('');
   const [pending, setPending] = useState(false);
@@ -157,10 +168,14 @@ export function TripPlanner() {
     }
 
     const firstName = contact.firstName.trim();
-    const lastName = contact.lastName.trim();
+    const country = countries.find(option => option.code === contact.country);
     const number = contact.phone.trim();
-    if (!firstName || !lastName) {
-      setError('Enter your first and last name.');
+    if (!firstName) {
+      setError('Enter your first name.');
+      return;
+    }
+    if (!country) {
+      setError('Select your country of residence.');
       return;
     }
     if ((number || contact.method !== 'Email') && !/^\+[1-9]\d{6,14}$/.test(number.replace(/[\s()-]/g, ''))) {
@@ -170,10 +185,10 @@ export function TripPlanner() {
 
     const message = [
       'Trip planner request', ...summary.map(row => `${row.label}: ${row.value}`),
-      `Preferred contact: ${contact.method}`, number && `Phone: ${number}`,
+      `Country of residence: ${country.name}`, `Preferred contact: ${contact.method}`, number && `Phone: ${number}`,
     ].filter(Boolean).join('\n');
     const body = new FormData();
-    body.set('name', `${firstName} ${lastName}`);
+    body.set('name', firstName);
     body.set('email', contact.email.trim());
     body.set('message', message);
     body.set('company', String(new FormData(event.currentTarget).get('company') ?? ''));
@@ -262,7 +277,7 @@ export function TripPlanner() {
       ));
       case 5: return <>
         {needsAccommodation(values.trips) && <Choices name="accommodation" legend="What kind of accommodation do you prefer?" layout="details"
-          choices={accommodations.map(([value, description]) => ({ value, label: value, description }))}
+          choices={accommodations.map(([value, description]) => ({ value, label: value, description, icon: accommodationIcons[value] }))}
           selected={values.accommodation} onChange={value => update('accommodation', value)} />}
         {values.trips.includes('kilimanjaro') && <Choices name="climb" legend="Would you prefer a group or private climb?"
           choices={labeled(climbChoices)} selected={values.climb} onChange={value => update('climb', value)} />}
@@ -277,17 +292,16 @@ export function TripPlanner() {
           placeholder="A special occasion, a place you want to see, or a pace that suits you." />
       </label>;
       case 8: return <>
-        <dl className={styles.summary}>
-          {summary.map(row => <div key={row.label}>
-            <dt>{row.label}</dt><dd>{row.value}</dd>
-            <button type="button" aria-label={`Edit ${row.label.toLowerCase()}`} onClick={() => { setEditing(true); goTo(row.step); }}>Edit</button>
-          </div>)}
-        </dl>
         <fieldset className={styles.fieldset}>
           <legend>Your contact details</legend>
           <div className={styles.fields}>
-            <label>First name<input required maxLength={49} autoComplete="given-name" value={contact.firstName} onChange={event => updateContact('firstName', event.target.value)} /></label>
-            <label>Last name<input required maxLength={50} autoComplete="family-name" value={contact.lastName} onChange={event => updateContact('lastName', event.target.value)} /></label>
+            <label>First name<input required maxLength={100} autoComplete="given-name" value={contact.firstName} onChange={event => updateContact('firstName', event.target.value)} /></label>
+            <label>Country of residence
+              <select required autoComplete="country" value={contact.country} onChange={event => updateContact('country', event.target.value)}>
+                <option value="" disabled>Select your country</option>
+                {countries.map(({ code, name, flag }) => <option key={code} value={code}>{name} {flag}</option>)}
+              </select>
+            </label>
             <label>Email address<input required type="email" maxLength={254} autoComplete="email" value={contact.email} onChange={event => updateContact('email', event.target.value)} /></label>
             <label>Phone number{contact.method === 'Email' && ' (optional)'}
               <input type="tel" autoComplete="tel" required={contact.method !== 'Email'} maxLength={24} placeholder="+255…" value={contact.phone} onChange={event => updateContact('phone', event.target.value)} />
@@ -306,7 +320,7 @@ export function TripPlanner() {
       <h1 ref={heading} tabIndex={-1}>Thank you, {contact.firstName.trim()}!</h1>
       <p className={styles.intro}>Our Arusha team will use these details to shape a safari proposal and get in touch by {contact.method.toLowerCase()}.</p>
       <h2 className={styles.confirmationHeading}>Your trip at a glance</h2>
-      <dl className={`${styles.summary} ${styles.confirmed}`}>
+      <dl className={styles.summary}>
         {summary.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
       </dl>
       <button type="button" className={styles.primary} onClick={downloadSummary}>Download your trip summary</button>
@@ -331,8 +345,6 @@ export function TripPlanner() {
           </div>}
           <div className={styles.actions}>
             {step > 1 && <button type="button" className={styles.secondary} onClick={() => goTo(step - 1)}>Back</button>}
-            {editing && step < 8 && !firstIncompleteStep(values, today) &&
-              <button type="button" className={styles.secondary} onClick={() => { setEditing(false); goTo(8); }}>Return to summary</button>}
             <button type="submit" className={styles.primary} disabled={!today || !validStep(step, values, today)}>
               {pending ? 'Sending…' : step === 8 ? 'Send my trip request' : 'Next'}
             </button>

@@ -1,5 +1,19 @@
 :global(.stage).page { overflow: visible; }
-.header { background: var(--espresso); }
+.header { background: var(--cream); border-bottom: 1px solid rgb(42 29 19 / 12%); }
+.logoFilter { position: absolute; pointer-events: none; }
+.header :global(.site-header) { color: var(--ink); }
+.header :global(.site-logo img) { filter: url('#planner-logo-on-cream'); }
+.header :global(.desktop-nav), .header :global(.mobile-menu > summary) {
+  background: rgb(255 255 255 / 72%);
+  border-color: rgb(42 29 19 / 22%);
+}
+.header :global(.desktop-nav > a), .header :global(.desktop-nav > details > summary) { text-shadow: none; }
+.header :global(.desktop-nav > details > summary img) { filter: brightness(0); }
+.header :global(.desktop-nav > a:hover),
+.header :global(.desktop-nav > details > summary:hover),
+.header :global(.desktop-nav > details[open] > summary),
+.header :global(.mobile-menu > summary:hover),
+.header :global(.mobile-menu[open] > summary) { background: #f6e5d1; }
 .planner {
   width: min(100% - 2rem, 65rem);
   margin: 0 auto;
@@ -52,14 +66,21 @@
 .details .choice { min-height: 8.25rem; padding: 1.6rem .85rem .9rem; }
 .details .choiceLabel { padding: .25rem 0; }
 .details .tick { width: 1.25rem; height: 1.25rem; font-size: .75rem; }
+.choiceIcon {
+  display: grid; place-items: center; align-self: center; width: 2.75rem; height: 2.75rem;
+  margin-bottom: .45rem; border: 1px dashed var(--cta-orange); border-radius: 50%;
+  color: var(--accent-small); background: #f6e5d1;
+}
+.choiceIcon svg { width: 1.35rem; height: 1.35rem; }
 .fields, .counters { display: grid; gap: .75rem; clear: both; }
 .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 42rem; margin: 1.5rem auto 0; }
 .fields label, .notes { display: grid; gap: .5rem; font-size: .9375rem; font-weight: 600; }
-.fields input, .notes textarea {
+.fields :is(input, select), .notes textarea {
   width: 100%; min-width: 0; min-height: 3rem; padding: .7rem .9rem;
   border: 1px solid #a99a89; border-radius: .7rem; color: var(--ink); background: var(--white);
   font-size: 1rem; font-weight: 400;
 }
+.fields select { font-family: Poppins, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .counters { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 44rem; margin-inline: auto; }
 .counter { display: flex; flex-direction: column; align-items: center; gap: .75rem; text-align: center; }
 .counter small { display: block; font-size: .8125rem; color: var(--ink-body); }
@@ -71,12 +92,10 @@
 .notes span { color: var(--ink-body); font-weight: 400; }
 .notes textarea { min-height: 10rem; resize: vertical; }
 .summary { max-width: 49rem; margin: 1.5rem auto; padding: .5rem 1rem; border: 1px solid #d6c6b4; border-radius: 1rem; background: var(--white); }
-.summary > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; align-items: center; gap: .4rem .875rem; padding: .5rem 0; }
+.summary > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: .4rem .875rem; padding: .5rem 0; }
 .summary > div + div { border-top: 1px solid #ebddc8; }
 .summary dt { font-weight: 600; }
 .summary dd { overflow-wrap: anywhere; color: var(--ink-body); }
-.summary button { min-height: 2.75rem; min-width: 2.75rem; color: var(--accent-small); font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
-.confirmed > div { grid-template-columns: 7rem minmax(0, 1fr); }
 .confirmationHeading { margin-top: 1.75rem; text-align: center; font-size: 1.25rem; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; justify-content: flex-end; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px dashed #cbbba7; }
 .primary, .secondary { min-height: 3rem; padding: .65rem 1.25rem; border-radius: 999px; font-weight: 700; }
@@ -98,9 +117,7 @@
   .photos, .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .counters { grid-template-columns: 1fr; max-width: 22rem; }
   .counter { flex-direction: row; justify-content: space-between; gap: .5rem; text-align: left; }
-  .summary > div { grid-template-columns: minmax(0, 1fr) auto; }
-  .summary dd { grid-column: 1; }
-  .summary button { grid-column: 2; grid-row: 1 / 3; }
+  .summary > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 460px) {
   .fields { grid-template-columns: 1fr; }
