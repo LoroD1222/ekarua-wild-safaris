@@ -289,7 +289,13 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .climb-finder-band, .trip-reviews-band { position: relative; isolation: isolate; }
   .climb-finder-band [data-node-id="161:227"] { top: -80px; left: -17px; }
   .climb-finder-band [data-node-id="161:228"] { top: 2px; left: -8px; }
-  .trip-reviews-band [data-node-id="147:162"] { top: -149px; left: -15px; }
+  .trip-reviews-band [data-node-id="147:162"] {
+    inset: -5rem 0;
+    width: 100%;
+    height: auto;
+    mask-position: center;
+    mask-size: 100% 100%;
+  }
   .single-trip [data-name="Section/Testimonials"] { background: transparent; }
 }
 .climbing [data-name="Section/How to prepare"] { background: var(--cream); }

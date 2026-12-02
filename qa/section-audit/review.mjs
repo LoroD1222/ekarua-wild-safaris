@@ -8,7 +8,7 @@ const base=path.join(root,cycle);
 const manifest=JSON.parse(await fs.readFile(new URL('./sections.json',import.meta.url)));
 const liveReferenceDir=path.resolve(process.env.FIGMA_LIVE_REFERENCES||'reports/section-visual-audit/references');
 const liveFrames=JSON.parse(await fs.readFile(path.join(liveReferenceDir,'frame-bounds.json')));
-const sizes=['320x568','375x812','430x932','768x1024','1024x1366','1366x768','1440x900','1920x1080'];
+const sizes=process.argv[3]?.split(',')??['320x568','375x812','430x932','768x1024','1024x1366','1366x768','1440x900','1920x1080'];
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const text=(str,w,h,sz=13)=>Buffer.from(`<svg width="${w}" height="${h}"><text x="3" y="${sz+3}" font-size="${sz}" fill="#262118" font-family="sans-serif">${escape(str)}</text></svg>`);
 const canvas=(w,h)=>sharp({create:{width:w,height:h,channels:3,background:'#f1f0ec'}});
@@ -53,14 +53,16 @@ for(const [name,m] of Object.entries(manifest)){
   for(const sec of m.sections){
     const refFile=path.join(refDir,sec.name+'.jpg');
     const liveFile=path.join(refDir,sec.name+'-live.jpg');
-    await cropReference(refPath,sec.reference,refFile);
-    await cropReference(path.join(liveReferenceDir,name+'.png'),liveFrame.sizes[sec.node],liveFile);
-    const revisedStories=name==='zanzibar'&&sec.name==='highlights'&&files.some(row=>row?.designVersion==='island-stories');
-    const comparisonRef=revisedStories?liveFile:refFile;
-    const approval=revisedStories?'Live':'Original';
-    const imgs=[refFile,liveFile];
+    const liveBounds=liveFrame?.sizes[sec.node];
+    if(sec.reference)await cropReference(refPath,sec.reference,refFile);
+    if(liveBounds)await cropReference(path.join(liveReferenceDir,name+'.png'),liveBounds,liveFile);
+    const useLive=liveBounds&&name==='zanzibar'&&sec.name==='highlights'&&files.some(row=>row?.designVersion==='island-stories');
+    const comparisonRef=useLive?liveFile:sec.reference?refFile:null;
+    const approval=useLive?'Live':'Original';
+    const imgs=[sec.reference?refFile:null,liveBounds?liveFile:null];
     const link='figma/'+name+'/'+sec.name;
-    html+=`<tr id="${name}-${sec.name}"><th>${sec.name}<br><small>${sec.node}</small><br><a href="${link}.jpg">Original design</a> · <a href="${link}-live.jpg">Live design</a><br><a href="${link}-overlay.jpg">${approval} overlay</a> · <a href="${link}-diff.png">Difference</a></th>`;
+    const references=[sec.reference&&`<a href="${link}.jpg">Original design</a>`,liveBounds&&`<a href="${link}-live.jpg">Live design</a>`].filter(Boolean);
+    html+=`<tr id="${name}-${sec.name}"><th>${sec.name}<br><small>${sec.node||'Browser capture'}</small><br>${references.join(' · ')}${comparisonRef?`<br><a href="${link}-overlay.jpg">${approval} overlay</a> · <a href="${link}-diff.png">Difference</a>`:''}</th>`;
     for(const [i,r] of files.entries()){
       const entry=r?.sections.find(s=>s.name===sec.name);
       const folder=name+'/'+sizes[i]+'/';
@@ -70,7 +72,7 @@ for(const [name,m] of Object.entries(manifest)){
       imgs.push(actual);
       const flagged=r.issues.filter(i=>i.section===entry.selector);
       html+=`<td class="${flagged.length?'flag':''}"><a href="${folder+entry.files[0]}">Full section</a><br>y ${entry.y} · ${entry.w}×${entry.h}<br>${entry.controls} controls<br>${entry.files.slice(1).map((f,n)=>'<a href="'+folder+f+'">'+(n+1)+'</a>').join(' ')}${flagged.map(f=>'<br>'+escape(f.reason)).join('')}</td>`;
-      if(sizes[i]==='1440x900'){
+      if(sizes[i]==='1440x900'&&comparisonRef){
         // Register the section at its own origin. Preserve native proportions and compare common pixels.
         const a=await sharp(actual).metadata(),b=await sharp(comparisonRef).metadata();
         const width=Math.min(a.width,b.width),height=Math.min(a.height,b.height);
@@ -87,7 +89,7 @@ for(const [name,m] of Object.entries(manifest)){
         const raw={width,height,channels:3};
         await sharp(diff,{raw}).resize({width:Math.min(720,width)}).png().toFile(path.join(refDir,sec.name+'-diff.png'));
         await sharp(overlay,{raw}).resize({width:Math.min(720,width)}).jpeg().toFile(path.join(refDir,sec.name+'-overlay.jpg'));
-        diagnostics.push({page:name,section:sec.name,node:sec.node,comparisonTarget:approval,originalBounds:sec.reference,liveBounds:liveFrame.sizes[sec.node],source:b.height,browser:a.height,changedFraction:+(changed/(width*height)).toFixed(3)});
+        diagnostics.push({page:name,section:sec.name,node:sec.node,comparisonTarget:approval,originalBounds:sec.reference,liveBounds,source:b.height,browser:a.height,changedFraction:+(changed/(width*height)).toFixed(3)});
       }
     }
     html+='</tr>';rows.push({name:name+' / '+sec.name,files:imgs});
@@ -99,7 +101,7 @@ for(const [name,m] of Object.entries(manifest)){
     }
   }
   html+='</table></div><details><summary>View side-by-side design and viewport screenshots</summary>';
-  for(const sheet of pageSheets)html+='<figure><figcaption>'+escape(sheet.caption)+'</figcaption><a href="sheets/'+sheet.file+'"><img loading="lazy" alt="'+escape(sheet.caption)+' at all eight widths" src="sheets/'+sheet.file+'"></a></figure>';
+  for(const sheet of pageSheets)html+='<figure><figcaption>'+escape(sheet.caption)+'</figcaption><a href="sheets/'+sheet.file+'"><img loading="lazy" alt="'+escape(sheet.caption)+' at the audited widths" src="sheets/'+sheet.file+'"></a></figure>';
   html+='</details><details><summary>Full pages, interactive states and diagnostics</summary>';
   let stateRows=[];
   for(const [i,r] of files.entries()) {
@@ -113,7 +115,7 @@ for(const [name,m] of Object.entries(manifest)){
     for(const state of r.states){
       let group=stateRows.find(v=>v.name===state.name);
       if(!group){group={name:state.name,files:[null,null]};stateRows.push(group);}
-      group.files[i===1?0:1]=path.join(base,f,state.file);
+      group.files[sizes[i]==='375x812'?0:1]=path.join(base,f,state.file);
     }
   }
   for(let i=0;i<stateRows.length;i+=4)await writeMatrix(stateRows.slice(i,i+4),['375x812','1440x900'],path.join(sheets,name+'-states-'+i+'.jpg'),340,250);

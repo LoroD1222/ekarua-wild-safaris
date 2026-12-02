@@ -35,6 +35,14 @@ test('itinerary navigation, gallery and quote remain usable across mobile, table
     expect(label.x + label.width, `quote arrow collision at ${width}`).toBeLessThanOrEqual(arrow.x - 2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(false);
     if (width >= 1200) {
+      const reviewsBand = page.locator('.trip-reviews-band');
+      const artworkBottom = await reviewsBand.evaluate(element => {
+        const artwork = element.querySelector<HTMLElement>('[data-node-id="147:162"]');
+        if (artwork?.checkVisibility()) return artwork.getBoundingClientRect().bottom;
+        return element.getBoundingClientRect().bottom - parseFloat(getComputedStyle(element, '::before').bottom);
+      });
+      const relatedHeading = (await page.locator('#related-itineraries h2').boundingBox())!;
+      expect(artworkBottom, `review artwork overlaps the related itinerary heading at ${width}`).toBeLessThan(relatedHeading.y);
       const reviewLinks = page.locator('#guest-reviews').getByRole('link', { name: 'Read review on Tripadvisor' });
       await expect(reviewLinks).toHaveCount(3);
       for (const review of await reviewLinks.all()) {

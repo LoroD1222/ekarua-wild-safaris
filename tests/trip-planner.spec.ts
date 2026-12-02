@@ -47,9 +47,16 @@ test('planner combines experiences and sends a retryable inquiry with country an
   await expect(country).toHaveJSProperty('required', true);
   await expect(country.locator('option[value="KE"]')).toHaveText('Kenya 🇰🇪');
   await country.selectOption('KE');
+  const phoneCode = page.getByLabel('Phone country calling code');
+  await expect(phoneCode).toHaveValue('KE');
+  await expect(phoneCode.locator('option[value="JP"]')).toHaveText('Japan 🇯🇵 (+81)');
+  await expect(phoneCode.locator('option[value="JM"]')).toHaveText('Jamaica 🇯🇲 (+1)');
+  await phoneCode.selectOption('TZ');
   await page.getByLabel('Email address').fill('traveller@example.com');
   await page.getByRole('radio', { name: 'WhatsApp' }).check();
-  await page.getByLabel('Phone number').fill('+255 700 000 000');
+  const phone = page.getByLabel('Phone number');
+  await expect(phone).toHaveJSProperty('required', true);
+  await phone.fill('0700 000 000');
 
   const requests: string[] = [];
   await page.route('**/api/inquiry', async route => {
@@ -62,6 +69,7 @@ test('planner combines experiences and sends a retryable inquiry with country an
     expect(payload).toContain('Budget: Under $2,000 per person');
     expect(payload).toContain('Country of residence: Kenya');
     expect(payload).toContain('Preferred contact: WhatsApp');
+    expect(payload).toContain('Phone: +255700000000');
     requests.push(route.request().headers()['idempotency-key']);
     await route.fulfill(requests.length === 1
       ? { status: 503, json: { message: 'Try again in a moment.' } }
@@ -73,6 +81,11 @@ test('planner combines experiences and sends a retryable inquiry with country an
   await expect(page.getByRole('region', { name: 'Trip planner' }).getByRole('alert')).toHaveText('Try again in a moment.');
   const fallback = await page.getByRole('link', { name: 'Share these trip details on WhatsApp' }).getAttribute('href');
   expect(new URL(fallback!).searchParams.get('text')).toContain('Luxury · Private climb');
+  await phoneCode.selectOption('GB');
+  await phone.fill('+255 700 000 000');
+  await phone.blur();
+  await expect(phoneCode).toHaveValue('TZ');
+  await expect(phone).toHaveValue('700000000');
   await send.click();
   await expect(page.getByRole('heading', { name: 'Thank you, Travel!' })).toBeVisible();
   await expect(page.locator('dl')).toContainText('3 adults, 1 child');
@@ -89,6 +102,10 @@ test('the mobile planner restores a draft and keeps the card grid within the scr
   await page.goto(plannerPath);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   const next = page.getByRole('button', { name: 'Next', exact: true });
+  const chat = page.getByRole('link', { name: /Chat with us on WhatsApp.*Ekarua/ });
+  await expect(chat).toBeVisible();
+  const nextBox = (await next.boundingBox())!;
+  expect(nextBox.x + nextBox.width).toBeLessThan((await chat.boundingBox())!.x);
   await page.getByRole('checkbox', { name: 'Zanzibar beach' }).check();
   await next.click();
   await page.getByRole('radio', { name: 'Solo' }).check();
@@ -109,7 +126,17 @@ test('the mobile planner restores a draft and keeps the card grid within the scr
   await next.click();
   await next.click();
   await expect(page.getByLabel('Country of residence')).toBeVisible();
+  await expect(page.getByLabel('Phone number (optional)')).toHaveJSProperty('required', false);
+  await page.getByLabel('Country of residence').selectOption('AU');
+  const phoneCode = page.getByLabel('Phone country calling code');
+  await expect(phoneCode).toHaveValue('AU');
+  await phoneCode.selectOption('IN');
+  await expect(phoneCode).toHaveValue('IN');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const sendBox = (await page.getByRole('button', { name: 'Send my trip request' }).boundingBox())!;
+  const backBox = (await page.getByRole('button', { name: 'Back', exact: true }).boundingBox())!;
+  expect(backBox.y).toBe(sendBox.y);
+  expect(sendBox.x + sendBox.width).toBeLessThan((await chat.boundingBox())!.x);
 
   await page.evaluate(() => {
     const key = 'ekarua-trip-planner-v1';

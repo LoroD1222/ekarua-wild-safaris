@@ -31,11 +31,16 @@ export async function captureStates(page,row,dir,onState) {
   if(row.name==='home') {
     await run('navigation',async()=>{
       await top();await snap('nav-closed');
-      const toggle=page.locator(mobile?'.mobile-menu > summary':'.desktop-nav summary');
+      const toggle=page.locator(mobile?'.mobile-menu > summary':'.desktop-nav .safari-menu > summary');
       await page.keyboard.press('Tab');await toggle.focus();await snap('nav-keyboard-focus');
       if(mobile){await toggle.click();await snap('mobile-menu-open');}
-      const submenu=page.locator(mobile?'.mobile-menu .safari-menu summary':'.desktop-nav summary');
+      const nav=page.locator(mobile?'.mobile-menu':'.desktop-nav');
+      const submenu=nav.locator('.safari-menu > summary');
       await submenu.click();await snap('safaris-dropdown-open');
+      await page.keyboard.press('Escape');
+      const mountains=nav.locator('.mountain-menu > summary');
+      await mountains.click();await expect(mountains.locator('..')).toHaveAttribute('open','');
+      await snap('kilimanjaro-dropdown-open');
       await page.keyboard.press('Escape');if(mobile)await page.keyboard.press('Escape');
       if(!mobile){await page.locator('.site-header .site-plan').hover();await snap('plan-hover');}
     });

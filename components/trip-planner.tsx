@@ -6,7 +6,7 @@ import { email, whatsappUrl } from '../app/site';
 import {
   accommodations, climbChoices, contactOptions, countries, dateFlexOptions, durationOptions,
   emptyPreferences, experiences, firstIncompleteStep, listBudgets, monthNames,
-  needsAccommodation, parties, tripSummary, validStep, type Experience, type Preferences,
+  needsAccommodation, parsePlannerPhone, parties, phoneCountries, tripSummary, validStep, type Experience, type Preferences,
 } from '../content/trip-planner';
 import styles from '../app/plan-your-trip/planner.module.css';
 
@@ -16,7 +16,7 @@ const stepTitles = [
   'Tell us about your ideal trip', 'How can we reach you?',
 ];
 const draftKey = 'ekarua-trip-planner-v1';
-const contactDefaults = { firstName: '', country: '', email: '', phone: '', method: 'Email' };
+const contactDefaults = { firstName: '', country: '', email: '', phoneCountry: '', phone: '', method: 'Email' };
 
 const accommodationIcons: Record<(typeof accommodations)[number][0], ReactNode> = {
   Budget: <path d="M3 21h18L12 4 3 21Zm5 0 4-7 4 7" />,
@@ -95,6 +95,7 @@ export function TripPlanner() {
   const summary = tripSummary(values);
   const currentYear = Number(today.slice(0, 4));
   const showCounters = values.party === 'family' || values.party === 'group';
+  const phoneCountry = phoneCountries.find(option => option.code === (contact.phoneCountry || contact.country));
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -126,6 +127,15 @@ export function TripPlanner() {
   function updateContact(key: keyof typeof contactDefaults, value: string) {
     setContact(previous => ({ ...previous, [key]: value }));
     setError('');
+  }
+
+  function splitInternationalPhone() {
+    const value = contact.phone.trim();
+    if (!value.startsWith('+')) return;
+    const number = parsePlannerPhone(value);
+    if (!number?.country) return;
+    const { country, nationalNumber } = number;
+    setContact(previous => ({ ...previous, phoneCountry: country, phone: nationalNumber }));
   }
 
   function goTo(nextStep: number) {
@@ -169,7 +179,8 @@ export function TripPlanner() {
 
     const firstName = contact.firstName.trim();
     const country = countries.find(option => option.code === contact.country);
-    const number = contact.phone.trim();
+    const phone = contact.phone.trim();
+    const number = phone ? parsePlannerPhone(phone, phoneCountry?.code)?.number : undefined;
     if (!firstName) {
       setError('Enter your first name.');
       return;
@@ -178,8 +189,8 @@ export function TripPlanner() {
       setError('Select your country of residence.');
       return;
     }
-    if ((number || contact.method !== 'Email') && !/^\+[1-9]\d{6,14}$/.test(number.replace(/[\s()-]/g, ''))) {
-      setError('Enter a phone number with its international calling code, such as +255.');
+    if ((phone || contact.method !== 'Email') && !number) {
+      setError('Choose a country calling code and enter a valid phone number.');
       return;
     }
 
@@ -304,9 +315,21 @@ export function TripPlanner() {
               </select>
             </label>
             <label>Email address<input required type="email" maxLength={254} autoComplete="email" value={contact.email} onChange={event => updateContact('email', event.target.value)} /></label>
-            <label>Phone number{contact.method === 'Email' && ' (optional)'}
-              <input type="tel" autoComplete="tel" required={contact.method !== 'Email'} maxLength={24} placeholder="+255…" value={contact.phone} onChange={event => updateContact('phone', event.target.value)} />
-            </label>
+            <div className={styles.phoneField}>
+              <label htmlFor="planner-phone">Phone number{contact.method === 'Email' && ' (optional)'}</label>
+              <div className={styles.phoneControls}>
+                <div className={styles.phoneCode}>
+                  <span className={styles.phoneCodeValue} aria-hidden="true">{phoneCountry ? `${phoneCountry.flag} ${phoneCountry.callingCode}` : 'Code'}</span>
+                  <select aria-label="Phone country calling code" value={phoneCountry?.code ?? ''}
+                    onChange={event => updateContact('phoneCountry', event.target.value)}>
+                    <option value="" disabled>Choose country code</option>
+                    {phoneCountries.map(option => <option key={option.code} value={option.code}>{option.name} {option.flag} ({option.callingCode})</option>)}
+                  </select>
+                </div>
+                <input id="planner-phone" type="tel" autoComplete="tel-national" required={contact.method !== 'Email'} maxLength={30}
+                  placeholder="Phone number" value={contact.phone} onChange={event => updateContact('phone', event.target.value)} onBlur={splitInternationalPhone} />
+              </div>
+            </div>
           </div>
         </fieldset>
         <Choices name="method" legend="How should we get in touch?" choices={labeled(contactOptions)} selected={contact.method}

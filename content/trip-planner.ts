@@ -1,3 +1,5 @@
+import { getCountries, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js/min';
+
 export const experiences = {
   safari: { label: 'Wildlife safari', photo: '/figma/card-experience-category-d6274f9d32.webp' },
   kilimanjaro: { label: 'Kilimanjaro trek', photo: '/figma/card-destination-kilimanjaro-33a654e97b.webp' },
@@ -43,11 +45,23 @@ const countryCodes = `
 const countryNames = new Intl.DisplayNames('en', { type: 'region' });
 const countrySort = new Intl.Collator('en');
 
-export const countries = countryCodes.map(code => ({
+const countryOption = <Code extends string>(code: Code) => ({
   code,
   name: countryNames.of(code) ?? code,
   flag: String.fromCodePoint(...Array.from(code, letter => 0x1f1e6 + letter.charCodeAt(0) - 65)),
-})).sort((left, right) => countrySort.compare(left.name, right.name));
+});
+const byName = (left: { name: string }, right: { name: string }) => countrySort.compare(left.name, right.name);
+
+export const countries = countryCodes.map(countryOption).sort(byName);
+export const phoneCountries = getCountries().map(code => ({
+  ...countryOption(code), callingCode: `+${getCountryCallingCode(code)}`,
+})).sort(byName);
+
+export function parsePlannerPhone(value: string, country?: CountryCode) {
+  const number = parsePhoneNumberFromString(value, { defaultCountry: country, extract: false });
+  return number?.isPossible() && !number.ext ? number : undefined;
+}
+
 export const monthNames = Array.from({ length: 12 }, (_, month) => new Intl.DateTimeFormat('en-GB', {
   month: 'long', timeZone: 'UTC',
 }).format(new Date(Date.UTC(2026, month, 1))));

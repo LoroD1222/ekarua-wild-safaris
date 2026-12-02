@@ -74,13 +74,19 @@
 .choiceIcon svg { width: 1.35rem; height: 1.35rem; }
 .fields, .counters { display: grid; gap: .75rem; clear: both; }
 .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 42rem; margin: 1.5rem auto 0; }
-.fields label, .notes { display: grid; gap: .5rem; font-size: .9375rem; font-weight: 600; }
-.fields :is(input, select), .notes textarea {
+.fields label, .phoneField, .notes { display: grid; gap: .5rem; font-size: .9375rem; font-weight: 600; }
+.fields :is(input, select), .phoneCodeValue, .notes textarea {
   width: 100%; min-width: 0; min-height: 3rem; padding: .7rem .9rem;
   border: 1px solid #a99a89; border-radius: .7rem; color: var(--ink); background: var(--white);
   font-size: 1rem; font-weight: 400;
 }
-.fields select { font-family: Poppins, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.fields select, .phoneCodeValue { font-family: Poppins, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.phoneControls { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .5rem; }
+.phoneCode { position: relative; min-width: 0; }
+.phoneCode select { position: absolute; inset: 0; opacity: 0; }
+.phoneCodeValue { display: flex; align-items: center; justify-content: space-between; gap: .25rem; padding-inline: .65rem; white-space: nowrap; }
+.phoneCodeValue::after { content: ''; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-.1rem) rotate(45deg); }
+.phoneCode:has(select:focus-visible) .phoneCodeValue { outline: 3px solid var(--espresso); outline-offset: 2px; box-shadow: 0 0 0 6px var(--white); }
 .counters { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 44rem; margin-inline: auto; }
 .counter { display: flex; flex-direction: column; align-items: center; gap: .75rem; text-align: center; }
 .counter small { display: block; font-size: .8125rem; color: var(--ink-body); }
@@ -113,6 +119,11 @@
   .choice:hover:not(:has(:disabled)) { border-color: var(--cta-orange); translate: 0 -2px; }
 }
 
+@media (max-width: 1199px) {
+  /* Leave room for the fixed WhatsApp button when the form actions scroll past it. */
+  .actions { padding-right: max(4.5rem, calc(env(safe-area-inset-right) + 4.125rem)); }
+}
+
 @media (max-width: 680px) {
   .photos, .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .counters { grid-template-columns: 1fr; max-width: 22rem; }
@@ -121,4 +132,5 @@
 }
 @media (max-width: 460px) {
   .fields { grid-template-columns: 1fr; }
+  .actions :is(.primary, .secondary) { padding-inline: .875rem; font-size: .875rem; }
 }
