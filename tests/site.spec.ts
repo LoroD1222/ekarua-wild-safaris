@@ -24,7 +24,7 @@ for (const { path } of pages) {
   });
 }
 
-test('the desktop homepage hero fits above the experiences and uses the heading orange for its CTAs', async ({ page }) => {
+test('the desktop homepage hero fits above the experiences and keeps its CTA labels white', async ({ page }) => {
   await page.setViewportSize({ width: 1206, height: 1065 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -38,12 +38,23 @@ test('the desktop homepage hero fits above the experiences and uses the heading 
   await expect(hero.locator('.desktop-nav')).toHaveCSS('background-color', 'rgba(255, 255, 255, 0.11)');
   await expect(hero.locator('.desktop-nav')).toHaveCSS('backdrop-filter', 'blur(8px)');
 
-  const orange = await hero.locator('.home-hero-accent').evaluate(el => getComputedStyle(el).color);
-  await expect(hero.locator('.site-plan')).toHaveCSS('background-color', orange);
-  await expect(hero.locator('.home-hero-primary')).toHaveCSS('background-color', orange);
-  await expect(page.locator('#experiences [data-name^="Button/"]')).toHaveCSS('background-color', orange);
-  await expect(hero.locator('.home-hero-label')).toHaveCSS('color', 'rgb(42, 29, 19)');
-  await expect(hero.locator('.home-hero-label')).toHaveCSS('text-shadow', 'none');
+  const primary = hero.locator('.home-hero-primary');
+  const label = primary.locator('.home-hero-label');
+  const experiences = page.locator('#experiences [data-name^="Button/"]');
+  for (const button of [hero.locator('.site-plan'), primary, experiences]) {
+    await expect(button).toHaveCSS('background-color', 'rgb(187, 87, 0)');
+  }
+  await expect(hero.locator('.site-plan')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(experiences.locator('p')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await primary.focus();
+  await expect(primary).toHaveCSS('outline-style', 'solid');
+  await expect(label).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await primary.hover();
+  await expect(primary).toHaveCSS('background-color', 'rgb(175, 80, 0)');
+  await expect(primary).toHaveCSS('filter', 'none');
+  await expect(label).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(label).toHaveCSS('text-shadow', 'none');
+  await expect(label).toHaveCSS('-webkit-text-stroke-width', '0px');
 });
 
 test('desktop menus, itinerary navigation and accordion', async ({ page }) => {
@@ -104,6 +115,7 @@ test('the mobile menu fits a short screen and keeps the trip planner visible', a
   await expect(nav).toBeInViewport({ ratio: 1 });
   await expect(nav.getByRole('link', { name: 'Contact', exact: true })).toBeInViewport({ ratio: 1 });
   await expect(planner).toBeInViewport({ ratio: 1 });
+  await expect(planner).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.home-hero-primary')).toBeHidden();
   await expect(chat).toBeHidden();
 

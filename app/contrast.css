@@ -59,10 +59,7 @@
 .zanzibar [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
 .zanzibar p[data-node-id="117:377"] { color: var(--accent-small); }
 
-.home p[data-node-id="127:341"],
 .safaris .text-\[1rem\],
-.single-trip p[data-node-id="143:235"],
-.single-trip p[data-node-id="143:261"],
 .single-trip p[data-node-id="144:243"],
 .single-trip p[data-node-id="144:344"],
 .single-trip p[data-node-id="145:421"],
@@ -71,7 +68,6 @@
 .about .text-\[2\.25rem\],
 .about p[data-node-id="154:895"],
 .about .tracking-\[1\.76px\],
-.climbing p[data-node-id="154:292"],
 .climbing p[data-node-id="154:306"],
 .climbing p[data-node-id="154:338"],
 .climbing p[data-node-id="154:370"],
@@ -172,10 +168,7 @@
 .climbing [data-node-id="154:674"] { color: var(--ink-soft); }
 
 /* Follow-up corrections for the changed source content and orange badges. */
-.home p[data-node-id="127:341"],
 .safaris .text-\[1rem\],
-.single-trip p[data-node-id="143:235"],
-.single-trip p[data-node-id="143:261"],
 .single-trip p[data-node-id="144:243"],
 .single-trip .text-\[rgba\(42\,29\,19\,0\.6\)\].text-\[0\.8125rem\][data-name=""],
 .single-trip p[data-node-id="144:344"],
@@ -187,7 +180,6 @@
 .about .tracking-\[1\.76px\],
 .climbing p[data-node-id="169:256"],
 .climbing p[data-node-id="169:261"],
-.climbing p[data-node-id="154:292"],
 .climbing p[data-node-id="154:306"],
 .climbing p[data-node-id="154:338"],
 .climbing p[data-node-id="154:370"],

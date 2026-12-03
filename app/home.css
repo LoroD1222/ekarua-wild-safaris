@@ -150,7 +150,7 @@
   pointer-events: auto;
 }
 
-.home-hero-primary:hover { background: var(--cta-hover); }
+.home-hero-primary:hover { background: var(--cta-hover); filter: none; }
 
 .home-hero-arrow {
   display: grid;

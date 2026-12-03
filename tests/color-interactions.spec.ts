@@ -124,8 +124,12 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
       await page.keyboard.press('Escape');if(width<1200)await page.keyboard.press('Escape');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const cta=page.locator('.site-plan').first(); if(await cta.isVisible()){
-        await expect(cta).toHaveCSS('color','rgb(42, 29, 19)');
-        await expect(cta).toHaveCSS('background-color','rgb(254, 142, 1)');
+        await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');
+        await expect(cta).toHaveCSS('background-color','rgb(187, 87, 0)');
+      }
+      const labels = page.locator('.stage :is(a,button)[class~="bg-[#fe8e01]"] > p:visible');
+      for (const label of await labels.all()) {
+        await expect(label).toHaveCSS('color', 'rgb(255, 255, 255)');
       }
     }
     await page.goto('/safaris');
@@ -200,7 +204,7 @@ test('map day links meet normal-text contrast in both map views',async({page})=>
     const canvas=expanded?page.getByRole('region',{name:'Expanded safari route map'}):map.getByRole('region',{name:'Interactive safari route map'});
     await canvas.getByRole('button',{name:/3\. Northern Serengeti/}).click();
     const day=canvas.getByRole('link',{name:'View day 3'});
-    await expect(day).toHaveCSS('color','rgb(42, 29, 19)');
+    await expect(day).toHaveCSS('color','rgb(255, 255, 255)');
     const ratio=await day.evaluate(el=>{
       const luminance=(css:string)=>{
         const [r,g,b]=css.match(/[\d.]+/g)!.map(n=>Number(n)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
