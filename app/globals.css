@@ -911,10 +911,15 @@ button:disabled { cursor: default; opacity: .65; }
 @media (min-width: 921px) {
   .single-trip #itinerary [data-name="Sidebar (sticky)"] {
     --sidebar-sticky-top: 104px;
-    align-self: flex-start;
+    align-self: stretch;
     overflow: visible;
   }
-  .single-trip #itinerary [data-name="Sidebar (sticky)"][data-sticky-fit] { position: sticky; top: var(--sidebar-sticky-top); }
+  /* Let a focused quote link scroll into view below the map’s starting position. */
+  .single-trip #itinerary [data-name="Sidebar (sticky)"]:not(:has(> [data-name="Plan card"]:focus-within)) > [data-name="Route map card"][data-sticky-fit] {
+    position: sticky;
+    top: var(--sidebar-sticky-top);
+    z-index: 1;
+  }
 }
 @media (min-width: 921px) and (max-width: 1199px) {
   .single-trip [data-name="Sidebar (sticky)"] { width: clamp(320px,34vw,400px); }

@@ -18,15 +18,15 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
     if (!nav) return;
     const bar = nav;
     const targets = sections.map(([id]) => document.getElementById(id));
-    const sidebar = document.querySelector<HTMLElement>('#itinerary [data-name="Sidebar (sticky)"]');
+    const mapCard = document.querySelector<HTMLElement>('#itinerary [data-name="Route map card"]');
     let frame = 0;
-    function measureSidebar() {
-      if (!sidebar) return;
-      const offset = Number.parseFloat(getComputedStyle(sidebar).getPropertyValue('--sidebar-sticky-top'));
-      const bounds = sidebar.getBoundingClientRect();
-      // A scaled stage also scales the sidebar's sticky offset.
-      const scale = sidebar.offsetWidth ? bounds.width / sidebar.offsetWidth : 1;
-      sidebar.toggleAttribute('data-sticky-fit', Number.isFinite(offset) && bounds.height + offset * scale + 12 <= innerHeight);
+    function measureMapFit() {
+      if (!mapCard) return;
+      const offset = Number.parseFloat(getComputedStyle(mapCard).getPropertyValue('--sidebar-sticky-top'));
+      const bounds = mapCard.getBoundingClientRect();
+      // The desktop stage scales the sticky offset with the map card.
+      const scale = mapCard.offsetWidth ? bounds.width / mapCard.offsetWidth : 1;
+      mapCard.toggleAttribute('data-sticky-fit', Number.isFinite(offset) && bounds.height + offset * scale + 12 <= innerHeight);
     }
     function measure() {
       frame = 0;
@@ -36,20 +36,20 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
       setActive(current?.id || 'overview');
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
-    const resize = new ResizeObserver(() => { measureSidebar(); schedule(); });
+    const resize = new ResizeObserver(() => { measureMapFit(); schedule(); });
     targets.forEach(el => { if (el) resize.observe(el); });
     resize.observe(nav);
-    if (sidebar) resize.observe(sidebar);
-    window.addEventListener('resize', measureSidebar);
+    if (mapCard) resize.observe(mapCard);
+    window.addEventListener('resize', measureMapFit);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('hashchange', schedule);
-    measureSidebar();
+    measureMapFit();
     measure();
     return () => {
       resize.disconnect();
       cancelAnimationFrame(frame);
-      sidebar?.removeAttribute('data-sticky-fit');
-      window.removeEventListener('resize', measureSidebar);
+      mapCard?.removeAttribute('data-sticky-fit');
+      window.removeEventListener('resize', measureMapFit);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('hashchange', schedule);
     };
