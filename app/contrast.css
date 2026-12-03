@@ -210,7 +210,7 @@
 /* Decorative card numbers retain readable foregrounds after semantic retagging. */
 .stage [data-name^="Card/Why"] > [data-name="Frame"] > p { color: var(--cream); }
 
-/* Use the existing burnt orange on large type against a light surface. */
+/* Large accent text follows the site's heading palette. */
 .stage [data-node-id="I117:362;97:265"],
 .stage [data-node-id="I117:362;97:266"] .text-\[\#fe8e01\],
 .home :is([data-node-id="127:369"],[data-node-id="127:404"],[data-node-id="127:439"]),
@@ -259,7 +259,7 @@
 
 .inquiry-dialog :is(input,textarea,select) { color: var(--ink); border-color: var(--ink-muted); }
 .inquiry-dialog :is(input,textarea,select)::placeholder { color: var(--ink-muted); opacity: 1; }
-.inquiry-dialog :user-invalid { border: 2px solid var(--accent-small); }
+.inquiry-dialog :user-invalid { border: 2px solid var(--accent-strong); }
 .inquiry-dialog button:disabled { color: var(--ink); background: #efe3cf; opacity: 1; }
 .stage :is(a,button,summary,select):focus-visible { outline: 3px solid var(--espresso); outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--white); }
 .stage :is(footer a, .filter-select select):hover { text-decoration: underline; }

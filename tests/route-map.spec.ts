@@ -194,7 +194,7 @@ test('desktop itinerary sidebar follows the page without its own scrolling regio
   await page.getByRole('button', { name: 'Expand all days' }).click();
   const sidebar = page.locator('#itinerary [data-name="Sidebar (sticky)"]');
   await expect(sidebar).toHaveCSS('position', 'sticky');
-  await expect(sidebar).toHaveCSS('overflow-y', 'visible');
+  expect(await sidebar.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
   await page.locator('#trip-day-4').evaluate(day => day.scrollIntoView({ block: 'start', behavior: 'instant' }));
   const before = await sidebar.boundingBox();
   await page.evaluate(() => window.scrollBy({ top: 350, behavior: 'instant' }));

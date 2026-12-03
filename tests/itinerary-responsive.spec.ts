@@ -67,49 +67,61 @@ test('tablet section links reveal their section below the sticky bar', async ({ 
   }
 });
 
-test('the Lemosho map stays under the navigation as the itinerary scrolls', async ({ page }) => {
+test('the full Lemosho sidebar stays under the navigation as the itinerary scrolls', async ({ page }) => {
   await page.setViewportSize({ width: 1302, height: 1065 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/safaris/8-days-lemosho-route');
   const columns = page.locator('#itinerary > [data-name="Columns"]');
-  const mapCard = columns.locator('[data-name="Route map card"]');
+  const sidebar = columns.locator('[data-name="Sidebar (sticky)"]');
+  const mapCard = sidebar.locator('[data-name="Route map card"]');
+  const quote = sidebar.locator('[data-name="Plan card"]');
   const navigation = page.getByRole('navigation', { name: 'Itinerary sections' });
-  await expect(mapCard).toHaveCSS('position', 'sticky');
+  await expect(sidebar).toHaveCSS('position', 'sticky');
+  await page.getByRole('button', { name: 'Expand all days' }).click();
 
   await columns.evaluate(el => {
     window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top + 120, behavior: 'instant' });
   });
-  const first = (await mapCard.boundingBox())!;
+  const first = (await sidebar.boundingBox())!;
+  const mapTop = (await mapCard.boundingBox())!.y;
+  const quoteTop = (await quote.boundingBox())!.y;
   const nav = (await navigation.boundingBox())!;
   expect(first.y).toBeGreaterThanOrEqual(nav.y + nav.height);
+  await expect(quote).toBeInViewport({ ratio: 1 });
   await page.evaluate(() => window.scrollBy({ top: 260, behavior: 'instant' }));
-  expect((await mapCard.boundingBox())!.y).toBeCloseTo(first.y, 0);
+  expect((await mapCard.boundingBox())!.y).toBeCloseTo(mapTop, 0);
+  expect((await quote.boundingBox())!.y).toBeCloseTo(quoteTop, 0);
 
   await columns.evaluate(el => {
     window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().bottom - 160, behavior: 'instant' });
   });
-  const released = (await mapCard.boundingBox())!;
+  const released = (await sidebar.boundingBox())!;
   const section = (await columns.boundingBox())!;
   expect(released.y).toBeLessThan(first.y);
   expect(released.y + released.height).toBeLessThanOrEqual(section.y + section.height + 1);
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(mapCard).toHaveCSS('position', 'relative');
+  await expect(sidebar).toHaveCSS('position', 'relative');
 });
 
 test('the map and quote controls are usable in shorter desktop viewports', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: 1440, height: 600 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(tripPath);
-  const mapCard = page.locator('#itinerary [data-name="Route map card"]');
-  const chat = page.locator('#itinerary [data-name="Plan card"]').getByRole('link', { name: /chat with us/i });
-  await expect(mapCard).toHaveCSS('position', 'sticky');
+  const sidebar = page.locator('#itinerary [data-name="Sidebar (sticky)"]');
+  const chat = sidebar.getByRole('link', { name: /chat with us/i });
+  await page.getByRole('navigation', { name: 'Itinerary sections' }).getByRole('link', { name: 'Itinerary', exact: true }).click();
+  await expect(sidebar).toHaveCSS('position', 'sticky');
+  expect(await sidebar.evaluate(el => el.scrollHeight)).toBeGreaterThan(await sidebar.evaluate(el => el.clientHeight));
   await chat.focus();
-  await expect(mapCard).toHaveCSS('position', 'relative');
   await expect(chat).toBeInViewport({ ratio: 1 });
   await chat.click({ trial: true });
-  await chat.blur();
-  await expect(mapCard).toHaveCSS('position', 'sticky');
-  await page.setViewportSize({ width: 1440, height: 600 });
-  await expect(mapCard).toHaveCSS('position', 'relative');
+  const expand = sidebar.getByRole('button', { name: 'Expand map' });
+  await expand.focus();
+  await expect(expand).toBeInViewport({ ratio: 1 });
+  await expand.press('Enter');
+  const mapDialog = page.getByRole('dialog', { name: /wildebeest migration/i });
+  await expect(mapDialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(expand).toBeFocused();
 });

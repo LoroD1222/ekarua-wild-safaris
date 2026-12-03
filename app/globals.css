@@ -17,8 +17,9 @@
   --ink-muted: #7a6d5c;
   --ink-soft: rgb(42 29 19 / 66%);
   --ink-body: rgb(42 29 19 / 80%);
-  --accent-heading: #c96d00;
-  --accent-small: #9c4700;
+  --accent-heading: var(--cta-background);
+  --accent-small: var(--cta-background);
+  --accent-strong: #9c4700;
   --on-photo: var(--white);
   --photo-chip: rgb(26 18 11 / 78%);
   --card-photo-shade: linear-gradient(180deg, rgb(42 29 19 / 25%) 0%, rgb(42 29 19 / 15%) 25%, rgb(26 18 11 / 64%) 49%, rgb(26 18 11 / 90%) 100%);
@@ -407,6 +408,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 
 .stage :is(a,button)[class~="bg-[#fe8e01]"] { background-color: var(--cta-background); color: var(--cta-label); }
 .stage :is(a,button)[class~="bg-[#fe8e01]"]:hover { background-color: var(--cta-hover); filter: none; }
+.stage [class~="text-[#c96d00]"] { color: var(--accent-small); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .desktop-nav > a, .desktop-nav summary, .safari-options a, #contact [data-name^="Option/"] {
@@ -505,7 +507,12 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 }
 
 @media (prefers-contrast: more) {
-  :root { --cta-background: var(--cta-orange); --cta-hover: var(--accent-small); }
+  :root {
+    --cta-background: var(--cta-orange);
+    --cta-hover: var(--accent-strong);
+    --accent-heading: #c96d00;
+    --accent-small: var(--accent-strong);
+  }
   .stage :is([class*="text-[rgba(42,29,19,0.4"],[class*="text-[rgba(42,29,19,0.5"],[class*="text-[rgba(42,29,19,0.6"]) { color: #5b4637; }
   .stage :is([data-name="CTA card"],[data-name="Section/FAQ"],[data-name="Section/Experiences"],[data-name="Section/Destinations"],[data-name="Section/Popular safaris"]) [class*="text-[#fe8e01]"] { color: #914300; }
   .stage :is(a,button,summary):focus-visible { outline-width: 4px; }
@@ -808,7 +815,7 @@ button:disabled { cursor: default; opacity: .65; }
 /* Itinerary: live geographic map and the Figma meal badges. */
 .meal-badges { display: flex; width: max-content; flex: none; align-items: flex-start; gap: 4px; }
 .meal-badge { display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: rgba(42,29,19,.04); color: #74685f; font: 400 0.75rem/normal var(--font-sigmar), sans-serif; }
-.meal-badge.is-included { background: rgba(254,142,1,.14); color: #945000; }
+.meal-badge.is-included { background: rgba(254,142,1,.14); color: var(--accent-small); }
 .route-map { position: relative; isolation: isolate; width: 100%; height: 330px; overflow: hidden; border-radius: 20px; background: #efe3cf; }
 .route-map-canvas { position: absolute; inset: 0; width: 100%; height: 100%; background: #efe3cf; font-family: var(--font-poppins), sans-serif; }
 .route-map-toolbar { position: absolute; z-index: 1000; top: 10px; left: 10px; right: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; pointer-events: none; }
@@ -911,14 +918,12 @@ button:disabled { cursor: default; opacity: .65; }
 @media (min-width: 921px) {
   .single-trip #itinerary [data-name="Sidebar (sticky)"] {
     --sidebar-sticky-top: 104px;
-    align-self: stretch;
-    overflow: visible;
-  }
-  /* Let a focused quote link scroll into view below the map’s starting position. */
-  .single-trip #itinerary [data-name="Sidebar (sticky)"]:not(:has(> [data-name="Plan card"]:focus-within)) > [data-name="Route map card"][data-sticky-fit] {
     position: sticky;
     top: var(--sidebar-sticky-top);
-    z-index: 1;
+    align-self: flex-start;
+    /* Account for the stage zoom when fitting the sidebar beneath the trip navigation. */
+    max-height: calc(100dvh / var(--stage-scale, 1) - var(--sidebar-sticky-top) - 12px);
+    overflow-y: auto;
   }
 }
 @media (min-width: 921px) and (max-width: 1199px) {

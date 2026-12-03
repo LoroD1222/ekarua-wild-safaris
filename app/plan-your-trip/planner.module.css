@@ -69,7 +69,7 @@
 .choiceIcon {
   display: grid; place-items: center; align-self: center; width: 2.75rem; height: 2.75rem;
   margin-bottom: .45rem; border: 1px dashed var(--cta-orange); border-radius: 50%;
-  color: var(--accent-small); background: #f6e5d1;
+  color: var(--accent-strong); background: #f6e5d1;
 }
 .choiceIcon svg { width: 1.35rem; height: 1.35rem; }
 .pills .choice:has(> .choiceIcon) {

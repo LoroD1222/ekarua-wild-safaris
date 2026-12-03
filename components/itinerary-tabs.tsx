@@ -18,16 +18,7 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
     if (!nav) return;
     const bar = nav;
     const targets = sections.map(([id]) => document.getElementById(id));
-    const mapCard = document.querySelector<HTMLElement>('#itinerary [data-name="Route map card"]');
     let frame = 0;
-    function measureMapFit() {
-      if (!mapCard) return;
-      const offset = Number.parseFloat(getComputedStyle(mapCard).getPropertyValue('--sidebar-sticky-top'));
-      const bounds = mapCard.getBoundingClientRect();
-      // The desktop stage scales the sticky offset with the map card.
-      const scale = mapCard.offsetWidth ? bounds.width / mapCard.offsetWidth : 1;
-      mapCard.toggleAttribute('data-sticky-fit', Number.isFinite(offset) && bounds.height + offset * scale + 12 <= innerHeight);
-    }
     function measure() {
       frame = 0;
       const sticky = getComputedStyle(bar).position === 'sticky';
@@ -36,20 +27,15 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
       setActive(current?.id || 'overview');
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
-    const resize = new ResizeObserver(() => { measureMapFit(); schedule(); });
+    const resize = new ResizeObserver(schedule);
     targets.forEach(el => { if (el) resize.observe(el); });
     resize.observe(nav);
-    if (mapCard) resize.observe(mapCard);
-    window.addEventListener('resize', measureMapFit);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('hashchange', schedule);
-    measureMapFit();
     measure();
     return () => {
       resize.disconnect();
       cancelAnimationFrame(frame);
-      mapCard?.removeAttribute('data-sticky-fit');
-      window.removeEventListener('resize', measureMapFit);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('hashchange', schedule);
     };

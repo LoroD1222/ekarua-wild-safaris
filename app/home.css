@@ -523,10 +523,3 @@
   #popular [data-name="Slider arrows"] > button:enabled:is(:hover, :focus-visible) img { translate: -3px 0; }
   #popular [data-name="Slider arrows"] > button:enabled:last-child:is(:hover, :focus-visible) img { translate: 3px 0; }
 }
-
-@media (prefers-contrast: no-preference) {
-  .home p[data-node-id="110:1858"],
-  .home [data-node-id="110:1859"] > span:last-child {
-    color: #d27100;
-  }
-}
