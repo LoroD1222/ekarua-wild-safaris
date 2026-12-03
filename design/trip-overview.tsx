@@ -2,7 +2,8 @@ import { HeadingScriptTitle } from '../components/section-heading';
 import { Photo } from '../components/photo';
 import Image from 'next/image';
 import type { Itinerary } from '../content/itineraries';
-import { maraOverview } from '../content/mara-river';
+import { itineraryOverviewFacts } from '../content/itinerary-overview';
+import { maraOverview, maraSlug } from '../content/mara-river';
 
 export const maraGallery = [
   { src: '/figma/photo1-d0246ce1d3.webp', label: 'Safari vehicles at the Serengeti entrance' },
@@ -10,148 +11,90 @@ export const maraGallery = [
   { src: '/figma/photo5-5146186ca0.webp', label: 'Lions beside a safari vehicle' },
 ];
 
-export default function SectionOverview({ trip, managed }: { trip: Itinerary; managed: boolean }) {
-  const overview = managed ? trip.overview : maraOverview;
+type Fact = { label: string; value: string; stamp: string; node: number; labelNode: number };
+
+function FactCard({ label, value, stamp, node, labelNode }: Fact) {
+  return (
+    <div className="flex min-w-0 flex-1 items-center gap-3 rounded-[20px] border border-[rgba(42,29,19,0.06)] bg-white py-3 pl-3 pr-3.5" data-node-id={`143:${node}`} data-name={`Fact/${label}`}>
+      <div className="grid size-12 shrink-0 place-items-center rounded-full border-[1.5px] border-dashed border-[#fe8e01]" data-name={`Stamp/${label}`}>
+        <div className="grid size-9 place-items-center rounded-full bg-[#efe3cf]">
+          <Image src={`/figma/${stamp}.svg`} alt="" width={24} height={24} unoptimized />
+        </div>
+      </div>
+      <div className="min-w-0 font-[Poppins] font-semibold">
+        <p className="text-[0.625rem] tracking-[1.2px] uppercase text-[rgba(42,29,19,0.5)]" data-node-id={`143:${labelNode}`}>{label}</p>
+        <p className="text-[0.875rem] text-[#2a1d13] [overflow-wrap:anywhere]" data-node-id={`143:${labelNode + 1}`}>{value}</p>
+      </div>
+    </div>
+  );
+}
+
+export default function SectionOverview({ trip, managed, photos = maraGallery, note }: {
+  trip: Itinerary;
+  managed: boolean;
+  photos?: { src: string; label: string; position?: string }[];
+  note?: string;
+}) {
+  const migration = trip.slug === maraSlug;
+  const original = migration && !managed ? maraOverview : trip.overview;
+  const sentences = original.length === 1 ? original[0].split(/(?<=[.!?])\s+(?=[A-Z])/) : [];
+  const midpoint = Math.ceil(sentences.length / 2);
+  const overview = sentences.length >= 4 ? [sentences.slice(0, midpoint).join(' '), sentences.slice(midpoint).join(' ')] : original;
+  const facts = itineraryOverviewFacts(trip);
+  const topRow = [
+    { label: 'Duration', value: facts.duration, stamp: 'frame-a3c71739eb', node: 274, labelNode: 281 },
+    { label: 'Trip type', value: facts.type, stamp: 'frame1-e4b618c306', node: 283, labelNode: 291 },
+    { label: facts.locationLabel, value: facts.locations, stamp: 'frame2-559a4f8d0f', node: 293, labelNode: 300 },
+  ];
+  const bottomRow = [
+    { label: 'Best time', value: facts.bestTime, stamp: 'frame3-a17c716e0e', node: 303, labelNode: 310 },
+    { label: 'Stay', value: facts.stay, stamp: 'frame4-bc227dc108', node: 312, labelNode: 319 },
+    { label: 'Travel dates', value: facts.dates, stamp: 'frame5-ca37b8ccea', node: 321, labelNode: 327 },
+  ];
+  const lemosho = trip.slug === '8-days-lemosho-route';
+  const heading = migration ? 'The greatest show\non earth' : lemosho ? 'Kilimanjaro via\nthe Lemosho Route'
+    : trip.days === 1 ? 'What to\nexpect' : 'About this\njourney';
+  const highlight = migration ? 'on earth' : lemosho ? 'the Lemosho Route' : trip.days === 1 ? 'expect' : 'journey';
+  const [cover, ...thumbnails] = photos;
   return (
     <section className={"content-stretch flex gap-[64px] items-start pb-[60px] pt-[100px] px-[100px] relative w-full"} data-node-id="143:265" data-name="Section/Overview" id={"overview"}>
       <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-start min-w-px overflow-clip relative" data-node-id="143:266" data-name="Left">
-        <HeadingScriptTitle highlight="on earth"
+        <HeadingScriptTitle highlight={highlight}
           className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 w-full"
           script="Trip overview"
-          title="The greatest show
-on earth"
+          title={heading}
         />
         {overview.map((text, index) => (
           <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.7] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.8)] w-full" key={index} data-node-id={index < 2 ? `143:${270 + index}` : undefined}>{text}</p>
         ))}
-        <div className="content-stretch flex flex-col gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="143:272" data-name="Quick facts">
-          <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="143:273" data-name="Frame">
-            <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip pl-[12px] pr-[14px] py-[12px] relative rounded-[20px]" data-node-id="143:274" data-name="Fact/Duration">
-              <div className="border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="143:275" data-name="Stamp/Duration">
-                <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[36px]" data-node-id="143:276" data-name="Frame">
-                  <div className="relative shrink-0 size-[24px]" data-node-id="143:277" data-name="Frame">
-                    <Image src={"/figma/frame-a3c71739eb.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={24} height={24} unoptimized  />
-                  </div>
-                </div>
-              </div>
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:280" data-name="Frame">
-                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:281">
-                  DURATION
-                </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:282">
-                  {trip.days} {trip.days === 1 ? 'day' : 'days'} / {trip.days - 1} {trip.days === 2 ? 'night' : 'nights'}
-                </p>
-              </div>
-            </div>
-            <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip pl-[12px] pr-[14px] py-[12px] relative rounded-[20px]" data-node-id="143:283" data-name="Fact/Trip type">
-              <div className="border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="143:284" data-name="Stamp/Trip type">
-                <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[36px]" data-node-id="143:285" data-name="Frame">
-                  <div className="relative shrink-0 size-[24px]" data-node-id="143:286" data-name="Frame">
-                    <Image src={"/figma/frame1-e4b618c306.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={24} height={24} unoptimized  />
-                  </div>
-                </div>
-              </div>
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:290" data-name="Frame">
-                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:291">
-                  TRIP TYPE
-                </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:292">
-                  Private safari
-                </p>
-              </div>
-            </div>
-            <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip pl-[12px] pr-[14px] py-[12px] relative rounded-[20px]" data-node-id="143:293" data-name="Fact/Start / end">
-              <div className="border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="143:294" data-name="Stamp/Start / end">
-                <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[36px]" data-node-id="143:295" data-name="Frame">
-                  <div className="relative shrink-0 size-[24px]" data-node-id="143:296" data-name="Frame">
-                    <Image src={"/figma/frame2-559a4f8d0f.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={24} height={24} unoptimized  />
-                  </div>
-                </div>
-              </div>
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:299" data-name="Frame">
-                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:300">
-                  START / END
-                </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:301">
-                  Arusha
-                </p>
-              </div>
-            </div>
+        {note && <p className="border-l-[3px] border-[#fe8e01] pl-4 text-[0.9375rem] leading-relaxed">{note}</p>}
+        <div className="flex w-full flex-col gap-3" data-node-id="143:272" data-name="Quick facts">
+          <div className="flex w-full gap-3" data-node-id="143:273" data-name="Frame">
+            {topRow.map(fact => <FactCard key={fact.node} {...fact} />)}
           </div>
-          <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="143:302" data-name="Frame">
-            <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip pl-[12px] pr-[14px] py-[12px] relative rounded-[20px]" data-node-id="143:303" data-name="Fact/Best time">
-              <div className="border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="143:304" data-name="Stamp/Best time">
-                <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[36px]" data-node-id="143:305" data-name="Frame">
-                  <div className="relative shrink-0 size-[24px]" data-node-id="143:306" data-name="Frame">
-                    <Image src={"/figma/frame3-a17c716e0e.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={24} height={24} unoptimized  />
-                  </div>
-                </div>
-              </div>
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:309" data-name="Frame">
-                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:310">
-                  BEST TIME
-                </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:311">
-                  July to October
-                </p>
-              </div>
-            </div>
-            <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip pl-[12px] pr-[14px] py-[12px] relative rounded-[20px]" data-node-id="143:312" data-name="Fact/Stay">
-              <div className="border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="143:313" data-name="Stamp/Stay">
-                <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[36px]" data-node-id="143:314" data-name="Frame">
-                  <div className="relative shrink-0 size-[24px]" data-node-id="143:315" data-name="Frame">
-                    <Image src={"/figma/frame4-bc227dc108.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={24} height={24} unoptimized  />
-                  </div>
-                </div>
-              </div>
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:318" data-name="Frame">
-                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:319">
-                  STAY
-                </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:320">{`Hotel, camps & lodge`}</p>
-              </div>
-            </div>
-            <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip pl-[12px] pr-[14px] py-[12px] relative rounded-[20px]" data-node-id="143:321" data-name="Fact/Travel dates">
-              <div className="border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="143:322" data-name="Stamp/Travel dates">
-                <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[36px]" data-node-id="143:323" data-name="Frame">
-                  <div className="relative shrink-0 size-[24px]" data-node-id="143:324" data-name="Frame">
-                    <Image src={"/figma/frame5-ca37b8ccea.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={24} height={24} unoptimized  />
-                  </div>
-                </div>
-              </div>
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-[Poppins] font-semibold items-start leading-[normal] min-w-px not-italic overflow-clip relative" data-node-id="143:326" data-name="Frame">
-                <p className="relative shrink-0 text-[0.625rem] text-[rgba(42,29,19,0.5)] tracking-[1.2px] whitespace-nowrap" data-node-id="143:327">
-                  TRAVEL DATES
-                </p>
-                <p className="min-w-full relative shrink-0 text-[#2a1d13] text-[0.875rem] w-[min-content]" data-node-id="143:328">
-                  Your choice
-                </p>
-              </div>
-            </div>
+          <div className="flex w-full gap-3" data-node-id="143:302" data-name="Frame">
+            {bottomRow.map(fact => <FactCard key={fact.node} {...fact} />)}
           </div>
         </div>
       </div>
-      <div className="content-stretch flex flex-col gap-[12px] items-start overflow-clip relative shrink-0 w-[520px]" data-node-id="143:329" data-name="Gallery">
-        <Photo gallery={maraGallery} className={"content-stretch flex flex-col h-[360px] items-start justify-end pb-[16px] pl-[16px] relative rounded-[28px] shrink-0 w-full"} src={maraGallery[0].src} label={"Serengeti itinerary photo"}>
-          <Image src={maraGallery[0].src} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
+      {cover && <div className="content-stretch flex flex-col gap-[12px] items-start overflow-clip relative shrink-0 w-[520px]" data-node-id="143:329" data-name="Gallery">
+        <Photo gallery={photos} className="content-stretch flex flex-col h-[360px] items-start justify-end pb-[16px] pl-[16px] relative rounded-[28px] shrink-0 w-full" src={cover.src} label={migration ? 'Serengeti itinerary photo' : cover.label}>
+          <Image src={cover.src} alt="" className="object-cover pointer-events-none rounded-[28px]" fill sizes="(max-width: 760px) 100vw, 660px" style={{ objectPosition: cover.position }} />
         </Photo>
-        <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="143:331" data-name="Frame">
-          <Photo gallery={maraGallery} className={"content-stretch flex flex-[1_0_0] flex-col h-[220px] items-end justify-end min-w-px pb-[14px] pr-[14px] relative rounded-[24px]"} src={maraGallery[1].src} label={"Serengeti itinerary photo"}>
-            <Image src={maraGallery[1].src} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
-          </Photo>
-          <Photo gallery={maraGallery} className={"content-stretch flex flex-[1_0_0] flex-col h-[220px] items-end justify-end min-w-px overflow-clip pb-[14px] pr-[14px] relative rounded-[24px]"} src={maraGallery[2].src} label={"Serengeti itinerary photo"}>
-            <Image src={maraGallery[2].src} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
-            <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.25)] border border-[rgba(255,255,255,0.5)] border-solid content-stretch flex gap-[8px] items-center overflow-clip px-[14px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="143:334" data-name="View photos">
+        {!!thumbnails.length && <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="143:331" data-name="Frame">
+          {thumbnails.map((photo, index) => <Photo key={photo.src} gallery={photos} className="content-stretch flex flex-[1_0_0] flex-col h-[220px] items-end justify-end min-w-px overflow-clip pb-[14px] pr-[14px] relative rounded-[24px]" src={photo.src} label={migration ? 'Serengeti itinerary photo' : photo.label}>
+            <Image src={photo.src} alt="" className="object-cover pointer-events-none rounded-[24px]" fill sizes="(max-width: 760px) 100vw, 330px" style={{ objectPosition: photo.position }} />
+            {index === thumbnails.length - 1 && <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.25)] border border-[rgba(255,255,255,0.5)] border-solid content-stretch flex gap-[8px] items-center overflow-clip px-[14px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="143:334" data-name="View photos">
               <div className="relative shrink-0 size-[16px]" data-node-id="143:335" data-name="Frame">
                 <Image src={"/figma/frame6-93beab070f.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
               </div>
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="143:339">
                 View all photos
               </p>
-            </div>
-          </Photo>
-        </div>
-      </div>
+            </div>}
+          </Photo>)}
+        </div>}
+      </div>}
     </section>
   );
 }

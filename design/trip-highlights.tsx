@@ -1,80 +1,38 @@
+import { Fragment } from 'react';
 import Image from 'next/image';
 
-export default function SectionHighlights() {
+type Highlight = { label: string; icon: string };
+
+const migrationHighlights: readonly Highlight[] = [
+  { label: 'Mara River crossings', icon: 'frame-18209682a9' },
+  { label: 'Two full days in the north', icon: 'frame-a3c71739eb' },
+  { label: 'Big Five & big cats', icon: 'frame2-2859160762' },
+  { label: 'A night on the crater rim', icon: 'frame3-480016e647' },
+  { label: 'Ngorongoro game drive', icon: 'frame1-e4b618c306' },
+];
+
+export default function SectionHighlights({ items = migrationHighlights }: { items?: readonly Highlight[] } = {}) {
+  if (!items.length) return null;
   return (
-    <section className={"content-stretch flex flex-col items-start pb-[60px] pt-[40px] px-[100px] relative w-full"} data-node-id="143:340" data-name="Section/Highlights">
-      <div className="bg-[#2a1d13] content-stretch flex items-start overflow-clip px-[40px] py-[36px] relative rounded-[32px] shrink-0 w-full" data-node-id="143:341" data-name="Highlights strip">
-        <div className="[word-break:break-word] content-stretch flex flex-col items-start justify-center not-italic overflow-clip relative self-stretch shrink-0 w-[190px] whitespace-nowrap" data-node-id="143:342" data-name="Frame">
-          <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="143:343">
-            Trip
-          </p>
-          <p className="font-[Sigmar] leading-[normal] relative shrink-0 text-[#f9f3e8] text-[1.75rem]" data-node-id="143:344">
-            Highlights
-          </p>
+    <section id="trip-highlights" aria-labelledby="trip-highlights-heading" className="relative w-full px-[100px] pb-[60px] pt-[40px]" data-node-id="143:340" data-name="Section/Highlights">
+      <div className="relative flex w-full items-start overflow-clip rounded-[32px] bg-[#2a1d13] px-[40px] py-[36px]" data-node-id="143:341" data-name="Highlights strip">
+        <div className="flex w-[190px] shrink-0 flex-col items-start justify-center self-stretch" data-node-id="143:342" data-name="Frame">
+          <p className="mb-[-6px] font-['Kaushan_Script'] text-[1.875rem] leading-[1.2] text-[#fe8e01]" data-node-id="143:343">Trip</p>
+          <h2 id="trip-highlights-heading" className="font-[Sigmar] text-[1.75rem] text-[#f9f3e8]" data-node-id="143:344">Highlights</h2>
         </div>
-        <div className="bg-[rgba(249,243,232,0.12)] h-[60px] relative shrink-0 w-px" data-node-id="143:345" data-name="Rectangle" />
-        <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-center min-w-px overflow-clip px-[10px] relative" data-node-id="143:346" data-name="Highlight/Mara River crossings">
-          <div className="border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[60px]" data-node-id="143:347" data-name="Stamp/Mara River crossings">
-            <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="143:348" data-name="Frame">
-              <div className="relative shrink-0 size-[24px]" data-node-id="143:349" data-name="Frame">
-                <Image src={"/figma/frame-18209682a9.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={24} height={24} unoptimized  />
+        {items.map(({ label, icon }) => (
+          <Fragment key={label}>
+            <div aria-hidden className="h-[60px] w-px shrink-0 bg-[rgba(249,243,232,0.12)]" data-name="Rectangle" />
+            <div className="flex min-w-0 flex-1 flex-col items-center gap-3 px-2.5 text-center" data-name={`Highlight/${label}`}>
+              <div className="grid size-[60px] shrink-0 place-items-center rounded-full border-[1.5px] border-dashed border-[#fe8e01]" data-name={`Stamp/${label}`}>
+                <div className="grid size-12 place-items-center rounded-full bg-[#efe3cf]">
+                  <Image src={`/figma/${icon}.svg`} alt="" width={24} height={24} unoptimized />
+                </div>
               </div>
+              <p className="font-[Poppins] text-[0.875rem] font-semibold leading-[1.4] text-[#f9f3e8]">{label}</p>
             </div>
-          </div>
-          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[0.875rem] text-center w-[min-content]" data-node-id="143:353">
-            Mara River crossings
-          </p>
-        </div>
-        <div className="bg-[rgba(249,243,232,0.12)] h-[60px] relative shrink-0 w-px" data-node-id="143:354" data-name="Rectangle" />
-        <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-center min-w-px overflow-clip px-[10px] relative" data-node-id="143:355" data-name="Highlight/Two full days in the north">
-          <div className="border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[60px]" data-node-id="143:356" data-name="Stamp/Two full days in the north">
-            <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="143:357" data-name="Frame">
-              <div className="relative shrink-0 size-[24px]" data-node-id="143:358" data-name="Frame">
-                <Image src={"/figma/frame-a3c71739eb.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={24} height={24} unoptimized  />
-              </div>
-            </div>
-          </div>
-          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[0.875rem] text-center w-[min-content]" data-node-id="143:361">
-            Two full days in the north
-          </p>
-        </div>
-        <div className="bg-[rgba(249,243,232,0.12)] h-[60px] relative shrink-0 w-px" data-node-id="143:362" data-name="Rectangle" />
-        <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-center min-w-px overflow-clip px-[10px] relative" data-node-id="143:363" data-name="Highlight/Big Five & big cats">
-          <div className="border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[60px]" data-node-id="143:364" data-name="Stamp/Big Five & big cats">
-            <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="143:365" data-name="Frame">
-              <div className="relative shrink-0 size-[24px]" data-node-id="143:366" data-name="Frame">
-                <Image src={"/figma/frame2-2859160762.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={24} height={24} unoptimized  />
-              </div>
-            </div>
-          </div>
-          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[0.875rem] text-center w-[min-content]" data-node-id="143:369">{`Big Five & big cats`}</p>
-        </div>
-        <div className="bg-[rgba(249,243,232,0.12)] h-[60px] relative shrink-0 w-px" data-node-id="143:370" data-name="Rectangle" />
-        <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-center min-w-px overflow-clip px-[10px] relative" data-node-id="143:371" data-name="Highlight/A night on the crater rim">
-          <div className="border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[60px]" data-node-id="143:372" data-name="Stamp/A night on the crater rim">
-            <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="143:373" data-name="Frame">
-              <div className="relative shrink-0 size-[24px]" data-node-id="143:374" data-name="Frame">
-                <Image src={"/figma/frame3-480016e647.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={24} height={24} unoptimized  />
-              </div>
-            </div>
-          </div>
-          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[0.875rem] text-center w-[min-content]" data-node-id="143:377">
-            A night on the crater rim
-          </p>
-        </div>
-        <div className="bg-[rgba(249,243,232,0.12)] h-[60px] relative shrink-0 w-px" data-node-id="143:378" data-name="Rectangle" />
-        <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-center min-w-px overflow-clip px-[10px] relative" data-node-id="143:379" data-name="Highlight/Ngorongoro game drive">
-          <div className="border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[60px]" data-node-id="143:380" data-name="Stamp/Ngorongoro game drive">
-            <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="143:381" data-name="Frame">
-              <div className="relative shrink-0 size-[24px]" data-node-id="143:382" data-name="Frame">
-                <Image src={"/figma/frame1-e4b618c306.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={24} height={24} unoptimized  />
-              </div>
-            </div>
-          </div>
-          <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[1.4] min-w-full not-italic relative shrink-0 text-[#f9f3e8] text-[0.875rem] text-center w-[min-content]" data-node-id="143:386">
-            Ngorongoro game drive
-          </p>
-        </div>
+          </Fragment>
+        ))}
       </div>
     </section>
   );

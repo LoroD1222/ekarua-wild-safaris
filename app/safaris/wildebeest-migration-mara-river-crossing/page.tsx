@@ -77,7 +77,7 @@ export default async function Itinerary() {
     ],
   };
   return (
-    <div className="stage single-trip">
+    <div className="stage single-trip migration-trip">
       <main id="main">
         <Hero trip={trip} />
         <JumpLinks trip={trip} />

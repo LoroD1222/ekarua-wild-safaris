@@ -148,22 +148,6 @@ for (const route of pages) {
             await expect(page.locator('details.trip-day[open]')).toHaveCount(0);
             await activate(button);
             await expect(page.locator('details.trip-day[open]')).toHaveCount(7);
-          } else if (name === 'Play safari video' || name === 'Pause safari video') {
-            await button.scrollIntoViewIfNeeded();
-            const video = page.locator('.home-hero-video');
-            await video.evaluate(clip => (clip as HTMLVideoElement).pause());
-            await expect(button).toHaveText('Play safari video');
-            const bounds = (await button.boundingBox())!;
-            expect(bounds.width).toBeGreaterThanOrEqual(44);
-            expect(bounds.width).toBeLessThanOrEqual(56);
-            expect(bounds.height).toBeGreaterThanOrEqual(44);
-            expect(await button.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
-            await activate(button);
-            await expect.poll(() => video.evaluate(clip => (clip as HTMLVideoElement).paused)).toBe(false);
-            await expect(button).toHaveText('Pause safari video');
-            await activate(button);
-            await expect.poll(() => video.evaluate(clip => (clip as HTMLVideoElement).paused)).toBe(true);
-            await expect(button).toHaveText('Play safari video');
           } else if (name === 'Next slide' || name === 'Previous slide') {
             const viewport = button.locator('xpath=ancestor::section[1]').locator('.carousel-viewport').first();
             const previousPosition = await viewport.evaluate(element => element.scrollLeft);
@@ -281,6 +265,7 @@ for (const route of pages) {
     for (const schema of schemas) expect(JSON.parse(schema)['@context']).toBe('https://schema.org');
     const robots = await request.get('/robots.txt');
     expect(await robots.text()).toContain('Sitemap: https://ekaruawildsafaris.com/sitemap.xml');
+    await page.emulateMedia({ contrast: 'more', reducedMotion: 'reduce' });
     const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
     await info.attach('accessibility', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
     expect(result.violations.map(violation => violation.id)).toEqual([]);

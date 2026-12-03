@@ -54,41 +54,6 @@
   background: linear-gradient(180deg, rgb(0 0 0 / 53%), transparent 200px), rgb(0 0 0 / 28%);
 }
 
-.home-hero-playback {
-  position: absolute;
-  z-index: 3;
-  top: 80px;
-  right: var(--gutter);
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid #ffffffb3;
-  border-radius: 50%;
-  background: var(--photo-chip);
-  color: var(--white);
-  pointer-events: auto;
-}
-
-.home-hero-playback-icon {
-  border-block: 7px solid transparent;
-  border-left: 11px solid currentColor;
-}
-
-.home-hero-playback[data-playing="true"] .home-hero-playback-icon {
-  width: 11px;
-  height: 14px;
-  border: 0;
-  border-inline: 3px solid currentColor;
-}
-
-.home-hero-playback:focus-visible {
-  outline: 2px solid var(--white);
-  outline-offset: 2px;
-}
-
-.home-hero:has(.mobile-menu[open]) .home-hero-playback { visibility: hidden; }
-
 .home-hero .site-header {
   position: absolute;
   top: 14px;
@@ -399,16 +364,6 @@
 
 #destinations a[data-name^="Card/Destination"]:hover { filter: none; }
 
-#destinations [data-name^="Card/Destination"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--orange);
-  border-radius: inherit;
-  opacity: var(--destination-highlight, 0);
-  pointer-events: none;
-}
-
 #destinations [data-name^="Card/Destination"]:focus-visible { --destination-highlight: 1; }
 
 @media (hover: hover) {
@@ -427,7 +382,6 @@
     transition: rotate .3s ease;
   }
 
-  #destinations [data-name^="Card/Destination"]::after { transition: opacity .25s ease; }
 }
 
 @keyframes home-hero-clip {
@@ -483,7 +437,9 @@
     inset: -5rem 0;
     z-index: -1;
     background: var(--espresso);
-    mask: url('/figma/rectangle52-bce8c1be8e.svg') center / 100% 100% no-repeat;
+    mask:
+      linear-gradient(#000 0 0) center / 100% calc(100% - 10rem) no-repeat,
+      url('/figma/rectangle52-bce8c1be8e.svg') center / 106% 100% no-repeat;
     pointer-events: none;
   }
 
@@ -507,8 +463,11 @@
   }
 }
 
+@media (width > 1440px) {
+  .home-reviews-band::before { inset-inline: min(0px, calc((120rem - 100cqw) / 2)); }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home-hero-primary { transition: background-color .2s ease; }
   .home-hero-arrow { transition: translate .2s ease; }
   .home-hero-primary:hover .home-hero-arrow { translate: -3px 0; }
 }

@@ -5,6 +5,7 @@ export type Meal = ItineraryMeal;
 
 export type MigrationDay = {
   number: number;
+  label?: string;
   title: string;
   place: string;
   meals: readonly Meal[];

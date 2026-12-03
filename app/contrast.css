@@ -229,9 +229,16 @@
 .stage [data-name^="Card/Route"] [data-name="Tag"],
 .stage [data-name^="Card/Itinerary"] [data-name="Category chip"],
 .stage [data-name^="Card/Package"] [data-name="Photo"] > [class*="backdrop-blur"] { background-color: var(--photo-chip); }
-.stage [data-name="Best for"] p,
-.stage [data-name="Your route"] [class*="bg-[#fe8e01]"] p,
-.stage [data-name^="Meru/"] [class*="bg-[#fe8e01]"] p { color: var(--on-accent); }
+@media (prefers-contrast: no-preference) {
+  .single-trip [data-name="Hero"] [data-name="Price card"] {
+    background: linear-gradient(135deg, rgb(255 255 255 / 17%), rgb(255 255 255 / 5%)), rgb(26 18 11 / 48%);
+  }
+}
+.stage :is([class~="bg-[#fe8e01]"], [data-name="Best for"]) > p { color: var(--cta-label); }
+@media (prefers-contrast: more) {
+  .stage [class~="bg-[#fe8e01]"]:has(> p),
+  .stage [data-name="Best for"] { background-color: var(--cta-background); }
+}
 .climbing [data-name^="Card/Route"] p[data-node-id="154:317"],
 .climbing [data-name^="Card/Route"] p[data-node-id="154:349"] { color: var(--on-photo); }
 .island-story::before { background: linear-gradient(180deg, transparent, rgb(26 18 11 / 76%) 38%, rgb(26 18 11 / 89%) 100%); }

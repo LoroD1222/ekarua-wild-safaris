@@ -2,23 +2,25 @@ import Link from 'next/link';
 import { Navigation } from '../components/navigation';
 import { InquiryLink } from '../components/inquiry';
 import Image from 'next/image';
-import { tripDuration, type Itinerary } from '../content/itineraries';
-import { maraCover, maraHeading, maraSummary } from '../content/mara-river';
+import { tripCover, tripDuration, type Itinerary, type ItineraryPhoto } from '../content/itineraries';
+import { maraCover, maraHeading, maraSlug, maraSummary } from '../content/mara-river';
 
 export default function Hero({ trip }: { trip: Itinerary }) {
-  const cover = trip.cover ?? maraCover;
+  const migration = trip.slug === maraSlug;
+  const cover: ItineraryPhoto = migration ? trip.cover ?? maraCover : tripCover(trip);
   const price = trip.price ? '$' + trip.price.toLocaleString('en-US') : 'On request';
-  const heading = maraHeading(trip);
+  const heading = migration ? maraHeading(trip) : trip.title;
+  const summary = trip.summary || (migration ? maraSummary : trip.overview[0]?.split(/(?<=[.!?])\s/)[0]);
   return (
     <div className="page-hero content-stretch flex flex-col gap-[150px] items-start pb-[150px] relative size-full" data-node-id="143:142" data-name="Hero">
-      <div aria-hidden className="absolute inset-0 pointer-events-none">
-        <Image src={cover.src} alt={cover.alt} className={"absolute max-w-none object-cover size-full"} width={2400} height={1382} sizes="100vw" fetchPriority="high" preload />
+      <div className="absolute inset-0 pointer-events-none">
+        <Image src={cover.src} alt={cover.alt} className={"absolute max-w-none object-cover size-full"} width={2400} height={1382} sizes="100vw" fetchPriority="high" preload style={{ objectPosition: cover.position }} />
         <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0.25) 100%)" }} />
       </div>
       <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" />
       <div className="content-stretch flex items-end justify-between overflow-clip px-[100px] relative shrink-0 w-full" data-node-id="143:164" data-name="Hero content">
         <div className="content-stretch flex flex-col gap-[18px] items-start overflow-clip relative shrink-0 w-[780px]" data-node-id="143:165" data-name="Left">
-          <div className="[word-break:break-word] content-stretch flex gap-[10px] items-center leading-[normal] not-italic overflow-clip relative shrink-0 text-[0.875rem] whitespace-nowrap" data-node-id="143:166" data-name="Breadcrumb">
+          <nav aria-label="Breadcrumb" className="[word-break:break-word] content-stretch flex gap-[10px] items-center leading-[normal] not-italic overflow-clip relative shrink-0 text-[0.875rem] whitespace-nowrap" data-node-id="143:166" data-name="Breadcrumb">
             <Link href={"/"} className={"font-[Poppins] font-medium relative shrink-0 text-[rgba(249,243,232,0.75)]"} data-name={""} >
               Home
             </Link>
@@ -31,21 +33,18 @@ export default function Hero({ trip }: { trip: Itinerary }) {
             <p className="font-[Poppins] font-medium relative shrink-0 text-[#fe8e01]" data-node-id="143:170">
               /
             </p>
-            <p className="font-[Poppins] font-semibold relative shrink-0 text-[#f9f3e8]" data-node-id="143:171">
-              {trip.category}
-            </p>
-          </div>
+            {migration ? <p className="font-[Poppins] font-semibold relative shrink-0 text-[#f9f3e8]" data-node-id="143:171">{trip.category}</p>
+              : <Link href={'/safaris?type=' + encodeURIComponent(trip.category)} className="font-[Poppins] font-semibold relative shrink-0 text-[#f9f3e8]">{trip.category}</Link>}
+          </nav>
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-start not-italic overflow-clip relative shrink-0 w-full" data-node-id="143:172" data-name="Frame">
             <p className="font-['Kaushan_Script'] leading-[1.2] relative shrink-0 text-[#fe8e01] text-[2.75rem] whitespace-nowrap" data-node-id="143:173">
-              {trip.category} safari
+              {migration ? `${trip.category} safari` : trip.category}
             </p>
             <h1 className="font-[Sigmar] leading-[1.04] min-w-full relative shrink-0 text-[#f9f3e8] text-[4rem] w-[min-content]" data-node-id="143:174">
               {heading}
             </h1>
           </div>
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] min-w-full not-italic relative shrink-0 text-[1.125rem] text-[rgba(249,243,232,0.88)] w-[min-content]" data-node-id="143:175">
-            {trip.summary ?? maraSummary}
-          </p>
+          {summary && <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] min-w-full not-italic relative shrink-0 text-[1.125rem] text-[rgba(249,243,232,0.88)] w-[min-content]" data-node-id="143:175">{summary}</p>}
           <div className="hero-review-badges content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="143:176" data-name="Trust signals (reviews)">
             <a href={"https://www.google.com/maps/search/?api=1&query=Ekarua+Wild+Safaris+Arusha"} className={"backdrop-blur-[8px] bg-[rgba(255,255,255,0.12)] border border-[rgba(255,255,255,0.4)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[8px] pr-[20px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Badge/Google reviews"} >
               <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="143:178" data-name="logo/Google">
@@ -142,7 +141,7 @@ export default function Hero({ trip }: { trip: Itinerary }) {
                 {tripDuration(trip)}
               </p>
             </div>
-            <div className="bg-[rgba(255,255,255,0.16)] content-stretch flex items-start overflow-clip px-[12px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="143:230" data-name="Frame">
+            {migration && <><div className="bg-[rgba(255,255,255,0.16)] content-stretch flex items-start overflow-clip px-[12px] py-[6px] relative rounded-[999px] shrink-0" data-node-id="143:230" data-name="Frame">
               <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-white whitespace-nowrap" data-node-id="143:231">
                 Private
               </p>
@@ -151,7 +150,7 @@ export default function Hero({ trip }: { trip: Itinerary }) {
               <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.75rem] text-white whitespace-nowrap" data-node-id="143:233">
                 Arusha start
               </p>
-            </div>
+            </div></>}
           </div>
           <InquiryLink className={"bg-[#fe8e01] content-stretch flex items-center justify-between overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0 w-full"} trip={heading}>
             <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="143:235">

@@ -1,7 +1,10 @@
 import { HeadingScriptTitle } from '../components/section-heading';
 import Image from 'next/image';
+import { CatalogTripCard } from './catalog-trip-card';
+import type { ItineraryCard } from '../content/itineraries';
 
-export default function SectionYouMightAlsoLike() {
+export default function SectionYouMightAlsoLike({ trips }: { trips?: ItineraryCard[] } = {}) {
+  if (trips?.length === 0) return null;
   return (
     <section id="related-itineraries" className={"content-stretch flex flex-col gap-[40px] items-start pb-[40px] pt-[170px] px-[100px] relative w-full"} data-node-id="145:402" data-name="Section/You might also like">
       <div className="content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full" data-node-id="145:403" data-name="Frame">
@@ -18,6 +21,7 @@ export default function SectionYouMightAlsoLike() {
         </a>
       </div>
       <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="145:412" data-name="Row">
+        {trips ? trips.map(trip => <CatalogTripCard key={trip.slug} trip={trip} />) : <>
         <a href={"/safaris/7-days-luxury-fly-in-safari"} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Itinerary – Serengeti & Ngorongoro Crater Fly-in Safari"} >
           <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
             <Image src={"/figma/hero-eddd2038ad.webp"} alt="" className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1950} sizes="(max-width: 760px) 100vw, 660px"  />
@@ -169,6 +173,7 @@ export default function SectionYouMightAlsoLike() {
             </div>
           </div>
         </a>
+        </>}
       </div>
     </section>
   );

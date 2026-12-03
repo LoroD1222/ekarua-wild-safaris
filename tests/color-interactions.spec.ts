@@ -125,9 +125,9 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const cta=page.locator('.site-plan').first(); if(await cta.isVisible()){
         await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');
-        await expect(cta).toHaveCSS('background-color','rgb(187, 87, 0)');
+        await expect(cta).toHaveCSS('background-color','rgb(254, 142, 1)');
       }
-      const labels = page.locator('.stage :is(a,button)[class~="bg-[#fe8e01]"] > p:visible');
+      const labels = page.locator('.stage :is([class~="bg-[#fe8e01]"], [data-name="Best for"]) > p:visible');
       for (const label of await labels.all()) {
         await expect(label).toHaveCSS('color', 'rgb(255, 255, 255)');
       }
@@ -195,7 +195,7 @@ test('horizontal touch swipes advance and return in the itinerary gallery',async
   }finally{await context.close();}
 });
 
-test('map day links meet normal-text contrast in both map views',async({page})=>{
+test('map day links use brand colors and honor increased contrast in both map views',async({page})=>{
   await page.goto(tripPath);
   const map=page.locator('.route-map');
   await map.scrollIntoViewIfNeeded();
@@ -205,6 +205,8 @@ test('map day links meet normal-text contrast in both map views',async({page})=>
     await canvas.getByRole('button',{name:/3\. Northern Serengeti/}).click();
     const day=canvas.getByRole('link',{name:'View day 3'});
     await expect(day).toHaveCSS('color','rgb(255, 255, 255)');
+    await expect(day).toHaveCSS('background-color','rgb(254, 142, 1)');
+    await page.emulateMedia({ contrast: 'more' });
     const ratio=await day.evaluate(el=>{
       const luminance=(css:string)=>{
         const [r,g,b]=css.match(/[\d.]+/g)!.map(n=>Number(n)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
@@ -214,6 +216,7 @@ test('map day links meet normal-text contrast in both map views',async({page})=>
       return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
     });
     expect(ratio).toBeGreaterThanOrEqual(4.5);
+    await page.emulateMedia({ contrast: 'no-preference' });
   }
 });
 

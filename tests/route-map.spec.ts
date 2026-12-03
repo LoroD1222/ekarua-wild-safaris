@@ -112,9 +112,11 @@ for (const width of [320, 1021, 1366, 1440]) {
     await expect(card).toContainText(description!);
     expect((await popup.locator('.route-map-stop > p').last().textContent())!.length).toBeLessThanOrEqual(129);
     if (width === 1366) {
+      await page.emulateMedia({ contrast: 'more' });
       const result = await new AxeBuilder({ page }).include('.route-map-dialog')
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       expect(result.violations.map(violation => violation.id)).toEqual([]);
+      await page.emulateMedia({ contrast: 'no-preference' });
     }
     await info.attach('expanded-map', { body: await dialog.screenshot(), contentType: 'image/png' });
     await canvas.focus();
@@ -169,6 +171,7 @@ test('meal badges match the Figma dimensions and actual included meal states', a
   expect(geometry.circles).toEqual(Array(3).fill({ width: 28, font: '12px' }));
   for (const day of [2, 3, 4, 5, 6]) await expect(page.locator(`#trip-day-${day} .meal-badge.is-included`)).toHaveCount(3);
   await expect(page.locator('#trip-day-7 .meal-badges').getByRole('img', { name: 'Dinner: not included', exact: true })).toBeVisible();
+  await page.emulateMedia({ contrast: 'more' });
   const result = await new AxeBuilder({ page }).include('.route-map').include('.meal-badges').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(result.violations.map(violation => violation.id)).toEqual([]);
 });

@@ -1,6 +1,18 @@
 import { expect, test } from '@playwright/test';
 import { plannerPath } from '../app/site';
 
+test('enabled planner buttons lift on hover and honor reduced motion', async ({ page }) => {
+  await page.goto(plannerPath);
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  await expect(next).toBeDisabled();
+  await page.getByRole('checkbox', { name: 'Wildlife safari' }).check();
+  await next.hover();
+  await expect(next).toHaveCSS('translate', '0px -2px');
+  await expect(next).toHaveCSS('background-color', 'rgb(254, 142, 1)');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(next).toHaveCSS('translate', 'none');
+});
+
 test('planner combines experiences and sends a retryable inquiry with country and contact details', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('navigation', { name: 'Main navigation' }).waitFor();

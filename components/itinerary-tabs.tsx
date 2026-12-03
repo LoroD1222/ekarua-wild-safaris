@@ -10,7 +10,7 @@ const sections = [
   ['faq', 'FAQ', '143:255'],
 ] as const;
 
-export function ItineraryTabs() {
+export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
   const tabs = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string>('overview');
   useEffect(() => {
@@ -53,9 +53,9 @@ export function ItineraryTabs() {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('hashchange', schedule);
     };
-  }, []);
+  }, [hasItinerary]);
   return <div ref={tabs} className="trip-nav-tabs flex shrink-0 items-start gap-1" data-node-id="143:245">
-    {sections.map(([id, label, node]) => <a key={id} href={'#' + id}
+    {sections.filter(([id]) => hasItinerary || id !== 'itinerary').map(([id, label, node]) => <a key={id} href={'#' + id}
       data-name={'Anchor/' + label} aria-current={active === id ? 'location' : undefined}
       className={'flex shrink-0 items-center rounded-full px-[22px] py-[14px] ' + (active === id ? 'bg-[#2a1d13] text-[#f9f3e8]' : 'text-[#2a1d13]')}>
       <p data-node-id={node} className={'whitespace-nowrap text-[0.9375rem] leading-normal ' + (active === id ? 'font-semibold' : 'font-medium')}>{label}</p>

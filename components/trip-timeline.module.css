@@ -4,7 +4,7 @@
 .row:not(:last-child) .rail::after { content: ''; width: 2px; background: #f4c891; flex: 1; }
 .number { display: grid; place-content: center; justify-items: center; width: 54px; height: 54px; color: #392311; border: 1.5px dashed #e78005; border-radius: 50%; background: white; font: 1.25rem/1.05 var(--font-sigmar), sans-serif; }
 .number small { font: 600 0.5625rem/1.3 var(--font-poppins), sans-serif; letter-spacing: .08em; text-transform: uppercase; }
-.row:has(details[open]) .number { background: #fe8e01; border-style: solid; }
+.row:has(details[open]) .number { background: var(--cta-background); color: var(--cta-label); border-style: solid; }
 .timeline .card { display: block; min-width: 0; margin-bottom: 16px; padding: 0; border: 1px solid #2a1d131c; border-radius: 24px; background: #fff; text-align: left; }
 .card[open] { border-color: #ffc78a; }
 .timeline .summary { list-style: none; display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 12px; align-items: center; padding: 20px; border-radius: inherit; cursor: pointer; }

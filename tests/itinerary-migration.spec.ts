@@ -13,10 +13,52 @@ test('all 43 published itineraries resolve through their old URLs and appear in 
     expect(page.status(), trip.slug).toBe(200);
     const html = await page.text();
     expect(html).toContain('rel="canonical"');
+    expect(html, trip.slug).toContain('data-name="Price card"');
+    expect(html, trip.slug).toContain('aria-label="Itinerary sections"');
+    const overview = html.split('id="overview"')[1]?.split('</section>')[0] || '';
+    expect(overview.match(/data-name="Fact\//g), trip.slug).toHaveLength(6);
+    expect(overview.match(/class="photo-trigger /g), trip.slug).toHaveLength(3);
+    expect(html, trip.slug).toContain('id="trip-highlights"');
     expect(html).not.toContain('Accordion Content');
     for (let i = 0; i < trip.stages.length; i++) expect(html, trip.slug).toContain('id="trip-day-' + (i + 1) + '"');
     expect(sitemap).toContain(tripUrl(trip) + '</loc>');
   }
+});
+
+test('Lemosho matches the overview composition and opens its own gallery', async ({ page }) => {
+  await page.setViewportSize({ width: 1243, height: 1065 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/safaris/8-days-lemosho-route#overview');
+  const overview = page.locator('#overview');
+  const copy = overview.locator('[data-name="Left"]');
+  const gallery = overview.locator('[data-name="Gallery"]');
+  const photos = gallery.getByRole('button', { name: /View all photos, enlarge/ });
+  const facts = overview.locator('[data-name^="Fact/"]');
+  await expect(copy.getByRole('heading')).toHaveText('Kilimanjaro via the Lemosho Route');
+  await expect(facts).toHaveCount(6);
+  await expect(facts.filter({ hasText: 'Start / end' })).toContainText('Moshi');
+  await expect(photos).toHaveCount(3);
+  const positions = await Promise.all((await photos.all()).map(photo => photo.boundingBox()));
+  expect(positions[0]!.x).toBeGreaterThan((await copy.boundingBox())!.x);
+  expect(positions[0]!.width).toBeGreaterThan(positions[1]!.width);
+  expect(positions[1]!.y).toBeCloseTo(positions[2]!.y, 0);
+  expect(positions[1]!.y).toBeGreaterThan(positions[0]!.y + positions[0]!.height);
+  const sources = await photos.locator('img[srcset]').evaluateAll(images => images.map(image => new URL((image as HTMLImageElement).src).searchParams.get('url')));
+  expect(new Set(sources).size).toBe(3);
+  await expect(page.locator('#overview + #trip-highlights')).toContainText('Uhuru Peak');
+  await photos.last().click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('img')).toHaveAttribute('alt', /Kilimanjaro/);
+  await page.keyboard.press('Escape');
+  await expect(photos.last()).toBeFocused();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const firstFact = (await facts.nth(0).boundingBox())!;
+  const secondFact = (await facts.nth(1).boundingBox())!;
+  expect(firstFact.y).toBeCloseTo(secondFact.y, 0);
+  expect(secondFact.x).toBeGreaterThan(firstFact.x + firstFact.width);
+  expect((await gallery.boundingBox())!.y).toBeGreaterThan((await copy.boundingBox())!.y);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 test('catalog pagination reaches all 43 trips and resets when filters change', async ({ page }) => {
@@ -53,8 +95,13 @@ test('Wildlife and Bushmen route opens the right day, fits mobile, and sends the
 });
 
 test('Classic Safari map includes the return to Arusha and opens the departure day', async ({ page }) => {
+  await page.setViewportSize({ width: 1304, height: 1065 });
   await page.goto(tripUrl({ slug: classicSafariSlug }));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Serengeti & Ngorongoro Classic Safari');
+  await expect(page.locator('[data-name="Price card"]')).toContainText('$2,500');
+  await expect(page.getByRole('navigation', { name: 'Itinerary sections' }).getByRole('link', { name: 'Overview' })).toBeVisible();
   const map = page.getByRole('region', { name: 'Interactive safari route map' });
+  await map.scrollIntoViewIfNeeded();
   const route = map.locator('.leaflet-overlay-pane path');
   await expect(route).toHaveAttribute('d', /^M([^L]+)(?:L[^L]+){2}L\1$/);
   await map.getByRole('button', { name: '1. Arusha, Days 1 & 3' }).click();
@@ -63,4 +110,6 @@ test('Classic Safari map includes the return to Arusha and opens the departure d
   await popup.getByRole('link', { name: 'View day 3' }).click();
   await expect(page.locator('#trip-day-3')).toHaveAttribute('open', '');
   await expect(page.locator('#trip-day-3')).toContainText('return to Arusha');
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

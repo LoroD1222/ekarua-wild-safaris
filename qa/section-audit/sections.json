@@ -98,7 +98,6 @@
       {"name":"prepare","node":"154:633","selector":"[data-node-id=\"154:633\"]","reference":[0,3264,1440,669]},
       {"name":"route-finder","node":"154:491","selector":"[data-node-id=\"154:491\"]","reference":[0,3933,1440,605]},
       {"name":"seasons","node":"154:549","selector":"[data-node-id=\"154:549\"]","reference":[0,4538,1440,688]},
-      {"name":"booking-process","selector":"#booking-process"},
       {"name":"contact","node":"154:717","selector":"#contact","reference":[0,5226,1440,958]},
       {"name":"landscape","node":"110:2938","selector":"[data-node-id=\"110:1864\"]","reference":[0,6184,1440,380]},
       {"name":"footer","node":"154:793","selector":"footer","reference":[0,6564,1440,710]}

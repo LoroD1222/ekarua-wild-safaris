@@ -1,17 +1,21 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { classicSafariSlug, itineraries, stagePhotoOptions, tripCover, tripDuration, tripPrice, tripStops, tripUrl } from '../../../content/itineraries';
-import { uniqueStagePhotos } from '../../../content/itinerary-photos';
+import { classicSafariSlug, itineraries, stagePhotoOptions, tripCover, tripDuration, tripStops, tripUrl } from '../../../content/itineraries';
+import { tripOverviewPhotos, uniqueStagePhotos } from '../../../content/itinerary-photos';
+import { itineraryHighlights } from '../../../content/itinerary-overview';
 import { sanityProjectId } from '../../../sanity/env';
-import { getItineraryBySlug } from '../../../sanity/itineraries';
-import { ExpandDays } from '../../../components/controls';
-import { ItineraryMap } from '../../../components/itinerary-map';
-import { InquiryLink } from '../../../components/inquiry';
-import { Navigation } from '../../../components/navigation';
+import { getItineraryBySlug, getItineraryCards } from '../../../sanity/itineraries';
+import Hero from '../../../design/trip-hero';
+import JumpLinks from '../../../design/trip-nav';
+import Overview from '../../../design/trip-overview';
+import Highlights from '../../../design/trip-highlights';
+import Days from '../../../design/trip-days';
+import Included from '../../../design/trip-included';
+import Reviews from '../../../design/trip-testimonials';
+import ReviewsArt from '../../../design/trip-reviews-art';
+import Related from '../../../design/trip-related';
+import Faq from '../../../design/faq';
 import { siteUrl, tripPath } from '../../site';
-import styles from './itinerary.module.css';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,13 +41,12 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function ItineraryPage(props: Props) {
-  const trip = await getTrip(props);
+  const [trip, cards] = await Promise.all([getTrip(props), getItineraryCards().catch(() => [])]);
   const cover = tripCover(trip);
   const stops = tripStops(trip);
   const mapPath = trip.slug === '4-days-wildlife-bushmen-experience' ? 'open'
     : trip.slug === classicSafariSlug && stops[0]?.days.includes(trip.days) ? 'loop'
     : 'markers';
-  const hasStages = trip.stages.length > 0;
   const inquiry = tripDuration(trip) + ' · ' + trip.title;
   const url = new URL(tripUrl(trip), siteUrl).href;
   const schema = {
@@ -60,69 +63,30 @@ export default async function ItineraryPage(props: Props) {
     ],
   };
   const stages = uniqueStagePhotos(trip.stages, [cover.src], stage => stagePhotoOptions(stage.place || stage.name));
-  return <div className="stage">
-    <main id="main" className={styles.page}>
-      <div className={`${styles.hero} page-hero`}>
-        <Image src={cover.src} alt={cover.alt} fill sizes="100vw" preload />
-        <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" />
-        <div className={styles.heroCopy}>
-          <nav aria-label="Breadcrumb"><Link href="/safaris">Itineraries</Link> / <Link href={'/safaris?type=' + encodeURIComponent(trip.category)}>{trip.category}</Link></nav>
-          <h1>{trip.title}</h1>
-          <div className={styles.meta}><span>{tripDuration(trip)}</span><span>{tripPrice(trip)}</span></div>
-        </div>
-        <small className={styles.caption}>{cover.alt}</small>
-      </div>
-      <div className={styles.body}>
-        <div className={styles.intro}>
-          <div><p className={styles.script}>{hasStages ? 'Trip overview' : 'Your day trip'}</p><h2>{hasStages ? 'About this journey' : 'What to expect'}</h2></div>
-          <div>{trip.overview.map((text, i) => <p key={i}>{text}</p>)}
-            {trip.slug === '4-days-tanzanias-iconic-safari-circuit' && <p className={styles.note}>The four-day package also lists a fifth departure day. Your planner will confirm the duration and return transfer in your quote.</p>}
-          </div>
-        </div>
-        <div className={styles.columns}>
-          <aside className={styles.sidebar}>
-            {stops.length > 1 && <div className={styles.mapCard}>
-              <ItineraryMap title={trip.title} stops={stops} path={mapPath} dayDescriptions={trip.stages.map(stage => stage.paragraphs)} />
-              <p>Explore the numbered stops to see their itinerary days.</p>
-            </div>}
-            <div className={styles.plan}>
-              <p className={styles.script}>Plan this trip</p><h2>Make it yours</h2>
-              <p>Tell our Arusha team your travel dates and who’s joining you.</p>
-              <InquiryLink trip={inquiry} className={styles.cta}>Request a quote <span aria-hidden="true">↗</span></InquiryLink>
-            </div>
-          </aside>
-          <div className={styles.program}>
-            {hasStages && <section aria-labelledby="program-title">
-              <p className={styles.script}>{trip.days === 1 ? 'Through the day' : 'Day by day'}</p>
-              <div className={styles.sectionHeader}><h2 id="program-title">Your itinerary</h2>
-                {trip.days > 1 && <ExpandDays className={styles.expand} />}</div>
-              <div id="trip-timeline" className={styles.timeline}>{stages.map((stage, index) => (
-                <details className={'trip-day ' + styles.day} id={'trip-day-' + (index + 1)} key={index} open={index === 0}>
-                  <summary><span className={styles.dayLabel}>{stage.label}</span><h3>{stage.name}</h3><span className={styles.chevron} aria-hidden="true">⌄</span></summary>
-                  <div className={styles.dayBody}>
-                    {stage.photo && <Image src={stage.photo.src} alt={stage.photo.alt} width={900} height={550} sizes="(max-width: 850px) 92vw, (max-width: 1440px) 800px, (max-width: 1920px) 62vw, 1170px" style={{ objectPosition: stage.photo.position }} />}
-                    {stage.paragraphs.map((text, i) => <p key={i}>{text}</p>)}
-                    {stage.note && <p><strong>Good to know</strong> {stage.note}</p>}
-                    {stage.stay && <p><strong>Accommodation</strong> {stage.stay.lodge}{stage.stay.area && ` · ${stage.stay.area}`}</p>}
-                    {stage.stay?.photo && <figure>
-                      <Image src={stage.stay.photo.src} alt={stage.stay.photo.alt} width={900} height={550} sizes="(max-width: 850px) 92vw, (max-width: 1440px) 800px, (max-width: 1920px) 62vw, 1170px" style={{ objectPosition: stage.stay.photo.position }} />
-                      {stage.stay.caption && <figcaption>{stage.stay.caption}</figcaption>}
-                    </figure>}
-                    {!!stage.meals?.length && <p><strong>Meals</strong> {stage.meals.join(', ')}</p>}
-                  </div>
-                </details>
-              ))}</div>
-            </section>}
-            <section aria-labelledby="included-title" className={styles.terms}>
-              <p className={styles.script}>Trip details</p><h2 id="included-title">What’s included</h2>
-              <div className={styles.lists}>
-                <div><h3>Included</h3><ul>{trip.included.map((text, i) => <li key={i}>{text}</li>)}</ul></div>
-                <div><h3>Not included</h3><ul>{trip.excluded.map((text, i) => <li key={i}>{text}</li>)}</ul></div>
-              </div>
-            </section>
-          </div>
-        </div>
-      </div>
+  const days = stages.map((stage, index) => ({
+    ...stage, number: index + 1, title: stage.name, place: stage.place || '', meals: stage.meals || [],
+  }));
+  const reserved = [cover.src, ...stages.flatMap(stage => [stage.photo?.src, stage.stay?.photo?.src].filter(src => src !== undefined))];
+  const locations = [...trip.destination, ...stops.map(stop => stop.name)];
+  const photos = tripOverviewPhotos(trip, locations, reserved);
+  const alternatives = cards.filter(card => card.slug !== trip.slug);
+  const sameCategory = alternatives.filter(card => card.category === trip.category);
+  const related = [...sameCategory, ...alternatives.filter(card => card.category !== trip.category)].slice(0, 3);
+  const note = trip.slug === '4-days-tanzanias-iconic-safari-circuit'
+    ? 'The four-day package also lists a fifth departure day. Your planner will confirm the duration and return transfer in your quote.'
+    : undefined;
+  return <div className="stage single-trip">
+    <main id="main">
+      <Hero trip={trip} />
+      <JumpLinks trip={trip} />
+      <Overview trip={trip} managed={Boolean(sanityProjectId)} photos={photos} note={note} />
+      <Highlights items={itineraryHighlights(trip)} />
+      {!!days.length && <Days title={trip.title} days={days} stops={stops.length > 1 ? stops : []} path={mapPath}
+        migration={false} quoteHref={`/?trip=${encodeURIComponent(inquiry)}#inquiry`} />}
+      <Included included={trip.included} excluded={trip.excluded} />
+      <div className="trip-reviews-band"><ReviewsArt /><Reviews /></div>
+      <Related trips={related} />
+      <Faq />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     </main>
   </div>;

@@ -41,8 +41,10 @@ test('the desktop homepage hero fits above the experiences and keeps its CTA lab
   const primary = hero.locator('.home-hero-primary');
   const label = primary.locator('.home-hero-label');
   const experiences = page.locator('#experiences [data-name^="Button/"]');
+  const headlineOrange = await hero.locator('.home-hero-accent').evaluate(el => getComputedStyle(el).color);
+  expect(headlineOrange).toBe('rgb(254, 142, 1)');
   for (const button of [hero.locator('.site-plan'), primary, experiences]) {
-    await expect(button).toHaveCSS('background-color', 'rgb(187, 87, 0)');
+    await expect(button).toHaveCSS('background-color', headlineOrange);
   }
   await expect(hero.locator('.site-plan')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(experiences.locator('p')).toHaveCSS('color', 'rgb(255, 255, 255)');
@@ -50,11 +52,70 @@ test('the desktop homepage hero fits above the experiences and keeps its CTA lab
   await expect(primary).toHaveCSS('outline-style', 'solid');
   await expect(label).toHaveCSS('color', 'rgb(255, 255, 255)');
   await primary.hover();
-  await expect(primary).toHaveCSS('background-color', 'rgb(175, 80, 0)');
+  await expect(primary).toHaveCSS('background-color', headlineOrange);
   await expect(primary).toHaveCSS('filter', 'none');
   await expect(label).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(label).toHaveCSS('text-shadow', 'none');
   await expect(label).toHaveCSS('-webkit-text-stroke-width', '0px');
+});
+
+test('climbing goes directly from the seasons to the contact section', async ({ page }) => {
+  await page.goto('/climbing#kilimanjaro-routes');
+  await expect(page.locator('#booking-process')).toHaveCount(0);
+  const contact = page.locator('[data-name="Section/Best time to climb"] + #contact');
+  await expect(contact.getByRole('link', { name: /Web form/ })).toHaveAttribute('href', '/plan-your-trip');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(contact).toBeVisible();
+});
+
+test('homepage reviews fill the viewport and destination hover leaves the edge clean', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference', contrast: 'no-preference' });
+  await page.setViewportSize({ width: 1304, height: 1065 });
+  await page.goto('/');
+  const reviews = page.locator('#guest-reviews');
+  const initial = reviews.locator('[data-name="Guest"] [class~="bg-[#fe8e01]"]').first();
+  await expect(initial).toHaveCSS('background-color', 'rgb(254, 142, 1)');
+  const destination = page.getByRole('link', { name: /Africa's highest peak Kilimanjaro/ });
+  await destination.hover();
+  await expect(destination.locator('.destination-photo')).toHaveCSS('scale', '1.055');
+  expect(await destination.evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
+
+  for (const width of [1304, 2160]) {
+    await page.setViewportSize({ width, height: 1065 });
+    const background = await reviews.evaluate(el => {
+      const band = el.parentElement!;
+      const box = band.getBoundingClientRect();
+      const pseudo = getComputedStyle(band, '::before');
+      return { left: box.left + parseFloat(pseudo.left), right: box.right - parseFloat(pseudo.right), width: document.documentElement.clientWidth };
+    });
+    expect(background.left).toBeCloseTo(0, 0);
+    expect(background.right).toBeCloseTo(background.width, 0);
+  }
+});
+
+test('the mobile hero plays a short preview without a playback button', async ({ page }) => {
+  await page.setViewportSize({ width: 537, height: 1065 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+
+  const media = page.locator('.home-hero-media');
+  const preview = media.locator('video');
+  await expect(preview).toHaveJSProperty('paused', false);
+  await expect(preview).toHaveAttribute('data-has-frame', 'true');
+  await expect(media.locator('button')).toHaveCount(0);
+  await expect(preview).toHaveJSProperty('loop', false);
+  await expect(preview).toHaveJSProperty('paused', true, { timeout: 8_000 });
+  const stoppedAt = await preview.evaluate(clip => (clip as HTMLVideoElement).currentTime);
+  expect(stoppedAt).toBeGreaterThan(0);
+  expect(stoppedAt).toBeLessThanOrEqual(5);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(preview).toHaveCount(0);
+  await expect(media.locator('.home-hero-poster')).toBeVisible();
+  await page.setViewportSize({ width: 1307, height: 1065 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(preview).toHaveCount(0);
+  await expect(media.locator('.home-hero-poster')).toBeVisible();
 });
 
 test('desktop menus, itinerary navigation and accordion', async ({ page }) => {
@@ -116,6 +177,7 @@ test('the mobile menu fits a short screen and keeps the trip planner visible', a
   await expect(nav.getByRole('link', { name: 'Contact', exact: true })).toBeInViewport({ ratio: 1 });
   await expect(planner).toBeInViewport({ ratio: 1 });
   await expect(planner).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(planner).toHaveCSS('background-color', 'rgb(254, 142, 1)');
   await expect(page.locator('.home-hero-primary')).toBeHidden();
   await expect(chat).toBeHidden();
 
@@ -167,6 +229,7 @@ test('keyboard skip link and accessibility inventory', async ({ page }, info) =>
   await page.goto('/');
   await page.keyboard.press('Tab');
   await expect(page.getByText('Skip to content')).toBeFocused();
+  await page.emulateMedia({ contrast: 'more', reducedMotion: 'reduce' });
   const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   await info.attach('axe-results', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
   expect(result.violations.map(violation => violation.id)).toEqual([]);

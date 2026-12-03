@@ -6,7 +6,6 @@ import Prep from '../../design/climb-prep';
 import Finder from '../../design/climb-finder';
 import FinderArt from '../../design/climb-art';
 import Seasons from '../../design/climb-seasons';
-import Booking from '../../design/climb-booking';
 import Contact from '../../design/contact-cta';
 import { pageMetadata } from '../metadata';
 
@@ -23,7 +22,6 @@ export default function Climbing() {
         <Prep />
         <div className="climb-finder-band"><FinderArt /><Finder /></div>
         <Seasons />
-        <Booking />
         <Contact variant="climbing" />
       </main>
     </div>
