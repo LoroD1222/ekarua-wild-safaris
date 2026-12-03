@@ -16,7 +16,7 @@ export default function EkaruaItineraries({ trips, type, destination }: { trips:
           </div>
           <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.35) 0%, rgba(42, 29, 19, 0.35) 100%)" }} />
         </div>
-        <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" />
+        <Navigation />
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[20px] items-start not-italic overflow-clip pt-[90px] px-[100px] relative shrink-0 w-full" data-node-id="140:157" data-name="Hero content">
           <div className="content-stretch flex gap-[10px] items-center leading-[normal] overflow-clip relative shrink-0 text-[0.875rem] whitespace-nowrap" data-node-id="140:158" data-name="Breadcrumb">
             <Link href={"/"} className={"font-[Poppins] font-medium relative shrink-0 text-[rgba(249,243,232,0.75)]"} data-name={""} >

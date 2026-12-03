@@ -63,7 +63,7 @@ button:disabled { cursor: default; }
   background: rgb(255 255 255 / 11%);
   backdrop-filter: blur(8px);
 }
-.desktop-nav > a, .desktop-nav details > summary {
+.desktop-nav > a {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -74,30 +74,10 @@ button:disabled { cursor: default; }
   text-shadow: 0 1px 3px rgb(26 18 11 / 70%);
   white-space: nowrap;
 }
-.desktop-nav > a:hover, .desktop-nav details > summary:hover, .desktop-nav details[open] > summary { background: rgb(255 255 255 / 18%); }
-.desktop-nav > a[aria-current="page"], .desktop-nav summary[aria-current="page"] { background: white; color: var(--espresso); font-weight: 600; text-shadow: none; }
-.desktop-nav summary[aria-current="page"] img { filter: brightness(0); }
-.desktop-nav details { position: relative; }
+.desktop-nav > a:hover { background: rgb(255 255 255 / 18%); }
+.desktop-nav > a[aria-current="page"] { background: white; color: var(--espresso); font-weight: 600; text-shadow: none; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
-.safari-options {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 0;
-  z-index: 10;
-  width: 17rem;
-  border-radius: 24px;
-  color: var(--ink);
-  background: var(--cream);
-  box-shadow: 0 12px 35px #1a120b35;
-}
-.safari-options-links { display: grid; gap: 3px; padding: 10px; }
-.safari-options a { display: grid; gap: 3px; padding: 10px 14px; border-radius: 14px; }
-.safari-options strong { font-size: .9375rem; font-weight: 600; }
-.safari-options span { color: var(--ink-muted); font-size: .8125rem; }
-.safari-options .nav-featured { background: #f6e5d1; }
-.safari-options a:hover { background: #efe3cf; }
-.safari-options .nav-more { display: flex; align-items: center; gap: 8px; color: var(--accent-small); font-size: .9375rem; font-weight: 600; }
 .site-plan { display: inline-flex; align-items: center; gap: 14px; flex: none; border: 0; border-radius: 999px; background: var(--cta-background); color: var(--cta-label); padding: 6px 6px 6px 22px; font: 1rem/1.2 "Sigmar One", Sigmar, sans-serif; }
 .site-plan span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: white; }
 .site-plan:hover { background: var(--cta-hover); }
@@ -174,7 +154,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
     box-shadow: 0 12px 35px #1a120b44;
   }
   .mobile-menu-links { display: grid; align-content: start; padding: .375rem; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
-  .mobile-menu-links > a, .mobile-menu-links > details > summary, .mobile-menu > nav > .mobile-plan {
+  .mobile-menu-links > a, .mobile-menu > nav > .mobile-plan {
     display: flex;
     align-items: center;
     gap: .5rem;
@@ -183,13 +163,9 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
     border-radius: .75rem;
     line-height: 1.3;
   }
-  .mobile-menu-links > details > summary { justify-content: space-between; }
-  .mobile-menu nav details > summary img { filter: brightness(0); }
-  .mobile-menu nav details[open] > summary { background: #efe3cf; }
   .mobile-menu > nav > .mobile-plan { justify-content: center; border-radius: 999px; background: var(--cta-background); color: var(--cta-label); font-family: var(--font-sigmar-one), sans-serif; text-align: center; }
   .mobile-menu > nav > .mobile-plan:hover { background: var(--cta-hover); }
   .mobile-menu nav [aria-current="page"] { font-weight: 700; }
-  .mobile-menu .safari-options { position: static; width: 100%; box-shadow: none; }
   .site-header:has(.mobile-menu[open]) .site-plan { visibility: hidden; }
   .stage :is([class*="px-[100px]"],[class*="p-[100px]"]) { padding-inline: var(--gutter); }
   .stage :is([class*="py-[120px]"],[class*="py-[90px]"],[class*="p-[100px]"]) { padding-block: clamp(44px, 7vw, 86px); }
@@ -409,7 +385,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 .stage [class~="text-[#c96d00]"] { color: var(--accent-small); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .desktop-nav > a, .desktop-nav summary, .safari-options a, #contact [data-name^="Option/"] {
+  .desktop-nav > a, #contact [data-name^="Option/"] {
     transition: background-color .2s ease, border-color .2s ease, translate .2s ease;
   }
   #contact [data-name^="Option/"]:hover { translate: 0 -2px; border-color: var(--cta-orange); }
@@ -425,7 +401,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   }
 }
 
-.site-header details[open] > summary img { rotate: 180deg; }
 .mobile-menu[open] > summary { background-color: var(--espresso); }
 .mobile-menu > summary path { transform-origin: center; }
 .mobile-menu[open] > summary path:first-child { transform: rotate(45deg) translateY(6px); }
@@ -433,67 +408,41 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 .mobile-menu[open] > summary path:last-child { transform: rotate(-45deg) translateY(-6px); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .site-header details {
+  .mobile-menu {
     --menu-duration: .2s;
     --menu-easing: cubic-bezier(.4, 0, 1, 1);
   }
-  .site-header details[open] {
+  .mobile-menu[open] {
     --menu-duration: .38s;
     --menu-easing: cubic-bezier(.2, .75, .2, 1);
   }
 
-  .site-header details > summary img { transition: rotate var(--menu-duration) var(--menu-easing); }
   .mobile-menu > summary { transition: background-color .2s ease; }
   .mobile-menu > summary path {
     transition: transform var(--menu-duration) var(--menu-easing), opacity .16s ease;
   }
 
-  .site-header details > :is(nav, .safari-options) { transform-origin: 1.75rem top; }
-  .site-header .mobile-menu > nav { transform-origin: right top; }
+  .mobile-menu > nav { transform-origin: right top; }
 
   @supports selector(details::details-content) {
-    .site-header details::details-content {
+    .mobile-menu::details-content {
+      position: absolute;
+      inset: calc(100% + var(--mobile-menu-gap)) var(--gutter) auto;
       opacity: 0;
       pointer-events: none;
-      transition: opacity var(--menu-duration) var(--menu-easing), content-visibility var(--menu-duration) allow-discrete;
-    }
-
-    .site-header details[open]::details-content { opacity: 1; pointer-events: auto; }
-    .site-header details > :is(nav, .safari-options) {
-      transform: translateY(-12px) scale(.95);
-      transition: transform var(--menu-duration) var(--menu-easing);
-    }
-    .site-header details[open] > :is(nav, .safari-options) { transform: none; }
-
-    .site-header :is(.mobile-menu, .mobile-menu details)::details-content {
+      transform-origin: right top;
       transform: translateY(-12px) scale(.95);
       transition-property: opacity, transform, content-visibility;
       transition-duration: var(--menu-duration);
       transition-timing-function: var(--menu-easing);
       transition-behavior: allow-discrete;
     }
-    .site-header :is(.mobile-menu, .mobile-menu details)[open]::details-content { transform: none; }
-
-    .site-header .mobile-menu::details-content {
-      position: absolute;
-      inset: calc(100% + var(--mobile-menu-gap)) var(--gutter) auto;
-      transform-origin: right top;
-    }
-    .site-header .mobile-menu > nav { position: static; transform: none; }
-
-    .site-header .mobile-menu details::details-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transform-origin: 1.75rem top;
-      transition-property: opacity, transform, grid-template-rows, content-visibility;
-    }
-    .site-header .mobile-menu details[open]::details-content { grid-template-rows: 1fr; }
-    .site-header .mobile-menu details:has(.safari-options:focus-within)::details-content { transition: none; }
-    .site-header .mobile-menu details > .safari-options { min-block-size: 0; overflow: clip; transform: none; }
+    .mobile-menu[open]::details-content { opacity: 1; pointer-events: auto; transform: none; }
+    .mobile-menu > nav { position: static; }
   }
 
   @supports not selector(details::details-content) {
-    .site-header details[open] > :is(nav, .safari-options) {
+    .mobile-menu[open] > nav {
       animation: nav-panel-enter var(--menu-duration) var(--menu-easing);
     }
   }

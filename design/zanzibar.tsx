@@ -13,7 +13,7 @@ export default function EkaruaZanzibarBeachHolidays() {
       <div className="page-hero content-stretch flex flex-col gap-[110px] items-start overflow-clip pb-[180px] relative shrink-0 w-full" data-node-id="156:232" data-name="Hero">
         <Image src={"/figma/card-destination-zanzibar-79f83192b0.webp"} alt={"Zanzibar coastline"} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1507} sizes="100vw" fetchPriority="high" preload />
         <div className="absolute inset-0" data-node-id="164:221" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.45) 0%, rgba(42, 29, 19, 0.45) 100%)" }} data-name="Overlay" />
-        <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" />
+        <Navigation />
         <div className="content-stretch flex flex-col gap-[18px] items-start overflow-clip px-[100px] relative shrink-0 w-full" data-node-id="156:254" data-name="Hero content">
           <div className="[word-break:break-word] content-stretch flex gap-[10px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 text-[0.875rem] whitespace-nowrap" data-node-id="156:255" data-name="Frame">
             <Link href="/" className="font-[Poppins] font-medium relative shrink-0 text-[rgba(249,243,232,0.75)]" data-node-id="156:256">

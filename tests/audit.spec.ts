@@ -319,24 +319,22 @@ test('all review categories and catalog sort modes show the expected content', a
   await expect(page.locator('.catalog-grid a').first()).toContainText('Mara River Crossing');
 });
 
-test('mobile submenu keyboard dismissal and modal keyboard containment', async ({ page }) => {
+test('mobile menu keyboard dismissal and modal keyboard containment', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/');
   const menu = page.locator('.mobile-menu');
-  await menu.locator('> summary').focus();
-  await page.keyboard.press('Enter');
-  const submenu = menu.locator('.safari-menu');
-  await submenu.locator('summary').focus();
-  await page.keyboard.press('Space');
-  await expect(submenu).toHaveAttribute('open', '');
-  await page.keyboard.press('Escape');
-  await expect(submenu).not.toHaveAttribute('open', '');
-  await expect(submenu.locator('summary')).toBeFocused();
+  const toggle = menu.locator('> summary');
+  await toggle.press('Enter');
+  const safari = menu.getByRole('link', { name: 'Safaris', exact: true });
+  await safari.focus();
   await page.keyboard.press('Escape');
   await expect(menu).not.toHaveAttribute('open', '');
-  await expect(menu.locator('> summary')).toBeFocused();
-  await page.keyboard.press('Enter');
-  await submenu.locator('summary').click();
+  await expect(toggle).toBeFocused();
+  await toggle.press('Enter');
+  await safari.press('Enter');
+  await expect(page).toHaveURL('/safaris');
+  await expect(menu).not.toHaveAttribute('open', '');
+  await toggle.press('Enter');
   const plan = menu.getByRole('link', { name: 'Plan Your Trip' });
   await plan.click();
   await expect(page).toHaveURL('/plan-your-trip');

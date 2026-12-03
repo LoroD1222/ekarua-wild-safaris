@@ -152,12 +152,20 @@ test('the mobile hero plays a short preview without a playback button', async ({
   await expect(media.locator('.home-hero-poster')).toBeVisible();
 });
 
-test('desktop menus, itinerary navigation and accordion', async ({ page }) => {
+test('desktop header links, itinerary navigation and accordion', async ({ page }) => {
+  await page.setViewportSize({ width: 1210, height: 1065 });
   await page.goto('/');
-  await page.locator('.desktop-nav .safari-menu > summary').focus();
-  await page.keyboard.press('Enter');
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'View all safaris' }).click();
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(nav.locator('details')).toHaveCount(0);
+  await expect(page.locator('.site-logo img')).toHaveAttribute('src', '/figma/ekarua-header-logo.webp');
+  const kilimanjaro = nav.getByRole('link', { name: 'Kilimanjaro', exact: true });
+  await kilimanjaro.press('Enter');
+  await expect(page).toHaveURL('/climbing');
+  await expect(kilimanjaro).toHaveAttribute('aria-current', 'page');
+  const safaris = nav.getByRole('link', { name: 'Safaris', exact: true });
+  await safaris.press('Enter');
   await expect(page).toHaveURL('/safaris');
+  await expect(safaris).toHaveAttribute('aria-current', 'page');
   await page.getByRole('link', { name: /Wildebeest Migration: Mara River Crossing/ }).first().click();
   await expect(page).toHaveURL(tripPath);
   await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
@@ -215,14 +223,17 @@ test('the mobile menu fits a short screen and keeps the trip planner visible', a
   await expect(page.locator('.home-hero-primary')).toBeHidden();
   await expect(chat).toBeHidden();
 
-  const safaris = nav.locator('.safari-menu > summary');
-  await safaris.press('Enter');
-  await nav.getByRole('link', { name: 'View all safaris' }).focus();
-  await expect(nav.getByRole('link', { name: 'View all safaris' })).toBeInViewport({ ratio: 1 });
+  const safaris = nav.getByRole('link', { name: 'Safaris', exact: true });
+  await expect(safaris).toHaveAttribute('href', '/safaris');
+  await expect(nav.getByRole('link', { name: 'Kilimanjaro', exact: true })).toHaveAttribute('href', '/climbing');
+  await expect(nav.locator('details')).toHaveCount(0);
+  await safaris.focus();
+  await expect(safaris).toBeInViewport({ ratio: 1 });
   await expect(planner).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');
-  await expect(safaris).toBeFocused();
-  await expect(nav.getByRole('link', { name: 'View all safaris' })).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await expect(nav).toBeHidden();
+  await toggle.click();
   await planner.click();
   await expect(page).toHaveURL('/plan-your-trip');
   await expect(chat).toBeInViewport({ ratio: 1 });
@@ -269,15 +280,9 @@ test('keyboard skip link and accessibility inventory', async ({ page }, info) =>
   expect(result.violations.map(violation => violation.id)).toEqual([]);
 });
 
-test('carousel, dropdown and link targets', async ({ page }, info) => {
+test('carousel and link targets', async ({ page }, info) => {
   await page.goto('/');
   await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
-  const safari = page.locator('.desktop-nav .safari-menu');
-  await safari.locator('summary').click();
-  await expect(safari).toHaveAttribute('open', '');
-  await info.attach('safari-dropdown', { body: await page.screenshot(), contentType: 'image/png' });
-  await page.keyboard.press('Escape');
-  await expect(safari).not.toHaveAttribute('open', '');
   const experiences = page.getByRole('region', { name: 'Safari experiences' });
   await experiences.getByRole('button', { name: 'Next slide' }).click();
   await expect.poll(() => experiences.locator('.carousel-viewport').evaluate(panel => panel.scrollLeft)).toBeGreaterThan(0);

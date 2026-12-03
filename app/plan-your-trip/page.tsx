@@ -17,7 +17,7 @@ export default function PlanYourTripPage() {
             <feColorMatrix type="matrix" values="1 0 -.835 0 0  0 1 -.886 0 0  0 0 .075 0 0  0 0 0 1 0" />
           </filter>
         </svg>
-        <Navigation logo="/figma/image34-8e54cf5cab.webp" chevron="/figma/frame-99a7e2e4ed.svg" arrow="/figma/frame1-f03e1c299c.svg" />
+        <Navigation />
       </div>
       <main id="main">
         <TripPlanner />

@@ -110,18 +110,22 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
   try{
     for(const url of paths){
       await page.goto(url); await expect(page.locator('.site-header')).toHaveAttribute('data-ready','true',{timeout:20_000});
-      const item=page.locator(width<1200?'.mobile-menu > summary':'.desktop-nav .safari-menu > summary');
+      const mobile = width < 1200;
+      const nav = page.getByRole('navigation', { name: mobile ? 'Mobile navigation' : 'Main navigation' });
+      const go = nav.getByRole('link', { name: 'Safaris', exact: true });
+      const item = mobile ? page.locator('.mobile-menu > summary') : go;
       await page.keyboard.press('Tab'); await item.focus();
       await expect(item).toBeFocused();
       expect(await item.evaluate(e=>getComputedStyle(e).outlineStyle)).toBe('solid');
       if(url==='/') await page.screenshot({path:path.join(dir,'focus.jpg')});
-      await activate(item,method);
-      if(width<1200)await activate(page.locator('.mobile-menu .safari-menu > summary'),method);
-      const go=page.getByRole('navigation',{name:width<1200?'Mobile navigation':'Main navigation'}).getByRole('link',{name:'View all safaris',exact:true});
+      if (mobile) await activate(item,method);
       await expect(go).toBeVisible();
+      await expect(go).toHaveAttribute('href', '/safaris');
+      await expect(nav.getByRole('link', { name: 'Kilimanjaro', exact: true })).toHaveAttribute('href', '/climbing');
+      await expect(nav.locator('details')).toHaveCount(0);
       expect((await go.boundingBox())!.height).toBeGreaterThanOrEqual(24);
-      if(url==='/')await page.screenshot({path:path.join(dir,'menu-open.jpg')});
-      await page.keyboard.press('Escape');if(width<1200)await page.keyboard.press('Escape');
+      if (mobile && url === '/') await page.screenshot({path:path.join(dir,'menu-open.jpg')});
+      if (mobile) await page.keyboard.press('Escape');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const cta=page.locator('.site-plan').first(); if(await cta.isVisible()){
         await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');
