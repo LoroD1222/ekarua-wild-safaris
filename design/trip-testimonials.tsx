@@ -1,9 +1,10 @@
 import { SafariBookingsMark, TripadvisorSource, safariBookingsRating } from '../components/review-marks';
+import { ReviewPhotoCredit, ReviewPhotos } from '../components/review-photos';
 import Image from 'next/image';
 
 export default function SectionTestimonials() {
   return (
-    <section className={"bg-[#2a1d13] content-stretch flex flex-col items-center pb-[60px] pt-[54px] px-[100px] relative w-full"} data-node-id="145:232" data-name="Section/Testimonials" id={"guest-reviews"}>
+    <section className="trip-reviews-band flex w-full flex-col items-center px-[100px] pb-[60px] pt-[54px]" data-node-id="145:232" data-name="Section/Testimonials" id="guest-reviews">
       <div className="[word-break:break-word] content-stretch flex flex-col items-center not-italic relative shrink-0 w-[900px]" data-node-id="145:233" data-name="Heading/Script title">
         <p className="font-['Kaushan_Script'] leading-[1.1] mb-[-10px] relative shrink-0 text-[#fe8e01] text-[3.25rem] whitespace-nowrap" data-node-id="I145:233;97:262">
           Guest stories
@@ -129,6 +130,7 @@ export default function SectionTestimonials() {
       <div className="h-[56px] relative shrink-0 w-[10px]" data-node-id="145:301" data-name="Frame" />
       <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="145:302" data-name="Review cards">
         <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="145:303" data-name="Card/Review – John K (Tripadvisor)">
+          <ReviewPhotos reviewer="john" />
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="145:307" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="145:308" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="145:309" data-name="Avatar (initial)">
@@ -179,6 +181,7 @@ export default function SectionTestimonials() {
           </div>
         </div>
         <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="145:334" data-name="Card/Review – Aaron McVay (Tripadvisor)">
+          <ReviewPhotos reviewer="aaron" />
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="145:338" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="145:339" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="145:340" data-name="Avatar (initial)">
@@ -231,6 +234,7 @@ export default function SectionTestimonials() {
           </div>
         </div>
         <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="145:365" data-name="Card/Review – elly m (Tripadvisor)">
+          <ReviewPhotos reviewer="elly" />
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="145:369" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="145:370" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="145:371" data-name="Avatar (initial)">
@@ -283,7 +287,7 @@ export default function SectionTestimonials() {
           </div>
         </div>
       </div>
-      <div className="h-[56px] relative shrink-0 w-[10px]" data-node-id="145:396" data-name="Frame" />
+      <ReviewPhotoCredit />
       <a href={"/reviews"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
         <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="145:398">
           Read all reviews

@@ -6,7 +6,6 @@ import Highlights from '../../../design/trip-highlights';
 import Days from '../../../design/trip-days';
 import Included from '../../../design/trip-included';
 import Reviews from '../../../design/trip-testimonials';
-import ReviewsArt from '../../../design/trip-reviews-art';
 import Related from '../../../design/trip-related';
 import Faq from '../../../design/faq';
 import { pageMetadata } from '../../metadata';
@@ -85,7 +84,7 @@ export default async function Itinerary() {
         <Highlights />
         <Days title={maraHeading(trip)} days={days} stops={managed ? trip.routeStops ?? [] : undefined} />
         <Included included={managed ? trip.included : undefined} excluded={managed ? trip.excluded : undefined} />
-        <div className="trip-reviews-band"><ReviewsArt /><Reviews /></div>
+        <Reviews />
         <Related />
         <Faq />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />

@@ -12,7 +12,6 @@ import Highlights from '../../../design/trip-highlights';
 import Days from '../../../design/trip-days';
 import Included from '../../../design/trip-included';
 import Reviews from '../../../design/trip-testimonials';
-import ReviewsArt from '../../../design/trip-reviews-art';
 import Related from '../../../design/trip-related';
 import Faq from '../../../design/faq';
 import { ItineraryPhotoCredits } from '../../../design/itinerary-photo-credits';
@@ -86,7 +85,7 @@ export default async function ItineraryPage(props: Props) {
       {!!days.length && <Days title={trip.title} days={days} stops={stops.length > 1 ? stops : []} path={mapPath}
         migration={false} quoteHref={`/?trip=${encodeURIComponent(inquiry)}#inquiry`} />}
       <Included included={trip.included} excluded={trip.excluded} />
-      <div className="trip-reviews-band"><ReviewsArt /><Reviews /></div>
+      <Reviews />
       <Related trips={related} />
       <Faq />
       {creditedPhotos.length > 0 && <div className="px-[100px] pb-8"><ItineraryPhotoCredits photos={creditedPhotos} /></div>}

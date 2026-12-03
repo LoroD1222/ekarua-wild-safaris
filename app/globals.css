@@ -36,6 +36,20 @@ button:disabled { cursor: default; }
 .stage { width: 1440px; max-width: 100%; margin-inline: auto; overflow: clip; }
 .stage.policy-page { overflow: visible; }
 .home-about-band { margin: 141px 0 131px; }
+.trip-reviews-band {
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+}
+.trip-reviews-band::before {
+  content: "";
+  position: absolute;
+  inset: -5rem 0;
+  z-index: -1;
+  background: var(--ink);
+  mask: url('/figma/rectangle52-fa119f042d.svg') center / 106% 100% no-repeat;
+  pointer-events: none;
+}
 .trip-reviews-band [data-name="Review cards"] [data-name="Body"] { flex: 1 1 auto; }
 
 .site-header {
@@ -302,7 +316,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   html { scroll-behavior: auto; }
 }
 .climbing [data-name="Section/How to prepare"],
-.single-trip [data-name="Section/Testimonials"] { background: #1a120b; }
 .stage [data-name="Hero"] { isolation: isolate; }
 @media (max-width: 1199px) {
   .stage [data-name="Footer body"] [data-name="Columns"] { gap: 24px; flex-wrap: wrap; }
@@ -342,17 +355,9 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .climbing [data-name="Section/Best time to climb"] { min-height: 688px; }
   .zanzibar [data-name="Section/Zanzibar packages"] { min-height: 841px; }
   .zanzibar [data-name="Section/Where you'll stay"] { min-height: 777px; }
-  .climb-finder-band, .trip-reviews-band { position: relative; isolation: isolate; }
+  .climb-finder-band { position: relative; isolation: isolate; }
   .climb-finder-band [data-node-id="161:227"] { top: -80px; left: -17px; }
   .climb-finder-band [data-node-id="161:228"] { top: 2px; left: -8px; }
-  .trip-reviews-band [data-node-id="147:162"] {
-    inset: -5rem 0;
-    width: 100%;
-    height: auto;
-    mask-position: center;
-    mask-size: 100% 100%;
-  }
-  .single-trip [data-name="Section/Testimonials"] { background: transparent; }
 }
 .climbing [data-name="Section/How to prepare"] { background: var(--cream); }
 @media (max-width: 1199px) {
@@ -1017,7 +1022,7 @@ button:disabled { cursor: default; opacity: .65; }
   #guest-reviews [data-node-id="145:279"] { width: 11px; }
   #guest-reviews :is([data-node-id="145:280"],[data-node-id="145:277"]) { width: 14px; height: 14px; }
   #guest-reviews > [data-node-id="145:235"] { display: none; }
-  #guest-reviews > :is([data-node-id="145:301"],[data-node-id="145:396"]) { height: 28px; }
+  #guest-reviews > [data-node-id="145:301"] { height: 28px; }
   #guest-reviews [data-name="Review cards"], #related-itineraries > [data-name="Row"] {
     display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: 16px;
   }
@@ -1246,6 +1251,13 @@ button:disabled { cursor: default; opacity: .65; }
     .page-hero [data-name="Hero content"] {
       padding-inline: calc(var(--gutter) + var(--hero-bleed));
     }
+
+    .trip-reviews-band {
+      --review-band-bleed: calc((100cqw - 120rem) / 2);
+      width: 100cqw;
+      margin-inline: calc(-1 * var(--review-band-bleed));
+      padding-inline: calc(var(--gutter) + var(--review-band-bleed));
+    }
   }
 
   .stage [data-name="Hero"] > div:has(> div > [data-name="Divider/Brush edge"]) {
@@ -1263,12 +1275,12 @@ button:disabled { cursor: default; opacity: .65; }
     display: none;
   }
 
-  .stage :is(.climb-finder-band, .trip-reviews-band, .island-stays-band, .about [data-name="Section/Why travel with us"]) {
+  .stage :is(.climb-finder-band, .island-stays-band, .about [data-name="Section/Why travel with us"]) {
     position: relative;
     isolation: isolate;
   }
 
-  .stage :is(.climb-finder-band, .trip-reviews-band, .island-stays-band, .about [data-name="Section/Why travel with us"])::before {
+  .stage :is(.climb-finder-band, .island-stays-band, .about [data-name="Section/Why travel with us"])::before {
     content: "";
     position: absolute;
     inset: var(--band-inset, -5rem 0);
@@ -1287,11 +1299,6 @@ button:disabled { cursor: default; opacity: .65; }
   .climb-finder-band {
     --band-mask: url('/figma/rectangle52-bfcb459356.svg');
     --band-texture: url('/figma/group-7c85384bd3.svg');
-  }
-
-  .trip-reviews-band {
-    --band-color: var(--ink);
-    --band-mask: url('/figma/rectangle52-fa119f042d.svg');
   }
 
   .island-stays-band {

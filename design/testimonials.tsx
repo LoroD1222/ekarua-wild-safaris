@@ -1,37 +1,6 @@
 import { SafariBookingsMark, TripadvisorSource, safariBookingsRating } from '../components/review-marks';
+import { ReviewPhotoCredit, ReviewPhotos } from '../components/review-photos';
 import Image from 'next/image';
-
-const tripadvisorPhotoListing = 'https://www.tripadvisor.com.ph/Attraction_Review-g23739517-d34311058-Reviews-Ekarua_Wild_Safaris-Arusha_Chini_Kilimanjaro_Region.html';
-
-type ReviewPhoto = { src: string; alt: string; position?: string };
-
-const reviewPhotos = [
-  [
-    { src: '/figma/card-destination-serengeti-b77f6bb0e7.webp', alt: 'Safari vehicle beside lions on the Serengeti plains' },
-    { src: '/figma/photo1-4e4308144c.webp', alt: 'Travelers sharing a picnic lunch on safari' },
-  ],
-  [
-    { src: '/reviews/tripadvisor-travelers.webp', alt: 'Travelers beside a branded Ekarua Wild Safaris vehicle', position: 'center 30%' },
-    { src: '/figma/photo3-1b40720302.webp', alt: 'Travelers eating at outdoor tables under the trees' },
-  ],
-  [
-    { src: '/figma/photo4-d6d4354be9.webp', alt: 'Sunset beside a tent at a safari camp' },
-    { src: '/reviews/tripadvisor-lions.webp', alt: 'A lioness and cubs beside an Ekarua safari vehicle', position: 'center 65%' },
-  ],
-] satisfies ReviewPhoto[][];
-
-function ReviewPhotos({ photos }: { photos: readonly ReviewPhoto[] }) {
-  return (
-    <div className="grid w-full shrink-0 grid-cols-2 gap-3" data-name="Safari photos">
-      {photos.map(({ src, alt, position }) => (
-        <div key={src} className="relative aspect-square overflow-clip rounded-[22px] sm:aspect-auto sm:h-[180px]">
-          <Image src={src} alt={alt} fill sizes="(max-width: 980px) 45vw, (max-width: 1920px) 14vw, 270px"
-            className="object-cover" style={{ objectPosition: position }} />
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export default function SectionTestimonials() {
   return (
@@ -161,7 +130,7 @@ export default function SectionTestimonials() {
       <div className="h-[56px] relative shrink-0 w-[10px]" data-node-id="116:411" data-name="Frame" />
       <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="116:412" data-name="Review cards">
         <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="116:413" data-name="Card/Review – John K (Tripadvisor)">
-          <ReviewPhotos photos={reviewPhotos[0]} />
+          <ReviewPhotos reviewer="john" />
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="116:417" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="116:418" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="116:419" data-name="Avatar (initial)">
@@ -212,7 +181,7 @@ export default function SectionTestimonials() {
           </div>
         </div>
         <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="116:444" data-name="Card/Review – Aaron McVay (Tripadvisor)">
-          <ReviewPhotos photos={reviewPhotos[1]} />
+          <ReviewPhotos reviewer="aaron" />
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="116:448" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="116:449" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="116:450" data-name="Avatar (initial)">
@@ -265,7 +234,7 @@ export default function SectionTestimonials() {
           </div>
         </div>
         <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="116:475" data-name="Card/Review – elly m (Tripadvisor)">
-          <ReviewPhotos photos={reviewPhotos[2]} />
+          <ReviewPhotos reviewer="elly" />
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="116:479" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="116:480" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="116:481" data-name="Avatar (initial)">
@@ -318,9 +287,7 @@ export default function SectionTestimonials() {
           </div>
         </div>
       </div>
-      <p className="flex min-h-14 flex-wrap items-center justify-center gap-x-1 text-xs text-[var(--cream)]">
-        Safari photos from Ekarua and <a href={tripadvisorPhotoListing} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[var(--orange)]">Tripadvisor</a>
-      </p>
+      <ReviewPhotoCredit />
       <a href={"/reviews"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
         <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="116:508">
           Read all reviews

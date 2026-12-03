@@ -445,6 +445,7 @@ test('review filtering and gallery', async ({ page }) => {
   const list = page.locator('.catalog-grid');
   await expect(page.getByRole('link', { name: 'Load more reviews' })).toHaveAttribute('href', /tripadvisor/);
   await expect(list.locator('[data-name^="Card/Review"]')).toHaveCount(9);
+  await expect(list.getByRole('button', { name: 'View all photos, enlarge Tanzania safari photo' })).toHaveCount(18);
   await page.getByRole('button', { name: 'Family', exact: true }).click();
   const photo = list.getByRole('button', { name: 'View all photos, enlarge Tanzania safari photo' }).first();
   await photo.click();

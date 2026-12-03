@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { chromium, test, expect } from '@playwright/test';
 import { tripPath } from '../app/site';
 
 test('itinerary navigation, gallery and quote remain usable across mobile, tablet and desktop', async ({ page }) => {
@@ -36,11 +36,9 @@ test('itinerary navigation, gallery and quote remain usable across mobile, table
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(false);
     if (width >= 1200) {
       const reviewsBand = page.locator('.trip-reviews-band');
-      const artworkBottom = await reviewsBand.evaluate(element => {
-        const artwork = element.querySelector<HTMLElement>('[data-node-id="147:162"]');
-        if (artwork?.checkVisibility()) return artwork.getBoundingClientRect().bottom;
-        return element.getBoundingClientRect().bottom - parseFloat(getComputedStyle(element, '::before').bottom);
-      });
+      const artworkBottom = await reviewsBand.evaluate(element =>
+        element.getBoundingClientRect().bottom - parseFloat(getComputedStyle(element, '::before').bottom) * element.currentCSSZoom,
+      );
       const relatedHeading = (await page.locator('#related-itineraries h2').boundingBox())!;
       expect(artworkBottom, `review artwork overlaps the related itinerary heading at ${width}`).toBeLessThan(relatedHeading.y);
       const reviewLinks = page.locator('#guest-reviews').getByRole('link', { name: 'Read review on Tripadvisor' });
@@ -50,6 +48,54 @@ test('itinerary navigation, gallery and quote remain usable across mobile, table
         await review.click({ trial: true, timeout: 4000 });
       }
     }
+  }
+});
+
+test('itinerary reviews show paired photos in a full-width band', async ({ baseURL }) => {
+  const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
+  try {
+    const page = await browser.newPage({ baseURL, reducedMotion: 'reduce' });
+    const band = page.locator('#guest-reviews');
+    await page.goto('/safaris/napuru-waterfalls');
+    for (const width of [320, 390, 768, 1024, 1199, 1200, 1397, 1440, 1920, 2560]) {
+      await page.setViewportSize({ width, height: 1065 });
+      const layout = await band.evaluate(section => {
+        const { left, right } = section.getBoundingClientRect();
+        const { clientWidth, scrollWidth } = document.documentElement;
+        return { left, right, clientWidth, scrollWidth };
+      });
+      expect(layout.left, `left edge at ${width}px`).toBeCloseTo(0, 0);
+      expect(layout.right, `right edge at ${width}px`).toBeCloseTo(layout.clientWidth, 0);
+      expect(layout.scrollWidth, `page overflow at ${width}px`).toBe(layout.clientWidth);
+      await expect(band).toHaveCSS('background-color', 'rgb(42, 29, 19)');
+    }
+
+    for (const [path, width] of [
+      ['/safaris/napuru-waterfalls', 390],
+      ['/safaris/8-days-lemosho-route', 1397],
+      [tripPath, 768],
+    ] as const) {
+      await page.setViewportSize({ width, height: 1065 });
+      await page.goto(path);
+      const cards = band.locator('[data-name="Review cards"] > div');
+      await expect(cards).toHaveCount(3);
+      for (const card of await cards.all()) {
+        const strip = card.locator('[data-name="Safari photos"]');
+        const photos = strip.getByRole('img');
+        await expect(photos).toHaveCount(2);
+        await strip.scrollIntoViewIfNeeded();
+        await photos.evaluateAll(images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
+        const [first, second] = await Promise.all([photos.nth(0).boundingBox(), photos.nth(1).boundingBox()]);
+        const guest = (await card.locator('[data-name="Guest"]').boundingBox())!;
+        expect(first!.y).toBeCloseTo(second!.y, 0);
+        expect(first!.x + first!.width).toBeLessThan(second!.x);
+        expect(second!.y + second!.height).toBeLessThan(guest.y);
+      }
+      await expect(band.getByText('Safari photos from Ekarua and')).toBeVisible();
+      await expect(band.getByRole('link', { name: 'Read review on Tripadvisor' })).toHaveCount(3);
+    }
+  } finally {
+    await browser.close();
   }
 });
 
