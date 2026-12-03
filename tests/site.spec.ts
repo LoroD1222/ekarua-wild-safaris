@@ -102,7 +102,7 @@ test('climbing goes directly from the seasons to the contact section', async ({ 
   await expect(contact).toBeVisible();
 });
 
-test('homepage review badges and destination hover use the intended colors', async ({ page }) => {
+test('homepage reviews show credited safari photos and destination hover uses the intended colors', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference', contrast: 'no-preference' });
   await page.setViewportSize({ width: 1304, height: 1065 });
   await page.goto('/');
@@ -113,6 +113,50 @@ test('homepage review badges and destination hover use the intended colors', asy
   await destination.hover();
   await expect(destination.locator('.destination-photo')).toHaveCSS('scale', '1.055');
   expect(await destination.evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
+
+  await expect(reviews.getByRole('link', { name: 'Tripadvisor', exact: true })).toHaveAttribute('href', /tripadvisor.*d34311058/);
+  await expect(reviews.getByRole('link', { name: 'Read review on Tripadvisor' })).toHaveCount(3);
+  const cards = reviews.locator('[data-name^="Card/Review"]');
+  await expect(cards).toHaveCount(3);
+  for (const width of [1304, 390]) {
+    await page.setViewportSize({ width, height: 1065 });
+    for (const card of await cards.all()) {
+      const strip = card.locator('[data-name="Safari photos"]');
+      await strip.scrollIntoViewIfNeeded();
+      const photos = strip.getByRole('img');
+      await expect(photos).toHaveCount(2);
+      for (const photo of await photos.all()) {
+        await expect(photo).toBeVisible();
+        await expect.poll(() => photo.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      }
+      const stripBox = (await strip.boundingBox())!;
+      const guestBox = (await card.locator('[data-name="Guest"]').boundingBox())!;
+      expect(stripBox.y + stripBox.height).toBeLessThan(guestBox.y);
+      expect((await photos.nth(0).boundingBox())!.y).toBeCloseTo((await photos.nth(1).boundingBox())!.y, 0);
+    }
+  }
+});
+
+test('home navigation has no text shadow and destination titles can render descenders', async ({ page }) => {
+  await page.setViewportSize({ width: 1274, height: 1065 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  for (const label of await nav.getByRole('link').all()) {
+    await expect(label).toHaveCSS('text-shadow', 'none');
+  }
+  const safaris = nav.getByRole('link', { name: 'Safaris', exact: true });
+  await safaris.hover();
+  await expect(safaris).toHaveCSS('text-shadow', 'none');
+
+  const titles = page.locator('#destinations [data-name^="Card/Destination"] [data-name="Title"]');
+  await expect(titles).toHaveCount(6);
+  for (const width of [1274, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 1065 });
+    for (const title of await titles.all()) {
+      await expect(title).toHaveCSS('overflow', 'visible');
+    }
+  }
 });
 
 test('both dark sections fit the usable width without horizontal scrolling', async ({ baseURL }) => {

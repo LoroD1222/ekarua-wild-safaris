@@ -155,7 +155,10 @@ export function TripPlanner() {
   function goTo(nextStep: number) {
     setStep(nextStep);
     setError('');
-    requestAnimationFrame(() => heading.current?.focus());
+    requestAnimationFrame(() => {
+      heading.current?.focus({ preventScroll: true });
+      heading.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    });
   }
 
   function selectExperience(trip: Experience) {

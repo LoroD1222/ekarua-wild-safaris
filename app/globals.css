@@ -70,11 +70,10 @@ button:disabled { cursor: default; }
   padding: 13px 11px;
   font-size: .875rem;
   font-weight: 500;
-  text-shadow: 0 1px 3px rgb(26 18 11 / 70%);
   white-space: nowrap;
 }
 .desktop-nav > a:hover { background: rgb(255 255 255 / 18%); }
-.desktop-nav > a[aria-current="page"] { background: white; color: var(--espresso); font-weight: 600; text-shadow: none; }
+.desktop-nav > a[aria-current="page"] { background: white; color: var(--espresso); font-weight: 600; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 .site-plan { display: inline-flex; align-items: center; gap: 14px; flex: none; border: 0; border-radius: 999px; background: var(--cta-background); color: var(--cta-label); padding: 6px 6px 6px 22px; font: 1rem/1.2 "Sigmar One", Sigmar, sans-serif; }
@@ -994,6 +993,23 @@ button:disabled { cursor: default; opacity: .65; }
   .stage [data-name="Footer body"] [data-name="Brand"] > p { max-width: 34ch; }
   .stage [data-name="Footer body"] [data-name^="Contact/"] { max-width: 100%; }
   .stage [data-name="Footer body"] [data-name^="Contact/"] > :last-child { min-width: 0; flex-shrink: 1; overflow-wrap: anywhere; }
+}
+
+.site-footer [data-name^="Col/"] > a {
+  text-decoration: underline 1px transparent;
+  text-underline-offset: .38em;
+}
+
+.site-footer [data-name^="Col/"] > a:is(:hover, :focus-visible) {
+  color: var(--orange);
+  text-decoration-color: currentColor;
+  text-underline-offset: .22em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer [data-name^="Col/"] > a {
+    transition: color 160ms ease-out, text-decoration-color 160ms ease-out, text-underline-offset 160ms ease-out;
+  }
 }
 
 @media (761px <= width <= 1199px) {

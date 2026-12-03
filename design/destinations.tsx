@@ -49,7 +49,7 @@ wild places"
                 </div>
               </div>
             </div>
-            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:392" data-name="Title">
+            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 whitespace-nowrap" data-node-id="113:392" data-name="Title">
               <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:393">{`Africa's highest peak`}</p>
               <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[#f9f3e8] text-[3.5rem]" data-node-id="113:394">
                 Kilimanjaro
@@ -74,7 +74,7 @@ wild places"
                 </div>
               </div>
             </div>
-            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:403" data-name="Title">
+            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 whitespace-nowrap" data-node-id="113:403" data-name="Title">
               <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:404">
                 Island escape
               </p>
@@ -103,7 +103,7 @@ wild places"
                 </div>
               </div>
             </div>
-            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:356" data-name="Title">
+            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 whitespace-nowrap" data-node-id="113:356" data-name="Title">
               <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:357">
                 National park
               </p>
@@ -130,7 +130,7 @@ wild places"
                 </div>
               </div>
             </div>
-            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:346" data-name="Title">
+            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 whitespace-nowrap" data-node-id="113:346" data-name="Title">
               <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:347">
                 National park
               </p>
@@ -159,7 +159,7 @@ wild places"
                 </div>
               </div>
             </div>
-            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:380" data-name="Title">
+            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 whitespace-nowrap" data-node-id="113:380" data-name="Title">
               <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:381">
                 Conservation area
               </p>
@@ -186,7 +186,7 @@ wild places"
                 </div>
               </div>
             </div>
-            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="113:369" data-name="Title">
+            <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 whitespace-nowrap" data-node-id="113:369" data-name="Title">
               <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-6px] relative shrink-0 text-[#fe8e01] text-[1.875rem]" data-node-id="113:370">
                 National park
               </p>

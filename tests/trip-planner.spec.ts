@@ -1,16 +1,48 @@
 import { expect, test } from '@playwright/test';
 import { plannerPath } from '../app/site';
 
-test('enabled planner buttons lift on hover and honor reduced motion', async ({ page }) => {
+test('planner accents match the primary button and budget controls honor reduced motion', async ({ page }) => {
+  await page.emulateMedia({ contrast: 'no-preference', reducedMotion: 'no-preference' });
   await page.goto(plannerPath);
+  const brandOrange = 'rgb(254, 142, 1)';
+  const progress = page.getByRole('progressbar', { name: 'Trip planner progress' });
   const next = page.getByRole('button', { name: 'Next', exact: true });
   await expect(next).toBeDisabled();
-  await page.getByRole('checkbox', { name: 'Wildlife safari' }).check();
+  await next.hover();
+  await expect(next).toHaveCSS('translate', 'none');
+  await page.getByRole('checkbox', { name: 'Zanzibar beach' }).check();
+  await next.click();
+  for (const option of ['Solo', 'I’m flexible', '6–9 days', /^Budget/]) {
+    await page.getByRole('radio', { name: option }).check();
+    await next.click();
+  }
+
+  await expect(progress).toHaveAttribute('value', '6');
+  await expect(progress).toHaveCSS('color', brandOrange);
+  const budget = page.getByRole('radio', { name: 'Under $2,000' });
+  const choice = budget.locator('..');
+  await choice.hover();
+  await expect(choice).toHaveCSS('translate', '0px -2px');
+  await expect(choice).toHaveCSS('background-color', 'rgb(255, 250, 242)');
+  await expect(choice).toHaveCSS('border-color', brandOrange);
+  await budget.check();
+  await expect(choice).toHaveCSS('border-color', brandOrange);
+
+  const back = page.getByRole('button', { name: 'Back', exact: true });
+  await back.hover();
+  await expect(back).toHaveCSS('translate', '0px -2px');
+  await expect(back).toHaveCSS('background-color', 'rgb(255, 246, 233)');
   await next.hover();
   await expect(next).toHaveCSS('translate', '0px -2px');
-  await expect(next).toHaveCSS('background-color', 'rgb(254, 142, 1)');
+  await expect(next).toHaveCSS('background-color', brandOrange);
+  await expect(next).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(next).toHaveCSS('translate', 'none');
+  await back.hover();
+  await expect(back).toHaveCSS('translate', 'none');
+  await choice.hover();
+  await expect(choice).toHaveCSS('translate', 'none');
+  await expect(budget).toBeChecked();
 });
 
 test('planner combines experiences and sends a retryable inquiry with country and contact details', async ({ page }) => {
@@ -157,7 +189,7 @@ test('the mobile planner restores a draft and keeps the card grid within the scr
   await expect(phoneCode).toHaveAccessibleDescription('Australia +61');
   await phoneCode.press('ArrowDown');
   const phoneCodes = page.getByRole('listbox', { name: 'Country calling codes' });
-  await expect(phoneCodes).toBeVisible();
+  await expect(phoneCodes).toBeInViewport({ ratio: 1 });
   const phoneCodeBox = (await phoneCode.boundingBox())!;
   const phoneCodesBox = (await phoneCodes.boundingBox())!;
   expect(phoneCodesBox.y).toBeGreaterThan(phoneCodeBox.y + phoneCodeBox.height);
