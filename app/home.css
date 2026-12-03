@@ -364,6 +364,12 @@
 
 #destinations a[data-name^="Card/Destination"]:hover { filter: none; }
 
+@media (prefers-contrast: more) {
+  #destinations {
+    --card-photo-shade: linear-gradient(180deg, rgb(42 29 19 / 25%), transparent 15%, rgb(10 7 4 / 94%) 68%, #0a0704);
+  }
+}
+
 #destinations [data-name^="Card/Destination"]:focus-visible { --destination-highlight: 1; }
 
 @media (hover: hover) {

@@ -104,15 +104,25 @@ test('the full Lemosho sidebar stays under the navigation as the itinerary scrol
   await expect(sidebar).toHaveCSS('position', 'relative');
 });
 
-test('the map and quote controls are usable in shorter desktop viewports', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 600 });
+test('the full Fly-in Safari quote card and map controls are reachable on short desktop screens', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 820 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(tripPath);
-  const sidebar = page.locator('#itinerary [data-name="Sidebar (sticky)"]');
-  const chat = sidebar.getByRole('link', { name: /chat with us/i });
+  await page.goto('/safaris/7-days-luxury-fly-in-safari');
+  const columns = page.locator('#itinerary > [data-name="Columns"]');
+  const sidebar = columns.locator('[data-name="Sidebar (sticky)"]');
+  const quote = sidebar.locator('[data-name="Plan card"]');
+  const chat = quote.getByRole('link', { name: /chat with us/i });
   await page.getByRole('navigation', { name: 'Itinerary sections' }).getByRole('link', { name: 'Itinerary', exact: true }).click();
   await expect(sidebar).toHaveCSS('position', 'sticky');
-  expect(await sidebar.evaluate(el => el.scrollHeight)).toBeGreaterThan(await sidebar.evaluate(el => el.clientHeight));
+  await columns.evaluate(el => {
+    window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().bottom - 620, behavior: 'instant' });
+  });
+  await expect(quote).toBeInViewport({ ratio: 1 });
+  await quote.getByRole('link', { name: 'Request a quote' }).click({ trial: true });
+  await chat.click({ trial: true });
+
+  await page.setViewportSize({ width: 1440, height: 600 });
+  await expect(sidebar).toHaveCSS('position', 'relative');
   await chat.focus();
   await expect(chat).toBeInViewport({ ratio: 1 });
   await chat.click({ trial: true });
@@ -120,7 +130,7 @@ test('the map and quote controls are usable in shorter desktop viewports', async
   await expand.focus();
   await expect(expand).toBeInViewport({ ratio: 1 });
   await expand.press('Enter');
-  const mapDialog = page.getByRole('dialog', { name: /wildebeest migration/i });
+  const mapDialog = page.getByRole('dialog', { name: /fly-in/i });
   await expect(mapDialog).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(expand).toBeFocused();

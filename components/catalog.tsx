@@ -2,7 +2,7 @@
 
 import {
   createContext, useContext, useRef, useState,
-  type Dispatch, type SetStateAction, type FormEvent, type ReactNode,
+  type Dispatch, type SetStateAction, type FormEvent, type ReactNode, type RefObject,
 } from 'react';
 
 type Trip = { type: string; alsoListedUnder?: string[]; destination: string[]; days: number; price?: number };
@@ -53,28 +53,35 @@ export function FilterForm({ children, className }: { children: ReactNode; class
   return <form className={className} data-name="Filter bar" onSubmit={apply}>{children}</form>;
 }
 
-export function FilterField({ name, children, className, additionalChoices = [] }: {
-  name: string; children: ReactNode; className?: string; additionalChoices?: string[];
+export function FilterField({ name, children, additionalChoices = [] }: {
+  name: string; children: ReactNode; additionalChoices?: string[];
 }) {
   const { draft, setDraft } = useCollection();
   const options = new Set([...choices[name], ...additionalChoices]);
+  const value = options.has(draft[name]) ? draft[name] : '';
   return (
-    <div className={className} data-name={`Filter/${name}`}>
-      {children}
-      <label className="filter-select">
+    <label className="catalog-field" data-name={`Filter/${name}`} data-selected={Boolean(value)}>
+      <span className="catalog-field-icon" aria-hidden="true">{children}</span>
+      <span className="catalog-field-copy" aria-hidden="true">
         <span>{name}</span>
-        <select aria-label={name} name={name} value={draft[name] || ''} onChange={event => setDraft(previous => ({ ...previous, [name]: event.target.value }))}>
-          {[...options].map((label, index) => <option key={label} value={index === 0 ? '' : label}>{label}</option>)}
-        </select>
-      </label>
-    </div>
+        <span>{value || choices[name][0]}</span>
+      </span>
+      <select aria-label={name} name={name} value={value} onChange={event => setDraft(previous => ({ ...previous, [name]: event.target.value }))}>
+        {[...options].map((label, index) => <option key={label} value={index === 0 ? '' : label}>{label}</option>)}
+      </select>
+    </label>
   );
 }
 
 export function FilterTab({ category, children, className }: { category: string; children: ReactNode; className?: string }) {
   const { active, setActive, setTrip, setDraft } = useCollection();
+  function selectCategory() {
+    setActive(category);
+    setTrip({});
+    setDraft({ 'Trip type': category });
+  }
   return (
-    <button type="button" className={className} data-name={`Tab/${category}`} aria-pressed={active === category} onClick={() => { setActive(category); setTrip(previous => ({ ...previous, 'Trip type': category })); setDraft(previous => ({ ...previous, 'Trip type': category })); }}>
+    <button type="button" className={className} data-name={`Tab/${category}`} aria-pressed={active === category} onClick={selectCategory}>
       {children}
     </button>
   );
@@ -111,33 +118,44 @@ function matches(item: Trip, active: string, filters: Record<string, string>) {
 
 type ResultsProps = { cards: { details: Trip; content: ReactNode }[]; countClass: string };
 
-export function CatalogResults(props: ResultsProps) {
-  const { active, trip, sort } = useCollection();
-  return <PagedResults key={JSON.stringify([active, trip, sort])} {...props} />;
-}
-
-function PagedResults({ cards, countClass }: ResultsProps) {
+export function CatalogResults({ cards, countClass }: ResultsProps) {
   const { active, trip, sort, setTrip, setDraft, setActive } = useCollection();
-  const [page, setPage] = useState(1);
   const resultCount = useRef<HTMLParagraphElement>(null);
   const visible = cards.filter(card => matches(card.details, active, trip));
   if (sort === 'Shortest first') visible.sort((a, b) => a.details.days - b.details.days);
   if (sort === 'Price low to high') visible.sort((a, b) => (a.details.price ?? Infinity) - (b.details.price ?? Infinity));
+  function clearFilters() {
+    setActive('');
+    setTrip({});
+    setDraft({});
+    resultCount.current?.focus({ preventScroll: true });
+  }
   return (
     <>
       <div className="flex w-full flex-wrap items-center justify-between gap-3">
         <p ref={resultCount} tabIndex={-1} className={countClass} role="status">Showing {visible.length} {visible.length === 1 ? 'itinerary' : 'itineraries'}</p>
-        {(active || Object.values(trip).some(Boolean)) && <button className="min-h-11 text-sm underline" type="button" onClick={() => { setActive(''); setTrip({}); setDraft({}); }}>Clear filters</button>}
+        {(active || Object.values(trip).some(Boolean)) && <button className="catalog-reset min-h-11 text-sm underline" type="button" onClick={clearFilters}>Clear filters</button>}
       </div>
+      <PagedResults key={JSON.stringify([active, trip, sort])} visible={visible} resultCount={resultCount} />
+    </>
+  );
+}
+
+function PagedResults({ visible, resultCount }: {
+  visible: ResultsProps['cards']; resultCount: RefObject<HTMLParagraphElement | null>;
+}) {
+  const [page, setPage] = useState(1);
+  return (
+    <>
       {visible.length ? (
         <div className="catalog-grid">
-          {visible.slice((page - 1) * 9, page * 9).map(card => <div key={cards.indexOf(card)} className="contents">{card.content}</div>)}
+          {visible.slice((page - 1) * 9, page * 9).map((card, index) => <div key={`${page}-${index}`} className="contents">{card.content}</div>)}
         </div>
       ) : <p>There are no itineraries for these filters.</p>}
       {visible.length > 9 && <nav aria-label="Itinerary pages" className="flex w-full flex-wrap justify-center gap-2">
         {Array.from({ length: Math.ceil(visible.length / 9) }, (_, i) => i + 1).map(number => (
           <button key={number} type="button" aria-label={'Page ' + number} aria-current={page === number ? 'page' : undefined}
-            className={'inline-grid size-11 place-items-center rounded-full font-[Sigmar] ' + (page === number ? 'bg-[#fe8e01]' : 'bg-white')}
+            className={'catalog-page inline-grid size-11 place-items-center rounded-full font-[Sigmar] ' + (page === number ? 'bg-[#fe8e01]' : 'bg-white')}
             onClick={() => { setPage(number); resultCount.current?.focus({ preventScroll: true }); resultCount.current?.scrollIntoView({ block: 'start' }); }}>
             {number}
           </button>

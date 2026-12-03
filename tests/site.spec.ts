@@ -102,6 +102,24 @@ test('climbing goes directly from the seasons to the contact section', async ({ 
   await expect(contact).toBeVisible();
 });
 
+test('destination labels match the primary button on desktop and mobile', async ({ page }) => {
+  await page.goto('/#destinations');
+  const destinations = page.locator('#destinations');
+  const labels = destinations.locator('[data-name^="Card/Destination"] > [data-name="Title"] > p');
+  await expect(labels).toHaveCount(6);
+  const explore = destinations.getByRole('link', { name: 'Explore destinations' });
+  for (const width of [1274, 390]) {
+    await page.setViewportSize({ width, height: 1065 });
+    for (const contrast of ['no-preference', 'more'] as const) {
+      await page.emulateMedia({ contrast, reducedMotion: 'reduce' });
+      const buttonOrange = contrast === 'more' ? 'rgb(175, 80, 0)' : 'rgb(254, 142, 1)';
+      await expect(explore).toHaveCSS('background-color', buttonOrange);
+      await expect(explore.locator('p')).toHaveCSS('color', 'rgb(255, 255, 255)');
+      for (const label of await labels.all()) await expect(label).toHaveCSS('color', buttonOrange);
+    }
+  }
+});
+
 test('homepage reviews show credited safari photos and destination hover uses the intended colors', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference', contrast: 'no-preference' });
   await page.setViewportSize({ width: 1304, height: 1065 });
@@ -184,6 +202,24 @@ test('both dark sections fit the usable width without horizontal scrolling', asy
     }
   } finally {
     await browser.close();
+  }
+});
+
+test('the shared footer shows the whole illustration at its original proportions', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [path, width] of [['/plan-your-trip', 390], ['/', 1274], ['/', 2160]] as const) {
+    await page.setViewportSize({ width, height: 1065 });
+    await page.goto(path);
+    const art = page.locator('.site-footer [data-name^="safari-footer"] img');
+    await art.scrollIntoViewIfNeeded();
+    const dimensions = await art.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      const { width, height } = image.getBoundingClientRect();
+      return { width, height, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight };
+    });
+    expect(dimensions.naturalWidth).toBe(2172);
+    expect(dimensions.naturalHeight).toBe(574);
+    expect(dimensions.height).toBeCloseTo(dimensions.width * 574 / 2172, 0);
   }
 });
 
@@ -299,16 +335,108 @@ test('the mobile menu fits a short screen and keeps the trip planner visible', a
   await expect(chat).toBeInViewport({ ratio: 1 });
 });
 
-test('safari filters and sorting', async ({ page }) => {
+test('safari catalog responds to hover, keyboard, filtering, sorting and pagination', async ({ page }) => {
+  await page.setViewportSize({ width: 1302, height: 1065 });
+  await page.emulateMedia({ reducedMotion: 'no-preference', contrast: 'no-preference' });
   await page.goto('/safaris?type=Great+Migration');
   await expect(page.getByRole('status')).toHaveText('Showing 6 itineraries');
-  await page.getByRole('button', { name: 'Wildlife', exact: true }).click();
+  const wildlife = page.getByRole('button', { name: 'Wildlife', exact: true });
+  await wildlife.hover();
+  await expect(wildlife).toHaveCSS('background-color', 'rgb(255, 244, 228)');
+  await wildlife.click();
+  await expect(wildlife).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('status')).toHaveText('Showing 8 itineraries');
-  await page.getByLabel('Duration').selectOption('1–4 days');
-  await page.getByRole('button', { name: 'Search' }).click();
+
+  const field = page.locator('[data-name="Filter/Duration"]');
+  const duration = field.getByLabel('Duration');
+  await field.hover({ position: { x: 24, y: 24 } });
+  await expect(field.locator('.catalog-field-icon')).toHaveCSS('translate', '0px -2px');
+  await field.click({ position: { x: 24, y: 24 } });
+  await expect(duration).toBeFocused();
+  await expect(field.locator('select:open')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('[data-name="Filter/Budget"]')).toHaveCSS('outline-style', 'solid');
+  await duration.selectOption('1–4 days');
+  await expect(field).toHaveAttribute('data-selected', 'true');
+  await expect(field.locator('.catalog-field-copy')).toContainText('1–4 days');
+  const search = page.getByRole('button', { name: 'Search' });
+  await search.hover();
+  await expect(search).toHaveCSS('translate', '0px -2px');
+  await search.click();
   await expect(page.getByRole('status')).toHaveText('Showing 5 itineraries');
-  await page.getByLabel('Sort by:').selectOption('Price low to high');
-  await expect(page.locator('.catalog-grid a').first()).toContainText('Classic Safari');
+
+  const sort = page.getByLabel('Sort by:');
+  await sort.click({ position: { x: 21, y: 21 } });
+  await expect(page.locator('.catalog-sort select:open')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await sort.selectOption('Price low to high');
+  const firstTrip = page.locator('.catalog-grid a').first();
+  await expect(firstTrip).toContainText('Classic Safari');
+  await firstTrip.hover();
+  await expect(firstTrip.locator('.catalog-card-photo')).toHaveCSS('scale', '1.05');
+
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page.getByRole('status')).toBeFocused();
+  await expect(page.getByRole('status')).toHaveText('Showing 43 itineraries');
+  const firstPageTrip = await firstTrip.getAttribute('href');
+  const pageTwo = page.getByRole('button', { name: 'Page 2', exact: true });
+  await pageTwo.hover();
+  await expect(pageTwo).toHaveCSS('background-color', 'rgb(255, 244, 228)');
+  await pageTwo.click();
+  await expect(pageTwo).toHaveAttribute('aria-current', 'page');
+  await expect(firstTrip).not.toHaveAttribute('href', firstPageTrip!);
+  const secondPageTrip = await firstTrip.getAttribute('href');
+  await firstTrip.click();
+  await expect(page).toHaveURL(secondPageTrip!);
+});
+
+test('the safari catalog filters fit touch screens and respect reduced motion', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  try {
+    const page = await context.newPage();
+    await page.goto('/safaris');
+    const field = page.locator('[data-name="Filter/Trip type"]');
+    await field.tap({ position: { x: 24, y: 24 } });
+    await expect(field.getByLabel('Trip type')).toBeFocused();
+    await page.keyboard.press('Escape');
+    const kilimanjaro = page.getByRole('button', { name: 'Kilimanjaro', exact: true });
+    await kilimanjaro.tap();
+    await expect(kilimanjaro).toHaveAttribute('aria-pressed', 'true');
+    await expect(field.locator('.catalog-field-copy')).toContainText('Kilimanjaro');
+    await expect(page.getByRole('status')).toHaveText('Showing 6 itineraries');
+    await expect(kilimanjaro).toHaveCSS('transition-duration', '0s');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  } finally {
+    await context.close();
+  }
+});
+
+test('the safari catalog uses a distinct cover for every itinerary', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/safaris');
+  const cards = page.locator('.catalog-grid a[data-name^="Card/Itinerary"]');
+  const pages = await page.getByRole('button', { name: /^Page \d+$/ }).all();
+  const covers = new Map<string, string>();
+  for (const button of pages) {
+    await button.click();
+    await expect(button).toHaveAttribute('aria-current', 'page');
+    const entries = await cards.evaluateAll(links => links.map(link => {
+      const image = link.querySelector<HTMLImageElement>('.catalog-card-photo')!;
+      const src = new URL(image.src);
+      return [link.getAttribute('href')!, src.searchParams.get('url') ?? src.pathname] as const;
+    }));
+    for (const [href, cover] of entries) covers.set(href, cover);
+  }
+  expect(covers.size).toBe(43);
+  expect(new Set(covers.values()).size).toBe(covers.size);
+  expect(covers.get('/safaris/8-days-lemosho-route')).toBe('/itinerary/lemosho-camp.webp');
+  expect(covers.get('/safaris/7-days-machame-route')).toBe('/figma/card-itinerary-machame-route-7f4a06f276.webp');
+  expect(covers.get('/safaris/chemka-hot-spring')).toBe('/itinerary/chemka-hot-spring.webp');
+  expect(covers.get('/safaris/lake-chala')).toBe('/itinerary/lake-chala.webp');
+
+  await page.getByText('Photo credits', { exact: true }).click();
+  await expect(page.getByRole('link', { name: /Aerial view of Lake Chala/ })).toHaveAttribute('href', /commons\.wikimedia\.org/);
 });
 
 test('review filtering and gallery', async ({ page }) => {

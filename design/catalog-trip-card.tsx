@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import { maraCover, maraSlug } from '../content/mara-river';
-import { tripCover, tripPrice, tripUrl, type ItineraryCard } from '../content/itineraries';
+import { tripCover, tripPrice, tripUrl, type ItineraryCard, type ItineraryPhoto } from '../content/itineraries';
 
 export function CatalogTripCard({ trip }: { trip: ItineraryCard }) {
-  const cover = (trip.slug === maraSlug ? trip.cover ?? maraCover : tripCover(trip)).src;
+  const cover: ItineraryPhoto = trip.slug === maraSlug ? trip.cover ?? maraCover : tripCover(trip);
   return (<a href={tripUrl(trip)} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={'Card/Itinerary – ' + trip.title} >
               <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-                <Image src={cover} alt="" className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
+                <Image src={cover.src} alt="" className="catalog-card-photo absolute max-w-none object-cover rounded-[28px] size-full" width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px" style={{ objectPosition: cover.position }} />
                 <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
               </div>
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-name="Frame">
@@ -47,7 +47,7 @@ export function CatalogTripCard({ trip }: { trip: ItineraryCard }) {
                   <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white tracking-[1.3px] whitespace-nowrap">
                     VIEW ITINERARY
                   </p>
-                  <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-name="Frame">
+                  <div className="catalog-card-arrow bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-name="Frame">
                     <div className="relative shrink-0 size-[18px]" data-name="Frame">
                       <Image src={"/figma/frame3-fc3170582e.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
                     </div>

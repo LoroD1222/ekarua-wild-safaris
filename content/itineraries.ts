@@ -2,7 +2,16 @@ import records from './itineraries.json';
 import type { RouteStop } from '../components/itinerary-route';
 import type { itineraryMeals } from './itinerary-options';
 
-export type ItineraryPhoto = { src: string; alt: string; position?: string };
+export const photoLicenses = {
+  'Public domain': 'https://creativecommons.org/publicdomain/mark/1.0/',
+  'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+  'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/',
+  'CC BY-SA 2.0': 'https://creativecommons.org/licenses/by-sa/2.0/',
+  'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
+  'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
+} as const;
+type PhotoCredit = { author: string; source: string; license: keyof typeof photoLicenses };
+export type ItineraryPhoto = { src: string; alt: string; position?: string; credit?: PhotoCredit };
 export type ItineraryMeal = typeof itineraryMeals[number];
 export type ItineraryStay = { lodge: string; area?: string; photo?: ItineraryPhoto; caption?: string };
 export type ItineraryStage = {
@@ -40,6 +49,15 @@ const operatorPhotos: Record<string, string> = {
 };
 export const photoUrl = (key: string) => operatorPhotos[key] ?? '/itinerary/' + key + '.webp';
 
+function commonsCover(key: string, alt: string, author: string, file: string, license: PhotoCredit['license'], position?: string): ItineraryPhoto {
+  return { src: photoUrl(key), alt, position, credit: {
+    author, source: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file), license,
+  } };
+}
+
+export const lemoshoCover = commonsCover('lemosho-camp', 'Tented camp on the Lemosho Route below Kilimanjaro',
+  'Lemosho.net', 'Camp_on_Lemosho.jpg', 'Public domain', 'center 68%');
+
 export const photoLabels: Record<string, string> = {
   'tarangire-guests': 'Safari guests beside a baobab in Tarangire',
   'eyasi-visit': 'Guests and hosts on the Wildlife & Bushmen Experience',
@@ -65,7 +83,7 @@ const routeCovers: Record<string, ItineraryPhoto> = {
   '4-days-tanzanias-iconic-safari-circuit': { src: '/figma/card-itinerary-tanzanias-iconic-safari-circuit-ffbb0317d8.webp', alt: 'Travelers arriving at the entrance to Serengeti National Park' },
   '7-days-romantic-safari-and-beach-escape': { src: '/figma/card-destination-zanzibar-79f83192b0.webp', alt: 'Dhows by a white-sand beach in Zanzibar' },
   '7-days-luxury-fly-in-safari': { src: '/figma/hero-eddd2038ad.webp', alt: 'An elephant beneath an acacia on the Tanzanian savanna' },
-  '8-days-lemosho-route': { src: '/figma/card-route-lemosho-route-c5bc775cb9.webp', alt: 'Trekkers at the Uhuru Peak summit sign' },
+  '8-days-lemosho-route': lemoshoCover,
   '7-days-machame-route': { src: '/figma/card-itinerary-machame-route-7f4a06f276.webp', alt: 'Trekkers with the Tanzanian flag at the Uhuru Peak summit sign' },
   '6-days-marangu-route': { src: '/figma/card-route-marangu-route-17029fc4cd.webp', alt: 'Trekkers beside mountain huts on Kilimanjaro' },
   '6-days-umbwe-route-kilimanjaro-trek': { src: '/figma/card-route-umbwe-route-d891fca4ab.webp', alt: 'Kilimanjaro rising above the foothills' },
@@ -75,7 +93,31 @@ const routeCovers: Record<string, ItineraryPhoto> = {
   '4-days-tanzania-cultural-adventure-tour': { src: '/figma/card-itinerary-wildlife-bushmen-experience-a34ab8b425.webp', alt: 'Travelers meeting local hosts during a cultural visit' },
   '4-days-wildlife-bushmen-experience': { src: '/figma/card-destination-tarangire-a4f320f7c5.webp', alt: photoLabels['tarangire-guests'] },
   '4-days-tanzania-safari': { src: '/figma/card-destination-ngorongoro-98ae6efefb.webp', alt: 'Herds grazing on the Ngorongoro Crater floor' },
-  'exclusive-9-day-wildebeest-river-crossing-safari': { src: '/figma/photo-05d389f384.webp', alt: 'Wildebeest wading across a river during the Great Migration' },
+  '8-days-safari-wildebeest-calving-ndutu-area': commonsCover('ndutu-wildebeest', 'A wildebeest herd near Ndutu Lodge',
+    'Christoph Strässler', 'Gnu_herd_near_Ndutu_Lodge,_Serengeti_(17054675145).jpg', 'CC BY-SA 2.0'),
+  '8-days-grumeti-river-migration-safaris-serengeti-great-migration-tanzania': { src: '/figma/card-experience-category2-a2e381dfdf.webp', alt: 'Zebras and wildebeest gathering at the water' },
+  'exclusive-9-day-wildebeest-river-crossing-safari': { src: '/figma/photo-05d389f384.webp', alt: 'Zebras crossing a river during the Great Migration' },
+  '9-days-wildebeest-migration-safari-in-kenya': commonsCover('maasai-mara-wildebeest', 'Wildebeest in the Maasai Mara, Kenya',
+    'DEMOSH', 'Wildebeests_in_the_Masaai_Mara.jpg', 'CC BY 2.0'),
+  'arusha-city-tour-full-day': commonsCover('arusha-market', 'Stalls at the market in Arusha',
+    'neiljs', 'Arusha_Market.jpg', 'CC BY 2.0'),
+  'chemka-hot-spring': commonsCover('chemka-hot-spring', 'Clear water beneath the trees at Chemka Hot Spring',
+    'Daniel Msirikale', 'Chemka_Hotsrings_4.jpg', 'CC BY-SA 4.0', 'center 70%'),
+  'lake-chala': commonsCover('lake-chala', 'Aerial view of Lake Chala inside its crater',
+    'Hansbaer', 'Lake_Chala_Aerial.jpg', 'CC BY-SA 3.0', 'center 63%'),
+  'materuni-waterfalls-tour-tanzania': commonsCover('materuni-waterfalls', 'Materuni Waterfall near Kilimanjaro',
+    'Daniel Msirikale', 'Materuni_Falls_1.jpg', 'CC BY-SA 4.0', 'center 62%'),
+  'napuru-waterfalls': commonsCover('napuru-waterfalls', 'Napuru Waterfall framed by fern fronds',
+    'Agness Abubakar Saidi', 'Napuru_Waterfall_framed_by_fern_fronds,_Arusha.jpg', 'CC0 1.0'),
+  'serval-wildlife': commonsCover('serval-tarangire', 'A serval photographed in Tarangire National Park',
+    'Diego Delso', 'Serval_(Leptailurus_serval),_parque_nacional_de_Tarangire,_Tanzania,_2024-05-25,_DD_56.jpg', 'CC BY-SA 4.0'),
+  '4-days-mount-meru-trekking': { src: '/figma/climbing-frame2-08b744f189.webp', alt: 'View toward Kilimanjaro from the Mount Meru crater rim' },
+  '4-days-mikumi-np-nyerere-national-park': commonsCover('mikumi-hippos', 'Hippopotamuses resting in the water at Mikumi National Park',
+    'Rasheedhrasheed', 'Hippopotamuses_Submerged_in_Water.jpg', 'CC BY-SA 4.0'),
+  '10-days-southern-tanzania-safari-mikumi-ruaha-selous': commonsCover('rufiji-river', 'The Rufiji River in the Selous landscape',
+    'Awinch1001', 'Rufiji_River_Selous_Game_Reserve.jpg', 'CC0 1.0'),
+  '12-days-southern-tanzania-safari-mikumi-ruaha-selous': commonsCover('ruaha-lioness', 'A lioness in Ruaha National Park',
+    'Ulf Rydin', 'Ruaha_lioness.jpg', 'CC BY-SA 3.0'),
   '6-day-dream-honeymoon-safari': { src: '/figma/card-experience-category1-8a108cdf4c.webp', alt: 'A safari vehicle on the plains in the early morning light' },
   '7-day-honeymoon-safari-adventure': { src: photoUrl('ngorongoro-elephant'), alt: photoLabels['ngorongoro-elephant'] },
   '4-days-zanzibar-honeymoon-tour': { src: '/figma/island-story-beaches.webp', alt: 'Aerial view of a beach on Zanzibar with turquoise water' },

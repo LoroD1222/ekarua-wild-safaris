@@ -202,13 +202,7 @@
 .climbing p[data-node-id="169:247"],
 .climbing div[data-node-id="154:550"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\] { color: var(--accent-small); }
 
-.home [data-node-id="95:358"],
-.home [data-node-id="95:368"],
-.home [data-node-id="95:381"],
-.home [data-node-id="95:391"] { color: var(--cream); }
 .climbing p[data-node-id="154:403"] { color: var(--ink); }
-/* Decorative card numbers retain readable foregrounds after semantic retagging. */
-.stage [data-name^="Card/Why"] > [data-name="Frame"] > p { color: var(--cream); }
 
 /* Large accent text follows the site's heading palette. */
 .stage [data-node-id="I117:362;97:265"],
@@ -262,5 +256,5 @@
 .inquiry-dialog :user-invalid { border: 2px solid var(--accent-strong); }
 .inquiry-dialog button:disabled { color: var(--ink); background: #efe3cf; opacity: 1; }
 .stage :is(a,button,summary,select):focus-visible { outline: 3px solid var(--espresso); outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--white); }
-.stage :is(footer a, .filter-select select):hover { text-decoration: underline; }
+.stage footer a:hover { text-decoration: underline; }
 .stage :is(.site-plan,[data-name^="Button/"],[data-name^="Tab/"],.expand-days):active:not(:disabled) { box-shadow: inset 0 0 0 2px currentColor; }

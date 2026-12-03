@@ -1,5 +1,6 @@
-import type { ItineraryCard } from '../content/itineraries';
+import { tripCover, type ItineraryCard } from '../content/itineraries';
 import { CatalogTripCard } from './catalog-trip-card';
+import { ItineraryPhotoCredits } from './itinerary-photo-credits';
 import Contact from './contact-cta';
 import Link from 'next/link';
 import { Navigation } from '../components/navigation';
@@ -50,31 +51,31 @@ export default function EkaruaItineraries({ trips, type, destination }: { trips:
           </div>
         </div>
       </div>
-      <FilterCollection initialType={type} initialDestination={destination} className={"content-stretch flex flex-col gap-[36px] items-start overflow-clip pb-[120px] pt-[40px] px-[100px] relative shrink-0 w-full"} >
-        <FilterForm className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex gap-[12px] items-center overflow-clip pl-[12px] pr-[10px] py-[10px] relative rounded-[999px] shadow-[0px_16px_40px_-8px_rgba(42,29,19,0.08)] shrink-0 w-full"} >
-          <FilterField className={"content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip px-[16px] py-[6px] relative"} name={"Trip type"}><div className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:173" data-name="Frame">
-              <div className="relative shrink-0 size-[18px]" data-node-id="140:174" data-name="Frame">
+      <FilterCollection initialType={type} initialDestination={destination} className={"content-stretch flex flex-col gap-[36px] items-start pb-[120px] pt-[40px] px-[100px] relative shrink-0 w-full"} >
+        <FilterForm className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex gap-[12px] items-center pl-[12px] pr-[10px] py-[10px] relative rounded-[999px] shadow-[0px_16px_40px_-8px_rgba(42,29,19,0.08)] shrink-0 w-full"} >
+          <FilterField name={"Trip type"}><span className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:173" data-name="Frame">
+              <span className="relative shrink-0 size-[18px]" data-node-id="140:174" data-name="Frame">
                 <Image src={"/figma/frame2-ced3bb0e9a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
-              </div>
-            </div></FilterField>
+              </span>
+            </span></FilterField>
           <div className="bg-[rgba(42,29,19,0.1)] h-[40px] relative shrink-0 w-px" data-node-id="140:181" data-name="Rectangle" />
-          <FilterField className={"content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip px-[16px] py-[6px] relative"} name={"Destination"} additionalChoices={trips.flatMap(trip => trip.destination)}><div className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:183" data-name="Frame">
-              <div className="relative shrink-0 size-[18px]" data-node-id="140:184" data-name="Frame">
+          <FilterField name={"Destination"} additionalChoices={trips.flatMap(trip => trip.destination)}><span className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:183" data-name="Frame">
+              <span className="relative shrink-0 size-[18px]" data-node-id="140:184" data-name="Frame">
                 <Image src={"/figma/frame4-96e1a5ae6f.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
-              </div>
-            </div></FilterField>
+              </span>
+            </span></FilterField>
           <div className="bg-[rgba(42,29,19,0.1)] h-[40px] relative shrink-0 w-px" data-node-id="140:192" data-name="Rectangle" />
-          <FilterField className={"content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip px-[16px] py-[6px] relative"} name={"Duration"}><div className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:194" data-name="Frame">
-              <div className="relative shrink-0 size-[18px]" data-node-id="140:195" data-name="Frame">
+          <FilterField name={"Duration"}><span className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:194" data-name="Frame">
+              <span className="relative shrink-0 size-[18px]" data-node-id="140:195" data-name="Frame">
                 <Image src={"/figma/frame5-320956022d.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
-              </div>
-            </div></FilterField>
+              </span>
+            </span></FilterField>
           <div className="bg-[rgba(42,29,19,0.1)] h-[40px] relative shrink-0 w-px" data-node-id="140:203" data-name="Rectangle" />
-          <FilterField className={"content-stretch flex flex-[1_0_0] gap-[12px] items-center min-w-px overflow-clip px-[16px] py-[6px] relative"} name={"Budget"}><div className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:205" data-name="Frame">
-              <div className="relative shrink-0 size-[18px]" data-node-id="140:206" data-name="Frame">
+          <FilterField name={"Budget"}><span className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:205" data-name="Frame">
+              <span className="relative shrink-0 size-[18px]" data-node-id="140:206" data-name="Frame">
                 <Image src={"/figma/frame6-508de6c917.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
-              </div>
-            </div></FilterField>
+              </span>
+            </span></FilterField>
           <button type="submit" className={"bg-[#fe8e01] content-stretch flex gap-[10px] items-center overflow-clip px-[26px] py-[18px] relative rounded-[999px] shrink-0"}>
             <div className="relative shrink-0 size-[18px]" data-node-id="140:215" data-name="Frame">
               <Image src={"/figma/frame7-0feb2118a5.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
@@ -84,8 +85,8 @@ export default function EkaruaItineraries({ trips, type, destination }: { trips:
             </p>
           </button>
         </FilterForm>
-        <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="140:219" data-name="Tabs row">
-          <div className="content-stretch flex gap-[8px] items-start overflow-clip relative shrink-0" data-node-id="140:220" data-name="Tabs">
+        <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="140:219" data-name="Tabs row">
+          <div className="content-stretch flex gap-[8px] items-start flex-wrap relative" data-node-id="140:220" data-name="Tabs">
             <FilterTab className={"bg-[#2a1d13] content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={""}>
               <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#f9f3e8] text-[0.9375rem] whitespace-nowrap" data-node-id="140:222">
                 All
@@ -122,13 +123,14 @@ export default function EkaruaItineraries({ trips, type, destination }: { trips:
               </p>
             </FilterTab>
           </div>
-          <SortTrips className={"content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0"} reviews={false} />
+          <SortTrips className="catalog-sort" />
         </div>
         
         <CatalogResults countClass="text-sm text-[#6f6054]" cards={trips.map(trip => ({
           details: { type: trip.category, alsoListedUnder: trip.alsoListedUnder, destination: trip.destination, days: trip.days, price: trip.price || undefined },
           content: <CatalogTripCard trip={trip} />,
         }))} />
+        <ItineraryPhotoCredits photos={trips.map(tripCover)} />
       </FilterCollection>
       <Contact variant="safaris" />
     </div>

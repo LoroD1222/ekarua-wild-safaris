@@ -18,7 +18,25 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
     if (!nav) return;
     const bar = nav;
     const targets = sections.map(([id]) => document.getElementById(id));
+    const sidebar = document.querySelector<HTMLElement>('#itinerary [data-name="Sidebar (sticky)"]');
+    const map = sidebar?.querySelector<HTMLElement>('.route-map');
     let frame = 0;
+    function measureSidebarFit() {
+      if (!sidebar) return;
+      const offset = Number.parseFloat(getComputedStyle(sidebar).getPropertyValue('--sidebar-sticky-top'));
+      const bounds = sidebar.getBoundingClientRect();
+      // Sticky offsets are in the stage's coordinates while the viewport is unscaled.
+      const scale = sidebar.offsetWidth ? bounds.width / sidebar.offsetWidth : 1;
+      const available = Math.floor((innerHeight - 12) / scale - offset);
+      if (map && Number.isFinite(available)) {
+        const mapSpace = available - (sidebar.offsetHeight - map.offsetHeight);
+        const minMapHeight = Number.parseFloat(getComputedStyle(map).minHeight);
+        sidebar.style.setProperty('--sidebar-map-space', `${mapSpace}px`);
+        sidebar.toggleAttribute('data-sticky-fit', mapSpace >= minMapHeight);
+      } else {
+        sidebar.toggleAttribute('data-sticky-fit', sidebar.offsetHeight <= available);
+      }
+    }
     function measure() {
       frame = 0;
       const sticky = getComputedStyle(bar).position === 'sticky';
@@ -27,15 +45,21 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
       setActive(current?.id || 'overview');
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
-    const resize = new ResizeObserver(schedule);
+    const resize = new ResizeObserver(() => { measureSidebarFit(); schedule(); });
     targets.forEach(el => { if (el) resize.observe(el); });
     resize.observe(nav);
+    if (sidebar) resize.observe(sidebar);
+    window.addEventListener('resize', measureSidebarFit);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('hashchange', schedule);
+    measureSidebarFit();
     measure();
     return () => {
       resize.disconnect();
       cancelAnimationFrame(frame);
+      sidebar?.removeAttribute('data-sticky-fit');
+      sidebar?.style.removeProperty('--sidebar-map-space');
+      window.removeEventListener('resize', measureSidebarFit);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('hashchange', schedule);
     };

@@ -98,9 +98,88 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 [data-name^="Tab/"][aria-pressed="true"] { background: var(--ink); color: var(--cream); }
 [data-name^="Tab/"][aria-pressed="false"] { background: white; color: var(--ink); }
 [data-name^="Tab/"] p { color: inherit; }
-.filter-select { display: grid; gap: 1px; flex: 1; min-width: 0; }
-.filter-select span { color: var(--ink-muted); font-size: 0.625rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; }
-.filter-select select { color: var(--ink); font-size: 0.9375rem; width: 100%; }
+.safaris { --catalog-highlight: #fff4e4; }
+.catalog-field, .catalog-sort { position: relative; border-radius: 16px; cursor: pointer; }
+.catalog-field {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 6px 30px 6px 12px;
+}
+.catalog-field-icon { display: flex; flex: none; }
+.catalog-field-copy { display: grid; gap: 1px; min-width: 0; color: var(--ink); font-size: 0.9375rem; }
+.catalog-field-copy > span:first-child { color: var(--ink-muted); font-size: 0.625rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; }
+.catalog-field-copy > span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.catalog-field select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.catalog-sort { display: inline-grid; align-items: center; max-width: 100%; font-size: 0.9375rem; }
+.catalog-sort > span { position: absolute; left: 12px; pointer-events: none; }
+.catalog-sort select { appearance: none; min-height: 44px; max-width: 100%; padding: 0 30px 0 75px; border-radius: inherit; }
+:is(.catalog-field, .catalog-sort)::after {
+  position: absolute;
+  top: calc(50% - 5px);
+  right: 14px;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  content: '';
+  pointer-events: none;
+}
+:is(.catalog-field, .catalog-sort):has(select:open)::after { rotate: 225deg; }
+.catalog-field[data-selected="true"] { background: #fcf8f0; }
+:is(.catalog-field, .catalog-sort):focus-within {
+  background: var(--catalog-highlight);
+  box-shadow: inset 0 0 0 1px var(--cta-background);
+}
+:is(.catalog-field, .catalog-sort):has(select:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
+.safaris .catalog-sort select:focus-visible { outline: none; box-shadow: none; }
+.safaris [data-name="Tabs row"] { gap: 12px; flex-wrap: wrap; }
+.safaris [data-name="Tabs"] > button { min-height: 44px; }
+.catalog-reset { padding-inline: 12px; border-radius: 999px; text-underline-offset: 3px; }
+.safaris [data-name="Breadcrumb"] a:focus-visible { color: var(--white); text-decoration: underline; }
+.safaris .catalog-grid [data-name^="Card/Itinerary"] { filter: none; }
+.safaris .catalog-grid a:focus-visible .catalog-card-arrow { outline: 2px solid white; outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.catalog-field, .catalog-sort, .catalog-reset):hover,
+  .safaris :is([data-name^="Tab/"][aria-pressed="false"], .catalog-page:not([aria-current])):hover {
+    background: var(--catalog-highlight);
+    box-shadow: inset 0 0 0 1px var(--cta-background);
+  }
+  .safaris [data-name^="Tab/"][aria-pressed="true"]:hover { background: var(--espresso); }
+  .safaris [data-name="Breadcrumb"] a:hover { color: var(--white); text-decoration: underline; }
+  .safaris .catalog-grid a:hover .catalog-card-arrow { background: var(--cta-hover); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.catalog-field, .catalog-sort, .catalog-reset),
+  .safaris :is([data-name^="Tab/"], .catalog-page, .catalog-grid a) {
+    transition: background-color 180ms ease, box-shadow 180ms ease, translate 180ms ease, scale 140ms ease;
+  }
+  .catalog-field-icon, .catalog-card-arrow, .catalog-field::after, .catalog-sort::after {
+    transition: translate 180ms ease, rotate 180ms ease, background-color 180ms ease;
+  }
+  .safaris .catalog-card-photo { transition: scale 450ms ease; }
+  .catalog-field:focus-within .catalog-field-icon { translate: 0 -2px; }
+  .safaris .catalog-grid a:focus-visible .catalog-card-arrow { translate: 2px 0; }
+  .safaris :is(.catalog-field, .catalog-sort, .catalog-reset, [data-name^="Tab/"], .catalog-page, .catalog-grid a, [data-name="Filter bar"] button):active { scale: .98; }
+  @media (hover: hover) and (pointer: fine) {
+    .catalog-field:hover .catalog-field-icon { translate: 0 -2px; }
+    .safaris :is([data-name^="Tab/"], .catalog-page):hover { translate: 0 -2px; }
+    .safaris .catalog-grid a:hover { translate: 0 -4px; box-shadow: 0 12px 24px #2a1d132e; }
+    .safaris .catalog-grid a:hover .catalog-card-photo { scale: 1.05; }
+    .safaris .catalog-grid a:hover .catalog-card-arrow { translate: 2px -2px; }
+  }
+}
+
+@media (max-width: 760px) {
+  .safaris [data-name="Filter bar"] { gap: 6px; }
+  .safaris [data-name="Filter bar"] button { justify-content: center; width: 100%; }
+}
 .inquiry-dialog { width: min(36rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: clamp(18px, 5vw, 32px); border-radius: 24px; background: var(--cream); color: var(--ink); }
 .inquiry-dialog::backdrop { background: #1a120bb0; }
 .inquiry-dialog h2 { font: 2rem/1.1 Sigmar, sans-serif; padding-right: 36px; }
@@ -228,7 +307,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 @media (max-width: 1199px) {
   .stage [data-name="Footer body"] [data-name="Columns"] { gap: 24px; flex-wrap: wrap; }
   .about [data-name="Section/Why travel with us"] { background: #1a120b; }
-  .site-footer [data-name^="safari-footer"] { height: clamp(130px, 26vw, 380px); }
 }
 @media (max-width: 760px) {
   .stage [data-name="CTA strip"],
@@ -253,7 +331,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .home [data-name="Section/Testimonials"] { padding-bottom: 92px; }
   .home [data-name="Section/Plan your trip CTA"] { z-index: 1; margin-top: -18px; padding-top: 0; }
   .home [data-name="Section/FAQ"] { margin-top: -92px; }
-  .stage.home + .site-footer [data-name^="safari-footer"] { margin-top: -87px; height: 365px; }
+  .stage.home + .site-footer [data-name^="safari-footer"] { margin-top: -87px; }
   .about [data-name="Section/What we offer"] { min-height: 893px; }
   .single-trip [data-name="Hero"] { padding-bottom: 135px; }
   .migration-trip [data-name="Section/Itinerary"] { min-height: 2352px; }
@@ -459,7 +537,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   :root {
     --cta-background: var(--cta-orange);
     --cta-hover: var(--accent-strong);
-    --accent-heading: #c96d00;
     --accent-small: var(--accent-strong);
   }
   .stage :is([class*="text-[rgba(42,29,19,0.4"],[class*="text-[rgba(42,29,19,0.5"],[class*="text-[rgba(42,29,19,0.6"]) { color: #5b4637; }
@@ -765,7 +842,7 @@ button:disabled { cursor: default; opacity: .65; }
 .meal-badges { display: flex; width: max-content; flex: none; align-items: flex-start; gap: 4px; }
 .meal-badge { display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: rgba(42,29,19,.04); color: #74685f; font: 400 0.75rem/normal var(--font-sigmar), sans-serif; }
 .meal-badge.is-included { background: rgba(254,142,1,.14); color: var(--accent-small); }
-.route-map { position: relative; isolation: isolate; width: 100%; height: 330px; overflow: hidden; border-radius: 20px; background: #efe3cf; }
+.route-map { position: relative; isolation: isolate; container: route-preview / size; width: 100%; height: 330px; overflow: hidden; border-radius: 20px; background: #efe3cf; }
 .route-map-canvas { position: absolute; inset: 0; width: 100%; height: 100%; background: #efe3cf; font-family: var(--font-poppins), sans-serif; }
 .route-map-toolbar { position: absolute; z-index: 1000; top: 10px; left: 10px; right: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; pointer-events: none; }
 .route-map-toolbar button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 8px 11px; border-radius: 999px; border: 1px solid #2a1d131f; box-shadow: 0 2px 8px #2a1d1314; font-size: 0.6875rem; line-height: 1.2; font-weight: 600; pointer-events: auto; }
@@ -780,6 +857,14 @@ button:disabled { cursor: default; opacity: .65; }
 .route-map-canvas .leaflet-popup-content-wrapper { border-radius: 16px; color: #2a1d13; background: #f9f3e8; box-shadow: 0 8px 28px #2a1d1330; }
 .route-map-canvas .leaflet-popup-tip { background: #f9f3e8; }
 .route-map-canvas .leaflet-popup-content { margin: 18px 22px 16px 16px; font: 0.8125rem/1.5 var(--font-poppins), sans-serif; }
+@container route-preview (height < 330px) {
+  .route-map-canvas .leaflet-popup-content {
+    /* Leave room for the popup frame and the controls on either edge of the map. */
+    max-height: calc(100cqh - 158px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
 .route-map-stop strong { display: block; padding-right: 12px; font: 1rem/1.2 var(--font-sigmar), sans-serif; }
 .route-map-stop p { margin: 6px 0 10px; color: var(--ink-soft); }
 .route-map-days { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -865,14 +950,15 @@ button:disabled { cursor: default; opacity: .65; }
   .single-trip [data-name="Gallery"] > [data-node-id="143:331"] > .photo-trigger { width: 100%; height: 100%; }
 }
 @media (min-width: 921px) {
-  .single-trip #itinerary [data-name="Sidebar (sticky)"] {
-    --sidebar-sticky-top: 104px;
+  .single-trip #itinerary [data-name="Sidebar (sticky)"] { --sidebar-sticky-top: 104px; }
+  .single-trip #itinerary [data-name="Sidebar (sticky)"] .route-map { min-height: 220px; }
+  .single-trip #itinerary [data-name="Sidebar (sticky)"][data-sticky-fit] {
     position: sticky;
     top: var(--sidebar-sticky-top);
     align-self: flex-start;
-    /* Account for the stage zoom when fitting the sidebar beneath the trip navigation. */
-    max-height: calc(100dvh / var(--stage-scale, 1) - var(--sidebar-sticky-top) - 12px);
-    overflow-y: auto;
+  }
+  .single-trip #itinerary [data-name="Sidebar (sticky)"][data-sticky-fit] .route-map {
+    height: min(330px, var(--sidebar-map-space, 330px));
   }
 }
 @media (min-width: 921px) and (max-width: 1199px) {
@@ -1240,14 +1326,6 @@ button:disabled { cursor: default; opacity: .65; }
     inset: 0;
     width: 100%;
     height: 100%;
-  }
-
-  .site-footer [data-name^="safari-footer"] {
-    height: clamp(380px, 26vw, 510px);
-  }
-
-  .site-footer [data-name^="safari-footer"] img {
-    object-position: center bottom;
   }
 }
 

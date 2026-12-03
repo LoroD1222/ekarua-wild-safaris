@@ -189,7 +189,16 @@ test('all catalog filters, combinations, reset and empty state', async ({ page }
   await form.getByRole('button', { name: 'Search' }).click();
   await expect(page.getByRole('status')).toHaveText('Showing 0 itineraries');
   await expect(page.getByText('There are no itineraries for these filters.')).toBeVisible();
-  await page.getByRole('button', { name: 'Clear filters' }).click();
+
+  await page.getByRole('button', { name: 'Kilimanjaro', exact: true }).click();
+  await expect(page.getByRole('status')).toHaveText('Showing 6 itineraries');
+  await expect(page.getByLabel('Trip type', { exact: true })).toHaveValue('Kilimanjaro');
+  for (const label of ['Destination', 'Duration', 'Budget']) {
+    await expect(form.getByLabel(label, { exact: true })).toHaveValue('');
+  }
+  await page.getByRole('button', { name: 'Great Migration', exact: true }).click();
+  await expect(page.getByRole('status')).toHaveText('Showing 6 itineraries');
+  await page.getByRole('button', { name: 'All', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('Showing 43 itineraries');
 });
 
