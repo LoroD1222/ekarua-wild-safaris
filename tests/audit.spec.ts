@@ -125,14 +125,9 @@ for (const route of pages) {
           } else if (await button.getAttribute('aria-pressed') !== null) {
             await activate(button);
             await expect(button).toHaveAttribute('aria-pressed', 'true');
-            if (route.path === '/' && name === 'Cultural') {
-              const empty = page.getByRole('status');
-              await expect(empty).toContainText('There are no featured trips in this category.');
-              const browse = empty.getByRole('link', { name: 'View all safaris' });
-              await expect(browse).toHaveAttribute('href', '/safaris');
-              await activate(browse);
-              await expect(page.locator('html')).toHaveAttribute('data-audit-href', '/safaris');
-              inventory.push({ type: 'link', name: 'View all safaris (featured empty state)', href: '/safaris', expected: 'Open safari catalog', actual: 'Correct destination activated; same route verified 200 in inventory', result: 'pass' });
+            if (route.path === '/' && await button.evaluate(control => Boolean(control.closest('#popular')))) {
+              const cards = page.locator('#popular [data-name^="Card/Trip"]:visible');
+              await expect(cards).toHaveCount(name === 'All trips' ? 12 : 3);
             }
           } else if (/^Page \d+$/.test(name)) {
             await activate(button);

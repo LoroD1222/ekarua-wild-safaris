@@ -35,7 +35,7 @@ export function CarouselDirection({ direction, className, children }: {
   return (
     <button ref={button} disabled={disabled} type="button" className={className} aria-label={direction === 1 ? 'Next slide' : 'Previous slide'} onClick={event => {
       const viewport = event.currentTarget.closest('section')?.querySelector<HTMLElement>('.carousel-viewport');
-      const card = viewport?.querySelector<HTMLAnchorElement>('a:not([hidden])');
+      const card = viewport?.querySelector<HTMLAnchorElement>('a:not([hidden], [hidden] a)');
       if (!viewport || !card) return;
       const step = card.offsetWidth + 24;
       const limit = viewport.scrollWidth - viewport.clientWidth;
@@ -66,10 +66,16 @@ export function CarouselViewport({ className, children }: { className: string; c
     };
     const observer = new ResizeObserver(measure);
     observer.observe(panel);
+    const mutation = new MutationObserver(() => {
+      panel.scrollTo({ left: 0, behavior: 'instant' });
+      measure();
+    });
+    mutation.observe(panel, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
     panel.addEventListener('scroll', measure, { passive: true });
     return () => {
       panel.removeEventListener('scroll', measure);
       observer.disconnect();
+      mutation.disconnect();
     };
   }, [update]);
 

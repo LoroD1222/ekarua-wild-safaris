@@ -263,9 +263,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 .carousel-viewport::-webkit-scrollbar { display: none; }
 .carousel-viewport a { scroll-snap-align: start; }
 :is(.popular, .home [data-name="Section/Popular safaris"]) [data-name^="Tab/"][aria-pressed="true"] { background: var(--cta-background); color: var(--cta-label); }
-@media (max-width: 1199px) {
-  .carousel-viewport:has([data-name^="Card/Trip"]) > .contents > a { flex: 0 0 calc((100% - 48px) / 3); }
-}
+.carousel-viewport:has([data-name^="Card/Trip"]) > .contents > a { flex: 0 0 calc((100% - 48px) / 3); }
 @media (max-width: 760px) {
   .carousel-viewport:has([data-name^="Card/Trip"]) > .contents > a { flex: 0 0 92%; }
   .carousel-viewport [data-name^="Card/Experience"] { width: min(82vw, 380px); }

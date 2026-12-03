@@ -24,6 +24,40 @@ for (const { path } of pages) {
   });
 }
 
+test('Popular Safaris shows three distinct trips per category and scrolls on mobile', async ({ page, request }) => {
+  await page.setViewportSize({ width: 1302, height: 1065 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const popular = page.locator('#popular');
+  const viewport = popular.locator('.carousel-viewport');
+  const cards = viewport.locator('[data-name^="Card/Trip"]:visible');
+  const next = popular.getByRole('button', { name: 'Next slide' });
+  await expect(cards).toHaveCount(12);
+  await next.click();
+  await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
+
+  for (const category of ['Great Migration', 'Wildlife', 'Honeymoon', 'Cultural']) {
+    await popular.getByRole('button', { name: category, exact: true }).click();
+    await expect(cards).toHaveCount(3);
+    await expect(next).toBeDisabled();
+    expect(await viewport.evaluate(el => el.scrollLeft)).toBe(0);
+    const hrefs = await cards.evaluateAll(links => links.map(link => link.getAttribute('href')!));
+    expect(new Set(hrefs).size).toBe(3);
+    for (const href of hrefs) {
+      expect(href).toMatch(/^\/safaris\//);
+      expect((await request.get(href)).ok(), href).toBe(true);
+    }
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(next).toBeEnabled();
+  await next.click();
+  await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
+  await popular.getByRole('button', { name: 'Wildlife', exact: true }).click();
+  await expect(cards).toHaveCount(3);
+  await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBe(0);
+});
+
 test('the desktop homepage hero fits above the experiences and keeps its CTA labels white', async ({ page }) => {
   await page.setViewportSize({ width: 1206, height: 1065 });
   await page.emulateMedia({ reducedMotion: 'reduce' });

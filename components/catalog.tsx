@@ -1,7 +1,5 @@
 'use client';
 
-import Link from 'next/link';
-
 import {
   createContext, useContext, useRef, useState,
   type Dispatch, type SetStateAction, type FormEvent, type ReactNode,
@@ -169,10 +167,4 @@ export function ReviewResults({ cards, moreClass }: {
 export function FeaturedTrip({ category, children }: { category: string; children: ReactNode }) {
   const { active } = useCollection();
   return <div className="contents" hidden={Boolean(active && active !== category)}>{children}</div>;
-}
-
-export function FeaturedEmptyState({ categories }: { categories: string[] }) {
-  const { active } = useCollection();
-  if (!active || categories.includes(active)) return null;
-  return <p role="status">There are no featured trips in this category. <Link className="underline" href="/safaris">View all safaris</Link></p>;
 }

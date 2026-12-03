@@ -1,8 +1,73 @@
 import { plannerPath } from '../app/site';
-import Link from 'next/link';
 import { CarouselDirection, CarouselViewport } from '../components/carousel';
-import { FeaturedTrip, FeaturedEmptyState, FilterCollection, FilterTab } from '../components/catalog';
+import { FeaturedTrip, FilterCollection, FilterTab } from '../components/catalog';
 import Image from 'next/image';
+import { itineraries, tripCover, tripDuration, tripPrice, tripUrl, type ItineraryCard } from '../content/itineraries';
+import { maraSlug } from '../content/mara-river';
+
+const categories = ['Great Migration', 'Wildlife', 'Honeymoon', 'Cultural'] as const;
+
+const featured = [
+  { slug: maraSlug, category: 'Great Migration', photo: '/figma/photo-05d389f384.webp', route: ['Arusha', 'Serengeti', 'Mara River'] },
+  { slug: '7-days-luxury-fly-in-safari', category: 'Wildlife', route: ['Arusha', 'Serengeti', 'Ngorongoro'] },
+  { slug: '7-days-romantic-safari-and-beach-escape', category: 'Honeymoon', photo: '/figma/photo2-c5b548c81a.webp', route: ['Safari', 'Zanzibar'] },
+  { slug: '8-days-safari-wildebeest-calving-ndutu-area', category: 'Great Migration', photo: '/figma/card-itinerary-safari-wildebeest-calving-ndutu-area-6ad329f72c.webp' },
+  { slug: '5-days-serengeti-migration-experience', category: 'Great Migration' },
+  { slug: '3-days-serengeti-ngorongoro-classic-safari', category: 'Wildlife' },
+  { slug: '4-days-tanzanias-iconic-safari-circuit', category: 'Wildlife' },
+  { slug: '6-day-dream-honeymoon-safari', category: 'Honeymoon' },
+  { slug: '7-day-honeymoon-safari-adventure', category: 'Honeymoon' },
+  { slug: '3-days-longido-maasai-cultural-tours', category: 'Cultural' },
+  { slug: '4-days-tanzania-cultural-adventure-tour', category: 'Cultural' },
+  { slug: '4-days-wildlife-bushmen-experience', category: 'Cultural' },
+] satisfies Array<{ slug: string; category: typeof categories[number]; photo?: string; route?: string[] }>;
+
+function PopularTripCard({ trip, category, photo, route = trip.destination.slice(0, 3) }: {
+  trip: ItineraryCard; category: string; photo?: string; route?: string[];
+}) {
+  const cover = tripCover(trip);
+  const price = trip.price;
+  return (
+    <a href={tripUrl(trip)} data-name={`Card/Trip – ${category}`}
+      className="relative flex h-full min-w-0 flex-col items-start overflow-clip rounded-[32px] border border-[#2a1d13]/6 bg-white px-3 pt-3 pb-6 shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]">
+      <div data-name="Photo" className="relative flex h-[280px] w-full shrink-0 items-start overflow-clip rounded-[24px] p-[14px]">
+        <Image src={photo ?? cover.src} alt="" fill sizes="(max-width: 600px) 92vw, (max-width: 1000px) 48vw, 400px"
+          className="pointer-events-none object-cover" style={{ objectPosition: cover.position }} />
+        <div data-name="Days chip" className="relative flex items-center gap-1.5 rounded-full border border-white/50 px-3 py-[7px] text-[0.8125rem] font-semibold text-white backdrop-blur-[6px]">
+          <Image src="/figma/frame2-d141db1255.svg" alt="" width={14} height={14} unoptimized />
+          {tripDuration(trip)}
+        </div>
+      </div>
+      <div data-name="Body" className="flex min-h-0 w-full flex-1 flex-col gap-4 px-[14px] pt-[22px]">
+        <div>
+          <p className="mb-[-2px] font-['Kaushan_Script'] text-[1.625rem] leading-[1.2] text-[var(--accent-heading)]">{category}</p>
+          <h3 className="font-[Sigmar] text-[1.5rem] leading-[1.15] text-[var(--ink)]">{trip.title}</h3>
+        </div>
+        <div data-name="Spacer" className="flex-1" />
+        <div data-name="Route" className="flex flex-wrap items-center gap-1.5 text-[0.8125rem] font-medium text-[var(--ink-body)]">
+          {route.map((stop, index) => (
+            <span key={stop} className="inline-flex items-center gap-1.5">
+              {index > 0 && <span aria-hidden="true" className="w-4 border-t-2 border-dotted border-[var(--orange)]" />}
+              <span aria-hidden="true" className={`size-[9px] rounded-full border-2 border-[var(--orange)] ${index === route.length - 1 ? 'bg-[var(--orange)]' : ''}`} />
+              {stop}
+            </span>
+          ))}
+        </div>
+        <div data-name="Price row" className="flex min-h-[64px] items-center justify-between gap-2 border-t border-dashed border-[#2a1d13]/15 pt-3">
+          {price ? (
+            <div>
+              <p className="text-xs text-[var(--ink-soft)]">From</p>
+              <p className="flex items-baseline gap-1.5"><span className="font-[Sigmar] text-[1.75rem]">${price.toLocaleString('en-US')}</span><span className="text-xs text-[var(--ink-soft)]">pp</span></p>
+            </div>
+          ) : <p className="font-semibold">{tripPrice(trip)}</p>}
+          <span data-name="Open" className="grid size-12 shrink-0 place-items-center rounded-full bg-[#fe8e01]">
+            <Image src="/figma/frame3-03d3e761d6.svg" alt="" width={20} height={20} unoptimized />
+          </span>
+        </div>
+      </div>
+    </a>
+  );
+}
 
 export default function SectionPopularSafaris() {
   return (
@@ -21,31 +86,11 @@ export default function SectionPopularSafaris() {
       <FilterCollection className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
         <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="127:338" data-name="Tabs bar">
           <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0" data-node-id="127:339" data-name="Tabs">
-            <FilterTab className={"bg-[#fe8e01] content-stretch flex items-start overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0"} category={""}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[1.0625rem] text-white whitespace-nowrap" data-node-id="127:341">
-                All trips
-              </p>
-            </FilterTab>
-            <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0"} category={"Great Migration"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1.0625rem] whitespace-nowrap" data-node-id="127:343">
-                Great Migration
-              </p>
-            </FilterTab>
-            <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0"} category={"Wildlife"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1.0625rem] whitespace-nowrap" data-node-id="127:345">
-                Wildlife
-              </p>
-            </FilterTab>
-            <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0"} category={"Honeymoon"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1.0625rem] whitespace-nowrap" data-node-id="127:347">
-                Honeymoon
-              </p>
-            </FilterTab>
-            <Link href="/safaris?type=Cultural" className="bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0">
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1.0625rem] whitespace-nowrap" data-node-id="127:349">
-                Cultural
-              </p>
-            </Link>
+            {['', ...categories].map(category => (
+              <FilterTab key={category} category={category} className="flex shrink-0 items-center rounded-full border border-[#2a1d13]/10 bg-white px-6 py-[14px]">
+                <p className="whitespace-nowrap font-[Sigmar] text-[1.0625rem]">{category || 'All trips'}</p>
+              </FilterTab>
+            ))}
           </div>
           <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0" data-node-id="127:350" data-name="Slider arrows">
             <CarouselDirection className="border-[1.5px] border-[rgba(42,29,19,0.25)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" direction={-1}>
@@ -61,248 +106,16 @@ export default function SectionPopularSafaris() {
           </div>
         </div>
         <CarouselViewport className="content-stretch flex gap-[24px] h-[574px] items-start relative shrink-0 w-full">
-          <FeaturedTrip category="Great Migration"><a href={"/safaris/wildebeest-migration-mara-river-crossing"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col h-full items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Trip – Great Migration"} >
-            <div className="content-stretch flex h-[280px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="127:361" data-name="Photo">
-              <Image src={"/figma/photo-05d389f384.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full"} width={2400} height={1350} sizes="(max-width: 760px) 100vw, 660px"  />
-              <div className="backdrop-blur-[6px] bg-[rgba(255,255,255,0.25)] border border-[rgba(255,255,255,0.5)] border-solid content-stretch flex gap-[6px] items-center overflow-clip px-[12px] py-[7px] relative rounded-[999px] shrink-0" data-node-id="127:362" data-name="Days chip">
-                <div className="relative shrink-0 size-[14px]" data-node-id="127:363" data-name="Frame">
-                  <Image src={"/figma/frame2-d141db1255.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
-                </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="127:366">
-                  7 days
-                </p>
-              </div>
-            </div>
-            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[22px] px-[14px] relative w-full" data-node-id="127:367" data-name="Body">
-              <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 w-full" data-node-id="127:368" data-name="Frame">
-                <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-2px] relative shrink-0 text-[#fe8e01] text-[1.625rem] whitespace-nowrap" data-node-id="127:369">
-                  Great Migration
-                </p>
-                <h3 className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#2a1d13] text-[1.5rem] w-[min-content]" data-node-id="127:370">
-                  Wildebeest Migration: Mara River Crossing
-                </h3>
-              </div>
-              <div className="flex-[1_0_0] min-h-px relative w-full" data-node-id="127:371" data-name="Spacer" />
-              <div className="content-center flex flex-wrap gap-[6px] items-center overflow-clip relative shrink-0 w-full" data-node-id="127:372" data-name="Route">
-                <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="127:373" data-name="Frame">
-                  <div className="relative shrink-0 size-[9px]" data-node-id="127:374" data-name="Ellipse">
-                    <Image src={"/figma/ellipse-79103ebe65.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={9} height={9} unoptimized  />
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.8)] whitespace-nowrap" data-node-id="127:375">
-                    Arusha
-                  </p>
-                </div>
-                <div className="h-0 relative shrink-0 w-[20px]" data-node-id="127:376" data-name="Line">
-                  <div className="absolute inset-[-1.5px_0_0_0]">
-                    <Image src={"/figma/line-65f5130b29.svg"} alt={""} className={"block max-w-none size-full"} width={20} height={2} unoptimized  />
-                  </div>
-                </div>
-                <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="127:377" data-name="Frame">
-                  <div className="relative shrink-0 size-[9px]" data-node-id="127:378" data-name="Ellipse">
-                    <Image src={"/figma/ellipse-79103ebe65.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={9} height={9} unoptimized  />
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.8)] whitespace-nowrap" data-node-id="127:379">
-                    Serengeti
-                  </p>
-                </div>
-                <div className="h-0 relative shrink-0 w-[20px]" data-node-id="127:380" data-name="Line">
-                  <div className="absolute inset-[-1.5px_0_0_0]">
-                    <Image src={"/figma/line-65f5130b29.svg"} alt={""} className={"block max-w-none size-full"} width={20} height={2} unoptimized  />
-                  </div>
-                </div>
-                <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="127:381" data-name="Frame">
-                  <div className="relative shrink-0 size-[9px]" data-node-id="127:382" data-name="Ellipse">
-                    <Image src={"/figma/ellipse1-22ea090a6e.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={9} height={9} unoptimized  />
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.8)] whitespace-nowrap" data-node-id="127:383">
-                    Mara River
-                  </p>
-                </div>
-              </div>
-              <div className="h-0 relative shrink-0 w-full" data-node-id="127:384" data-name="Line">
-                <div className="absolute inset-[-1px_0_0_0]">
-                  <Image src={"/figma/line1-e64fff88b5.svg"} alt={""} className={"block max-w-none size-full"} width={343} height={1} unoptimized  />
-                </div>
-              </div>
-              <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="127:385" data-name="Price row">
-                <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="127:386" data-name="Frame">
-                  <p className="font-[Poppins] font-normal relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.6)]" data-node-id="127:387">
-                    From
-                  </p>
-                  <div className="content-stretch flex gap-[6px] items-baseline overflow-clip relative shrink-0" data-node-id="127:388" data-name="Frame">
-                    <p className="font-[Sigmar] relative shrink-0 text-[#2a1d13] text-[1.75rem]" data-node-id="127:389">
-                      $3,800
-                    </p>
-                    <p className="font-[Poppins] font-normal relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.6)]" data-node-id="127:390">
-                      pp
-                    </p>
-                  </div>
-                </div>
-                <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="127:391" data-name="Open">
-                  <div className="relative shrink-0 size-[20px]" data-node-id="127:392" data-name="Frame">
-                    <Image src={"/figma/frame3-03d3e761d6.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={20} height={20} unoptimized  />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a></FeaturedTrip>
-          <FeaturedTrip category="Wildlife"><a href={"/safaris/7-days-luxury-fly-in-safari"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col h-full items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Trip – Wildlife"} >
-            <div className="content-stretch flex h-[280px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="127:396" data-name="Photo">
-              <Image src="/figma/hero-eddd2038ad.webp" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full" width={2400} height={1950} sizes="(max-width: 760px) 100vw, 660px" />
-              <div className="backdrop-blur-[6px] bg-[rgba(255,255,255,0.25)] border border-[rgba(255,255,255,0.5)] border-solid content-stretch flex gap-[6px] items-center overflow-clip px-[12px] py-[7px] relative rounded-[999px] shrink-0" data-node-id="127:397" data-name="Days chip">
-                <div className="relative shrink-0 size-[14px]" data-node-id="127:398" data-name="Frame">
-                  <Image src={"/figma/frame2-d141db1255.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
-                </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="127:401">
-                  7 days
-                </p>
-              </div>
-            </div>
-            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[22px] px-[14px] relative w-full" data-node-id="127:402" data-name="Body">
-              <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 w-full" data-node-id="127:403" data-name="Frame">
-                <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-2px] relative shrink-0 text-[#fe8e01] text-[1.625rem] whitespace-nowrap" data-node-id="127:404">
-                  Wildlife
-                </p>
-                <h3 className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#2a1d13] text-[1.5rem] w-[min-content]" data-node-id="127:405">{`Serengeti & Ngorongoro Crater Fly-in`}</h3>
-              </div>
-              <div className="flex-[1_0_0] min-h-px relative w-full" data-node-id="127:406" data-name="Spacer" />
-              <div className="content-center flex flex-wrap gap-[6px] items-center overflow-clip relative shrink-0 w-full" data-node-id="127:407" data-name="Route">
-                <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="127:408" data-name="Frame">
-                  <div className="relative shrink-0 size-[9px]" data-node-id="127:409" data-name="Ellipse">
-                    <Image src={"/figma/ellipse-79103ebe65.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={9} height={9} unoptimized  />
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.8)] whitespace-nowrap" data-node-id="127:410">
-                    Arusha
-                  </p>
-                </div>
-                <div className="h-0 relative shrink-0 w-[20px]" data-node-id="127:411" data-name="Line">
-                  <div className="absolute inset-[-1.5px_0_0_0]">
-                    <Image src={"/figma/line-65f5130b29.svg"} alt={""} className={"block max-w-none size-full"} width={20} height={2} unoptimized  />
-                  </div>
-                </div>
-                <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="127:412" data-name="Frame">
-                  <div className="relative shrink-0 size-[9px]" data-node-id="127:413" data-name="Ellipse">
-                    <Image src={"/figma/ellipse-79103ebe65.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={9} height={9} unoptimized  />
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.8)] whitespace-nowrap" data-node-id="127:414">
-                    Serengeti
-                  </p>
-                </div>
-                <div className="h-0 relative shrink-0 w-[20px]" data-node-id="127:415" data-name="Line">
-                  <div className="absolute inset-[-1.5px_0_0_0]">
-                    <Image src={"/figma/line-65f5130b29.svg"} alt={""} className={"block max-w-none size-full"} width={20} height={2} unoptimized  />
-                  </div>
-                </div>
-                <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="127:416" data-name="Frame">
-                  <div className="relative shrink-0 size-[9px]" data-node-id="127:417" data-name="Ellipse">
-                    <Image src={"/figma/ellipse1-22ea090a6e.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={9} height={9} unoptimized  />
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.8)] whitespace-nowrap" data-node-id="127:418">
-                    Ngorongoro
-                  </p>
-                </div>
-              </div>
-              <div className="h-0 relative shrink-0 w-full" data-node-id="127:419" data-name="Line">
-                <div className="absolute inset-[-1px_0_0_0]">
-                  <Image src={"/figma/line2-b3e0867f51.svg"} alt={""} className={"block max-w-none size-full"} width={343} height={1} unoptimized  />
-                </div>
-              </div>
-              <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="127:420" data-name="Price row">
-                <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="127:421" data-name="Frame">
-                  <p className="font-[Poppins] font-normal relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.6)]" data-node-id="127:422">
-                    From
-                  </p>
-                  <div className="content-stretch flex gap-[6px] items-baseline overflow-clip relative shrink-0" data-node-id="127:423" data-name="Frame">
-                    <p className="font-[Sigmar] relative shrink-0 text-[#2a1d13] text-[1.75rem]" data-node-id="127:424">
-                      $5,000
-                    </p>
-                    <p className="font-[Poppins] font-normal relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.6)]" data-node-id="127:425">
-                      pp
-                    </p>
-                  </div>
-                </div>
-                <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="127:426" data-name="Open">
-                  <div className="relative shrink-0 size-[20px]" data-node-id="127:427" data-name="Frame">
-                    <Image src={"/figma/frame3-03d3e761d6.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={20} height={20} unoptimized  />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a></FeaturedTrip>
-          <FeaturedTrip category="Honeymoon"><a href={"/safaris/7-days-romantic-safari-and-beach-escape"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col h-full items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Trip – Honeymoon"} >
-            <div className="content-stretch flex h-[280px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="127:431" data-name="Photo">
-              <Image src={"/figma/photo2-c5b548c81a.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
-              <div className="backdrop-blur-[6px] bg-[rgba(255,255,255,0.25)] border border-[rgba(255,255,255,0.5)] border-solid content-stretch flex gap-[6px] items-center overflow-clip px-[12px] py-[7px] relative rounded-[999px] shrink-0" data-node-id="127:432" data-name="Days chip">
-                <div className="relative shrink-0 size-[14px]" data-node-id="127:433" data-name="Frame">
-                  <Image src={"/figma/frame2-d141db1255.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
-                </div>
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="127:436">
-                  7 days
-                </p>
-              </div>
-            </div>
-            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[22px] px-[14px] relative w-full" data-node-id="127:437" data-name="Body">
-              <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 w-full" data-node-id="127:438" data-name="Frame">
-                <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-2px] relative shrink-0 text-[#fe8e01] text-[1.625rem] whitespace-nowrap" data-node-id="127:439">
-                  Honeymoon
-                </p>
-                <h3 className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#2a1d13] text-[1.5rem] w-[min-content]" data-node-id="127:440">
-                  Romantic Safari and Beach Escape
-                </h3>
-              </div>
-              <div className="flex-[1_0_0] min-h-px relative w-full" data-node-id="127:441" data-name="Spacer" />
-              <div className="content-center flex flex-wrap gap-[6px] items-center overflow-clip relative shrink-0 w-full" data-node-id="127:442" data-name="Route">
-                <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="127:443" data-name="Frame">
-                  <div className="relative shrink-0 size-[9px]" data-node-id="127:444" data-name="Ellipse">
-                    <Image src={"/figma/ellipse-79103ebe65.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={9} height={9} unoptimized  />
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.8)] whitespace-nowrap" data-node-id="127:445">
-                    Safari
-                  </p>
-                </div>
-                <div className="h-0 relative shrink-0 w-[20px]" data-node-id="127:446" data-name="Line">
-                  <div className="absolute inset-[-1.5px_0_0_0]">
-                    <Image src={"/figma/line-65f5130b29.svg"} alt={""} className={"block max-w-none size-full"} width={20} height={2} unoptimized  />
-                  </div>
-                </div>
-                <div className="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-node-id="127:447" data-name="Frame">
-                  <div className="relative shrink-0 size-[9px]" data-node-id="127:448" data-name="Ellipse">
-                    <Image src={"/figma/ellipse1-22ea090a6e.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={9} height={9} unoptimized  />
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(42,29,19,0.8)] whitespace-nowrap" data-node-id="127:449">
-                    Zanzibar
-                  </p>
-                </div>
-              </div>
-              <div className="h-0 relative shrink-0 w-full" data-node-id="127:450" data-name="Line">
-                <div className="absolute inset-[-1px_0_0_0]">
-                  <Image src={"/figma/line2-b3e0867f51.svg"} alt={""} className={"block max-w-none size-full"} width={343} height={1} unoptimized  />
-                </div>
-              </div>
-              <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="127:451" data-name="Price row">
-                <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="127:452" data-name="Frame">
-                  <p className="font-[Poppins] font-normal relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.6)]" data-node-id="127:453">
-                    From
-                  </p>
-                  <div className="content-stretch flex gap-[6px] items-baseline overflow-clip relative shrink-0" data-node-id="127:454" data-name="Frame">
-                    <p className="font-[Sigmar] relative shrink-0 text-[#2a1d13] text-[1.75rem]" data-node-id="127:455">
-                      $4,800
-                    </p>
-                    <p className="font-[Poppins] font-normal relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.6)]" data-node-id="127:456">
-                      pp
-                    </p>
-                  </div>
-                </div>
-                <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="127:457" data-name="Open">
-                  <div className="relative shrink-0 size-[20px]" data-node-id="127:458" data-name="Frame">
-                    <Image src={"/figma/frame3-03d3e761d6.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={20} height={20} unoptimized  />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a></FeaturedTrip>
+          {featured.map(({ slug, category, photo, route }) => {
+            const trip = itineraries.find(item => item.slug === slug);
+            if (!trip) return null;
+            return (
+              <FeaturedTrip key={slug} category={category}>
+                <PopularTripCard trip={trip} category={category} photo={photo} route={route} />
+              </FeaturedTrip>
+            );
+          })}
         </CarouselViewport>
-        <FeaturedEmptyState categories={["Great Migration", "Wildlife", "Honeymoon"]} />
       </FilterCollection>
       <div className="content-stretch flex gap-[20px] items-center justify-center overflow-clip relative shrink-0 w-full" data-node-id="124:504" data-name="Footer">
         <a href={"/safaris"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
