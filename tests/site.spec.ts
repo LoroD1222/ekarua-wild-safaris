@@ -1,5 +1,5 @@
 import { itineraries, tripUrl } from '../content/itineraries';
-import { test, expect } from '@playwright/test';
+import { chromium, test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { pages, tripPath } from '../app/site';
 
@@ -102,7 +102,7 @@ test('climbing goes directly from the seasons to the contact section', async ({ 
   await expect(contact).toBeVisible();
 });
 
-test('homepage reviews fill the viewport and destination hover leaves the edge clean', async ({ page }) => {
+test('homepage review badges and destination hover use the intended colors', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference', contrast: 'no-preference' });
   await page.setViewportSize({ width: 1304, height: 1065 });
   await page.goto('/');
@@ -113,17 +113,33 @@ test('homepage reviews fill the viewport and destination hover leaves the edge c
   await destination.hover();
   await expect(destination.locator('.destination-photo')).toHaveCSS('scale', '1.055');
   expect(await destination.evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
+});
 
-  for (const width of [1304, 2160]) {
-    await page.setViewportSize({ width, height: 1065 });
-    const background = await reviews.evaluate(el => {
-      const band = el.parentElement!;
-      const box = band.getBoundingClientRect();
-      const pseudo = getComputedStyle(band, '::before');
-      return { left: box.left + parseFloat(pseudo.left), right: box.right - parseFloat(pseudo.right), width: document.documentElement.clientWidth };
-    });
-    expect(background.left).toBeCloseTo(0, 0);
-    expect(background.right).toBeCloseTo(background.width, 0);
+test('both dark sections fit the usable width without horizontal scrolling', async ({ baseURL }) => {
+  const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
+  try {
+    const page = await browser.newPage({ baseURL, reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    for (const width of [390, 1199, 1274, 1439, 1440, 1920, 2160, 2560]) {
+      await page.setViewportSize({ width, height: 1065 });
+      const layout = await page.evaluate(() => {
+        const viewport = document.documentElement;
+        const bands = Array.from(document.querySelectorAll('.home-about-band, .home-reviews-band, #guest-reviews'), el => {
+          const { left, right } = el.getBoundingClientRect();
+          return { left, right };
+        });
+        return { width: viewport.clientWidth, scrollWidth: viewport.scrollWidth, bands };
+      });
+      expect(layout.scrollWidth, `page overflow at ${width}px`).toBe(layout.width);
+      expect(layout.bands).toHaveLength(3);
+      for (const band of layout.bands) {
+        expect(band.left, `left edge at ${width}px`).toBeCloseTo(0, 0);
+        expect(band.right, `right edge at ${width}px`).toBeCloseTo(layout.width, 0);
+      }
+    }
+  } finally {
+    await browser.close();
   }
 });
 

@@ -429,7 +429,10 @@
 }
 
 @media (min-width: 1200px) {
-  .home-reviews-band { isolation: isolate; }
+  .home :is(.home-about-band, .home-reviews-band) {
+    position: relative;
+    isolation: isolate;
+  }
 
   .home-reviews-band::before {
     content: "";
@@ -444,8 +447,6 @@
   }
 
   .home-about-band {
-    position: relative;
-    isolation: isolate;
     padding-block: clamp(7rem, 9.5vw, 9rem);
     margin-block: 3rem 4rem;
   }
@@ -457,14 +458,17 @@
     background: var(--espresso) url('/figma/group-6060b6c351.svg') center / 100% 100% no-repeat;
     mask: url('/figma/rectangle52-57f39b61cc.svg') center / 106% 100% no-repeat;
   }
-
-  @container (width > 120rem) {
-    .home-about-band::before { inset-inline: calc((120rem - 100cqw) / 2); }
-  }
 }
 
-@media (width > 1440px) {
-  .home-reviews-band::before { inset-inline: min(0px, calc((120rem - 100cqw) / 2)); }
+@container (width > 120rem) {
+  .home :is(.home-about-band, .home-reviews-band) {
+    --home-band-bleed: calc((100cqw - 120rem) / 2);
+    margin-inline: calc(-1 * var(--home-band-bleed));
+  }
+
+  .home :is(.home-about-band, .home-reviews-band) > section {
+    padding-inline: calc(var(--gutter) + var(--home-band-bleed));
+  }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
