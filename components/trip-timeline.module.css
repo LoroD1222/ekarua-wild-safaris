@@ -31,6 +31,7 @@
 .stayPhoto { flex: 0 0 39%; min-width: 0; height: clamp(170px,28cqw,215px); }
 .stayPhoto figcaption { position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px); padding: 4px 8px; border-radius: 6px; background: #221a13d9; color: white; font-size: 0.6875rem; line-height: 1.35; }
 .stayInfo { display: grid; justify-items: start; gap: 6px; min-width: 0; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.5; }
+.stayDetails { display: grid; gap: 6px; color: var(--ink-body); max-width: 62ch; }
 .kicker { font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
 .lodge { font-size: 1.125rem; }
 .meals { margin-top: 5px; font-size: 0.75rem; color: var(--ink); font-weight: 600; }

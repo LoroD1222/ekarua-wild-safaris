@@ -1,6 +1,5 @@
-import { tripCover, type ItineraryCard } from '../content/itineraries';
+import type { ItineraryCard } from '../content/itineraries';
 import { CatalogTripCard } from './catalog-trip-card';
-import { ItineraryPhotoCredits } from './itinerary-photo-credits';
 import Contact from './contact-cta';
 import Link from 'next/link';
 import { Navigation } from '../components/navigation';
@@ -123,14 +122,13 @@ export default function EkaruaItineraries({ trips, type, destination }: { trips:
               </p>
             </FilterTab>
           </div>
-          <SortTrips className="catalog-sort" />
+          <SortTrips />
         </div>
         
         <CatalogResults countClass="text-sm text-[#6f6054]" cards={trips.map(trip => ({
           details: { type: trip.category, alsoListedUnder: trip.alsoListedUnder, destination: trip.destination, days: trip.days, price: trip.price || undefined },
           content: <CatalogTripCard trip={trip} />,
         }))} />
-        <ItineraryPhotoCredits photos={trips.map(tripCover)} />
       </FilterCollection>
       <Contact variant="safaris" />
     </div>

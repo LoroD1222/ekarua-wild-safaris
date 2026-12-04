@@ -68,14 +68,6 @@
 .about .text-\[2\.25rem\],
 .about p[data-node-id="154:895"],
 .about .tracking-\[1\.76px\],
-.climbing p[data-node-id="154:306"],
-.climbing p[data-node-id="154:338"],
-.climbing p[data-node-id="154:370"],
-.climbing p[data-node-id="154:435"],
-.climbing p[data-node-id="154:467"],
-.climbing p[data-node-id="154:698"],
-.climbing p[data-node-id="154:709"],
-.climbing p[data-node-id="154:563"],
 .zanzibar p[data-node-id="156:363"],
 .zanzibar p[data-node-id="156:392"],
 .zanzibar p[data-node-id="156:421"],
@@ -118,9 +110,6 @@
 .single-trip p[data-node-id="144:426"],
 .single-trip p[data-node-id="144:451"],
 .single-trip p[data-node-id="148:156"],
-.single-trip [data-node-id="148:166"],
-.single-trip [data-node-id="148:192"],
-.single-trip [data-node-id="148:212"],
 .single-trip p[data-node-id="145:323"] > span:nth-child(2),
 .single-trip p[data-node-id="145:333"],
 .single-trip p[data-node-id="145:354"] > span:nth-child(2),
@@ -128,44 +117,28 @@
 .single-trip p[data-node-id="145:385"] > span:nth-child(2),
 .single-trip p[data-node-id="145:395"],
 .reviews p[data-node-id="149:303"],
-.reviews p[data-node-id="149:307"],
 .reviews p[data-node-id="149:315"],
 .reviews p[data-node-id="149:333"],
-.reviews p[data-node-id="149:337"],
 .reviews p[data-node-id="149:345"],
 .reviews p[data-node-id="149:363"],
-.reviews p[data-node-id="149:367"],
 .reviews p[data-node-id="149:375"],
 .reviews p[data-node-id="149:394"],
-.reviews p[data-node-id="149:398"],
 .reviews p[data-node-id="149:406"],
 .reviews p[data-node-id="149:424"],
-.reviews p[data-node-id="149:428"],
 .reviews p[data-node-id="149:436"],
 .reviews p[data-node-id="149:454"],
-.reviews p[data-node-id="149:458"],
 .reviews p[data-node-id="149:466"],
 .reviews p[data-node-id="149:485"],
-.reviews p[data-node-id="149:489"],
 .reviews p[data-node-id="149:497"],
 .reviews p[data-node-id="149:515"],
-.reviews p[data-node-id="149:519"],
 .reviews p[data-node-id="149:527"],
 .reviews p[data-node-id="149:544"],
-.reviews p[data-node-id="149:548"],
 .about p[data-node-id="151:210"],
 .about p[data-node-id="151:462"],
 .about p[data-node-id="151:470"],
 .about p[data-node-id="151:478"],
-.climbing p[data-node-id="154:689"],
-.climbing p[data-node-id="154:691"],
-.climbing p[data-node-id="154:693"],
 .climbing p[data-node-id="154:701"],
-.climbing p[data-node-id="154:712"],
-.climbing [data-node-id="154:646"],
-.climbing [data-node-id="154:656"],
-.climbing [data-node-id="154:665"],
-.climbing [data-node-id="154:674"] { color: var(--ink-soft); }
+.climbing p[data-node-id="154:712"] { color: var(--ink-soft); }
 
 /* Follow-up corrections for the changed source content and orange badges. */
 .safaris .text-\[1rem\],
@@ -178,17 +151,6 @@
 .about .text-\[2\.25rem\],
 .about p[data-node-id="154:895"],
 .about .tracking-\[1\.76px\],
-.climbing p[data-node-id="169:256"],
-.climbing p[data-node-id="169:261"],
-.climbing p[data-node-id="154:306"],
-.climbing p[data-node-id="154:338"],
-.climbing p[data-node-id="154:370"],
-.climbing p[data-node-id="154:435"],
-.climbing p[data-node-id="154:467"],
-.climbing p[data-node-id="154:698"],
-.climbing p[data-node-id="154:709"],
-.climbing p[data-node-id="154:563"],
-.climbing p[data-node-id="154:311"],
 .zanzibar p[data-node-id="156:363"],
 .zanzibar p[data-node-id="156:392"],
 .zanzibar p[data-node-id="156:421"],
@@ -217,16 +179,27 @@
 }
 .reviews { --hero-copy-shade: radial-gradient(ellipse at center, rgb(26 18 11 / 68%) 0%, rgb(26 18 11 / 52%) 48%, transparent 100%); }
 .hero-copy-shade { position: absolute; inset: 0; pointer-events: none; background: var(--hero-copy-shade); }
-.stage :is([data-name="Price card"],[data-name="Number pill"],[data-name="Days chip"],[data-name="View photos"],[data-name="Badge/Online"],[data-name="Bottom card"],[data-name^="Peak label/"],[data-name="Chip/Serengeti"],[data-name="Chip/Zanzibar"]),
-.stage [data-name="Photo – guide with guest"] > [class*="backdrop-blur"],
+@media (min-width: 761px) and (prefers-contrast: no-preference) {
+  .climbing [data-name="Hero"],
+  .zanzibar [data-name="Hero"] { --hero-copy-shade: none; }
+}
+.stage :is([data-name="Number pill"],[data-name="Days chip"]),
+.stage:not(.climbing) [data-name="Badge/Online"],
+.home [data-name="Photo – guide with guest"] > [class*="backdrop-blur"],
 .stage [data-name="Trust signals (reviews)"] > a,
-.stage [data-name^="Card/Route"] [data-name="Tag"],
-.stage [data-name^="Card/Itinerary"] [data-name="Category chip"],
-.stage [data-name^="Card/Package"] [data-name="Photo"] > [class*="backdrop-blur"] { background-color: var(--photo-chip); }
-@media (prefers-contrast: no-preference) {
-  .single-trip [data-name="Hero"] [data-name="Price card"] {
-    background: linear-gradient(135deg, rgb(255 255 255 / 17%), rgb(255 255 255 / 5%)), rgb(26 18 11 / 48%);
-  }
+.zanzibar [data-name="Package tag"],
+.stage [data-name^="Card/Itinerary"] [data-name="Category chip"] { background-color: var(--photo-chip); }
+@media (prefers-contrast: more) {
+  .stage :is([data-name="Bottom card"],[data-name="Price card"],[data-name="View photos"]) { background-color: var(--photo-chip); }
+  .about [data-node-id="151:320"] { background-color: var(--photo-chip); }
+  .single-trip :is([data-node-id="148:166"],[data-node-id="148:192"],[data-node-id="148:212"]) { color: var(--ink-soft); }
+  .reviews [data-name="Trip tag"] > p { color: var(--accent-strong); }
+  .climbing :is([data-name^="Peak label/"], [data-name="Hero stats"] > div, [data-name^="Card/Route"] [data-name="Tag"]) { background-color: var(--photo-chip); }
+  .climbing [data-name="Badge/Online"] { background-color: var(--photo-chip); }
+  .climbing [data-name^="Tip/"] p[aria-hidden="true"] { color: var(--ink-soft); }
+  .climbing [data-name="Mountain facts"] p { color: var(--accent-strong); }
+  .zanzibar [data-name="Weather chip"] { background-color: var(--photo-chip); }
+  .island-story::before { background: linear-gradient(180deg, transparent, rgb(26 18 11 / 76%) 38%, rgb(26 18 11 / 89%) 100%); }
 }
 .stage :is([class~="bg-[#fe8e01]"], [data-name="Best for"]) > p { color: var(--cta-label); }
 @media (prefers-contrast: more) {
@@ -235,22 +208,13 @@
 }
 .climbing [data-name^="Card/Route"] p[data-node-id="154:317"],
 .climbing [data-name^="Card/Route"] p[data-node-id="154:349"] { color: var(--on-photo); }
-.island-story::before { background: linear-gradient(180deg, transparent, rgb(26 18 11 / 76%) 38%, rgb(26 18 11 / 89%) 100%); }
-.stage [data-name="Section/Safari + beach"] [data-name="Text shade"] { height: 100%; width: 100%; }
 @media (max-width: 760px) {
   .stage { --hero-copy-shade: linear-gradient(180deg, rgb(26 18 11 / 76%), rgb(26 18 11 / 70%) 75%, rgb(26 18 11 / 25%)); }
   #related-itineraries { --card-photo-shade: linear-gradient(180deg, rgb(42 29 19 / 22%), rgb(26 18 11 / 70%) 25%, rgb(26 18 11 / 90%) 90%); }
 }
 @media (min-width:761px) and (max-width:1199px) {
-  .zanzibar [data-name="Section/Safari + beach"] > div { padding-top: 80px; }
   .single-trip { --hero-copy-shade: linear-gradient(100deg, rgb(26 18 11 / 74%), rgb(26 18 11 / 64%) 55%, transparent 95%); }
 }
-@media (max-width:1199px) {
-  .stage [data-name="Section/Safari + beach"] [data-name="Text shade"] {
-    background-image: linear-gradient(90deg, rgb(26 18 11 / 90%), rgb(26 18 11 / 72%)) !important;
-  }
-}
-
 .inquiry-dialog :is(input,textarea,select) { color: var(--ink); border-color: var(--ink-muted); }
 .inquiry-dialog :is(input,textarea,select)::placeholder { color: var(--ink-muted); opacity: 1; }
 .inquiry-dialog :user-invalid { border: 2px solid var(--accent-strong); }

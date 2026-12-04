@@ -44,33 +44,3 @@ export function itineraryOverviewFacts(trip: Itinerary) {
     dates: 'Check availability',
   };
 }
-
-const highlightRules = [
-  [/rainforest/i, 'Rainforest trails', 'frame2-2859160762'],
-  [/Shira Plateau/i, 'Shira Plateau', 'frame3-480016e647'],
-  [/Lava Tower/i, 'Lava Tower', 'frame-a3c71739eb'],
-  [/Barranco Wall/i, 'Barranco Wall', 'frame3-480016e647'],
-  [/Uhuru Peak/i, 'Uhuru Peak', 'frame5-ca37b8ccea'],
-  [/Marangu (?:Gate|Route)/i, 'Marangu route', 'frame2-559a4f8d0f'],
-  [/Mara River/i, 'Mara River', 'frame-18209682a9'],
-  [/\b[Nn]dutu\b.*\bcalving\b|\bcalving\b.*\b[Nn]dutu\b/i, 'Ndutu calving season', 'frame-a3c71739eb'],
-  [/\bSerengeti\b/i, 'Serengeti', 'frame2-2859160762'],
-  [/\bNgorongoro Crater\b/i, 'Ngorongoro Crater', 'frame3-480016e647'],
-  [/\bTarangire\b/i, 'Tarangire', 'frame2-2859160762'],
-  [/\bHadzabe?\b/i, 'Hadza community visit', 'frame2-559a4f8d0f'],
-  [/\bMaasai\b/i, 'Maasai culture', 'frame2-559a4f8d0f'],
-  [/\bStone Town\b/i, 'Stone Town', 'frame2-559a4f8d0f'],
-  [/spice (?:farm|tour|plantation)/i, 'Spice tour', 'frame2-2859160762'],
-  [/snorkel(?:ing|ling)?/i, 'Snorkeling', 'frame-18209682a9'],
-  [/waterfalls?/i, 'Waterfalls', 'frame-18209682a9'],
-  [/game drives?/i, 'Game drives', 'frame1-e4b618c306'],
-] as const;
-
-export function itineraryHighlights(trip: Itinerary) {
-  const description = [trip.title, ...trip.overview, ...trip.stages.flatMap(stage => [stage.name, ...stage.paragraphs])].join(' ');
-  const highlights = highlightRules.flatMap(([pattern, label, icon]) => pattern.test(description) ? [{ label, icon }] : []);
-  const destinations = trip.destination
-    .filter(place => !highlights.some(item => item.label.toLowerCase().includes(place.toLowerCase())))
-    .map(label => ({ label, icon: 'frame2-559a4f8d0f' }));
-  return [...highlights, ...destinations].slice(0, 5);
-}

@@ -1,0 +1,65 @@
+.safariBeach {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 396px;
+  padding: 48px 40px 48px 56px;
+  overflow: clip;
+  border-radius: 40px;
+  background: var(--ink);
+}
+
+.photoBlend {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.beachPhoto {
+  position: absolute;
+  inset: 0 0 0 38%;
+}
+
+.safariPhoto {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 66%;
+  mask: url('/figma/safari-photo-f0ce8f851d.svg') left / 100% 100% no-repeat;
+}
+
+.photoBlend::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(42 29 19 / 90%), rgb(42 29 19 / 60%) 45%, rgb(42 29 19 / 5%) 75%, transparent);
+}
+
+@media (width < 1200px) {
+  .safariBeach {
+    padding-inline: clamp(24px, 5vw, 56px);
+  }
+
+  .photoBlend::after {
+    background: linear-gradient(90deg, rgb(42 29 19 / 94%), rgb(42 29 19 / 72%) 65%, transparent);
+  }
+}
+
+@media (width <= 760px) {
+  .safariBeach {
+    padding-block: 128px 32px;
+    border-radius: 28px;
+  }
+
+  .photoBlend::after {
+    background: linear-gradient(180deg, transparent, rgb(42 29 19 / 77%) 34%, var(--ink) 95%);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .photoBlend::after {
+    background: linear-gradient(90deg, rgb(26 18 11 / 96%), rgb(26 18 11 / 84%) 65%, rgb(26 18 11 / 44%));
+  }
+}

@@ -4,7 +4,6 @@ import Routes from '../../design/climb-routes';
 import Meru from '../../design/climb-meru';
 import Prep from '../../design/climb-prep';
 import Finder from '../../design/climb-finder';
-import FinderArt from '../../design/climb-art';
 import Seasons from '../../design/climb-seasons';
 import Contact from '../../design/contact-cta';
 import { pageMetadata } from '../metadata';
@@ -20,7 +19,7 @@ export default function Climbing() {
         <Routes />
         <Meru />
         <Prep />
-        <div className="climb-finder-band"><FinderArt /><Finder /></div>
+        <div className="climb-finder-band"><Finder /></div>
         <Seasons />
         <Contact variant="climbing" />
       </main>

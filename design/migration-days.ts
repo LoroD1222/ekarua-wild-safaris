@@ -12,6 +12,7 @@ export type MigrationDay = {
   paragraphs: string[];
   photo?: ItineraryPhoto;
   stay?: ItineraryStay;
+  accommodationNote?: string;
   note?: string;
   mealNode?: number;
 };
@@ -20,6 +21,7 @@ const fullBoard: readonly Meal[] = ['breakfast', 'lunch', 'dinner'];
 const northernCamp: ItineraryStay = {
   lodge: 'Serengeti Safari Haven Migration Camp',
   area: 'Kogatende, Northern Serengeti',
+  description: 'This tented camp in Kogatende is your base for three nights close to the Mara River, with two full days to explore the crossing areas.',
   photo: { src: '/figma/photo4-d6d4354be9.webp', alt: 'Evening sun through the trees beside a safari tent', position: '50% 62%' },
   caption: 'Evening in camp',
 };
@@ -33,7 +35,7 @@ export const migrationDays: MigrationDay[] = [
     ],
     note: "Share your flight times and we'll arrange the airport pickup.",
     photo: { src: '/figma/day-photo-30aa01f212.webp', alt: 'Dinner around the table on an Ekarua safari', position: '50% 58%' },
-    stay: { lodge: 'Arusha Serena Hotel', area: 'Arusha', caption: 'Mountain landscape', photo: { src: '/itinerary/arusha-mount-meru.webp', alt: 'A mountain rising above wooded hills in the evening light' } },
+    stay: { lodge: 'Arusha Serena Hotel', area: 'Arusha', description: 'Spend your arrival night at this hotel in Arusha after the airport transfer. You’ll have dinner and meet your guide for a briefing before heading to the Serengeti.', caption: 'Mountain landscape', photo: { src: '/itinerary/arusha-mount-meru.webp', alt: 'A mountain rising above wooded hills in the evening light' } },
   },
   {
     number: 2, title: 'Arusha to Central Serengeti', place: 'Serengeti National Park', meals: fullBoard, mealNode: 305,
@@ -42,7 +44,7 @@ export const migrationDays: MigrationDay[] = [
       'Watch the open grassland for giraffes and elephants, then scan the shade for resting cats. Spend the night in the central plains before heading north.',
     ],
     photo: { src: '/itinerary/serengeti-giraffe.webp', alt: 'Giraffe stepping across the open Serengeti grassland', position: '50% 75%' },
-    stay: { lodge: 'Serengeti Heritage Camp (Central)', area: 'Central Serengeti' },
+    stay: { lodge: 'Serengeti Heritage Camp (Central)', area: 'Central Serengeti', description: 'Spend one night at this tented camp in the central plains. You’ll reach camp after your first game drive and leave for Kogatende the next morning.' },
   },
   {
     number: 3, title: 'Central to Northern Serengeti', place: 'Kogatende', meals: fullBoard, mealNode: 331,
@@ -75,7 +77,7 @@ export const migrationDays: MigrationDay[] = [
       'By evening the open plains give way to the crater highlands. Stay on the rim tonight, ready for the descent to the crater floor in the morning.',
     ],
     photo: { src: '/figma/card-experience-category1-8a108cdf4c.webp', alt: 'A safari vehicle on the track across the sunlit plains' },
-    stay: { lodge: 'Ngorongoro Safari Lodge', area: 'Ngorongoro crater rim', caption: 'The Ngorongoro landscape', photo: { src: '/figma/card-destination-ngorongoro-98ae6efefb.webp', alt: 'Grazing herds on the green crater floor below the highlands' } },
+    stay: { lodge: 'Ngorongoro Safari Lodge', area: 'Ngorongoro crater rim', description: 'Your final night is at a lodge on the crater rim, ready for the descent to the crater floor the following morning.', caption: 'The Ngorongoro landscape', photo: { src: '/figma/card-destination-ngorongoro-98ae6efefb.webp', alt: 'Grazing herds on the green crater floor below the highlands' } },
   },
   {
     number: 7, title: 'Ngorongoro Crater & departure', place: 'Ngorongoro → Arusha', meals: ['breakfast', 'lunch'], mealNode: 452,

@@ -17,13 +17,19 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
     const nav = tabs.current?.closest('nav');
     if (!nav) return;
     const bar = nav;
+    const stage = bar.closest<HTMLElement>('.single-trip');
     const targets = sections.map(([id]) => document.getElementById(id));
     const sidebar = document.querySelector<HTMLElement>('#itinerary [data-name="Sidebar (sticky)"]');
     const map = sidebar?.querySelector<HTMLElement>('.route-map');
     let frame = 0;
     function measureSidebarFit() {
       if (!sidebar) return;
-      const offset = Number.parseFloat(getComputedStyle(sidebar).getPropertyValue('--sidebar-sticky-top'));
+      const offset = Number.parseFloat(getComputedStyle(sidebar).top);
+      if (!Number.isFinite(offset)) {
+        sidebar.removeAttribute('data-sticky-fit');
+        sidebar.style.removeProperty('--sidebar-map-space');
+        return;
+      }
       const bounds = sidebar.getBoundingClientRect();
       // Sticky offsets are in the stage's coordinates while the viewport is unscaled.
       const scale = sidebar.offsetWidth ? bounds.width / sidebar.offsetWidth : 1;
@@ -39,27 +45,33 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
     }
     function measure() {
       frame = 0;
-      const sticky = getComputedStyle(bar).position === 'sticky';
-      const line = (sticky ? bar.getBoundingClientRect().height : 0) + 36;
-      const current = targets.filter(el => el && el.getBoundingClientRect().top <= Math.max(line, parseFloat(getComputedStyle(el).scrollMarginTop) + 4 || 0)).at(-1);
+      const bounds = bar.getBoundingClientRect();
+      const scale = bar.offsetHeight ? bounds.height / bar.offsetHeight : 1;
+      const line = bounds.height + 16 * scale;
+      const current = targets.filter(el => el && el.getBoundingClientRect().top <= line).at(-1);
       setActive(current?.id || 'overview');
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
-    const resize = new ResizeObserver(() => { measureSidebarFit(); schedule(); });
+    const measureLayout = () => {
+      stage?.style.setProperty('--trip-nav-height', `${bar.offsetHeight}px`);
+      measureSidebarFit();
+      schedule();
+    };
+    const resize = new ResizeObserver(measureLayout);
     targets.forEach(el => { if (el) resize.observe(el); });
     resize.observe(nav);
     if (sidebar) resize.observe(sidebar);
-    window.addEventListener('resize', measureSidebarFit);
+    window.addEventListener('resize', measureLayout);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('hashchange', schedule);
-    measureSidebarFit();
-    measure();
+    measureLayout();
     return () => {
       resize.disconnect();
       cancelAnimationFrame(frame);
       sidebar?.removeAttribute('data-sticky-fit');
       sidebar?.style.removeProperty('--sidebar-map-space');
-      window.removeEventListener('resize', measureSidebarFit);
+      stage?.style.removeProperty('--trip-nav-height');
+      window.removeEventListener('resize', measureLayout);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('hashchange', schedule);
     };

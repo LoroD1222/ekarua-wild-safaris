@@ -1,5 +1,55 @@
 import { chromium, test, expect } from '@playwright/test';
 import { tripPath } from '../app/site';
+import { itineraryHighlights, migrationHighlights } from '../content/itinerary-highlights';
+import { itineraries } from '../content/itineraries';
+
+test('saved itinerary highlights override the default selection', () => {
+  const trip = itineraries.find(({ slug }) => tripPath.endsWith('/' + slug))!;
+  expect(itineraryHighlights(trip, migrationHighlights)).toEqual(migrationHighlights);
+  const highlights = [{ label: 'An afternoon in the northern plains', icon: 'wildlife' as const }];
+  expect(itineraryHighlights({ ...trip, highlights }, migrationHighlights)).toEqual(highlights);
+});
+
+test('mobile itinerary highlights center the final row and the tabs stay above each section', async ({ page }) => {
+  await page.setViewportSize({ width: 516, height: 1065 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(tripPath);
+  const highlights = page.locator('#trip-highlights ul');
+  const items = highlights.getByRole('listitem');
+  await expect(items).toHaveCount(5);
+  const [row, last] = await Promise.all([highlights.boundingBox(), items.last().boundingBox()]);
+  expect(last!.x + last!.width / 2).toBeCloseTo(row!.x + row!.width / 2, 0);
+
+  const nav = page.getByRole('navigation', { name: 'Itinerary sections' });
+  await nav.scrollIntoViewIfNeeded();
+  for (const [label, id] of [['Itinerary', 'itinerary'], ["What's included", 'included'], ['Reviews', 'guest-reviews']] as const) {
+    const link = nav.getByRole('link', { name: label, exact: true });
+    await link.click();
+    await expect(link).toHaveAttribute('aria-current', 'location');
+    const [bar, section] = await Promise.all([nav.boundingBox(), page.locator('#' + id).boundingBox()]);
+    expect(bar!.y).toBeCloseTo(0, 0);
+    expect(section!.y).toBeGreaterThanOrEqual(bar!.height);
+  }
+});
+
+test('the itinerary explains overnight stays even when there is no accommodation photo', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(tripPath + '#itinerary');
+  const day = page.locator('#trip-day-2');
+  await day.locator('summary').click();
+  const accommodation = day.locator('[data-name="Accommodation details"]');
+  await expect(accommodation).toContainText('one night at this tented camp in the central plains');
+  await expect(day.locator('[data-name="Stay and meals"] figure')).toHaveCount(0);
+
+  await page.goto('/safaris/8-days-lemosho-route#itinerary');
+  await expect(page.locator('#trip-day-1 [data-name="Accommodation details"]')).toContainText('a tent at Big Tree Camp');
+
+  await page.goto('/safaris/3-days-zanzibar-beach-vacation#itinerary');
+  const lastDay = page.locator('#trip-day-3');
+  await lastDay.locator('summary').click();
+  await expect(lastDay.locator('[data-name="Accommodation details"]')).toContainText('Any extra night would be arranged separately');
+  await expect(lastDay.getByText('Night 3 · Accommodation')).toHaveCount(0);
+});
 
 test('itinerary navigation, gallery and quote remain usable across mobile, tablet and desktop', async ({ page }) => {
   test.setTimeout(90_000);

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { revealItineraryDay } from './itinerary-route';
+import { compactMapQuery, revealItineraryDay, selectItineraryStop } from './itinerary-route';
 
 const routeFinder = {
   'Best scenery': 'lemosho',
@@ -46,6 +46,16 @@ export function ItineraryStop({ day, children, className, label }: {
   day: number; children: ReactNode; className: string; label: string;
 }) {
   return (
-    <a href={`#trip-day-${day}`} className={className} title={label} onClick={() => revealItineraryDay(day, label)}>{children}<span className="sr-only">, day {day}</span></a>
+    <a href={`#trip-day-${day}`} className={className} title={label} onClick={event => {
+      if (!window.matchMedia(compactMapQuery).matches) {
+        revealItineraryDay(day, label);
+        return;
+      }
+      event.preventDefault();
+      selectItineraryStop(day, label);
+      const map = event.currentTarget.closest('[data-name="Route map card"]')?.querySelector('.route-map');
+      const navBottom = document.querySelector('.trip-nav')?.getBoundingClientRect().bottom ?? 0;
+      if (map && map.getBoundingClientRect().bottom < navBottom + 140) map.scrollIntoView({ block: 'start' });
+    }}>{children}<span className="sr-only">, day {day}</span></a>
   );
 }

@@ -231,14 +231,19 @@ test('map day links use brand colors and honor increased contrast in both map vi
   }
 });
 
-test('Zanzibar photo captions clear the tablet headline',async({page})=>{
-  for(const width of [768,1024]){
-    await page.setViewportSize({width,height:1024});await page.goto('/zanzibar');
-    const section=page.locator('[data-name="Section/Safari + beach"]');
-    const title=await section.getByText('The best of both',{exact:true}).boundingBox();
-    for(const name of ['Serengeti','Zanzibar']){
-      const chip=await section.locator('[data-name="Chip/'+name+'"]').boundingBox();
-      expect(chip!.y+chip!.height).toBeLessThanOrEqual(title!.y);
-    }
+test('Zanzibar photo blend and trip link fit on mobile and tablet', async ({ page }) => {
+  for (const width of [320, 768, 1024]) {
+    await page.setViewportSize({ width, height: 1024 });
+    await page.goto('/zanzibar');
+    const section = page.locator('[data-name="Section/Safari + beach"]');
+    const photos = section.locator('[data-name="Photo blend"]');
+    await expect(photos.locator('img')).toHaveCount(2);
+    const banner = (await photos.boundingBox())!;
+    const trip = section.getByRole('link', { name: 'View the trip' });
+    await expect(trip).toHaveAttribute('href', '/safaris/7-days-romantic-safari-and-beach-escape');
+    const button = (await trip.boundingBox())!;
+    expect(button.x).toBeGreaterThan(banner.x);
+    expect(button.x + button.width).toBeLessThan(banner.x + banner.width);
+    expect(button.y + button.height).toBeLessThan(banner.y + banner.height);
   }
 });

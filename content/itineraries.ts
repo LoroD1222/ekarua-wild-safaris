@@ -1,6 +1,7 @@
 import records from './itineraries.json';
 import type { RouteStop } from '../components/itinerary-route';
 import type { itineraryMeals } from './itinerary-options';
+import type { ItineraryHighlight } from './itinerary-highlights';
 
 export const photoLicenses = {
   'Public domain': 'https://creativecommons.org/publicdomain/mark/1.0/',
@@ -13,7 +14,7 @@ export const photoLicenses = {
 type PhotoCredit = { author: string; source: string; license: keyof typeof photoLicenses };
 export type ItineraryPhoto = { src: string; alt: string; position?: string; credit?: PhotoCredit };
 export type ItineraryMeal = typeof itineraryMeals[number];
-export type ItineraryStay = { lodge: string; area?: string; photo?: ItineraryPhoto; caption?: string };
+export type ItineraryStay = { lodge: string; area?: string; description?: string; photo?: ItineraryPhoto; caption?: string };
 export type ItineraryStage = {
   label: string;
   name: string;
@@ -23,6 +24,7 @@ export type ItineraryStage = {
   meals?: ItineraryMeal[];
   note?: string;
   stay?: ItineraryStay;
+  accommodationNote?: string;
 };
 export type ItineraryCard = Pick<(typeof records)[number], 'slug' | 'title' | 'category' | 'days' | 'destination' | 'price' | 'alsoListedUnder'> & {
   hero?: string;
@@ -36,6 +38,7 @@ export type Itinerary = ItineraryCard & {
   excluded: string[];
   summary?: string;
   routeStops?: RouteStop[];
+  highlights?: ItineraryHighlight[];
 };
 
 export const itineraries = records satisfies Itinerary[];

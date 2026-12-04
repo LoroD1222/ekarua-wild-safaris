@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { itineraryCategories, itineraryMeals } from '../../content/itinerary-options';
+import { highlightIcons } from '../../content/itinerary-highlights';
 
 const categories = itineraryCategories.map(value => ({ title: value, value }));
 const paragraph = defineArrayMember({ type: 'text', rows: 3 });
@@ -41,11 +42,13 @@ const itineraryStage = defineType({
     defineField({ name: 'originalPhoto', type: 'originalItineraryPhoto', hidden: true, readOnly: true }),
     defineField({ name: 'meals', type: 'array', of: [{ type: 'string' }], options: { list: [...itineraryMeals], layout: 'list' } }),
     defineField({ name: 'note', title: 'Good to know', type: 'text', rows: 2 }),
+    defineField({ name: 'accommodationNote', title: 'Accommodation note', type: 'text', rows: 2, description: 'Use for a day trip, departure, or stay arrangements awaiting confirmation.' }),
     defineField({
       name: 'stay', title: 'Overnight stay', type: 'object',
       fields: [
         defineField({ name: 'lodge', title: 'Accommodation name', type: 'string', validation: rule => rule.required() }),
         defineField({ name: 'area', type: 'string' }),
+        defineField({ name: 'description', title: 'Accommodation description', type: 'text', rows: 3, description: 'Explain the overnight stay. The description appears even when there is no photo.' }),
         defineField({ name: 'photo', type: 'itineraryPhoto' }),
         defineField({ name: 'caption', title: 'Photo caption', type: 'string' }),
         defineField({ name: 'originalPhoto', type: 'originalItineraryPhoto', hidden: true, readOnly: true }),
@@ -83,6 +86,20 @@ const itineraryStop = defineType({
   preview: { select: { title: 'name', subtitle: 'dayLabel' } },
 });
 
+const itineraryHighlight = defineType({
+  name: 'itineraryHighlight',
+  title: 'Trip highlight',
+  type: 'object',
+  fields: [
+    defineField({ name: 'label', title: 'Highlight', type: 'string', validation: rule => rule.required().max(72) }),
+    defineField({
+      name: 'icon', title: 'Icon', type: 'string', initialValue: 'place',
+      options: { list: Object.entries(highlightIcons).map(([value, { title }]) => ({ title, value })) },
+    }),
+  ],
+  preview: { select: { title: 'label' } },
+});
+
 const itinerary = defineType({
   name: 'itinerary',
   title: 'Itinerary',
@@ -112,6 +129,11 @@ const itinerary = defineType({
     defineField({ name: 'summary', title: 'Short summary', type: 'text', rows: 2, group: 'overview', description: 'Used for search previews and the Mara River hero.' }),
     defineField({ name: 'overview', type: 'array', group: 'overview', of: [paragraph], validation: rule => rule.required().min(1) }),
     defineField({
+      name: 'highlights', title: 'Trip highlights', type: 'array', group: 'overview', of: [{ type: 'itineraryHighlight' }],
+      description: 'Add up to five highlights in display order. The site uses itinerary defaults when this list is empty.',
+      validation: rule => rule.max(5),
+    }),
+    defineField({
       name: 'cover', title: 'Cover photo', type: 'itineraryPhoto', group: 'overview',
       description: 'Used on the itinerary page and in the safari catalog.',
       validation: rule => rule.custom((value, { document }) => {
@@ -135,4 +157,4 @@ const itinerary = defineType({
   preview: { select: { title: 'title', subtitle: 'category', media: 'cover' } },
 });
 
-export const schemaTypes = [itineraryPhoto, originalPhoto, itineraryStage, itineraryStop, itinerary];
+export const schemaTypes = [itineraryPhoto, originalPhoto, itineraryStage, itineraryStop, itineraryHighlight, itinerary];

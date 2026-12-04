@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { classicSafariSlug, itineraries, stagePhotoOptions, tripCover, tripDuration, tripStops, tripUrl } from '../../../content/itineraries';
 import { tripOverviewPhotos, uniqueStagePhotos } from '../../../content/itinerary-photos';
-import { itineraryHighlights } from '../../../content/itinerary-overview';
+import { itineraryHighlights } from '../../../content/itinerary-highlights';
 import { sanityProjectId } from '../../../sanity/env';
 import { getItineraryBySlug, getItineraryCards } from '../../../sanity/itineraries';
 import Hero from '../../../design/trip-hero';

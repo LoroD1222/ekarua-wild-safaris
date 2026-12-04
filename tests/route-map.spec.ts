@@ -14,6 +14,35 @@ async function loadMap(page: Page) {
   return map;
 }
 
+test('a mobile route-list tap previews the stop without opening an itinerary day', async ({ page }) => {
+  await page.setViewportSize({ width: 516, height: 1065 });
+  const map = await loadMap(page);
+  const routeList = page.locator('[data-name="Your route"]');
+  const popup = map.locator('.leaflet-popup');
+  await routeList.getByTitle('Northern Serengeti (Kogatende)', { exact: true }).click();
+  await expect(popup).toHaveClass(/route-map-popup-below/);
+  const frame = (await map.boundingBox())!;
+  for (const marker of await map.locator('.route-map-marker').all()) {
+    const pin = (await marker.boundingBox())!;
+    expect(pin.y).toBeGreaterThan(frame.y);
+    expect(pin.y + pin.height).toBeLessThan(frame.y + frame.height);
+  }
+
+  const day = page.locator('#trip-day-2');
+  await routeList.getByTitle('Central Serengeti', { exact: true }).click();
+  await expect(popup).toContainText('Central Serengeti');
+  await expect(popup.locator('.route-map-stop-excerpt')).toBeHidden();
+  await expect(day).not.toHaveAttribute('open', '');
+  await expect(page).toHaveURL(tripPath);
+  const [mapBounds, popupBounds] = await Promise.all([map.boundingBox(), popup.boundingBox()]);
+  expect(popupBounds!.height).toBeLessThan(mapBounds!.height / 2);
+  expect(popupBounds!.y + popupBounds!.height).toBeLessThan(mapBounds!.y + mapBounds!.height);
+
+  await popup.getByRole('link', { name: 'View day 2' }).click();
+  await expect(day).toHaveAttribute('open', '');
+  await expect(page).toHaveURL(tripPath + '#trip-day-2');
+});
+
 test('route map pans, zooms, resets, selects stops and opens the correct day', async ({ page }) => {
   await page.setViewportSize({ width: 1021, height: 969 });
   const map = await loadMap(page);

@@ -434,6 +434,22 @@
   flex: 1 1 auto;
 }
 
+@media (max-width: 1199px) {
+  .home #popular { padding-bottom: clamp(48px, 8vw, 80px); }
+
+  .home .home-reviews-band { position: relative; }
+
+  .home-reviews-band::before {
+    content: "";
+    position: absolute;
+    inset: -32px 0 auto;
+    height: 33px;
+    background: var(--espresso);
+    mask: url('/figma/rectangle52-bce8c1be8e.svg') center top / 106% 16rem no-repeat;
+    pointer-events: none;
+  }
+}
+
 @media (min-width: 1200px) {
   .home :is(.home-about-band, .home-reviews-band) {
     position: relative;

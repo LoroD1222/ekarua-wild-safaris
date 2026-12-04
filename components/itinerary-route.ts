@@ -15,6 +15,7 @@ export const itineraryStops = [
 
 export const itinerarySelectionEvent = 'ekarua:itinerary-selection';
 export type ItinerarySelection = { day: number; label?: string };
+export const compactMapQuery = '(max-width: 760px)';
 
 export function itineraryVisits(stops: readonly RouteStop[]) {
   return stops.flatMap((stop, stopIndex) => {
@@ -36,6 +37,10 @@ export function itineraryVisits(stops: readonly RouteStop[]) {
 export function revealItineraryDay(day: number, label?: string) {
   const destination = document.querySelector<HTMLDetailsElement>(`#trip-day-${day}`);
   if (destination) destination.open = true;
+  selectItineraryStop(day, label);
+}
+
+export function selectItineraryStop(day: number, label?: string) {
   window.dispatchEvent(new CustomEvent<ItinerarySelection>(itinerarySelectionEvent, { detail: { day, label } }));
 }
 

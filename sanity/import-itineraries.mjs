@@ -3,6 +3,8 @@ import { createClient } from '@sanity/client';
 import { migrationDays } from '../design/migration-days.ts';
 import { itineraryStops } from '../components/itinerary-route.ts';
 import { maraExcluded, maraIncluded, maraOverview, maraSlug, maraSummary } from '../content/mara-river.ts';
+import { withStageAccommodation } from '../content/itinerary-accommodation.ts';
+import { itineraryHighlights, migrationHighlights } from '../content/itinerary-highlights.ts';
 
 const records = JSON.parse(await readFile(new URL('../content/itineraries.json', import.meta.url), 'utf8'));
 
@@ -14,13 +16,19 @@ const stageDocument = (stage, index) => ({
 });
 
 const documents = records.map(({ slug, ...record }, catalogOrder) => {
+  const trip = { ...record, slug };
   const base = {
     ...record,
     _id: `itinerary-${slug}`,
     _type: 'itinerary',
     slug: { _type: 'slug', current: slug },
     catalogOrder,
-    stages: record.stages.map(stageDocument),
+    stages: withStageAccommodation(trip, trip).stages.map(stageDocument),
+    highlights: itineraryHighlights(trip, slug === maraSlug ? migrationHighlights : undefined).map((item, index) => ({
+      _type: 'itineraryHighlight',
+      _key: `highlight-${index + 1}`,
+      ...item,
+    })),
   };
   if (slug !== maraSlug) return base;
 
@@ -42,6 +50,7 @@ const documents = records.map(({ slug, ...record }, catalogOrder) => {
         stay: stay && {
           lodge: stay.lodge,
           area: stay.area,
+          description: stay.description,
           caption: stay.caption,
           originalPhoto: originalPhoto(stay.photo),
         },

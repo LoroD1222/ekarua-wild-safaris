@@ -9,23 +9,33 @@ function Icon({ file }: { file: string }) {
 
 function DayContent({ day, showDeparture }: { day: MigrationDay; showDeparture: boolean }) {
   const { stay } = day;
+  const accommodationNote = day.accommodationNote?.trim();
+  const departure = showDeparture && !stay && !accommodationNote;
+  const stayDetails = stay?.description?.trim() || (stay ? 'This is your planned overnight stop. Your planner will confirm the accommodation details in your trip proposal.' : undefined);
   return <div className={`day-content ${styles.content}`}>
     {day.photo && <div className={styles.cover}>
       <Image fill src={day.photo.src} alt={day.photo.alt} sizes="(max-width: 920px) 84vw, 650px" style={{ objectPosition: day.photo.position }} />
     </div>}
     <div className={styles.copy}>{day.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
     {day.note && <p className={styles.note}><Icon file="frame6-cf15985cc0" /><span><strong>Good to know:</strong> {day.note}</span></p>}
-    {(stay || showDeparture || day.meals.length > 0) && <div className={styles.overnight}>
+    {(stay || departure || accommodationNote || day.meals.length > 0) && <div className={styles.overnight} data-name="Stay and meals">
       {stay?.photo && <figure className={styles.stayPhoto}>
         <Image fill src={stay.photo.src} alt={stay.photo.alt} sizes="(max-width: 520px) 80vw, 240px" style={{ objectPosition: stay.photo.position }} />
         {stay.caption && <figcaption>{stay.caption}</figcaption>}
       </figure>}
       <div className={styles.stayInfo}>
-        {(stay || showDeparture) && <>
-          <p className={styles.kicker}><Icon file={stay ? 'frame7-917bf92c36' : 'frame4-af4368018c'} />{stay ? `Night ${day.number} · Accommodation` : 'Departure'}</p>
-          <p className={styles.lodge}>{stay?.lodge ?? 'Return to Arusha'}</p>
-          {stay?.area && <p>{stay.area}</p>}
-          {showDeparture && !stay && <p>Onward flight after the crater drive</p>}
+        {(stay || accommodationNote || departure) && <>
+          <p className={styles.kicker}><Icon file={departure ? 'frame4-af4368018c' : 'frame7-917bf92c36'} />{stay ? `Night ${day.number} · Accommodation` : departure ? 'Departure' : 'Accommodation'}</p>
+          {stay && <>
+            <p className={styles.lodge}>{stay.lodge}</p>
+            {stay.area && <p>{stay.area}</p>}
+          </>}
+          {departure && <p className={styles.lodge}>Return to Arusha</p>}
+          <div className={styles.stayDetails} data-name="Accommodation details">
+            {stayDetails && <p>{stayDetails}</p>}
+            {accommodationNote && <p>{accommodationNote}</p>}
+            {departure && <p>The itinerary ends with the transfer to Arusha for your onward flight after the crater drive.</p>}
+          </div>
         </>}
         {!!day.meals.length && <p className={styles.meals}><Icon file="frame8-f41b65213d" /><span>{day.meals.map(meal => meal[0].toUpperCase() + meal.slice(1)).join(', ')}</span></p>}
       </div>
@@ -47,7 +57,7 @@ export function TripTimeline({ days = migrationDays, migration = true }: { days?
           {(migration || day.meals.length > 0) && <MealBadges included={day.meals} firstNode={day.mealNode} />}
           <span className={styles.chevron} aria-hidden="true" />
         </summary>
-        <DayContent day={day} showDeparture={migration} />
+        <DayContent day={day} showDeparture={migration && day === days.at(-1)} />
       </details>
     </div>)}
   </div>;

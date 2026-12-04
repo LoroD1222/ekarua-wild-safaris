@@ -3,6 +3,8 @@ import 'server-only';
 import { createClient } from '@sanity/client';
 import { cache } from 'react';
 import { itineraries, type Itinerary, type ItineraryCard } from '../content/itineraries';
+import { withStageAccommodation } from '../content/itinerary-accommodation';
+import { maraSlug } from '../content/mara-river';
 import { sanityApiVersion, sanityDataset, sanityProjectId } from './env';
 
 const client = sanityProjectId && createClient({
@@ -22,14 +24,14 @@ const cardFields = `
   "cover": select(defined(cover.asset) => cover${photo})
 `;
 const detailFields = `
-  ${cardFields}, summary,
+  ${cardFields}, summary, highlights[]{label, icon},
   "overview": coalesce(overview, []),
   "included": coalesce(included, []),
   "excluded": coalesce(excluded, []),
   "stages": coalesce(stages[]{
-    label, name, place, "paragraphs": coalesce(paragraphs, []), meals, note,
+    label, name, place, "paragraphs": coalesce(paragraphs, []), meals, note, accommodationNote,
     "photo": coalesce(select(defined(photo.asset) => photo${photo}), originalPhoto),
-    stay { lodge, area, caption, "photo": coalesce(select(defined(photo.asset) => photo${photo}), originalPhoto) }
+    stay { lodge, area, description, caption, "photo": coalesce(select(defined(photo.asset) => photo${photo}), originalPhoto) }
   }, []),
   routeStops[]{name, days, targetDay, dayLabel, "coordinates": [point.lat, point.lng]}
 `;
@@ -46,10 +48,11 @@ export const getItineraryCards = cache(async (): Promise<ItineraryCard[]> => {
 });
 
 export const getItineraryBySlug = cache(async (slug: string): Promise<Itinerary | null> => {
-  if (!client) return itineraries.find(trip => trip.slug === slug) ?? null;
-  return client.fetch<Itinerary | null>(
+  const bundled = itineraries.find(trip => trip.slug === slug);
+  const trip = client ? await client.fetch<Itinerary | null>(
     `${documents}[slug.current == $slug][0]{${detailFields}}`,
     { slug },
     requestOptions,
-  );
+  ) : bundled ?? null;
+  return trip && slug !== maraSlug ? withStageAccommodation(trip, bundled) : trip;
 });

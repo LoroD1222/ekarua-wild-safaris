@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { Map as LeafletMap, Marker } from 'leaflet';
 import { keepDialogFocus } from './dialog-keyboard';
-import { itinerarySelectionEvent, itineraryStops, itineraryVisits, revealItineraryDay, stopForDay, type ItinerarySelection, type RouteStop } from './itinerary-route';
+import { compactMapQuery, itinerarySelectionEvent, itineraryStops, itineraryVisits, revealItineraryDay, stopForDay, type ItinerarySelection, type RouteStop } from './itinerary-route';
 
 type Focus = { index: number | null; revision: number };
 type DayDescriptions = readonly (readonly string[])[];
@@ -27,28 +27,38 @@ function focusMap(instance: LeafletMap, markers: Marker[], focus: Focus, stops: 
     marker.getElement()?.setAttribute('aria-pressed', String(index === focus.index));
     marker.setZIndexOffset(index === focus.index ? 500 : 0);
   });
-  if (focus.index === null) {
+  if (focus.index === null || !Number.isFinite(instance.getZoom())) {
     instance.closePopup();
     instance.fitBounds(route.map(stop => [...stop.coordinates] as [number, number]), {
       padding: expanded ? [42, 42] : [28, 36], maxZoom: 8, animate: false,
     });
-  } else {
-    const stop = stops[focus.index];
-    instance.setView([...stop.coordinates], 8, { animate: false });
-    const marker = markers[focus.index];
-    marker?.openPopup();
-    const popup = marker?.getPopup()?.getElement();
-    if (popup) {
-      const frame = instance.getContainer().getBoundingClientRect();
-      const bounds = popup.getBoundingClientRect();
-      const dx = Math.max(0, bounds.right - frame.right + 10) + Math.min(0, bounds.left - frame.left - 10);
-      const dy = Math.max(0, bounds.bottom - frame.bottom + 48) + Math.min(0, bounds.top - frame.top - 58);
-      // Position the popup in one step so its day links stay under the pointer.
-      if (dx || dy) {
-        const scale = frame.width / instance.getSize().x || 1;
-        instance.panBy([dx / scale, dy / scale], { animate: false });
-      }
-    }
+  }
+  if (focus.index === null) return;
+
+  const stop = stops[focus.index];
+  const compact = !expanded && window.matchMedia(compactMapQuery).matches;
+  if (!compact) instance.setView([...stop.coordinates], 8, { animate: false });
+  const marker = markers[focus.index];
+  marker?.openPopup();
+  const popup = marker?.getPopup()?.getElement();
+  if (!popup) return;
+
+  const frame = instance.getContainer().getBoundingClientRect();
+  popup.classList.remove('route-map-popup-below');
+  let bounds = popup.getBoundingClientRect();
+  // Try the space below the pin before panning the mobile route out of view.
+  if (compact && bounds.top < frame.top + 58) {
+    popup.classList.add('route-map-popup-below');
+    const below = popup.getBoundingClientRect();
+    if (below.top >= frame.top + 58 && below.bottom <= frame.bottom - 48) bounds = below;
+    else popup.classList.remove('route-map-popup-below');
+  }
+  const dx = Math.max(0, bounds.right - frame.right + 10) + Math.min(0, bounds.left - frame.left - 10);
+  const dy = Math.max(0, bounds.bottom - frame.bottom + 48) + Math.min(0, bounds.top - frame.top - 58);
+  // Position the popup in one step so its day links stay under the pointer.
+  if (dx || dy) {
+    const scale = frame.width / instance.getSize().x || 1;
+    instance.panBy([dx / scale, dy / scale], { animate: false });
   }
 }
 
@@ -181,7 +191,8 @@ function MapCanvas({ focus, stops, route = stops, path, dayDescriptions, onSelec
           stop.days.forEach(day => {
             const link = document.createElement('a');
             link.href = `#trip-day-${day}`;
-            link.textContent = `View day ${day}`;
+            link.textContent = `Day ${day}`;
+            link.setAttribute('aria-label', `View day ${day}`);
             link.addEventListener('click', () => {
               revealItineraryDay(day, stop.name);
               current.current.onNavigate(day);
@@ -198,6 +209,7 @@ function MapCanvas({ focus, stops, route = stops, path, dayDescriptions, onSelec
           const excerpt = stopExcerpt(stop, dayDescriptions);
           if (excerpt) {
             const description = document.createElement('p');
+            description.className = 'route-map-stop-excerpt';
             description.textContent = excerpt;
             popup.append(description);
           }

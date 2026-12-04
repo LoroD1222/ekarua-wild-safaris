@@ -96,6 +96,9 @@ test('the desktop homepage hero fits above the experiences and keeps its CTA lab
 test('climbing goes directly from the seasons to the contact section', async ({ page }) => {
   await page.goto('/climbing#kilimanjaro-routes');
   await expect(page.locator('#booking-process')).toHaveCount(0);
+  const routes = page.locator('#kilimanjaro-routes');
+  await expect(routes.getByRole('link', { name: /View route/i })).toHaveCount(6);
+  await expect(routes.getByText('Photo credits', { exact: true })).toHaveCount(0);
   const contact = page.locator('[data-name="Section/Best time to climb"] + #contact');
   await expect(contact.getByRole('link', { name: /Web form/ })).toHaveAttribute('href', '/plan-your-trip');
   await page.setViewportSize({ width: 390, height: 844 });
@@ -254,6 +257,11 @@ test('desktop header links, itinerary navigation and accordion', async ({ page }
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(nav.locator('details')).toHaveCount(0);
   await expect(page.locator('.site-logo img')).toHaveAttribute('src', '/figma/ekarua-header-logo.webp');
+  await expect(nav.getByRole('link', { name: 'Day Trips', exact: true })).toHaveCount(0);
+  const about = nav.getByRole('link', { name: 'About', exact: true });
+  await about.press('Enter');
+  await expect(page).toHaveURL('/about');
+  await expect(about).toHaveAttribute('aria-current', 'page');
   const kilimanjaro = nav.getByRole('link', { name: 'Kilimanjaro', exact: true });
   await kilimanjaro.press('Enter');
   await expect(page).toHaveURL('/climbing');
@@ -277,7 +285,10 @@ test('mobile navigation, FAQ and inquiry feedback', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
   await page.locator('.mobile-menu summary').first().click();
-  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByText('Reviews').click();
+  const nav = page.getByRole('navigation', { name: 'Mobile navigation' });
+  await expect(nav.getByRole('link', { name: 'Day Trips', exact: true })).toHaveCount(0);
+  await expect(nav.getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', '/about');
+  await nav.getByText('Reviews').click();
   await expect(page).toHaveURL('/reviews');
   await page.goto('/#faq');
   const faq = page.locator('.faq-item').first();
@@ -367,10 +378,14 @@ test('safari catalog responds to hover, keyboard, filtering, sorting and paginat
   await expect(page.getByRole('status')).toHaveText('Showing 5 itineraries');
 
   const sort = page.getByLabel('Sort by:');
+  const selectedSort = page.locator('.catalog-sort-value');
+  await expect(selectedSort).toHaveText('Most popular');
+  await expect(selectedSort).toHaveCSS('font-weight', '600');
   await sort.click({ position: { x: 21, y: 21 } });
   await expect(page.locator('.catalog-sort select:open')).toHaveCount(1);
   await page.keyboard.press('Escape');
   await sort.selectOption('Price low to high');
+  await expect(selectedSort).toHaveText('Price low to high');
   const firstTrip = page.locator('.catalog-grid a').first();
   await expect(firstTrip).toContainText('Classic Safari');
   await firstTrip.hover();
@@ -435,14 +450,19 @@ test('the safari catalog uses a distinct cover for every itinerary', async ({ pa
   expect(covers.get('/safaris/chemka-hot-spring')).toBe('/itinerary/chemka-hot-spring.webp');
   expect(covers.get('/safaris/lake-chala')).toBe('/itinerary/lake-chala.webp');
 
+  await expect(page.getByText('Photo credits', { exact: true })).toHaveCount(0);
+  await page.goto('/safaris/lake-chala');
   await page.getByText('Photo credits', { exact: true }).click();
   await expect(page.getByRole('link', { name: /Aerial view of Lake Chala/ })).toHaveAttribute('href', /commons\.wikimedia\.org/);
 });
 
 test('review filtering and gallery', async ({ page }) => {
+  await page.emulateMedia({ contrast: 'no-preference' });
   await page.goto('/reviews');
   await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
   const list = page.locator('.catalog-grid');
+  await expect(page.locator('.catalog-sort-value')).toHaveText('Most recent');
+  await expect(list.getByText('Safari + Zanzibar · 8 days', { exact: true })).toHaveCSS('color', 'rgb(201, 109, 0)');
   await expect(page.getByRole('link', { name: 'Load more reviews' })).toHaveAttribute('href', /tripadvisor/);
   await expect(list.locator('[data-name^="Card/Review"]')).toHaveCount(9);
   await expect(list.getByRole('button', { name: 'View all photos, enlarge Tanzania safari photo' })).toHaveCount(18);
@@ -452,6 +472,27 @@ test('review filtering and gallery', async ({ page }) => {
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
+});
+
+test('unmatched pages and missing itineraries show the branded 404', async ({ page }) => {
+  for (const [path, width, link, destination] of [
+    ['/a-page-that-does-not-exist', 1397, 'Back to home', '/'],
+    ['/safaris/a-missing-itinerary', 390, 'Browse safaris', '/safaris'],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+    await expect(page).toHaveTitle('Page not found | Ekarua Wild Safaris');
+    await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { name: 'Page not found', exact: true })).toBeVisible();
+    await expect(main.getByRole('img', { name: /elephants.*Tarangire/ })).toBeVisible();
+    await page.getByRole('link', { name: 'Skip to content' }).press('Enter');
+    await expect(main).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await main.getByRole('link', { name: link, exact: true }).click();
+    await expect(page).toHaveURL(destination);
+  }
 });
 
 test('server rejects invalid inquiries', async ({ request }) => {

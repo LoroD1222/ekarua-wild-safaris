@@ -9,8 +9,8 @@ import { plannerPath } from '../app/site';
 const arrow = '/figma/frame1-f03e1c299c.svg';
 
 const links = [
-  ['Destinations', '/#destinations'], ['Day Trips', '/safaris?type=Day+trips'],
-  ['Zanzibar', '/zanzibar'], ['Reviews', '/reviews'], ['Contact', '/#contact'],
+  ['Destinations', '/#destinations'], ['Zanzibar', '/zanzibar'],
+  ['Reviews', '/reviews'], ['About', '/about'], ['Contact', '/#contact'],
 ] as const;
 
 export function Navigation() {

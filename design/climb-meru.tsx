@@ -7,7 +7,7 @@ export default function SectionMountMeru() {
     <section className={"content-stretch flex items-start px-[100px] relative w-full"} data-node-id="154:677" data-name="Section/Mount Meru" id={"mount-meru"}>
       <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] items-start min-w-px overflow-clip p-[18px] relative rounded-[40px]" data-node-id="154:678" data-name="Frame">
         <div className="content-stretch flex flex-col items-start justify-end overflow-clip pb-[22px] pl-[22px] relative rounded-[28px] self-stretch shrink-0 w-[520px]" data-node-id="154:679" data-name="Photo">
-          <Image src={"/figma/frame-08b744f189.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none size-full"} width={2400} height={1350} sizes="(max-width: 760px) 100vw, 660px"  />
+          <Image src="/figma/mount-meru-crater-view.webp" alt="A hiker on Mount Meru looking out over the clouds" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" width={1600} height={1066} sizes="(max-width: 760px) 100vw, 660px" />
           <div className="absolute inset-0" data-node-id="164:227" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} data-name="Overlay" />
           <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start overflow-clip px-[14px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="154:680" data-name="Frame">
             <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="154:681">
@@ -18,7 +18,7 @@ export default function SectionMountMeru() {
         <div className="content-stretch flex flex-[1_0_0] flex-col gap-[20px] items-start min-w-px overflow-clip pl-[52px] pr-[36px] py-[36px] relative" data-node-id="154:682" data-name="Frame">
           <HeadingScriptTitle highlight="Meru" className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 w-[620px]" script="Tanzania's second-highest" title="Mount Meru" />
           <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.7] min-w-full not-italic relative shrink-0 text-[1rem] text-[rgba(42,29,19,0.8)] w-[min-content]" data-node-id="154:686">{`A stratovolcano inside Arusha National Park, rising to 4,566 m. Expect wildlife on the lower slopes, waterfalls and big views into the crater. It's a great warm-up for Kilimanjaro, and an adventure on its own.`}</p>
-          <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0" data-node-id="154:687" data-name="Frame">
+          <div className="content-stretch flex flex-wrap gap-[10px] items-start overflow-clip relative shrink-0 w-full" data-node-id="154:687" data-name="Mountain facts">
             <div className="bg-[rgba(254,142,1,0.12)] content-stretch flex items-start overflow-clip px-[14px] py-[7px] relative rounded-[999px] shrink-0" data-node-id="154:688" data-name="Frame">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[#c96d00] text-[0.8125rem] whitespace-nowrap" data-node-id="154:689">
                 4,566 m
@@ -43,11 +43,11 @@ export default function SectionMountMeru() {
                   DAYS
                 </p>
               </div>
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px not-italic overflow-clip relative" data-node-id="154:699" data-name="Frame">
+              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px not-italic relative" data-node-id="154:699" data-name="Frame">
                 <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#2a1d13] text-[1rem] w-[min-content]" data-node-id="154:700">
                   3 Days Mount Meru Climbing
                 </p>
-                <p className="font-[Poppins] font-normal leading-[normal] relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.6)] whitespace-pre" data-node-id="154:701">{`Park fees  ·  Airport transfers`}</p>
+                <p className="meru-route-caption font-[Poppins] font-normal leading-[normal] relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.6)]" data-node-id="154:701">Park fees · Airport transfers</p>
               </div>
               <div className="border-[1.5px] border-[rgba(42,29,19,0.2)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[40px]" data-node-id="154:702" data-name="Frame">
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:703" data-name="Frame">
@@ -64,11 +64,11 @@ export default function SectionMountMeru() {
                   DAYS
                 </p>
               </div>
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px not-italic overflow-clip relative" data-node-id="154:710" data-name="Frame">
+              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start min-w-px not-italic relative" data-node-id="154:710" data-name="Frame">
                 <p className="font-[Sigmar] leading-[1.15] min-w-full relative shrink-0 text-[#2a1d13] text-[1rem] w-[min-content]" data-node-id="154:711">
                   4 Days Mount Meru Climbing
                 </p>
-                <p className="font-[Poppins] font-normal leading-[normal] relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.6)] whitespace-pre" data-node-id="154:712">{`Park fees  ·  Airport transfers`}</p>
+                <p className="meru-route-caption font-[Poppins] font-normal leading-[normal] relative shrink-0 text-[0.75rem] text-[rgba(42,29,19,0.6)]" data-node-id="154:712">Park fees · Airport transfers</p>
               </div>
               <div className="border-[1.5px] border-[rgba(42,29,19,0.2)] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[40px]" data-node-id="154:713" data-name="Frame">
                 <div className="relative shrink-0 size-[16px]" data-node-id="154:714" data-name="Frame">

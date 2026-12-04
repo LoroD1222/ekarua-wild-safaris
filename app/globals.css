@@ -51,6 +51,37 @@ button:disabled { cursor: default; }
   pointer-events: none;
 }
 .trip-reviews-band [data-name="Review cards"] [data-name="Body"] { flex: 1 1 auto; }
+.climb-finder-band {
+  --finder-edge: clamp(36px, 6vw, 85px);
+  position: relative;
+  isolation: isolate;
+}
+.climb-finder-band::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--finder-edge)) 0;
+  z-index: -1;
+  background: var(--espresso) url('/figma/group-7c85384bd3.svg') center / cover no-repeat;
+  mask: url('/figma/rectangle52-bfcb459356.svg') center / 106% 100% no-repeat;
+  pointer-events: none;
+}
+#kilimanjaro-routes {
+  --card-photo-shade: linear-gradient(180deg, rgb(42 29 19 / 25%) 0%, transparent 35%, rgb(42 29 19 / 45%) 62%, rgb(42 29 19 / 95%) 100%);
+}
+@media (min-width: 1200px) {
+  .climb-finder-band::before {
+    background-size: 100.83% auto;
+    background-position: calc(50% - 2px) 12px;
+    mask-size: 105.35% 100%;
+  }
+
+  .meru-route-caption {
+    width: max-content;
+    max-width: calc(100% + 12px);
+    font-size: 0.6875rem;
+    line-height: 18px;
+  }
+}
 
 .site-header {
   position: relative;
@@ -112,7 +143,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 [data-name^="Tab/"][aria-pressed="true"] { background: var(--ink); color: var(--cream); }
 [data-name^="Tab/"][aria-pressed="false"] { background: white; color: var(--ink); }
 [data-name^="Tab/"] p { color: inherit; }
-.safaris { --catalog-highlight: #fff4e4; }
+:is(.safaris, .reviews) { --catalog-highlight: #fff4e4; }
 .catalog-field, .catalog-sort { position: relative; border-radius: 16px; cursor: pointer; }
 .catalog-field {
   display: flex;
@@ -127,11 +158,22 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 .catalog-field-copy { display: grid; gap: 1px; min-width: 0; color: var(--ink); font-size: 0.9375rem; }
 .catalog-field-copy > span:first-child { color: var(--ink-muted); font-size: 0.625rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; }
 .catalog-field-copy > span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.catalog-field select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.catalog-sort { display: inline-grid; align-items: center; max-width: 100%; font-size: 0.9375rem; }
-.catalog-sort > span { position: absolute; left: 12px; pointer-events: none; }
-.catalog-sort select { appearance: none; min-height: 44px; max-width: 100%; padding: 0 30px 0 75px; border-radius: inherit; }
-:is(.catalog-field, .catalog-sort)::after {
+:is(.catalog-field, .catalog-sort) > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.catalog-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding-inline: 8px;
+  margin-inline: -8px;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+.catalog-sort > span:first-child { color: rgb(42 29 19 / 60%); }
+.catalog-sort-value { font-weight: 600; }
+.catalog-sort > img { flex: none; }
+.catalog-field::after {
   position: absolute;
   top: calc(50% - 5px);
   right: 14px;
@@ -143,15 +185,19 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   content: '';
   pointer-events: none;
 }
-:is(.catalog-field, .catalog-sort):has(select:open)::after { rotate: 225deg; }
+.catalog-field:has(select:open)::after { rotate: 225deg; }
+.catalog-sort:has(select:open) > img { rotate: 180deg; }
+@media (prefers-contrast: more) {
+  .catalog-sort > span:first-child { color: var(--ink); }
+}
 .catalog-field[data-selected="true"] { background: #fcf8f0; }
 :is(.catalog-field, .catalog-sort):focus-within {
   background: var(--catalog-highlight);
   box-shadow: inset 0 0 0 1px var(--cta-background);
 }
 :is(.catalog-field, .catalog-sort):has(select:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
-.safaris .catalog-sort select:focus-visible { outline: none; box-shadow: none; }
-.safaris [data-name="Tabs row"] { gap: 12px; flex-wrap: wrap; }
+.catalog-sort > select:focus-visible { outline: none; box-shadow: none; }
+.safaris [data-name="Tabs row"], .review-filters { gap: 12px; flex-wrap: wrap; }
 .safaris [data-name="Tabs"] > button { min-height: 44px; }
 .catalog-reset { padding-inline: 12px; border-radius: 999px; text-underline-offset: 3px; }
 .safaris [data-name="Breadcrumb"] a:focus-visible { color: var(--white); text-decoration: underline; }
@@ -174,7 +220,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .safaris :is([data-name^="Tab/"], .catalog-page, .catalog-grid a) {
     transition: background-color 180ms ease, box-shadow 180ms ease, translate 180ms ease, scale 140ms ease;
   }
-  .catalog-field-icon, .catalog-card-arrow, .catalog-field::after, .catalog-sort::after {
+  .catalog-field-icon, .catalog-card-arrow, .catalog-field::after, .catalog-sort > img {
     transition: translate 180ms ease, rotate 180ms ease, background-color 180ms ease;
   }
   .safaris .catalog-card-photo { transition: scale 450ms ease; }
@@ -350,18 +396,19 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .migration-trip [data-name="Section/Itinerary"] { min-height: 2352px; }
   .single-trip [data-name="Section/Testimonials"] { padding-bottom: 106px; }
   .single-trip [data-name="Section/FAQ"] { padding-block: 72px; }
-  .climbing [data-name="Section/Mount Meru"] { min-height: 503px; }
-  .climbing [data-name="Section/How to prepare"] { min-height: 637px; }
   .climbing [data-name="Section/Best time to climb"] { min-height: 688px; }
   .zanzibar [data-name="Section/Zanzibar packages"] { min-height: 841px; }
   .zanzibar [data-name="Section/Where you'll stay"] { min-height: 777px; }
-  .climb-finder-band { position: relative; isolation: isolate; }
-  .climb-finder-band [data-node-id="161:227"] { top: -80px; left: -17px; }
-  .climb-finder-band [data-node-id="161:228"] { top: 2px; left: -8px; }
 }
-.climbing [data-name="Section/How to prepare"] { background: var(--cream); }
 @media (max-width: 1199px) {
-  .climbing [data-name="Section/Route finder"] { background: #1a120b; }
+  .climb-finder-band::before {
+    mask:
+      linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--finder-edge)) no-repeat,
+      url('/figma/rectangle52-bfcb459356.svg') center top / 106% 18rem no-repeat,
+      url('/figma/rectangle52-bfcb459356.svg') center bottom / 106% 18rem no-repeat;
+  }
+  .climbing [data-name="Section/How to prepare"] { padding-bottom: clamp(76px, 13vw, 160px); }
+  .climbing [data-name="Section/Best time to climb"] { padding-top: clamp(76px, 13vw, 160px); }
   .stage [data-name="Hero"] [data-name="Divider/Brush edge"] { width: 100vw; }
   .stage [data-name="Hero"] > div:has(> div > [data-name="Divider/Brush edge"]) { top: auto; bottom: 0; width: 100%; }
   .safaris [data-name="Hero"] img[alt="Elephant on the Tanzanian savanna"] { inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -391,9 +438,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .stage [data-name="Sidebar (sticky)"] { width: min(33%, 400px); }
   .stage [data-name="Not included"] { width: min(33%, 400px); }
   .stage [data-name="Day by day"] > :first-child { flex-wrap: wrap; gap: 14px; }
-  .stage [data-name="Highlights strip"] { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 16px; padding: 24px; }
-  .stage [data-name="Highlights strip"] > :first-child { grid-column: 1 / -1; }
-  .stage [data-name="Highlights strip"] > [data-name="Rectangle"] { display: none; }
   .stage [data-name="Destination mosaic"] [data-name^="Row"] > a { flex: 1; min-width: 0; }
   .stage [data-name="Section/Why travel with us"] > div:first-child { width: min(38%, 480px); }
   .stage :is([data-name="Section/Best time to climb"],[data-name="Section/Best time to visit"]) div:has(> [data-name^="Month/"]) { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); }
@@ -439,7 +483,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .stage [data-name="Destination mosaic"] [data-name^="Card/"] { padding: 20px; }
   .stage [data-name="Included groups"], .stage [data-node-id="154:694"] { flex-direction: column; }
   .stage [data-name="Included groups"] > div { width: 100%; }
-  .stage [data-name="Highlights strip"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .stage [data-name="Quick facts"] > div { display: contents; }
   .stage [data-name="Quick facts"] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .stage [data-name="Quick facts"] > div > div { width: 100%; padding-inline: 8px; gap: 6px; }
@@ -467,7 +510,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 
 .stage :is(a,button)[class~="bg-[#fe8e01]"] { background-color: var(--cta-background); color: var(--cta-label); }
 .stage :is(a,button)[class~="bg-[#fe8e01]"]:hover { background-color: var(--cta-hover); filter: none; }
-.stage [class~="text-[#c96d00]"] { color: var(--accent-small); }
+.stage [class~="text-[#c96d00]"]:not([data-name="Trip tag"] > p, [data-name="Mountain facts"] p) { color: var(--accent-small); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .desktop-nav > a, #contact [data-name^="Option/"] {
@@ -555,9 +598,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .home .home-reviews-band { margin-top: -24px; }
   .single-trip [data-name="Section/Testimonials"] { padding-bottom: 46px; }
   .single-trip [data-name="Section/FAQ"] { padding-top: 120px; padding-bottom: 24px; }
-  .climbing [data-name="Section/How to prepare"] { padding-bottom: 128px; }
-  .climb-finder-band [data-node-id="161:227"],
-  .climb-finder-band [data-node-id="161:228"] { transform: translateY(-108px); }
 }
 
 @media (max-width: 600px) {
@@ -612,9 +652,8 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .stage [data-name="Mountain compare"] > div { min-width: 220px; }
   .stage [data-name="Altitude graphic"] { container-type: inline-size; aspect-ratio: 580 / 560; height: auto; }
   .stage [data-name="Altitude graphic"] > :first-child { inset: 0; width: 100%; height: 100%; }
-  .stage [data-name="Altitude graphic"] [data-name^="Peak label"] { left: auto; right: 16px; }
-  .stage [data-name="Peak label/Kilimanjaro"] { top: 15%; }
-  .stage [data-name="Peak label/Mount Meru"] { top: auto; bottom: 20px; right: auto; left: 16px; }
+  .stage [data-name="Peak label/Kilimanjaro"] { top: max(72px, 15%); right: 16px; left: auto; }
+  .stage [data-name="Peak label/Mount Meru"] { top: auto; bottom: 20px; left: 16px; }
 }
 .gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .gallery-controls p { white-space: nowrap; }
@@ -645,9 +684,11 @@ button:disabled { cursor: default; opacity: .65; }
   .stage [data-name="Section/Licensed"] > div { flex-wrap: wrap; justify-content: center; max-width: 100%; }
   .stage [data-name="Section/Facts"] > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
   .stage [data-name="Section/Facts"] [data-name="Rectangle"] { display: none; }
-  .stage [data-name="Fact/Rated on SafariBookings"] { min-width: 0; }
   .stage [data-name="Photo collage"] { width: min(540px, 100%); margin-inline: auto; }
-  .stage [data-name="Fact/Rated on SafariBookings"] > div:last-child { flex-shrink: 1; }
+  .about [data-name="Section/Facts"] [data-name^="Fact/"] { justify-content: flex-start; gap: 12px; }
+  .about [data-name="Section/Facts"] [data-name^="Fact/"] > div:last-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .about [data-name="Section/Facts"] [data-name^="Stamp/"] { width: 52px; height: 52px; }
+  .about [data-name="Section/Facts"] [data-name^="Stamp/"] > div { width: 42px; height: 42px; }
   .stage section div:has(> a[data-name^="Card/Package"]) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; }
   .stage :is(a[data-name^="Card/Route"],a[data-name^="Card/Package"]) { width: 100%; flex: none; }
   .stage :is(a[data-name^="Card/Itinerary"],a[data-name^="Card/Route"]) > [data-name="Frame"]:first-of-type { flex-wrap: wrap; gap: 8px; }
@@ -655,7 +696,6 @@ button:disabled { cursor: default; opacity: .65; }
   .stage [data-name="Section/Popular safaris"] > div:last-child { flex-wrap: wrap; justify-content: center; max-width: 100%; }
   .stage [data-name="Section/Popular safaris"] > div:last-child > a:last-child { flex-shrink: 1; text-align: center; }
   .stage :is([data-node-id="151:325"],[data-node-id="151:346"],[data-node-id="151:368"]) { flex-wrap: wrap; }
-  .stage [data-name="Section/Safari + beach"] [data-name="Tag"] { max-width: 100%; }
 }
 @media (max-width: 760px) {
   .stage section div:has(> a[data-name^="Card/Package"]) { grid-template-columns: 1fr; }
@@ -671,45 +711,28 @@ button:disabled { cursor: default; opacity: .65; }
 }
 @media (max-width: 480px) {
   .stage [data-name="Section/Facts"] > div { grid-template-columns: 1fr; }
-  .stage [data-name="Section/Facts"] [data-name^="Fact/"] { justify-content: flex-start; }
   .stage [data-name="Write a review"] > div:last-child { display: grid; width: 100%; }
   .stage [data-name="Write a review"] a { max-width: 100%; padding-right: 12px; gap: 6px; }
   .stage [data-name="Write a review"] a p { flex-shrink: 1; }
-  .stage [data-name="Section/Safari + beach"] [data-node-id="166:229"] { left: 16px; right: auto; }
 }
 
 .day-content { width: 100%; min-width: 0; }
 @media (max-width: 1199px) {
   .stage [data-name="Button/Plan your trip"] { max-width: 100%; }
   .stage [data-name="Button/Plan your trip"] p { flex-shrink: 1; min-width: 0; }
-  .stage [data-name="Photo blend"] [data-name="Zanzibar photo"] { left: 35%; width: 65%; height: 100%; }
-  .stage [data-name="Photo blend"] [data-node-id="166:224"] { width: 65%; height: 100%; mask-size: 100% 100%; }
-  .stage [data-node-id="166:226"] { width: 100%; height: 100%; }
-  .stage [data-node-id="166:227"] { left: 24px; top: 20px; }
-  .stage [data-node-id="166:232"] { left: auto; right: 24px; top: 20px; }
 }
 @media (max-width: 760px) {
   .stage [data-name="Badge/Guide experience"] { left: auto; right: 0; top: auto; bottom: 0; width: 130px; height: 130px; }
   .stage [data-node-id="154:687"] { flex-wrap: wrap; width: 100%; }
-  .stage [data-name="Section/Safari + beach"] > div { padding: 84px 24px 28px; }
-  .stage [data-name="Section/Safari + beach"] > div > div:last-child { max-width: 100%; }
-  .stage [data-name="Section/Safari + beach"] > div > div:last-child > div:last-child { flex-wrap: wrap; gap: 16px; }
 }
 [data-name="image 34"] img { height: auto; }
-[data-name="Photo blend"] { pointer-events: none; }
 @media (max-width: 1199px) {
   .stage [data-name="Section/Testimonials"] [data-name="Review cards"] { grid-auto-rows: max-content; align-items: start; }
   .stage [data-name="Section/Testimonials"] [data-name="Review cards"] > div { height: auto; flex: none; }
   .stage [data-name="Section/Testimonials"] [data-name="Review cards"] > div > div { flex: none; }
-  .stage [data-name="Section/Safari + beach"] > div > div:last-child { position: relative; z-index: 1; }
 }
 @media (min-width: 1200px) {
   .climbing [data-name="Section/Intro"] [data-name="Altitude graphic"] { margin-top: -16px; }
-}
-@media (max-width: 1199px) {
-  .stage [data-node-id="156:443"] { display: block; }
-  .stage [data-node-id="156:444"] { width: 100%; position: relative; z-index: 1; }
-  .stage [data-node-id="156:458"] { display: none; }
 }
 
 /* Final narrow-screen review: keep every label and amount in its card. */
@@ -731,8 +754,6 @@ button:disabled { cursor: default; opacity: .65; }
   .stage a[data-name^="Meru/"] > div:nth-child(2) { min-width: 0; flex-shrink: 1; }
   .stage a[data-name^="Meru/"] > div:nth-child(2) p { white-space: normal; min-width: 0; width: 100%; }
   .stage a[data-name^="Meru/"] > div:last-child { width: 30px; height: 30px; }
-  .stage [data-node-id="156:449"] { flex-wrap: wrap; width: 100%; }
-  .stage [data-node-id="156:455"] { max-width: 100%; flex-wrap: wrap; }
 }
 
 @media (max-width: 1199px) {
@@ -822,12 +843,8 @@ button:disabled { cursor: default; opacity: .65; }
 .stage [data-node-id="122:540"] a { min-height: 24px; line-height: 1.5rem; }
 
 .climbing [data-name="Section/Intro"] [data-name="Heading/Script title"] { width: 100%; }
-.stage a[data-name^="Meru/"] > div:nth-child(2) p { white-space: normal; }
 @media (max-width: 1199px) {
   .stage [data-node-id="154:687"] { flex-wrap: wrap; width: 100%; }
-}
-@media (min-width: 1200px) {
-  .climbing [data-node-id="154:682"] { padding-bottom: 18px; }
 }
 @media (min-width: 1200px) and (max-width: 1439px) {
   .stage [data-node-id="122:540"] a { min-height: 30px; line-height: 1.875rem; }
@@ -920,13 +937,22 @@ button:disabled { cursor: default; opacity: .65; }
 @media (max-width: 760px) {
   .route-map-toolbar button { min-height: 40px; }
   .route-map-canvas .leaflet-control-zoom button { width: 40px; height: 40px; }
+  .route-map-canvas .leaflet-popup-content { max-width: 174px; margin: 10px 12px 8px; }
+  .route-map-canvas .route-map-popup-below { translate: 0 calc(100% + 52px); }
+  .route-map-popup-below .leaflet-popup-tip-container { top: -19px; margin-top: 0; transform: rotate(180deg); }
+  .route-map-stop strong { padding-right: 26px; font-size: 0.875rem; }
+  .route-map-stop p { margin: 4px 0; }
+  .route-map-stop-excerpt { display: none; }
+  .route-map-canvas .route-map-days { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain; }
+  .route-map-canvas .route-map-days a { flex: none; justify-content: center; min-width: 44px; min-height: 44px; padding: 4px 7px; white-space: nowrap; }
+  .route-map-canvas .route-map-days a:focus-visible { outline-offset: -3px; }
+  .stage [data-name="Your route"] > a { min-height: 44px; }
   .route-map-dialog { width: calc(100vw - 20px); max-width: calc(100vw - 20px); max-height: calc(100dvh - 20px); padding: 12px; border-radius: 20px; }
   .route-map-dialog-header { position: sticky; z-index: 1; top: -12px; align-items: flex-start; gap: 10px; margin-top: -12px; padding-top: 12px; background: var(--cream); }
   .route-map-close { gap: 6px; padding-inline: 10px; font-size: 0.6875rem; }
   .route-map-dialog-body { grid-template-columns: minmax(0,1fr); gap: 14px; height: auto; }
   .route-map-expanded { height: clamp(260px, 44dvh, 420px); }
   .route-map-stop-list { max-height: none; }
-  .single-trip details.trip-day { scroll-margin-top: 24px; }
 }
 
 .route-map-canvas .leaflet-control-zoom button { font: 1.5rem/1 Arial, sans-serif; }
@@ -934,6 +960,10 @@ button:disabled { cursor: default; opacity: .65; }
 .route-map-stop-close { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; color: #2a1d13; background: #efe3cf; font: 1.375rem/1 Arial,sans-serif; }
 
 /* Itinerary navigation stays compact before the desktop columns stack. */
+.single-trip { --trip-nav-fallback-height: 96px; }
+.single-trip :is(section[id], details.trip-day, .route-map) {
+  scroll-margin-top: calc(var(--trip-nav-height, var(--trip-nav-fallback-height)) + 12px);
+}
 @media (max-width: 1199px) {
   .single-trip .trip-nav { padding-top: 8px; }
   .single-trip .trip-nav-inner { flex-wrap: nowrap; gap: 12px; padding: 8px; overflow: visible; }
@@ -946,7 +976,6 @@ button:disabled { cursor: default; opacity: .65; }
   .single-trip .trip-nav-cta { gap: 12px; padding: 6px 6px 6px 18px; }
   .single-trip .trip-nav-cta p { font-size: 0.875rem; white-space: nowrap; }
   .single-trip .trip-nav-cta > div { width: 40px; height: 40px; }
-  .single-trip :is(section[id],details.trip-day) { scroll-margin-top: 100px; }
 
   .single-trip [data-name="Section/Overview"] > [data-name="Gallery"] { display: grid; grid-template-columns: minmax(0,1.8fr) minmax(0,1fr); gap: 12px; width: 100%; height: clamp(320px,41vw,440px); }
   .single-trip [data-name="Gallery"]:not(:has(> [data-node-id="143:331"])) { grid-template-columns: minmax(0, 1fr); }
@@ -955,11 +984,12 @@ button:disabled { cursor: default; opacity: .65; }
   .single-trip [data-name="Gallery"] > [data-node-id="143:331"] > .photo-trigger { width: 100%; height: 100%; }
 }
 @media (min-width: 921px) {
-  .single-trip #itinerary [data-name="Sidebar (sticky)"] { --sidebar-sticky-top: 104px; }
+  .single-trip #itinerary [data-name="Sidebar (sticky)"] {
+    top: calc(var(--trip-nav-height, var(--trip-nav-fallback-height)) + 12px);
+  }
   .single-trip #itinerary [data-name="Sidebar (sticky)"] .route-map { min-height: 220px; }
   .single-trip #itinerary [data-name="Sidebar (sticky)"][data-sticky-fit] {
     position: sticky;
-    top: var(--sidebar-sticky-top);
     align-self: flex-start;
   }
   .single-trip #itinerary [data-name="Sidebar (sticky)"][data-sticky-fit] .route-map {
@@ -970,21 +1000,22 @@ button:disabled { cursor: default; opacity: .65; }
   .single-trip [data-name="Sidebar (sticky)"] { width: clamp(320px,34vw,400px); }
 }
 @media (max-width: 900px) {
+  .single-trip { --trip-nav-fallback-height: 124px; }
   .single-trip .trip-nav-inner { flex-direction: column; align-items: stretch; gap: 8px; border-radius: 24px; }
   .single-trip .trip-nav-tabs { justify-content: space-between; flex-wrap: wrap; width: 100%; }
   .single-trip .trip-nav-actions { justify-content: space-between; width: 100%; }
-  .single-trip :is(section[id],details.trip-day) { scroll-margin-top: 152px; }
 }
 @media (max-width: 760px) {
-  .single-trip .trip-nav { position: static; }
-  .single-trip .trip-nav-tabs { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 2px; }
-  .single-trip .trip-nav-tabs a { grid-column: span 2; justify-content: center; min-height: 40px; padding: 8px 4px; }
-  .single-trip .trip-nav-tabs a:nth-last-child(-n+2) { grid-column: span 3; }
-  .single-trip .trip-nav-tabs p { font-size: clamp(0.6875rem,3.1vw,0.75rem); }
+  .single-trip .trip-nav-inner { gap: 4px; border-radius: 20px; }
+  .single-trip .trip-nav-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; gap: 2px; }
+  .single-trip .trip-nav-tabs:has(a[href="#itinerary"]) {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) minmax(0, 1.28fr) minmax(0, .9fr) minmax(0, .74fr);
+  }
+  .single-trip .trip-nav-tabs a { justify-content: center; min-width: 0; min-height: 44px; padding: 5px 2px; text-align: center; }
+  .single-trip .trip-nav-tabs p { font-size: clamp(0.6875rem,3.1vw,0.75rem); white-space: normal; overflow-wrap: anywhere; }
   .single-trip .trip-nav-cta { gap: 8px; padding-left: 14px; }
   .single-trip .trip-nav-cta p { font-size: 0.75rem; }
   .single-trip .trip-nav-cta > div { width: 36px; height: 36px; }
-  .single-trip :is(section[id],details.trip-day) { scroll-margin-top: 24px; }
 }
 @media (max-width: 600px) {
   .single-trip .trip-nav-price { flex-direction: column; gap: 0; }
@@ -1133,12 +1164,6 @@ button:disabled { cursor: default; opacity: .65; }
 
 @media (max-width: 760px) {
   .stage [data-name="Route grid"] { grid-template-columns: 1fr; }
-  .zanzibar [data-name="Photo blend"]::after {
-    content: "";
-    position: absolute;
-    inset: 25% 0 0;
-    background: linear-gradient(transparent, rgb(30 22 14 / 72%));
-  }
   .reviews [data-name="Hero content"] { align-items: center; text-align: center; }
   .reviews [data-name="Hero content"] [data-name="Heading/Script title"] { align-items: center; }
 }
@@ -1258,6 +1283,10 @@ button:disabled { cursor: default; opacity: .65; }
       margin-inline: calc(-1 * var(--review-band-bleed));
       padding-inline: calc(var(--gutter) + var(--review-band-bleed));
     }
+
+    .climb-finder-band::before {
+      inset-inline: calc((120rem - 100cqw) / 2);
+    }
   }
 
   .stage [data-name="Hero"] > div:has(> div > [data-name="Divider/Brush edge"]) {
@@ -1275,12 +1304,12 @@ button:disabled { cursor: default; opacity: .65; }
     display: none;
   }
 
-  .stage :is(.climb-finder-band, .island-stays-band, .about [data-name="Section/Why travel with us"]) {
+  .stage :is(.island-stays-band, .about [data-name="Section/Why travel with us"]) {
     position: relative;
     isolation: isolate;
   }
 
-  .stage :is(.climb-finder-band, .island-stays-band, .about [data-name="Section/Why travel with us"])::before {
+  .stage :is(.island-stays-band, .about [data-name="Section/Why travel with us"])::before {
     content: "";
     position: absolute;
     inset: var(--band-inset, -5rem 0);
@@ -1294,11 +1323,6 @@ button:disabled { cursor: default; opacity: .65; }
     --band-inset: 0;
     --band-mask: url('/figma/rectangle52-9ec1122e6f.svg');
     --band-texture: url('/figma/group-fe55393659.svg');
-  }
-
-  .climb-finder-band {
-    --band-mask: url('/figma/rectangle52-bfcb459356.svg');
-    --band-texture: url('/figma/group-7c85384bd3.svg');
   }
 
   .island-stays-band {
@@ -1316,24 +1340,6 @@ button:disabled { cursor: default; opacity: .65; }
     width: 100%;
   }
 
-  .zanzibar [data-name="Photo blend"] > [data-name="Zanzibar photo"] {
-    inset: 0 0 0 38%;
-    width: auto;
-    height: auto;
-  }
-
-  .zanzibar [data-name="Photo blend"] [data-name="Safari photo"] {
-    inset: 0 auto 0 0;
-    width: 66%;
-    height: auto;
-    mask-size: 100% 100%;
-  }
-
-  .zanzibar [data-name="Photo blend"] [data-name="Text shade"] {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
 }
 
 @media (max-width: 700px) {

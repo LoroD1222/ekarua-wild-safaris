@@ -174,7 +174,7 @@ from Arusha"
         </div>
       </section>
       <section className="content-stretch flex flex-col gap-[48px] items-start overflow-clip pb-[240px] px-[100px] relative shrink-0 w-full" data-node-id="151:260" data-name="Section/What we offer">
-        <div className="content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full" data-node-id="151:261" data-name="Frame">
+        <div className="relative grid w-full shrink-0 grid-cols-[minmax(0,440px)] items-end gap-6 min-[921px]:grid-cols-[minmax(0,1fr)_min(46%,440px)]" data-node-id="151:261" data-name="Frame">
           <HeadingScriptTitle highlight="create"
             className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 w-[620px]"
             script="What we do"
@@ -182,7 +182,7 @@ from Arusha"
             title="Journeys we
 create"
           />
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.75)] w-[440px]" data-node-id="151:265">
+          <p className="w-full max-w-[440px] self-end font-[Poppins] text-[1.0625rem] leading-[1.6] text-[rgba(42,29,19,0.75)]" data-node-id="151:265">
             From game drives to summit nights, every trip is built around you, with options from luxury lodges to budget-friendly camps.
           </p>
         </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import {
   createContext, useContext, useRef, useState,
   type Dispatch, type SetStateAction, type FormEvent, type ReactNode, type RefObject,
@@ -87,13 +88,16 @@ export function FilterTab({ category, children, className }: { category: string;
   );
 }
 
-export function SortTrips({ className, reviews = false }: { className?: string; reviews?: boolean }) {
+export function SortTrips({ reviews = false }: { reviews?: boolean }) {
   const { sort, setSort } = useCollection();
   const options = reviews ? ['Most recent', 'Highest rated'] : ['Most popular', 'Shortest first', 'Price low to high'];
+  const value = options.includes(sort) ? sort : options[0];
   return (
-    <label className={className}>
+    <label className="catalog-sort">
       <span>Sort by:</span>
-      <select aria-label="Sort by:" value={options.includes(sort) ? sort : options[0]} onChange={event => setSort(event.target.value)}>
+      <span className="catalog-sort-value" aria-hidden="true">{value}</span>
+      <Image src="/figma/catalog-sort-chevron.svg" alt="" width={14} height={14} unoptimized />
+      <select aria-label="Sort by:" value={value} onChange={event => setSort(event.target.value)}>
         {options.map(option => <option key={option}>{option}</option>)}
       </select>
     </label>

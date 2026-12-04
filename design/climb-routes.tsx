@@ -1,7 +1,5 @@
 import { HeadingScriptTitle } from '../components/section-heading';
 import { InquiryLink } from '../components/inquiry';
-import { lemoshoCover } from '../content/itineraries';
-import { ItineraryPhotoCredits } from './itinerary-photo-credits';
 import Image from 'next/image';
 
 export default function SectionKilimanjaroRoutes() {
@@ -14,8 +12,8 @@ export default function SectionKilimanjaroRoutes() {
           title="Choose your
 route"
         />
-        <div className="content-stretch flex flex-col gap-[24px] items-end overflow-clip relative shrink-0" data-node-id="154:289" data-name="Frame">
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.75)] text-right w-[440px]" data-node-id="154:290">
+        <div className="content-stretch flex flex-col gap-[24px] items-end overflow-clip relative shrink-0 w-[498px]" data-node-id="154:289" data-name="Frame">
+          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.75)] text-right w-full" data-node-id="154:290">
             There are seven main routes up Kilimanjaro. Every climb includes park fees and airport pickup and transfer.
           </p>
           <InquiryLink className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} >
@@ -33,7 +31,7 @@ route"
       <div className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="154:296" data-name="Route grid">
         <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="154:297" data-name="Frame">
           <a href={"/safaris/8-days-lemosho-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Lemosho Route"} id={"lemosho"}>
-            <Image src={lemoshoCover.src} alt={lemoshoCover.alt} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" width={1160} height={760} sizes="(max-width: 760px) 100vw, 660px" style={{ objectPosition: lemoshoCover.position }} />
+            <Image src="/figma/card-route-lemosho-route-c5bc775cb9.webp" alt="Climbers at the Uhuru Peak summit sign" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" width={1536} height={2048} sizes="(max-width: 760px) 100vw, 660px" />
             <div className="absolute inset-0" data-node-id="164:223" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:299" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:300" data-name="Tag">
@@ -90,7 +88,7 @@ route"
             </div>
           </a>
           <a href={"/safaris/7-days-machame-route"} className={"content-stretch flex flex-[1_0_0] flex-col h-[480px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Route – Machame Route"} id={"machame"}>
-            <Image src="/figma/card-itinerary-machame-route-7f4a06f276.webp" alt="Trekkers at the Uhuru Peak summit sign" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" width={1536} height={2048} sizes="(max-width: 760px) 100vw, 660px" />
+            <Image src="/figma/card-destination-kilimanjaro-33a654e97b.webp" alt="Mount Kilimanjaro above the moorland" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px" />
             <div className="absolute inset-0" data-node-id="164:224" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Overlay" />
             <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="154:331" data-name="Frame">
               <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-node-id="154:332" data-name="Tag">
@@ -382,7 +380,6 @@ route"
           </a>
         </div>
       </div>
-      <ItineraryPhotoCredits photos={[lemoshoCover]} />
     </section>
   );
 }

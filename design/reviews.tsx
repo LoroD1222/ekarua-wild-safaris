@@ -171,7 +171,7 @@ export default function EkaruaReviews() {
             </div>
           </a>
         </div>
-        <div className={"content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full review-filters"} data-node-id="149:265" data-name="Filters">
+        <div className="review-filters relative flex w-full shrink-0 items-center justify-between" data-node-id="149:265" data-name="Filters">
           <div className="content-stretch flex gap-[8px] items-start overflow-clip relative shrink-0" data-node-id="149:266" data-name="Frame">
             <FilterTab className={"bg-[#2a1d13] content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={""}>
               <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#f9f3e8] text-[0.9375rem] whitespace-nowrap" data-node-id="149:268">
@@ -202,7 +202,7 @@ export default function EkaruaReviews() {
               </p>
             </FilterTab>
           </div>
-          <SortTrips className={"content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0"} reviews={true} />
+          <SortTrips reviews />
         </div>
         <ReviewResults moreClass="mx-auto rounded-full bg-white px-7 py-4 font-[Sigmar]" cards={[{categories:["Safaris","Family"],rating:5,content:(<div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] h-[560px] items-start min-w-px overflow-clip p-[12px] relative rounded-[28px]" data-node-id="149:286" data-name="Card/Review – John K">
               <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0 w-full" data-node-id="150:188" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
