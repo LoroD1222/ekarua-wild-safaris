@@ -447,7 +447,14 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 }
 @media (max-width: 920px) {
   .stage [data-name="CTA card"] { flex-direction: column; }
-  .stage [data-name="CTA card"] > [data-name="Photo side"] { width: 100%; min-height: 380px; }
+  .stage [data-name="CTA card"] > [data-name="Photo side"] {
+    width: 100%;
+    min-height: clamp(480px, 93vw, 560px);
+    row-gap: 180px;
+  }
+  .stage [data-name="CTA card"] > [data-name="Photo side"] > [aria-hidden] > img {
+    object-position: center 30%;
+  }
   .stage [data-name="CTA card"] > [data-name="Content"] { width: 100%; }
   .stage :is([data-name="Section/Overview"],[data-name="Section/Intro"],[data-name="Section/Who we are"],[data-name="Section/Why travel with us"]) { flex-direction: column; align-items: stretch; }
   .stage :is([data-name="Section/Why travel with us"] > div:first-child,[data-name="Gallery"],[data-name="Sidebar (sticky)"],[data-name="Not included"]) { width: 100%; }
@@ -475,7 +482,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 @media (max-width: 600px) {
   .stage [data-name="CTA card"] { padding: 10px; border-radius: 26px; }
   .stage [data-name="CTA card"] > [data-name="Content"] { padding: 22px 8px 10px; }
-  .stage [data-name="CTA card"] > [data-name="Photo side"] { min-height: 330px; padding: 12px; border-radius: 18px; }
+  .stage [data-name="CTA card"] > [data-name="Photo side"] { padding: 12px; border-radius: 18px; }
   .stage [data-name="CTA card"] [data-name="Video call"] { flex-wrap: wrap; padding: 14px; }
   .stage [data-name^="Option/"] { gap: 8px; padding: 10px; }
   .stage [data-name^="Option/"] [data-name="Tag"] { display: none; }

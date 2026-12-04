@@ -15,7 +15,14 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
       <div className="bg-white border border-[rgba(42,29,19,0.08)] border-solid content-stretch flex items-start overflow-clip p-[18px] relative rounded-[40px] shadow-[0px_30px_60px_-10px_rgba(42,29,19,0.1)] shrink-0 w-full" data-node-id="117:340" data-name="CTA card">
         <div className="content-stretch flex flex-col items-start justify-between overflow-clip p-[24px] relative rounded-[28px] self-stretch shrink-0 w-[500px]" data-node-id="117:341" data-name="Photo side">
           <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-            <Image src={"/figma/photo-side-57236f3975.webp"} alt={"Photo side"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image
+              src="/figma/photo-side-57236f3975.webp"
+              alt=""
+              className="absolute max-w-none object-cover rounded-[28px] size-full"
+              width={1650}
+              height={2200}
+              sizes="(max-width: 460px) 400px, (max-width: 920px) 90vw, 660px"
+            />
             <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%)" }} />
           </div>
           <div className="backdrop-blur-[7px] bg-[rgba(255,255,255,0.2)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex gap-[10px] items-center overflow-clip pl-[14px] pr-[18px] py-[10px] relative rounded-[999px] shrink-0" data-node-id="117:342" data-name="Badge/Online">

@@ -120,6 +120,23 @@ test('climbing goes directly from the seasons to the contact section', async ({ 
   await expect(contact).toBeVisible();
 });
 
+test('the team photo has room between its overlays on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/#contact');
+  await page.evaluate(() => document.fonts.ready);
+
+  const photo = page.locator('#contact [data-name="Photo side"]');
+  for (const width of [320, 390, 516]) {
+    await page.setViewportSize({ width, height: 844 });
+    const visibleHeight = await photo.evaluate(element => {
+      const badge = element.querySelector('[data-name="Badge/Online"]')!;
+      const details = element.querySelector('[data-name="Bottom card"]')!;
+      return details.getBoundingClientRect().top - badge.getBoundingClientRect().bottom;
+    });
+    expect(visibleHeight, `visible photo height at ${width}px`).toBeGreaterThanOrEqual(160);
+  }
+});
+
 test('destination labels match the primary button on desktop and mobile', async ({ page }) => {
   await page.goto('/#destinations');
   const destinations = page.locator('#destinations');
