@@ -19,7 +19,7 @@ export default function Climbing() {
         <Routes />
         <Meru />
         <Prep />
-        <div className="climb-finder-band"><Finder /></div>
+        <div className="climb-finder-band" id="route-finder"><Finder /></div>
         <Seasons />
         <Contact variant="climbing" />
       </main>

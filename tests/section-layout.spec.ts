@@ -66,3 +66,27 @@ test('itinerary location indicator follows anchors and manual scrolling', async 
   await expect(tabs.getByRole('link', { name: "What's included" })).toHaveAttribute('aria-current', 'location');
   await expect(tabs.locator('[aria-current]')).toHaveCount(1);
 });
+
+test('the climbing route finder has a full-width dark background when its brush image is unavailable', async ({ page }) => {
+  await page.route('**/rectangle52-bfcb459356.svg', route => route.abort());
+  await page.setViewportSize({ width: 2048, height: 1000 });
+  await page.goto('/climbing#route-finder');
+  const band = page.locator('#route-finder');
+  for (const width of [2048, 979, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await expect(band).toHaveCSS('background-color', 'rgb(26, 18, 11)');
+    const layout = await band.evaluate(el => {
+      const { left, right } = el.getBoundingClientRect();
+      const content = el.querySelector('section')!.getBoundingClientRect();
+      const stage = el.closest('.stage')!.getBoundingClientRect();
+      const { clientWidth, scrollWidth } = document.documentElement;
+      return { left, right, clientWidth, scrollWidth, contentLeft: content.left, stageLeft: stage.left };
+    });
+    expect(layout.left).toBeCloseTo(0, 0);
+    expect(layout.right).toBeCloseTo(layout.clientWidth, 0);
+    expect(layout.scrollWidth).toBe(layout.clientWidth);
+    expect(layout.contentLeft).toBeCloseTo(layout.stageLeft, 0);
+  }
+  await band.getByRole('link', { name: /first climb/i }).click();
+  await expect(page).toHaveURL('/climbing#machame');
+});

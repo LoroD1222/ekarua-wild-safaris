@@ -55,6 +55,7 @@ button:disabled { cursor: default; }
   --finder-edge: clamp(36px, 6vw, 85px);
   position: relative;
   isolation: isolate;
+  background-color: var(--espresso);
 }
 .climb-finder-band::before {
   content: "";
@@ -1273,8 +1274,14 @@ button:disabled { cursor: default; opacity: .65; }
       padding-inline: calc(var(--gutter) + var(--review-band-bleed));
     }
 
-    .climb-finder-band::before {
-      inset-inline: calc((120rem - 100cqw) / 2);
+    .climb-finder-band {
+      width: 100cqw;
+      margin-inline: calc((120rem - 100cqw) / 2);
+    }
+
+    .climb-finder-band > section {
+      max-width: 120rem;
+      margin-inline: auto;
     }
   }
 
