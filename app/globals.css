@@ -1024,6 +1024,14 @@ button:disabled { cursor: default; opacity: .65; }
 
 #guest-reviews [data-name="Review cards"] > div { min-height: 0; }
 
+.stage [data-name="Star 80%"] > div,
+.stage [data-name="Star 80%"] > div:last-child > div {
+  width: 100%;
+  height: 100%;
+}
+
+.stage [data-name="Star 80%"] > div:last-child { clip-path: inset(0 20% 0 0); }
+
 @media (max-width: 1199px) {
   #guest-reviews { align-items: center; }
   #related-itineraries { padding-top: clamp(48px, 7vw, 80px); }
@@ -1033,8 +1041,6 @@ button:disabled { cursor: default; opacity: .65; }
   #guest-reviews [data-name="Ratings"] a > :first-child { width: 40px; height: 40px; }
   #guest-reviews [data-name="Ratings"] [data-name^="Stars"] { display: flex; gap: 2px; }
   #guest-reviews [data-name="Ratings"] [data-name^="Stars"] > div { width: 14px; height: 14px; }
-  #guest-reviews [data-node-id="145:279"] { width: 11px; }
-  #guest-reviews :is([data-node-id="145:280"],[data-node-id="145:277"]) { width: 14px; height: 14px; }
   #guest-reviews > [data-node-id="145:235"] { display: none; }
   #guest-reviews > [data-node-id="145:301"] { height: 28px; }
   #guest-reviews [data-name="Review cards"], #related-itineraries > [data-name="Row"] {
@@ -1378,16 +1384,6 @@ button:disabled { cursor: default; opacity: .65; }
   .stage .hero-review-badges [data-name^="Stars"] > div {
     width: var(--hero-star-size);
     height: var(--hero-star-size);
-  }
-
-  .stage .hero-review-badges [data-name="Star 80%"] > div,
-  .stage .hero-review-badges [data-name="Star 80%"] > div:last-child > div {
-    width: 100%;
-    height: 100%;
-  }
-
-  .stage .hero-review-badges [data-name="Star 80%"] > div:last-child {
-    clip-path: inset(0 20% 0 0);
   }
 }
 

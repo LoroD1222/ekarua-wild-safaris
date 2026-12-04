@@ -1,4 +1,5 @@
 import { getCountries, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js/min';
+import { safariCouplePhoto } from './couple-photos';
 
 export const experiences = {
   safari: { label: 'Wildlife safari', photo: '/figma/card-experience-category-d6274f9d32.webp' },
@@ -11,7 +12,7 @@ export type Experience = keyof typeof experiences;
 
 export const parties = [
   { value: 'solo', label: 'Solo', photo: '/figma/photo-guide-with-guest-0c2a682b78.webp' },
-  { value: 'partner', label: 'With a partner', photo: '/figma/card-itinerary-romantic-safari-and-beach-escape-386b99fd3d.webp' },
+  { value: 'partner', label: 'With a partner', photo: safariCouplePhoto.src },
   { value: 'family', label: 'As a family', photo: '/figma/photo1-4e4308144c.webp' },
   { value: 'group', label: 'With a group', photo: '/figma/photo1-92f6220992.webp' },
 ] as const;

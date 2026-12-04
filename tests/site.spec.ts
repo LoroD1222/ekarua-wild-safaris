@@ -59,6 +59,20 @@ test('Popular Safaris shows three distinct trips per category and scrolls on mob
   await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBe(0);
 });
 
+test('the View all safaris button stays fully visible when hovered', async ({ page }) => {
+  await page.setViewportSize({ width: 979, height: 1065 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/#view-all-safaris');
+  const button = page.locator('#view-all-safaris').getByRole('link', { name: 'View all safaris', exact: true });
+  await button.hover();
+  await expect(button).toHaveCSS('translate', '0px -2px');
+  expect(await button.evaluate(el => {
+    const bounds = el.getBoundingClientRect();
+    const center = bounds.left + bounds.width / 2;
+    return [bounds.top + 0.75, bounds.bottom - 0.75].every(y => el.contains(document.elementFromPoint(center, y)));
+  })).toBe(true);
+});
+
 test('the desktop homepage hero fits above the experiences and keeps its CTA labels white', async ({ page }) => {
   await page.setViewportSize({ width: 1206, height: 1065 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -140,8 +154,17 @@ test('homepage reviews show credited safari photos and destination hover uses th
   await expect(reviews.getByRole('link', { name: 'Read review on Tripadvisor' })).toHaveCount(3);
   const cards = reviews.locator('[data-name^="Card/Review"]');
   await expect(cards).toHaveCount(3);
-  for (const width of [1304, 390]) {
+  const partialStar = reviews.locator('[data-name="Badge/Tripadvisor"] [data-name="Star 80%"]');
+  for (const width of [1304, 979, 390]) {
     await page.setViewportSize({ width, height: 1065 });
+    expect(await partialStar.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return Array.from(el.querySelectorAll('img')).every(image => {
+        const imageBox = image.getBoundingClientRect();
+        return imageBox.width === box.width && imageBox.height === box.height;
+      });
+    })).toBe(true);
+    await expect(partialStar.locator(':scope > div:last-child')).toHaveCSS('clip-path', 'inset(0px 20% 0px 0px)');
     for (const card of await cards.all()) {
       const strip = card.locator('[data-name="Safari photos"]');
       await strip.scrollIntoViewIfNeeded();

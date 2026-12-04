@@ -117,7 +117,7 @@ export default function SectionPopularSafaris() {
           })}
         </CarouselViewport>
       </FilterCollection>
-      <div className="content-stretch flex gap-[20px] items-center justify-center overflow-clip relative shrink-0 w-full" data-node-id="124:504" data-name="Footer">
+      <div id="view-all-safaris" className="content-stretch flex gap-[20px] items-center justify-center relative shrink-0 w-full" data-node-id="124:504" data-name="Footer">
         <a href={"/safaris"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
           <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="124:506">
             View all safaris

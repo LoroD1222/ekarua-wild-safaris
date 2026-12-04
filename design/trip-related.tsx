@@ -2,6 +2,7 @@ import { HeadingScriptTitle } from '../components/section-heading';
 import Image from 'next/image';
 import { CatalogTripCard } from './catalog-trip-card';
 import type { ItineraryCard } from '../content/itineraries';
+import { serengetiCouplePhoto } from '../content/couple-photos';
 
 export default function SectionYouMightAlsoLike({ trips }: { trips?: ItineraryCard[] } = {}) {
   if (trips?.length === 0) return null;
@@ -124,7 +125,7 @@ export default function SectionYouMightAlsoLike({ trips }: { trips?: ItineraryCa
         </a>
         <a href={"/safaris/7-days-romantic-safari-and-beach-escape"} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={"Card/Itinerary – Romantic Safari and Beach Escape"} >
           <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-            <Image src={"/figma/card-itinerary-romantic-safari-and-beach-escape-386b99fd3d.webp"} alt={"Romantic Safari and Beach Escape"} className={"absolute max-w-none object-cover rounded-[28px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image {...serengetiCouplePhoto} alt="Two travelers at the Serengeti National Park entrance" className="absolute inset-x-0 bottom-0 h-[120%] w-full max-w-none object-cover max-[760px]:h-[163%]" sizes="(max-width: 760px) 100vw, 660px" />
             <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
           </div>
           <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="145:470" data-name="Frame">

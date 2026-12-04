@@ -5,6 +5,7 @@ import { Navigation } from '../components/navigation';
 import Image from 'next/image';
 import { safariBookingsRating } from '../components/review-marks';
 import { phone } from '../app/site';
+import { zanzibarCouplePhoto } from '../content/couple-photos';
 
 const imgRectangle52 = "/figma/rectangle52-9ec1122e6f.svg";
 export default function EkaruaAboutUs() {
@@ -256,7 +257,7 @@ create"
             </div>
           </a>
           <a href={"/zanzibar"} className={"flex-[1_0_0] h-[440px] min-w-px overflow-clip relative rounded-[28px]"} data-name={"Card/Experience category"} >
-            <Image src={"/figma/card-experience-category5-1dac31e5fd.webp"} alt="" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image {...zanzibarCouplePhoto} alt="" className="absolute inset-x-0 bottom-0 h-[135%] w-full max-w-none object-cover object-bottom pointer-events-none" sizes="(max-width: 760px) 100vw, 660px" />
             <div className="absolute inset-0" data-node-id="I151:303;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I151:303;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I151:303;100:418">
