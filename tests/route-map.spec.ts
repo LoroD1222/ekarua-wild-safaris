@@ -18,9 +18,9 @@ test('a mobile route-list tap previews the stop without opening an itinerary day
   await page.setViewportSize({ width: 516, height: 1065 });
   const map = await loadMap(page);
   const routeList = page.locator('[data-name="Your route"]');
-  const popup = map.locator('.leaflet-popup');
+  const stop = page.getByRole('region', { name: 'Selected route stop' });
   await routeList.getByTitle('Northern Serengeti (Kogatende)', { exact: true }).click();
-  await expect(popup).toHaveClass(/route-map-popup-below/);
+  await expect(stop).toContainText('Northern Serengeti (Kogatende)');
   const frame = (await map.boundingBox())!;
   for (const marker of await map.locator('.route-map-marker').all()) {
     const pin = (await marker.boundingBox())!;
@@ -30,17 +30,54 @@ test('a mobile route-list tap previews the stop without opening an itinerary day
 
   const day = page.locator('#trip-day-2');
   await routeList.getByTitle('Central Serengeti', { exact: true }).click();
-  await expect(popup).toContainText('Central Serengeti');
-  await expect(popup.locator('.route-map-stop-excerpt')).toBeHidden();
+  await expect(stop).toContainText('Central Serengeti');
   await expect(day).not.toHaveAttribute('open', '');
   await expect(page).toHaveURL(tripPath);
-  const [mapBounds, popupBounds] = await Promise.all([map.boundingBox(), popup.boundingBox()]);
-  expect(popupBounds!.height).toBeLessThan(mapBounds!.height / 2);
-  expect(popupBounds!.y + popupBounds!.height).toBeLessThan(mapBounds!.y + mapBounds!.height);
+  const [mapBounds, stopBounds] = await Promise.all([map.boundingBox(), stop.boundingBox()]);
+  expect(stopBounds!.y).toBeGreaterThanOrEqual(mapBounds!.y + mapBounds!.height);
 
-  await popup.getByRole('link', { name: 'View day 2' }).click();
+  await stop.getByRole('link', { name: 'View day 2' }).click();
   await expect(day).toHaveAttribute('open', '');
   await expect(page).toHaveURL(tripPath + '#trip-day-2');
+});
+
+test('desktop stop details keep the entire map and its controls clear while viewing a day', async ({ page }) => {
+  await page.setViewportSize({ width: 1380, height: 1065 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const map = await loadMap(page);
+  const canvas = map.locator('.route-map-canvas');
+  const selected = map.getByRole('button', { name: /3\. Northern Serengeti/ });
+  const stop = page.getByRole('region', { name: 'Selected route stop' });
+  const sidebar = page.locator('#itinerary [data-name="Sidebar (sticky)"]');
+  const fittedZoom = await canvas.getAttribute('data-zoom');
+  await selected.click();
+  await stop.getByRole('link', { name: 'View day 4' }).click();
+  await expect(page.locator('#trip-day-4')).toHaveAttribute('open', '');
+  await expect(selected).toHaveAttribute('aria-pressed', 'true');
+  await expect(canvas).toHaveAttribute('data-zoom', fittedZoom!);
+  expect(await sidebar.evaluate(el => {
+    const mapBounds = el.querySelector('.route-map')!.getBoundingClientRect();
+    const stopBounds = el.querySelector('.route-map-selection')!.getBoundingClientRect();
+    return stopBounds.top >= mapBounds.bottom;
+  })).toBe(true);
+  await expect(map.locator('.leaflet-popup-pane > *')).toHaveCount(0);
+  await expect(sidebar).toHaveCSS('position', 'sticky');
+  const sidebarTop = (await sidebar.boundingBox())!.y;
+  await page.evaluate(() => window.scrollBy({ top: 120, behavior: 'instant' }));
+  expect((await sidebar.boundingBox())!.y).toBeCloseTo(sidebarTop, 0);
+  for (const marker of await map.locator('.route-map-marker').all()) {
+    expect(await marker.evaluate(element => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+    })).toBe(true);
+  }
+  await map.getByRole('button', { name: 'Zoom in', exact: true }).click();
+  const zoomed = await canvas.getAttribute('data-zoom');
+  expect(Number(zoomed)).toBe(Number(fittedZoom) + 1);
+  await stop.getByRole('button', { name: 'Close stop' }).click();
+  await expect(stop).toBeHidden();
+  await expect(canvas).toHaveAttribute('data-zoom', zoomed!);
+  await expect(map.getByRole('button', { name: 'Fit route' })).toBeFocused();
 });
 
 test('route map pans, zooms, resets, selects stops and opens the correct day', async ({ page }) => {
@@ -72,10 +109,10 @@ test('route map pans, zooms, resets, selects stops and opens the correct day', a
   await north.focus();
   await page.keyboard.press('Enter');
   await expect(north).toHaveAttribute('aria-pressed', 'true');
-  const popup = map.locator('.leaflet-popup');
-  await expect(popup).toContainText('Northern Serengeti (Kogatende)');
-  for (const day of [3, 4, 5]) await expect(popup.getByRole('link', { name: `View day ${day}`, exact: true })).toBeVisible();
-  await popup.getByRole('link', { name: 'View day 4', exact: true }).click();
+  const stop = page.getByRole('region', { name: 'Selected route stop' });
+  await expect(stop).toContainText('Northern Serengeti (Kogatende)');
+  for (const day of [3, 4, 5]) await expect(stop.getByRole('link', { name: `View day ${day}`, exact: true })).toBeVisible();
+  await stop.getByRole('link', { name: 'View day 4', exact: true }).click();
   await expect(page).toHaveURL(tripPath + '#trip-day-4');
   await expect(page.locator('#trip-day-4')).toHaveAttribute('open', '');
   await page.locator('[data-name="Your route"]').getByTitle('Arusha', { exact: true }).click();
@@ -134,12 +171,11 @@ for (const width of [320, 1021, 1366, 1440]) {
     await centralMarker.click();
     await expect(centralRow).toHaveAttribute('aria-pressed', 'true');
     await expect(card.getByRole('heading')).toHaveText('Central Serengeti');
-    const popup = dialog.locator('.leaflet-popup');
-    await expect(popup).toContainText('Day 2');
+    await expect(card).toContainText('Day 2');
+    await expect(canvas.locator('.leaflet-popup-pane > *')).toHaveCount(0);
     const description = (await page.locator('#trip-day-2 p').allTextContents()).find(paragraph => paragraph.length > 100);
     expect(description).toBeTruthy();
     await expect(card).toContainText(description!);
-    expect((await popup.locator('.route-map-stop > p').last().textContent())!.length).toBeLessThanOrEqual(129);
     if (width === 1366) {
       await page.emulateMedia({ contrast: 'more' });
       const result = await new AxeBuilder({ page }).include('.route-map-dialog')
@@ -157,8 +193,7 @@ for (const width of [320, 1021, 1366, 1440]) {
     await centralRow.click();
     await expect(centralMarker).toHaveAttribute('aria-pressed', 'true');
     await expect(card.getByRole('link', { name: 'View itinerary day 2' })).toHaveAttribute('href', '#trip-day-2');
-    await canvas.scrollIntoViewIfNeeded();
-    await dialog.locator('.leaflet-popup').getByRole('link', { name: 'View day 2', exact: true }).click();
+    await card.getByRole('link', { name: 'View itinerary day 2' }).click();
     await expect(dialog).not.toBeVisible();
     await expect(page.locator('#trip-day-2')).toHaveAttribute('open', '');
     await expect(page.locator('#trip-day-2 > summary')).toBeFocused();
@@ -180,7 +215,7 @@ test('Arusha outbound and return visits have distinct selectable markers and det
   await last.click();
   await expect(sidebar.getByRole('button', { name: /5\s+Arusha\s+Day 7/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(first).toHaveAttribute('aria-pressed', 'false');
-  await expect(dialog.locator('.leaflet-popup')).toContainText('Day 7');
+  await expect(card).toContainText('Day 7');
   await card.getByRole('link', { name: 'View itinerary day 7' }).click();
   await expect(dialog).not.toBeVisible();
   await expect(page.locator('#trip-day-7 > summary')).toBeFocused();
@@ -214,7 +249,7 @@ test('route controls and stops remain available if map tiles are unavailable', a
   await expect(map.getByRole('status')).toContainText('Map background unavailable');
   await expect(map.locator('.route-map-marker')).toHaveCount(4);
   await map.getByRole('button', { name: /4\. Ngorongoro/ }).click();
-  await expect(map.locator('.leaflet-popup')).toContainText('Days 6–7');
+  await expect(page.getByRole('region', { name: 'Selected route stop' })).toContainText('Days 6–7');
 });
 
 test('desktop itinerary sidebar follows the page without its own scrolling region', async ({ page }) => {

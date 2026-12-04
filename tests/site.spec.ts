@@ -20,6 +20,7 @@ for (const { path } of pages) {
     });
     expect(await page.locator('img').evaluateAll(images => images.filter(image => !(image as HTMLImageElement).naturalWidth).length)).toBe(0);
     await expect(page.locator('[data-missing-asset]')).toHaveCount(0);
+    await expect(page.getByText(/^(Photo credits|Image attributions)$/i)).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 }
@@ -450,10 +451,8 @@ test('the safari catalog uses a distinct cover for every itinerary', async ({ pa
   expect(covers.get('/safaris/chemka-hot-spring')).toBe('/itinerary/chemka-hot-spring.webp');
   expect(covers.get('/safaris/lake-chala')).toBe('/itinerary/lake-chala.webp');
 
-  await expect(page.getByText('Photo credits', { exact: true })).toHaveCount(0);
   await page.goto('/safaris/lake-chala');
-  await page.getByText('Photo credits', { exact: true }).click();
-  await expect(page.getByRole('link', { name: /Aerial view of Lake Chala/ })).toHaveAttribute('href', /commons\.wikimedia\.org/);
+  await expect(page.getByText(/^(Photo credits|Image attributions)$/i)).toHaveCount(0);
 });
 
 test('review filtering and gallery', async ({ page }) => {
@@ -477,6 +476,7 @@ test('review filtering and gallery', async ({ page }) => {
 test('unmatched pages and missing itineraries show the branded 404', async ({ page }) => {
   for (const [path, width, link, destination] of [
     ['/a-page-that-does-not-exist', 1397, 'Back to home', '/'],
+    ['/image-attributions', 390, 'Back to home', '/'],
     ['/safaris/a-missing-itinerary', 390, 'Browse safaris', '/safaris'],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
@@ -538,7 +538,7 @@ test('itinerary map stops and inquiry success state', async ({ page }, info) => 
   await page.locator('.route-map').scrollIntoViewIfNeeded();
   await page.locator('.route-map-canvas[data-ready="true"]').waitFor();
   await page.locator('.route-map').getByRole('button', { name: /3\. Northern Serengeti/ }).click();
-  await page.locator('.route-map .leaflet-popup').getByRole('link', { name: 'View day 4', exact: true }).click();
+  await page.getByRole('region', { name: 'Selected route stop' }).getByRole('link', { name: 'View day 4', exact: true }).click();
   await expect(page).toHaveURL(tripPath + '#trip-day-4');
   await expect(page.locator('#trip-day-4')).toHaveAttribute('open', '');
   await info.attach('itinerary-stop', { body: await page.locator('#trip-day-4').screenshot(), contentType: 'image/png' });

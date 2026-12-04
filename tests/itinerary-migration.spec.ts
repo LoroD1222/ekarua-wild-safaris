@@ -86,7 +86,7 @@ test('Wildlife and Bushmen route opens the right day, fits mobile, and sends the
   const map = page.locator('.route-map');
   await map.scrollIntoViewIfNeeded();
   await map.getByRole('button', { name: /2\. Lake Eyasi/ }).click();
-  await map.getByRole('link', { name: 'View day 3' }).click();
+  await page.getByRole('region', { name: 'Selected route stop' }).getByRole('link', { name: 'View day 3' }).click();
   await expect(page.locator('#trip-day-3')).toHaveAttribute('open', '');
   await expect(page.locator('#trip-day-3')).toContainText('Datoga');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
@@ -105,9 +105,9 @@ test('Classic Safari map includes the return to Arusha and opens the departure d
   const route = map.locator('.leaflet-overlay-pane path');
   await expect(route).toHaveAttribute('d', /^M([^L]+)(?:L[^L]+){2}L\1$/);
   await map.getByRole('button', { name: '1. Arusha, Days 1 & 3' }).click();
-  const popup = map.locator('.leaflet-popup');
-  await expect(popup.getByRole('link', { name: 'View day 1' })).toBeVisible();
-  await popup.getByRole('link', { name: 'View day 3' }).click();
+  const stop = page.getByRole('region', { name: 'Selected route stop' });
+  await expect(stop.getByRole('link', { name: 'View day 1' })).toBeVisible();
+  await stop.getByRole('link', { name: 'View day 3' }).click();
   await expect(page.locator('#trip-day-3')).toHaveAttribute('open', '');
   await expect(page.locator('#trip-day-3')).toContainText('return to Arusha');
   await page.setViewportSize({ width: 390, height: 844 });

@@ -214,7 +214,7 @@ test('map day links use brand colors and honor increased contrast in both map vi
     if(expanded)await map.getByRole('button',{name:'Expand map'}).click();
     const canvas=expanded?page.getByRole('region',{name:'Expanded safari route map'}):map.getByRole('region',{name:'Interactive safari route map'});
     await canvas.getByRole('button',{name:/3\. Northern Serengeti/}).click();
-    const day=canvas.getByRole('link',{name:'View day 3'});
+    const day=page.getByRole('link',{name:expanded?'View itinerary day 3':'View day 3',exact:true});
     await expect(day).toHaveCSS('color','rgb(255, 255, 255)');
     await expect(day).toHaveCSS('background-color','rgb(254, 142, 1)');
     await page.emulateMedia({ contrast: 'more' });

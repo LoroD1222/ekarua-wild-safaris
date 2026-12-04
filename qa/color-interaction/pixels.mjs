@@ -2,7 +2,7 @@ export function readRuns(sections) {
   const walker = document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const rows = [];
   const dialog=document.querySelector('dialog[open]');
-  const overlays=Array.from(document.querySelectorAll('.mobile-menu[open] > nav,.safari-menu[open] .safari-options,.trip-nav,.leaflet-popup')).filter(el=>el.checkVisibility());
+  const overlays=Array.from(document.querySelectorAll('.mobile-menu[open] > nav,.safari-menu[open] .safari-options,.trip-nav')).filter(el=>el.checkVisibility());
   function covered(el,rect){
     return overlays.filter(other=>!other.contains(el)).map(other=>other.getBoundingClientRect())
       .filter(r=>r.right>rect.left && r.left<rect.right && r.bottom>rect.top && r.top<rect.bottom)

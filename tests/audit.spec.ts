@@ -113,7 +113,7 @@ for (const route of pages) {
             await expect(page.locator('.route-map-dialog')).not.toBeVisible();
           } else if (name === 'Fit route') {
             await activate(button);
-            await expect(page.locator('.route-map .leaflet-popup')).toHaveCount(0);
+            await expect(page.getByRole('region', { name: 'Selected route stop' })).toHaveCount(0);
           } else if (name === 'Zoom in' || name === 'Zoom out') {
             const canvas = page.locator('.route-map > .route-map-canvas');
             const zoom = Number(await canvas.getAttribute('data-zoom'));
@@ -121,7 +121,7 @@ for (const route of pages) {
             await expect.poll(async () => Number(await canvas.getAttribute('data-zoom'))).toBe(zoom + (name === 'Zoom in' ? 1 : -1));
           } else if (name === 'Close stop') {
             await activate(button);
-            await expect(page.locator('.route-map .leaflet-popup')).toHaveCount(0);
+            await expect(page.getByRole('region', { name: 'Selected route stop' })).toHaveCount(0);
           } else if (await button.getAttribute('aria-pressed') !== null) {
             await activate(button);
             await expect(button).toHaveAttribute('aria-pressed', 'true');

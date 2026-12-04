@@ -26,21 +26,19 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
       if (!sidebar) return;
       const offset = Number.parseFloat(getComputedStyle(sidebar).top);
       if (!Number.isFinite(offset)) {
-        sidebar.removeAttribute('data-sticky-fit');
+        sidebar.style.removeProperty('--sidebar-space');
         sidebar.style.removeProperty('--sidebar-map-space');
         return;
       }
       const bounds = sidebar.getBoundingClientRect();
       // Sticky offsets are in the stage's coordinates while the viewport is unscaled.
       const scale = sidebar.offsetWidth ? bounds.width / sidebar.offsetWidth : 1;
-      const available = Math.floor((innerHeight - 12) / scale - offset);
-      if (map && Number.isFinite(available)) {
-        const mapSpace = available - (sidebar.offsetHeight - map.offsetHeight);
-        const minMapHeight = Number.parseFloat(getComputedStyle(map).minHeight);
+      const available = Math.max(0, Math.floor((innerHeight - 12) / scale - offset));
+      sidebar.style.setProperty('--sidebar-space', `${available}px`);
+      if (map) {
+        // The full content height includes the quote and any selected stop below the map.
+        const mapSpace = available - (sidebar.scrollHeight - map.offsetHeight);
         sidebar.style.setProperty('--sidebar-map-space', `${mapSpace}px`);
-        sidebar.toggleAttribute('data-sticky-fit', mapSpace >= minMapHeight);
-      } else {
-        sidebar.toggleAttribute('data-sticky-fit', sidebar.offsetHeight <= available);
       }
     }
     function measure() {
@@ -60,7 +58,7 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
     const resize = new ResizeObserver(measureLayout);
     targets.forEach(el => { if (el) resize.observe(el); });
     resize.observe(nav);
-    if (sidebar) resize.observe(sidebar);
+    if (sidebar) Array.from(sidebar.children).forEach(el => resize.observe(el));
     window.addEventListener('resize', measureLayout);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('hashchange', schedule);
@@ -68,7 +66,7 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
     return () => {
       resize.disconnect();
       cancelAnimationFrame(frame);
-      sidebar?.removeAttribute('data-sticky-fit');
+      sidebar?.style.removeProperty('--sidebar-space');
       sidebar?.style.removeProperty('--sidebar-map-space');
       stage?.style.removeProperty('--trip-nav-height');
       window.removeEventListener('resize', measureLayout);

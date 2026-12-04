@@ -57,7 +57,7 @@ async function capture(item) {
       await page.getByRole('button', { name: 'Expand map' }).click();
       const dialog = page.getByRole('dialog');
       await dialog.getByRole('button', { name: /^2\. Central Serengeti/ }).click();
-      await dialog.locator('.leaflet-popup').waitFor();
+      await dialog.getByRole('region', { name: 'Selected destination' }).getByRole('link', { name: 'View itinerary day 2' }).waitFor();
     }
     const target = page.locator(selector).first();
     await target.scrollIntoViewIfNeeded();

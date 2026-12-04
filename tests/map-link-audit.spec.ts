@@ -11,7 +11,7 @@ for (const method of ['mouse', 'touch', 'keyboard'] as const) {
       viewport: method === 'touch' ? { width: 375, height: 812 } : { width: 1440, height: 900 },
     });
 
-    test('each popup link reveals its itinerary day in both map views', async ({ page }) => {
+    test('each selected stop link reveals its itinerary day in both map views', async ({ page }) => {
       test.setTimeout(150_000);
       await page.goto(tripPath);
       const inlineMap = page.locator('.route-map');
@@ -40,7 +40,8 @@ for (const method of ['mouse', 'touch', 'keyboard'] as const) {
             await activate(map.getByRole('button', { name: 'Fit route' }));
             const marker = map.getByRole('button', { name: new RegExp('^' + (index + 1) + '\\. ') });
             await activate(marker);
-            const link = map.getByRole('link', { name: 'View day ' + day, exact: true });
+            const panel = expanded ? dialog.getByRole('region', { name: 'Selected destination' }) : page.getByRole('region', { name: 'Selected route stop' });
+            const link = panel.getByRole('link', { name: expanded ? `View itinerary day ${day}` : `View day ${day}`, exact: true });
             await expect(link).toHaveAttribute('href', '#trip-day-' + day);
             await activate(link);
             await expect(page).toHaveURL(new RegExp('#trip-day-' + day + '$'));

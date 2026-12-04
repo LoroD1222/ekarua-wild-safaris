@@ -22,7 +22,7 @@ try {
   await page.locator('[data-name="Route map card"]').screenshot({ path: `${output}/route-1021.png` });
   await page.locator('#trip-day-1 summary .meal-badges').screenshot({ path: `${output}/meals-day-1.png` });
   await page.locator('.route-map').getByRole('button', { name: /3\. Northern Serengeti/ }).click();
-  await page.locator('.route-map .leaflet-popup').waitFor();
+  await page.getByRole('region', { name: 'Selected route stop' }).waitFor();
   await page.waitForFunction(() => [...document.querySelectorAll('.route-map .leaflet-tile')].every(tile => tile.complete && tile.naturalWidth));
   await page.locator('[data-name="Route map card"]').screenshot({ path: `${output}/route-selected-1021.png` });
   await page.getByRole('button', { name: 'Expand map', exact: true }).click();

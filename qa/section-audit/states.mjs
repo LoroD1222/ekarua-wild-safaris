@@ -109,23 +109,8 @@ export async function captureStates(page,row,dir,onState) {
       await map.scrollIntoViewIfNeeded();
       await map.locator('.route-map-canvas[data-ready=true]').first().waitFor();
       await map.getByRole('button',{name:/3\. Northern Serengeti/}).click();
-      const popup=map.locator('.leaflet-popup');
-      await expect(popup).toBeVisible();
-      // Leaflet pans a popup into view using JavaScript, independently of CSS reduced motion.
-      await popup.evaluate(element=>new Promise((resolve,reject)=>{
-        const deadline=performance.now()+5000;
-        let last='',steady=0;
-        function sample() {
-          if(!element.isConnected||performance.now()>deadline) {reject(Error('Map popup did not settle'));return;}
-          const {x,y}=element.getBoundingClientRect();
-          const position=x+','+y;
-          steady=position===last?steady+1:0;
-          last=position;
-          if(steady>=8) resolve(); else requestAnimationFrame(sample);
-        }
-        requestAnimationFrame(sample);
-      }));
-      await snap('selected-stop',map);
+      await expect(page.getByRole('region',{name:'Selected route stop'})).toBeVisible();
+      await snap('selected-stop',page.locator('[data-name="Route map card"]'));
       await button('Expand map').click();
       try {
         await page.waitForFunction(()=>{

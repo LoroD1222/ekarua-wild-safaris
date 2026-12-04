@@ -14,7 +14,6 @@ import Included from '../../../design/trip-included';
 import Reviews from '../../../design/trip-testimonials';
 import Related from '../../../design/trip-related';
 import Faq from '../../../design/faq';
-import { ItineraryPhotoCredits } from '../../../design/itinerary-photo-credits';
 import { siteUrl, tripPath } from '../../site';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -72,7 +71,6 @@ export default async function ItineraryPage(props: Props) {
   const alternatives = cards.filter(card => card.slug !== trip.slug);
   const sameCategory = alternatives.filter(card => card.category === trip.category);
   const related = [...sameCategory, ...alternatives.filter(card => card.category !== trip.category)].slice(0, 3);
-  const creditedPhotos = [cover, ...related.map(tripCover)].filter(photo => photo.credit);
   const note = trip.slug === '4-days-tanzanias-iconic-safari-circuit'
     ? 'The four-day package also lists a fifth departure day. Your planner will confirm the duration and return transfer in your quote.'
     : undefined;
@@ -88,7 +86,6 @@ export default async function ItineraryPage(props: Props) {
       <Reviews />
       <Related trips={related} />
       <Faq />
-      {creditedPhotos.length > 0 && <div className="px-[100px] pb-8"><ItineraryPhotoCredits photos={creditedPhotos} /></div>}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     </main>
   </div>;
