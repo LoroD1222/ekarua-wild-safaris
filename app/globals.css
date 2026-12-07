@@ -445,6 +445,10 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .stage :is([data-name="Section/Best time to climb"],[data-name="Section/Best time to visit"]) div:has(> [data-name^="Legend/"]) { flex-wrap: wrap; }
   .stage [data-name="Heading/Script title"] p { margin-bottom: -4px; }
 }
+@media (max-width: 1023px) {
+  .stage [data-node-id="145:152"] { flex-direction: column; align-items: stretch; }
+  .stage [data-name="Not included"] { width: 100%; }
+}
 @media (max-width: 920px) {
   .stage [data-name="CTA card"] { flex-direction: column; }
   .stage [data-name="CTA card"] > [data-name="Photo side"] {
@@ -457,10 +461,10 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   }
   .stage [data-name="CTA card"] > [data-name="Content"] { width: 100%; }
   .stage :is([data-name="Section/Overview"],[data-name="Section/Intro"],[data-name="Section/Who we are"],[data-name="Section/Why travel with us"]) { flex-direction: column; align-items: stretch; }
-  .stage :is([data-name="Section/Why travel with us"] > div:first-child,[data-name="Gallery"],[data-name="Sidebar (sticky)"],[data-name="Not included"]) { width: 100%; }
+  .stage :is([data-name="Section/Why travel with us"] > div:first-child,[data-name="Gallery"],[data-name="Sidebar (sticky)"]) { width: 100%; }
   .stage [data-name="Altitude graphic"] { width: 100%; }
   .stage [data-name="Altitude graphic"] > :first-child { width: 100%; }
-  .stage [data-name="Section/Itinerary"] > [data-name="Columns"], .stage [data-node-id="145:152"] { flex-direction: column; align-items: stretch; }
+  .stage [data-name="Section/Itinerary"] > [data-name="Columns"] { flex-direction: column; align-items: stretch; }
   .stage [data-name="Section/Why travel with us"] { padding-block: 40px; }
   .stage [data-name="Heading/Script title"] { width: auto; min-width: 0; }
   .stage [data-name^="Section/"] > :first-child:has(> [data-name="Heading/Script title"]):not(.flex-col) { flex-direction: column; align-items: flex-start; gap: 18px; }

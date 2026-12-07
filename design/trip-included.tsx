@@ -8,7 +8,7 @@ export default function SectionWhatsIncluded({ included = maraIncluded, excluded
     <section className={"content-stretch flex flex-col gap-[40px] items-start pb-[180px] pt-[40px] px-[100px] relative w-full"} data-node-id="145:148" data-name="Section/What's included" id={"included"}>
       <HeadingScriptTitle highlight="included" className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 w-[620px]" script="Good to know" title="What's included" />
       <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="145:152" data-name="Frame">
-        <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-start min-w-px overflow-clip px-[36px] py-[32px] relative rounded-[32px]" data-node-id="145:153" data-name="Included">
+        <div className="@container bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-start min-w-px overflow-clip px-[36px] py-[32px] relative rounded-[32px]" data-node-id="145:153" data-name="Included">
           <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="145:154" data-name="Frame">
             <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[40px]" data-node-id="145:155" data-name="Frame">
               <div className="relative shrink-0 size-[20px]" data-node-id="145:156" data-name="Frame">
@@ -156,8 +156,15 @@ export default function SectionWhatsIncluded({ included = maraIncluded, excluded
               </div>
             </div>
           </div> : (
-            <ul className="grid list-disc gap-2 rounded-[24px] bg-[#f9f3e8] py-5 pl-10 pr-5 text-[0.875rem]">
-              {included.map((item, index) => <li key={index}>{item}</li>)}
+            <ul role="list" className="grid w-full gap-x-7 gap-y-4 rounded-[24px] bg-[#f9f3e8] p-5 font-[Poppins] text-[0.875rem] leading-[1.45] @min-[36rem]:grid-cols-2">
+              {included.map((item, index) => (
+                <li key={index} className="flex min-w-0 items-start gap-2.5">
+                  <span aria-hidden="true" className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#fe8e01]">
+                    <Image src="/figma/frame2-534aeea41a.svg" alt="" width={12} height={12} unoptimized />
+                  </span>
+                  <span className="min-w-0 wrap-anywhere">{item}</span>
+                </li>
+              ))}
             </ul>
           )}
         </div>
@@ -174,11 +181,11 @@ export default function SectionWhatsIncluded({ included = maraIncluded, excluded
           </div>
           <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="145:209" data-name="Frame" />
           {excluded.map((item, index) => (
-            <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" key={index} data-name="Frame">
-              <div className="relative shrink-0 size-[14px]" data-name="Frame">
+            <div className="flex w-full items-start gap-[10px]" key={index} data-name="Frame">
+              <div className="relative mt-[4px] shrink-0 size-[14px]" data-name="Frame">
                 <Image src={"/figma/frame6-5440ba1f46.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
               </div>
-              <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-[rgba(249,243,232,0.85)] whitespace-nowrap">
+              <p className="min-w-0 font-[Poppins] font-medium leading-[normal] text-[0.9375rem] text-[rgba(249,243,232,0.85)] wrap-anywhere">
                 {item}
               </p>
             </div>

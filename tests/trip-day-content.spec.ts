@@ -1,6 +1,49 @@
 import { test, expect } from '@playwright/test';
 import { tripPath } from '../app/site';
 
+test('Romantic Safari inclusions fill the card and exclusions wrap at each width', async ({ page }) => {
+  await page.goto('/safaris/7-days-romantic-safari-and-beach-escape#included');
+  await page.evaluate(() => document.fonts.ready);
+
+  const included = page.locator('#included [data-name="Included"]');
+  const list = included.getByRole('list');
+  const excluded = page.locator('#included [data-name="Not included"]');
+  await expect(list.getByText('Domestic flights from Arusha to Zanzibar.')).toBeVisible();
+  await expect(excluded.getByText('Optional activities (e.g., hot air balloon rides, cultural visits).')).toBeVisible();
+
+  for (const [width, columns] of [[1920, 2], [1440, 2], [1024, 1], [921, 2], [390, 1]]) {
+    await page.setViewportSize({ width, height: 960 });
+    const layout = await list.evaluate(element => {
+      const card = element.parentElement!;
+      const { paddingLeft, paddingRight } = getComputedStyle(card);
+      return {
+        listWidth: element.getBoundingClientRect().width,
+        contentWidth: card.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight),
+        columns: getComputedStyle(element).gridTemplateColumns.split(' ').length,
+      };
+    });
+    expect(Math.abs(layout.listWidth - layout.contentWidth), `inclusions width at ${width}px`).toBeLessThan(1);
+    expect(layout.columns, `inclusion columns at ${width}px`).toBe(columns);
+
+    const includedBox = (await included.boundingBox())!;
+    const excludedBox = (await excluded.boundingBox())!;
+    if (width < 1024) {
+      expect(excludedBox.y).toBeGreaterThan(includedBox.y + includedBox.height);
+      expect(excludedBox.width).toBeCloseTo(includedBox.width, 0);
+    } else {
+      expect(excludedBox.x).toBeGreaterThan(includedBox.x + includedBox.width);
+    }
+
+    const overflowing = await excluded.locator(':scope > div > p').evaluateAll(items => items.filter(item => {
+      const box = item.getBoundingClientRect();
+      const text = document.createRange();
+      text.selectNodeContents(item);
+      return [...text.getClientRects()].some(line => line.left < box.left - 1 || line.right > box.right + 1);
+    }).map(item => item.textContent));
+    expect(overflowing, `exclusions at ${width}px`).toEqual([]);
+  }
+});
+
 for (const width of [320, 375, 768, 909, 1021, 1440]) {
   test(`all seven itinerary days and lower-page cards fit at ${width}px`, async ({ page }) => {
     await page.setViewportSize({width, height: 969});
