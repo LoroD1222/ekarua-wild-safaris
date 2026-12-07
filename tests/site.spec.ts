@@ -3,6 +3,8 @@ import { chromium, test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { pages, tripPath } from '../app/site';
 
+const navigationLabels = ['Home', 'Safaris', 'Zanzibar', 'Kilimanjaro', 'Destinations', 'Reviews', 'About', 'Contact'];
+
 for (const { path } of pages) {
   test(`route ${path} renders its content and assets`, async ({ page }) => {
     const errors: string[] = [];
@@ -298,7 +300,7 @@ test('desktop header links, itinerary navigation and accordion', async ({ page }
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(nav.locator('details')).toHaveCount(0);
   await expect(page.locator('.site-logo img')).toHaveAttribute('src', '/figma/ekarua-header-logo.webp');
-  await expect(nav.getByRole('link', { name: 'Day Trips', exact: true })).toHaveCount(0);
+  await expect(nav.getByRole('link')).toHaveText(navigationLabels);
   const about = nav.getByRole('link', { name: 'About', exact: true });
   await about.press('Enter');
   await expect(page).toHaveURL('/about');
@@ -327,7 +329,7 @@ test('mobile navigation, FAQ and inquiry feedback', async ({ page }) => {
   await page.goto('/');
   await page.locator('.mobile-menu summary').first().click();
   const nav = page.getByRole('navigation', { name: 'Mobile navigation' });
-  await expect(nav.getByRole('link', { name: 'Day Trips', exact: true })).toHaveCount(0);
+  await expect(nav.getByRole('link')).toHaveText([...navigationLabels, 'Plan Your Trip']);
   await expect(nav.getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', '/about');
   await nav.getByText('Reviews').click();
   await expect(page).toHaveURL('/reviews');

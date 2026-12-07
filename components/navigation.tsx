@@ -9,7 +9,7 @@ import { plannerPath } from '../app/site';
 const arrow = '/figma/frame1-f03e1c299c.svg';
 
 const links = [
-  ['Destinations', '/#destinations'], ['Zanzibar', '/zanzibar'],
+  ['Zanzibar', '/zanzibar'], ['Kilimanjaro', '/climbing'], ['Destinations', '/#destinations'],
   ['Reviews', '/reviews'], ['About', '/about'], ['Contact', '/#contact'],
 ] as const;
 
@@ -51,7 +51,6 @@ export function Navigation() {
     <>
       <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} onClick={close}>Home</Link>
       <Link href="/safaris" aria-current={pathname === '/safaris' || pathname.startsWith('/safaris/') ? 'page' : undefined} onClick={close}>Safaris</Link>
-      <Link href="/climbing" aria-current={pathname === '/climbing' ? 'page' : undefined} onClick={close}>Kilimanjaro</Link>
       {links.map(([label, href]) => (
         <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={close}>{label}</Link>
       ))}
