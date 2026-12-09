@@ -6,6 +6,7 @@ export const whatsappNumber = phone.replace(/\D/g, '');
 export const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 export const whatsappMessage = "Hello Ekarua Wild Safaris! I'd like help planning a trip to Tanzania.";
 export const plannerPath = '/plan-your-trip';
+export const communityPath = '/community';
 export const tripPath = '/safaris/wildebeest-migration-mara-river-crossing';
 
 export const pages = [
@@ -14,6 +15,7 @@ export const pages = [
   { path: tripPath, title: '7-Day Wildebeest Migration Safari at the Mara River', description: 'Follow the Great Migration through the northern Serengeti on a seven-day private itinerary centered on the Mara River crossing.' },
   { path: '/reviews', title: 'Guest Reviews', description: 'Read guest stories about Tanzania wildlife safaris, mountain climbs, honeymoons and Zanzibar trips.' },
   { path: '/about', title: 'About Our Tanzania Safari Company', description: 'Meet the Arusha-based team behind private Tanzania safaris, Kilimanjaro and Mount Meru climbs, and Zanzibar escapes.' },
+  { path: communityPath, title: 'Return to the Community', description: 'Learn how Ekarua Wild Safaris supports essential medicines, shaded learning spaces, and school meals in rural Tanzania.' },
   { path: '/climbing', title: 'Climb Kilimanjaro and Mount Meru', description: 'Compare Kilimanjaro trekking routes and explore Mount Meru climbs, preparation and the best times to go.' },
   { path: '/zanzibar', title: 'Zanzibar Beach Holidays', description: 'Explore Zanzibar beach holidays, Stone Town, island experiences and ways to combine a beach stay with a Tanzania safari.' },
   { path: '/terms-conditions', title: 'Terms & Conditions', description: 'Read Ekarua Wild Safaris booking terms, including deposits, payments, changes, cancellations and travel insurance.' },
