@@ -200,10 +200,16 @@ export default function SectionPageFinish() {
           </div>
         </div>
         <div className="bg-[rgba(249,243,232,0.12)] h-px relative shrink-0 w-full" data-node-id="122:550" data-name="Rectangle" />
-        <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="122:551" data-name="Bottom bar">
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(249,243,232,0.55)] whitespace-nowrap" data-node-id="122:552">
-            © 2026 Ekarua Wild Safaris. All rights reserved.
-          </p>
+        <div id="footer-bottom" className="content-stretch flex flex-wrap items-center justify-between gap-x-4 gap-y-3 relative shrink-0 w-full" data-node-id="122:551" data-name="Bottom bar">
+          <div className="footer-copyright">
+            <p className="[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-[rgba(249,243,232,0.55)] whitespace-nowrap" data-node-id="122:552">
+              © 2026 Ekarua Wild Safaris. All rights reserved.
+            </p>
+            <a className="footer-credit" href="https://www.safaridigital.co.tz/" target="_blank" rel="noopener noreferrer" aria-label="Website by Safari Digital">
+              <span>Website by</span>
+              <Image src="/safari-digital-elephant.svg" alt="" width={317} height={248} unoptimized />
+            </a>
+          </div>
           <div className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0" data-node-id="122:553" data-name="Frame">
             <div className="relative shrink-0 size-[16px]" data-node-id="122:554" data-name="Frame">
               <Image src={"/figma/frame8-b3aaea3b6f.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />
