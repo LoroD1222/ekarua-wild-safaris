@@ -83,6 +83,8 @@
 }
 
 .button:hover { background: #ffa325; }
+.homeCopy .button { color: var(--white); }
+
 .arrow {
   display: grid;
   width: 42px;
