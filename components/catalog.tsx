@@ -27,7 +27,11 @@ function useCollection() {
 
 const choices: Record<string, string[]> = {
   'Trip type': ['All trips', 'Wildlife', 'Great Migration', 'Kilimanjaro', 'Honeymoon', 'Cultural', 'Day trips', 'Southern Circuit', 'Mount Meru', 'Zanzibar'],
-  Destination: ['All destinations', 'Serengeti', 'Ngorongoro', 'Tarangire', 'Kilimanjaro', 'Zanzibar', 'Ndutu', 'Arusha', 'Lake Eyasi', 'Lake Manyara', 'Lake Chala', 'Longido', 'Mikumi', 'Nyerere', 'Ruaha', 'Mount Meru', 'Maasai Mara', 'Lake Nakuru', 'Amboseli'],
+  Destination: [
+    'All destinations', 'Serengeti', 'Ngorongoro', 'Tarangire', 'Kilimanjaro', 'Zanzibar', 'Ndutu', 'Arusha',
+    'Lake Eyasi', 'Lake Manyara', 'Lake Chala', 'Longido', 'Mikumi', 'Nyerere', 'Ruaha', 'Mount Meru',
+    'Maasai Mara', 'Lake Nakuru', 'Amboseli', 'Lake Natron', 'Mulala Village', 'Udzungwa', 'Dar es Salaam',
+  ],
   Duration: ['Any length', '1–4 days', '5–7 days', '8+ days'],
   Budget: ['Any budget', 'Up to $3,000', '$3,001–$5,000', 'Over $5,000', 'Price on request'],
 };

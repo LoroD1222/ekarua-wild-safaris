@@ -393,13 +393,13 @@ test('safari catalog responds to hover, keyboard, filtering, sorting and paginat
   await page.setViewportSize({ width: 1302, height: 1065 });
   await page.emulateMedia({ reducedMotion: 'no-preference', contrast: 'no-preference' });
   await page.goto('/safaris?type=Great+Migration');
-  await expect(page.getByRole('status')).toHaveText('Showing 8 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 11 itineraries');
   const wildlife = page.getByRole('button', { name: 'Wildlife', exact: true });
   await wildlife.hover();
   await expect(wildlife).toHaveCSS('background-color', 'rgb(255, 244, 228)');
   await wildlife.click();
   await expect(wildlife).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('status')).toHaveText('Showing 13 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 24 itineraries');
 
   const field = page.locator('[data-name="Filter/Duration"]');
   const duration = field.getByLabel('Duration');
@@ -418,7 +418,7 @@ test('safari catalog responds to hover, keyboard, filtering, sorting and paginat
   await search.hover();
   await expect(search).toHaveCSS('translate', '0px -2px');
   await search.click();
-  await expect(page.getByRole('status')).toHaveText('Showing 9 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 12 itineraries');
 
   const sort = page.getByLabel('Sort by:');
   const selectedSort = page.locator('.catalog-sort-value');

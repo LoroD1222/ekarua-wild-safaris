@@ -197,7 +197,7 @@ test('all catalog filters, combinations, reset and empty state', async ({ page }
     await expect(form.getByLabel(label, { exact: true })).toHaveValue('');
   }
   await page.getByRole('button', { name: 'Great Migration', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('Showing 8 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 11 itineraries');
   await page.getByRole('button', { name: 'All', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText(`Showing ${itineraries.length} itineraries`);
 });
@@ -315,7 +315,7 @@ test('all review categories and catalog sort modes show the expected content', a
   await page.getByLabel('Sort by:').selectOption('Most recent');
   await expect(reviews).toHaveCount(9);
   await page.goto('/safaris');
-  for (const [label, count] of [['All', itineraries.length], ['Wildlife', 13], ['Great Migration', 8], ['Kilimanjaro', 6], ['Honeymoon', 4], ['Cultural', 4], ['Day trips', 6]] as const) {
+  for (const [label, count] of [['All', itineraries.length], ['Wildlife', 24], ['Great Migration', 11], ['Kilimanjaro', 6], ['Honeymoon', 4], ['Cultural', 6], ['Day trips', 6]] as const) {
     await page.getByRole('button', { name: label, exact: true }).click();
     await expect(page.getByRole('status')).toHaveText(`Showing ${count} itineraries`);
   }
