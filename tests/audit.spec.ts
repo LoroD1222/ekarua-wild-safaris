@@ -186,7 +186,7 @@ test('all catalog filters, combinations, reset and empty state', async ({ page }
   await form.getByRole('button', { name: 'Search' }).click();
   await expect(page.getByRole('status')).toHaveText('Showing 4 itineraries');
   await expect(page.locator('.catalog-grid')).toContainText('Serengeti Fly-In, Fly-Out Safari');
-  await page.getByLabel('Destination', { exact: true }).selectOption('Kilimanjaro');
+  await page.getByLabel('Destination', { exact: true }).selectOption('Lake Chala');
   await form.getByRole('button', { name: 'Search' }).click();
   await expect(page.getByRole('status')).toHaveText('Showing 0 itineraries');
   await expect(page.getByText('There are no itineraries for these filters.')).toBeVisible();
