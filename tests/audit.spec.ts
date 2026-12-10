@@ -137,7 +137,7 @@ for (const route of pages) {
             await expect(page.getByRole('status')).toContainText('Showing');
           } else if (name === 'Clear filters') {
             await activate(button);
-            await expect(page.getByRole('status')).toHaveText('Showing 43 itineraries');
+            await expect(page.getByRole('status')).toHaveText(`Showing ${itineraries.length} itineraries`);
           } else if (name === 'Collapse all days') {
             await activate(button);
             await expect(page.locator('details.trip-day[open]')).toHaveCount(0);
@@ -173,7 +173,7 @@ test('all catalog filters, combinations, reset and empty state', async ({ page }
       await expect(page.getByRole('status')).toContainText('Showing');
       if (value) {
         await page.getByRole('button', { name: 'Clear filters' }).click();
-        await expect(page.getByRole('status')).toHaveText('Showing 43 itineraries');
+        await expect(page.getByRole('status')).toHaveText(`Showing ${itineraries.length} itineraries`);
       }
     }
   }
@@ -197,9 +197,9 @@ test('all catalog filters, combinations, reset and empty state', async ({ page }
     await expect(form.getByLabel(label, { exact: true })).toHaveValue('');
   }
   await page.getByRole('button', { name: 'Great Migration', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('Showing 6 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 8 itineraries');
   await page.getByRole('button', { name: 'All', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('Showing 43 itineraries');
+  await expect(page.getByRole('status')).toHaveText(`Showing ${itineraries.length} itineraries`);
 });
 
 test('gallery navigation, form loading, errors, success and focus', async ({ page }) => {
@@ -315,7 +315,7 @@ test('all review categories and catalog sort modes show the expected content', a
   await page.getByLabel('Sort by:').selectOption('Most recent');
   await expect(reviews).toHaveCount(9);
   await page.goto('/safaris');
-  for (const [label, count] of [['All', 43], ['Wildlife', 8], ['Great Migration', 6], ['Kilimanjaro', 6], ['Honeymoon', 4], ['Cultural', 4], ['Day trips', 6]] as const) {
+  for (const [label, count] of [['All', itineraries.length], ['Wildlife', 13], ['Great Migration', 8], ['Kilimanjaro', 6], ['Honeymoon', 4], ['Cultural', 4], ['Day trips', 6]] as const) {
     await page.getByRole('button', { name: label, exact: true }).click();
     await expect(page.getByRole('status')).toHaveText(`Showing ${count} itineraries`);
   }

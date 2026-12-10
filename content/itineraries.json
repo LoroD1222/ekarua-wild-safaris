@@ -3038,5 +3038,1171 @@
       "Additional activities not mentioned in the itinerary",
       "Any meals not specified in the itinerary"
     ]
+  },
+  {
+    "slug": "4-days-affordable-northern-circuit-wonders",
+    "title": "Affordable Safari to the Northern Circuit Wonders",
+    "category": "Wildlife",
+    "days": 4,
+    "destination": [
+      "Arusha",
+      "Tarangire",
+      "Serengeti",
+      "Ngorongoro"
+    ],
+    "cover": {
+      "src": "/figma/photo1-92f6220992.webp",
+      "alt": "Safari guests beside a four-wheel-drive vehicle under acacia trees"
+    },
+    "price": 0,
+    "overview": [
+      "Join a four-day group safari from Arusha. Start among the baobabs of Tarangire, spend two days on game drives in the Serengeti and finish on the floor of Ngorongoro Crater."
+    ],
+    "stages": [
+      {
+        "label": "Day 1",
+        "name": "Arusha to Tarangire National Park",
+        "place": "Tarangire National Park",
+        "paragraphs": [
+          "Meet your guide in Arusha and drive to Tarangire. Spend the day on a game drive among the baobabs and along the river, with time for wildlife photography and a picnic lunch before heading to your lodge."
+        ],
+        "meals": [
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Ikumbi Safari Lodge",
+          "area": "Tarangire area"
+        }
+      },
+      {
+        "label": "Day 2",
+        "name": "Tarangire to Central Serengeti",
+        "place": "Central Serengeti",
+        "paragraphs": [
+          "Drive through the Ngorongoro Highlands to the central Serengeti. Stop for lunch in the bush, then take an afternoon game drive before settling into camp."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Shuhudia Adventure Camp",
+          "area": "Central Serengeti"
+        }
+      },
+      {
+        "label": "Day 3",
+        "name": "Serengeti game drive and Ngorongoro Highlands",
+        "place": "Central Serengeti",
+        "paragraphs": [
+          "Spend the morning looking for wildlife in the Serengeti with your guide. After a picnic lunch, leave the plains and drive to your camp in the Ngorongoro Highlands."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Ngorongoro Wild Camp",
+          "area": "Ngorongoro Highlands"
+        }
+      },
+      {
+        "label": "Day 4",
+        "name": "Ngorongoro Crater and return to Arusha",
+        "place": "Ngorongoro Crater",
+        "paragraphs": [
+          "Pause at the crater viewpoint before descending for a game drive. Have a picnic lunch inside the conservation area, then return to Arusha for your drop-off."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch"
+        ],
+        "accommodationNote": "The safari ends with drop-off in Arusha."
+      }
+    ],
+    "routeStops": [
+      {
+        "name": "Arusha",
+        "days": [
+          1,
+          4
+        ],
+        "dayLabel": "Days 1, 4",
+        "coordinates": [
+          -3.3869,
+          36.683
+        ]
+      },
+      {
+        "name": "Tarangire National Park",
+        "days": [
+          1
+        ],
+        "dayLabel": "Day 1",
+        "coordinates": [
+          -3.8333,
+          36
+        ]
+      },
+      {
+        "name": "Central Serengeti",
+        "days": [
+          2,
+          3
+        ],
+        "dayLabel": "Days 2, 3",
+        "coordinates": [
+          -2.4447,
+          34.8225
+        ]
+      },
+      {
+        "name": "Ngorongoro Crater",
+        "days": [
+          4
+        ],
+        "dayLabel": "Day 4",
+        "coordinates": [
+          -3.2028,
+          35.4788
+        ]
+      }
+    ],
+    "included": [
+      "Accommodation for 3 nights",
+      "Meals listed in the day-by-day itinerary",
+      "Park fees and applicable taxes",
+      "Professional safari guide",
+      "Scheduled road transfers and game drives",
+      "Drinking water on safari",
+      "Binoculars, a safari guidebook and Wi-Fi",
+      "Bush lunch"
+    ],
+    "excluded": [
+      "International flights",
+      "Travel insurance and visa fees",
+      "Personal expenses",
+      "Government-imposed increases in taxes or park fees"
+    ]
+  },
+  {
+    "slug": "4-days-beach-to-bush-luxury-fly-in-safari",
+    "title": "Beach to Bush Luxury Fly-In Safari",
+    "category": "Wildlife",
+    "days": 4,
+    "destination": [
+      "Zanzibar",
+      "Serengeti",
+      "Ngorongoro",
+      "Tarangire"
+    ],
+    "cover": {
+      "src": "/figma/photo-slot-drop-tropical-beach-paradise-with-palm-trees-jpg-a303af75f5.webp",
+      "alt": "Palm trees framing the Indian Ocean along the Zanzibar coast"
+    },
+    "price": 0,
+    "overview": [
+      "Fly from Zanzibar to the Serengeti for a four-day private safari. Stay in tented camps and a safari lodge, explore Ngorongoro Crater and Tarangire, and fly back to Zanzibar from Arusha."
+    ],
+    "stages": [
+      {
+        "label": "Day 1",
+        "name": "Zanzibar to Central Serengeti",
+        "place": "Central Serengeti",
+        "paragraphs": [
+          "Fly from Zanzibar to Seronera, where your guide meets you for a game drive in the central Serengeti. Break for a bush lunch before continuing across the plains to your camp."
+        ],
+        "meals": [
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Kontiki Central Serengeti Camp",
+          "area": "Central Serengeti"
+        },
+        "note": "Ask your planner about an optional sundowner."
+      },
+      {
+        "label": "Day 2",
+        "name": "Serengeti game drive and Ngorongoro Highlands",
+        "place": "Central Serengeti",
+        "paragraphs": [
+          "Start the day with a game drive and look for resident wildlife across the central Serengeti. Enjoy lunch in the bush before transferring to your camp in the Ngorongoro Highlands."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Ang’ata Ngorongoro Camp",
+          "area": "Ngorongoro Highlands"
+        },
+        "note": "A Serengeti balloon safari can be arranged as an optional extra."
+      },
+      {
+        "label": "Day 3",
+        "name": "Ngorongoro Crater game drive",
+        "place": "Ngorongoro Crater",
+        "paragraphs": [
+          "Take in the view from the crater rim, then descend for a guided game drive and picnic lunch. Leave the crater in the afternoon and continue to your lodge."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Ikumbi Safari Lodge",
+          "area": "Tarangire area"
+        }
+      },
+      {
+        "label": "Day 4",
+        "name": "Tarangire and return flight to Zanzibar",
+        "place": "Tarangire National Park",
+        "paragraphs": [
+          "Explore Tarangire on a final game drive and stop for a picnic lunch. Continue to Arusha Airport for the flight back to Zanzibar."
+        ],
+        "meals": [
+          "lunch",
+          "dinner"
+        ],
+        "accommodationNote": "The safari ends in Zanzibar after the return flight."
+      }
+    ],
+    "routeStops": [
+      {
+        "name": "Zanzibar Airport",
+        "days": [
+          1,
+          4
+        ],
+        "dayLabel": "Days 1, 4",
+        "coordinates": [
+          -6.22202,
+          39.2249
+        ]
+      },
+      {
+        "name": "Central Serengeti",
+        "days": [
+          1,
+          2
+        ],
+        "dayLabel": "Days 1, 2",
+        "coordinates": [
+          -2.4447,
+          34.8225
+        ]
+      },
+      {
+        "name": "Ngorongoro Crater",
+        "days": [
+          3
+        ],
+        "dayLabel": "Day 3",
+        "coordinates": [
+          -3.2028,
+          35.4788
+        ]
+      },
+      {
+        "name": "Tarangire National Park",
+        "days": [
+          4
+        ],
+        "dayLabel": "Day 4",
+        "coordinates": [
+          -3.8333,
+          36
+        ]
+      },
+      {
+        "name": "Arusha Airport",
+        "days": [
+          4
+        ],
+        "dayLabel": "Day 4",
+        "coordinates": [
+          -3.36779,
+          36.6333
+        ]
+      }
+    ],
+    "included": [
+      "Accommodation for 3 nights",
+      "Meals listed in the day-by-day itinerary",
+      "Park fees and applicable taxes",
+      "Professional safari guide",
+      "Scheduled road transfers and game drives",
+      "Domestic flights from Zanzibar to the Serengeti and from Arusha to Zanzibar",
+      "Drinking water on safari",
+      "Binoculars, a safari guidebook and Wi-Fi",
+      "Private 4×4 safari vehicle",
+      "Bush lunch"
+    ],
+    "excluded": [
+      "International flights",
+      "Travel insurance and visa fees",
+      "Personal expenses",
+      "Government-imposed increases in taxes or park fees",
+      "Optional balloon safari and sundowner"
+    ],
+    "alsoListedUnder": [
+      "Zanzibar"
+    ]
+  },
+  {
+    "slug": "5-days-private-great-migration-and-ngorongoro-safari",
+    "title": "Private Great Migration Safari & Ngorongoro Wonders",
+    "category": "Great Migration",
+    "days": 5,
+    "destination": [
+      "Arusha",
+      "Serengeti",
+      "Ngorongoro"
+    ],
+    "cover": {
+      "src": "/figma/photo-05d389f384.webp",
+      "alt": "Zebras and wildebeest in the water during a river crossing"
+    },
+    "price": 0,
+    "overview": [
+      "Spend five days on a private safari from Arusha, with game drives in the central and northern Serengeti and a final descent into Ngorongoro Crater. Your guide looks for the migration herds based on their seasonal movements."
+    ],
+    "stages": [
+      {
+        "label": "Day 1",
+        "name": "Arrival in Arusha",
+        "place": "Arusha",
+        "paragraphs": [
+          "Meet your driver at Kilimanjaro International Airport and transfer to your hotel in Arusha. Settle in and meet your guide for a briefing before the safari begins."
+        ],
+        "meals": [
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Tulia Boutique Hotel & Spa",
+          "area": "Arusha"
+        }
+      },
+      {
+        "label": "Day 2",
+        "name": "Arusha to Central Serengeti",
+        "place": "Central Serengeti",
+        "paragraphs": [
+          "Head to the central Serengeti for a game drive and lunch in the bush. Continue exploring the plains before arriving at your tented camp."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Moyo Tented Camp",
+          "area": "Central Serengeti"
+        }
+      },
+      {
+        "label": "Day 3",
+        "name": "Central to Northern Serengeti",
+        "place": "Northern Serengeti",
+        "paragraphs": [
+          "Follow the wildlife north through the Serengeti. Spend the afternoon on a game drive and end the day with a sundowner before returning to camp."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Safari Haven Migration Camp",
+          "area": "Northern Serengeti"
+        }
+      },
+      {
+        "label": "Day 4",
+        "name": "Great Migration game drive in Northern Serengeti",
+        "place": "Northern Serengeti",
+        "paragraphs": [
+          "Spend a full day in the northern Serengeti, following reports of the migration herds and searching for wildebeest, zebras and predators with your guide."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Signature Serengeti Luxury Tented Safari Camp",
+          "area": "Serengeti"
+        },
+        "note": "A balloon safari is available as an optional extra. Wildlife movements and river crossings depend on conditions."
+      },
+      {
+        "label": "Day 5",
+        "name": "Ngorongoro Crater and departure near Arusha",
+        "place": "Ngorongoro Crater",
+        "paragraphs": [
+          "Descend into Ngorongoro Crater for a guided game drive and picnic lunch. After the drive, transfer to Kilimanjaro International Airport for your onward journey."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch"
+        ],
+        "note": "Confirm any onward flight to Zanzibar with your planner.",
+        "accommodationNote": "The itinerary ends with the airport transfer."
+      }
+    ],
+    "routeStops": [
+      {
+        "name": "Kilimanjaro International Airport",
+        "days": [
+          1,
+          5
+        ],
+        "dayLabel": "Days 1, 5",
+        "coordinates": [
+          -3.42705,
+          37.07353
+        ]
+      },
+      {
+        "name": "Arusha",
+        "days": [
+          1,
+          2
+        ],
+        "dayLabel": "Days 1, 2",
+        "coordinates": [
+          -3.3869,
+          36.683
+        ]
+      },
+      {
+        "name": "Central Serengeti",
+        "days": [
+          2
+        ],
+        "dayLabel": "Day 2",
+        "coordinates": [
+          -2.4447,
+          34.8225
+        ]
+      },
+      {
+        "name": "Northern Serengeti",
+        "days": [
+          3,
+          4
+        ],
+        "dayLabel": "Days 3, 4",
+        "coordinates": [
+          -1.758,
+          34.861
+        ]
+      },
+      {
+        "name": "Ngorongoro Crater",
+        "days": [
+          5
+        ],
+        "dayLabel": "Day 5",
+        "coordinates": [
+          -3.2028,
+          35.4788
+        ]
+      }
+    ],
+    "included": [
+      "Accommodation for 4 nights",
+      "Meals listed in the day-by-day itinerary",
+      "Park fees and applicable taxes",
+      "Professional safari guide",
+      "Scheduled road transfers and game drives",
+      "Drinking water on safari",
+      "Binoculars, a safari guidebook and Wi-Fi",
+      "Bush lunch"
+    ],
+    "excluded": [
+      "International flights",
+      "Travel insurance and visa fees",
+      "Personal expenses",
+      "Government-imposed increases in taxes or park fees",
+      "Optional balloon safari"
+    ]
+  },
+  {
+    "slug": "6-days-northern-circuit-safari-mto-wa-mbu",
+    "title": "Northern Circuit Safari with Mto wa Mbu",
+    "category": "Wildlife",
+    "days": 6,
+    "destination": [
+      "Arusha",
+      "Tarangire",
+      "Serengeti",
+      "Ngorongoro",
+      "Mto wa Mbu"
+    ],
+    "cover": {
+      "src": "/figma/photo1-4e4308144c.webp",
+      "alt": "Safari guests and vehicles on grassy plains below green hills"
+    },
+    "price": 0,
+    "overview": [
+      "Explore Tarangire, the central Serengeti and Ngorongoro Crater on a six-day private safari. Finish in Mto wa Mbu with a village visit, a local market and a taste of Tanzanian cooking before your airport transfer."
+    ],
+    "stages": [
+      {
+        "label": "Day 1",
+        "name": "Arrival in Arusha",
+        "place": "Arusha",
+        "paragraphs": [
+          "Meet your driver at Kilimanjaro International Airport and transfer to your hotel in Arusha. Take time to rest and go over the safari with your guide."
+        ],
+        "meals": [
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Four Points by Sheraton Arusha, The Arusha Hotel",
+          "area": "Arusha"
+        }
+      },
+      {
+        "label": "Day 2",
+        "name": "Arusha to Tarangire National Park",
+        "place": "Tarangire National Park",
+        "paragraphs": [
+          "Drive to Tarangire for a guided game drive among the baobabs and along the river. Stop for a picnic lunch and continue to your lodge near Lake Manyara."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Manyara’s Secret",
+          "area": "Lake Manyara area"
+        }
+      },
+      {
+        "label": "Day 3",
+        "name": "Central Serengeti game drive",
+        "place": "Central Serengeti",
+        "paragraphs": [
+          "Travel to the central Serengeti and explore the plains on a game drive. Pause for a picnic lunch before continuing to your tented camp."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Moyo Tented Camp",
+          "area": "Central Serengeti"
+        }
+      },
+      {
+        "label": "Day 4",
+        "name": "Central Serengeti to Ngorongoro Highlands",
+        "place": "Central Serengeti",
+        "paragraphs": [
+          "Take another game drive in the central Serengeti and have lunch in the bush. Later, travel to your camp in the Ngorongoro Highlands."
+        ],
+        "meals": [
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Ang’ata Ngorongoro Camp",
+          "area": "Ngorongoro Highlands"
+        },
+        "note": "Ask your planner about adding a balloon safari over the Serengeti."
+      },
+      {
+        "label": "Day 5",
+        "name": "Ngorongoro Crater game drive",
+        "place": "Ngorongoro Crater",
+        "paragraphs": [
+          "Stop at the crater viewpoint, then descend for a game drive and a picnic lunch. In the afternoon, continue to your lodge."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Ikumbi Safari Lodge",
+          "area": "Tarangire area"
+        }
+      },
+      {
+        "label": "Day 6",
+        "name": "Mto wa Mbu and departure near Arusha",
+        "place": "Mto wa Mbu",
+        "paragraphs": [
+          "Visit the village of Mto wa Mbu, browse the local market and try Tanzanian dishes. After the visit, transfer to Kilimanjaro International Airport."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "accommodationNote": "The itinerary ends with the airport transfer."
+      }
+    ],
+    "routeStops": [
+      {
+        "name": "Kilimanjaro International Airport",
+        "days": [
+          1,
+          6
+        ],
+        "dayLabel": "Days 1, 6",
+        "coordinates": [
+          -3.42705,
+          37.07353
+        ]
+      },
+      {
+        "name": "Arusha",
+        "days": [
+          1,
+          2
+        ],
+        "dayLabel": "Days 1, 2",
+        "coordinates": [
+          -3.3869,
+          36.683
+        ]
+      },
+      {
+        "name": "Tarangire National Park",
+        "days": [
+          2
+        ],
+        "dayLabel": "Day 2",
+        "coordinates": [
+          -3.8333,
+          36
+        ]
+      },
+      {
+        "name": "Central Serengeti",
+        "days": [
+          3,
+          4
+        ],
+        "dayLabel": "Days 3, 4",
+        "coordinates": [
+          -2.4447,
+          34.8225
+        ]
+      },
+      {
+        "name": "Ngorongoro Crater",
+        "days": [
+          5
+        ],
+        "dayLabel": "Day 5",
+        "coordinates": [
+          -3.2028,
+          35.4788
+        ]
+      },
+      {
+        "name": "Mto wa Mbu",
+        "days": [
+          6
+        ],
+        "dayLabel": "Day 6",
+        "coordinates": [
+          -3.3767,
+          35.8558
+        ]
+      }
+    ],
+    "included": [
+      "Accommodation for 5 nights",
+      "Meals listed in the day-by-day itinerary",
+      "Park fees and applicable taxes",
+      "Professional safari guide",
+      "Scheduled road transfers and game drives",
+      "Drinking water on safari",
+      "Binoculars, a safari guidebook and Wi-Fi",
+      "Bush lunch and a sundowner",
+      "Mto wa Mbu village and market visit"
+    ],
+    "excluded": [
+      "International flights",
+      "Travel insurance and visa fees",
+      "Personal expenses",
+      "Government-imposed increases in taxes or park fees",
+      "Optional balloon safari"
+    ]
+  },
+  {
+    "slug": "6-days-northern-serengeti-tanzania-safari-experience",
+    "title": "Northern Serengeti Tanzania Safari Experience",
+    "category": "Great Migration",
+    "days": 6,
+    "destination": [
+      "Arusha",
+      "Tarangire",
+      "Serengeti",
+      "Ngorongoro"
+    ],
+    "cover": {
+      "src": "/figma/card-destination-serengeti-b77f6bb0e7.webp",
+      "alt": "Lions resting beside a safari vehicle on the Serengeti plains"
+    },
+    "price": 0,
+    "overview": [
+      "A six-day private safari from Arusha combining Tarangire, the central Serengeti, two days exploring the northern Serengeti and a final game drive in Ngorongoro Crater. The route gives you time to look for the migration herds when they are in the north."
+    ],
+    "stages": [
+      {
+        "label": "Day 1",
+        "name": "Arusha to Tarangire National Park",
+        "place": "Tarangire National Park",
+        "paragraphs": [
+          "Meet your guide at your hotel in Arusha and drive to Tarangire. Explore the park on a game drive and stop for a picnic lunch before transferring to your lodge."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Jungle Pearl Resort",
+          "area": "Lake Manyara area"
+        }
+      },
+      {
+        "label": "Day 2",
+        "name": "Tarangire to Central Serengeti",
+        "place": "Central Serengeti",
+        "paragraphs": [
+          "Head to the central Serengeti for a game drive across its open plains. Have lunch in the bush and finish the day with a sundowner before returning to camp."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Tukaone Weavers Camp",
+          "area": "Central Serengeti"
+        }
+      },
+      {
+        "label": "Day 3",
+        "name": "Central to Northern Serengeti",
+        "place": "Northern Serengeti",
+        "paragraphs": [
+          "Drive north through the Serengeti, stopping to watch wildlife along the way. Enjoy a bush lunch and an afternoon game drive in the migration area before arriving at camp."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Safari Haven Migration Camp",
+          "area": "Northern Serengeti"
+        }
+      },
+      {
+        "label": "Day 4",
+        "name": "Great Migration game drive in Northern Serengeti",
+        "place": "Northern Serengeti",
+        "paragraphs": [
+          "Return to the migration area to look for herds and other wildlife. Round off the game drive with a sundowner before heading back to your camp."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Tukaone Weavers Camp",
+          "area": "Serengeti"
+        },
+        "note": "A balloon safari is available as an optional extra. The location of the herds varies with the season."
+      },
+      {
+        "label": "Day 5",
+        "name": "Serengeti to Ngorongoro Highlands",
+        "place": "Serengeti",
+        "paragraphs": [
+          "Take a last morning game drive in the Serengeti before leaving the plains. Continue to your tented camp in the Ngorongoro Highlands."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Ang’ata Ngorongoro Camp",
+          "area": "Ngorongoro Highlands"
+        }
+      },
+      {
+        "label": "Day 6",
+        "name": "Ngorongoro Crater and return to Arusha",
+        "place": "Ngorongoro Crater",
+        "paragraphs": [
+          "Drive down to the crater floor for wildlife viewing and a picnic lunch, then return to Arusha for drop-off at your hotel."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "accommodationNote": "The safari ends after your Arusha hotel drop-off. Ask your planner if you would like to add a hotel night."
+      }
+    ],
+    "routeStops": [
+      {
+        "name": "Arusha",
+        "days": [
+          1,
+          6
+        ],
+        "dayLabel": "Days 1, 6",
+        "coordinates": [
+          -3.3869,
+          36.683
+        ]
+      },
+      {
+        "name": "Tarangire National Park",
+        "days": [
+          1
+        ],
+        "dayLabel": "Day 1",
+        "coordinates": [
+          -3.8333,
+          36
+        ]
+      },
+      {
+        "name": "Central Serengeti",
+        "days": [
+          2,
+          5
+        ],
+        "dayLabel": "Days 2, 5",
+        "coordinates": [
+          -2.4447,
+          34.8225
+        ]
+      },
+      {
+        "name": "Northern Serengeti",
+        "days": [
+          3,
+          4
+        ],
+        "dayLabel": "Days 3, 4",
+        "coordinates": [
+          -1.758,
+          34.861
+        ]
+      },
+      {
+        "name": "Ngorongoro Crater",
+        "days": [
+          6
+        ],
+        "dayLabel": "Day 6",
+        "coordinates": [
+          -3.2028,
+          35.4788
+        ]
+      }
+    ],
+    "included": [
+      "Accommodation for 5 nights",
+      "Meals listed in the day-by-day itinerary",
+      "Park fees and applicable taxes",
+      "Professional safari guide",
+      "Scheduled road transfers and game drives",
+      "Drinking water on safari",
+      "Binoculars, a safari guidebook and Wi-Fi"
+    ],
+    "excluded": [
+      "International flights",
+      "Travel insurance and visa fees",
+      "Personal expenses",
+      "Government-imposed increases in taxes or park fees",
+      "Optional balloon safari"
+    ]
+  },
+  {
+    "slug": "2-days-affordable-fly-in-safari-from-zanzibar",
+    "title": "Affordable Fly-In Safari from Zanzibar",
+    "category": "Wildlife",
+    "days": 2,
+    "destination": [
+      "Zanzibar",
+      "Arusha",
+      "Tarangire",
+      "Ngorongoro"
+    ],
+    "cover": {
+      "src": "/figma/photo-slot-drop-street-trader-at-market-in-zanzibar-city-jpg-974d55c766.webp",
+      "alt": "Stone Town’s waterfront seen from the water in Zanzibar"
+    },
+    "price": 0,
+    "overview": [
+      "Join a two-day group safari with return flights from Zanzibar. Explore Tarangire’s baobab country, spend a night at a lodge and visit Ngorongoro Crater before flying back."
+    ],
+    "stages": [
+      {
+        "label": "Day 1",
+        "name": "Zanzibar to Tarangire National Park",
+        "place": "Tarangire National Park",
+        "paragraphs": [
+          "Fly from Zanzibar to Arusha Airport and meet your guide for the drive to Tarangire. Explore the park on a game drive before heading to your lodge for the night."
+        ],
+        "meals": [
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Fig Tree Lodge & Camp",
+          "area": "Mto wa Mbu"
+        },
+        "note": "Ask your planner about the optional night game drive."
+      },
+      {
+        "label": "Day 2",
+        "name": "Ngorongoro Crater and return flight to Zanzibar",
+        "place": "Ngorongoro Crater",
+        "paragraphs": [
+          "Descend to the floor of Ngorongoro Crater for a game drive. After lunch, transfer to Arusha Airport for the evening flight back to Zanzibar."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "note": "Confirm flight pickup and drop-off times with your planner.",
+        "accommodationNote": "The safari ends in Zanzibar after the return flight."
+      }
+    ],
+    "routeStops": [
+      {
+        "name": "Zanzibar Airport",
+        "days": [
+          1,
+          2
+        ],
+        "dayLabel": "Days 1, 2",
+        "coordinates": [
+          -6.22202,
+          39.2249
+        ]
+      },
+      {
+        "name": "Arusha Airport",
+        "days": [
+          1,
+          2
+        ],
+        "dayLabel": "Days 1, 2",
+        "coordinates": [
+          -3.36779,
+          36.6333
+        ]
+      },
+      {
+        "name": "Tarangire National Park",
+        "days": [
+          1
+        ],
+        "dayLabel": "Day 1",
+        "coordinates": [
+          -3.8333,
+          36
+        ]
+      },
+      {
+        "name": "Ngorongoro Crater",
+        "days": [
+          2
+        ],
+        "dayLabel": "Day 2",
+        "coordinates": [
+          -3.2028,
+          35.4788
+        ]
+      }
+    ],
+    "included": [
+      "Accommodation for 1 night",
+      "Meals listed in the day-by-day itinerary",
+      "Park fees and applicable taxes",
+      "Professional safari guide",
+      "Scheduled road transfers and game drives",
+      "Return domestic flights between Zanzibar and Arusha",
+      "Drinking water on safari",
+      "Binoculars, a safari guidebook and Wi-Fi"
+    ],
+    "excluded": [
+      "International flights",
+      "Travel insurance and visa fees",
+      "Personal expenses",
+      "Government-imposed increases in taxes or park fees",
+      "Optional night game drive"
+    ],
+    "alsoListedUnder": [
+      "Zanzibar"
+    ]
+  },
+  {
+    "slug": "3-days-serengeti-fly-in-fly-out-safari",
+    "title": "Serengeti Fly-In, Fly-Out Safari",
+    "category": "Wildlife",
+    "days": 3,
+    "destination": [
+      "Zanzibar",
+      "Serengeti",
+      "Ngorongoro",
+      "Arusha"
+    ],
+    "cover": {
+      "src": "/figma/photo-8d0fe69398.webp",
+      "alt": "Ekarua Wild Safaris vehicles parked side by side"
+    },
+    "price": 0,
+    "overview": [
+      "Fly from Zanzibar straight to the Serengeti for a private three-day safari. Spend two days on game drives, visit Ngorongoro Crater and return to Zanzibar on a flight from Arusha."
+    ],
+    "stages": [
+      {
+        "label": "Day 1",
+        "name": "Zanzibar to Central Serengeti",
+        "place": "Central Serengeti",
+        "paragraphs": [
+          "Fly from Zanzibar to Seronera and meet your guide for a game drive in the central Serengeti. Stop for lunch in the bush before continuing to your tented camp."
+        ],
+        "meals": [
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Safari Haven Serengeti Camp",
+          "area": "Central Serengeti"
+        },
+        "note": "Ask your planner about adding a sundowner."
+      },
+      {
+        "label": "Day 2",
+        "name": "Serengeti game drive and transfer toward Ngorongoro",
+        "place": "Central Serengeti",
+        "paragraphs": [
+          "Spend the morning looking for wildlife in the Serengeti and stop for a picnic lunch. In the afternoon, leave the park and transfer to your lodge ahead of the crater visit."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch",
+          "dinner"
+        ],
+        "stay": {
+          "lodge": "Octagon Lodge",
+          "area": "Karatu"
+        },
+        "note": "A Serengeti balloon safari can be arranged as an optional extra."
+      },
+      {
+        "label": "Day 3",
+        "name": "Ngorongoro Crater and return flight to Zanzibar",
+        "place": "Ngorongoro Crater",
+        "paragraphs": [
+          "Visit the crater viewpoint before descending for a game drive and picnic lunch. Leave the crater and continue to Arusha Airport for your return flight to Zanzibar."
+        ],
+        "meals": [
+          "breakfast",
+          "lunch"
+        ],
+        "accommodationNote": "The safari ends in Zanzibar after the return flight."
+      }
+    ],
+    "routeStops": [
+      {
+        "name": "Zanzibar Airport",
+        "days": [
+          1,
+          3
+        ],
+        "dayLabel": "Days 1, 3",
+        "coordinates": [
+          -6.22202,
+          39.2249
+        ]
+      },
+      {
+        "name": "Central Serengeti",
+        "days": [
+          1,
+          2
+        ],
+        "dayLabel": "Days 1, 2",
+        "coordinates": [
+          -2.4447,
+          34.8225
+        ]
+      },
+      {
+        "name": "Ngorongoro Crater",
+        "days": [
+          3
+        ],
+        "dayLabel": "Day 3",
+        "coordinates": [
+          -3.2028,
+          35.4788
+        ]
+      },
+      {
+        "name": "Arusha Airport",
+        "days": [
+          3
+        ],
+        "dayLabel": "Day 3",
+        "coordinates": [
+          -3.36779,
+          36.6333
+        ]
+      }
+    ],
+    "included": [
+      "Accommodation for 2 nights",
+      "Meals listed in the day-by-day itinerary",
+      "Park fees and applicable taxes",
+      "Professional safari guide",
+      "Scheduled road transfers and game drives",
+      "Domestic flights from Zanzibar to the Serengeti and from Arusha to Zanzibar",
+      "Drinking water on safari",
+      "Binoculars, a safari guidebook and Wi-Fi",
+      "Bush lunch"
+    ],
+    "excluded": [
+      "International flights",
+      "Travel insurance and visa fees",
+      "Personal expenses",
+      "Government-imposed increases in taxes or park fees",
+      "Optional balloon safari and sundowner"
+    ],
+    "alsoListedUnder": [
+      "Zanzibar"
+    ]
   }
 ]

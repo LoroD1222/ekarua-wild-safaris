@@ -32,7 +32,9 @@ const config: NextConfig = {
   agentRules: false,
   devIndicators: false,
   async redirects() {
-    return itineraries.map(trip => ({ source: trip.source, destination: '/safaris/' + trip.slug, permanent: true }));
+    return itineraries.flatMap(trip => trip.source
+      ? [{ source: trip.source, destination: '/safaris/' + trip.slug, permanent: true }]
+      : []);
   },
   async headers() {
     return [{

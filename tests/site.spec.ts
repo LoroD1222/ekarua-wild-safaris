@@ -393,13 +393,13 @@ test('safari catalog responds to hover, keyboard, filtering, sorting and paginat
   await page.setViewportSize({ width: 1302, height: 1065 });
   await page.emulateMedia({ reducedMotion: 'no-preference', contrast: 'no-preference' });
   await page.goto('/safaris?type=Great+Migration');
-  await expect(page.getByRole('status')).toHaveText('Showing 6 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 8 itineraries');
   const wildlife = page.getByRole('button', { name: 'Wildlife', exact: true });
   await wildlife.hover();
   await expect(wildlife).toHaveCSS('background-color', 'rgb(255, 244, 228)');
   await wildlife.click();
   await expect(wildlife).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('status')).toHaveText('Showing 8 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 13 itineraries');
 
   const field = page.locator('[data-name="Filter/Duration"]');
   const duration = field.getByLabel('Duration');
@@ -418,7 +418,7 @@ test('safari catalog responds to hover, keyboard, filtering, sorting and paginat
   await search.hover();
   await expect(search).toHaveCSS('translate', '0px -2px');
   await search.click();
-  await expect(page.getByRole('status')).toHaveText('Showing 5 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 9 itineraries');
 
   const sort = page.getByLabel('Sort by:');
   const selectedSort = page.locator('.catalog-sort-value');
@@ -436,7 +436,7 @@ test('safari catalog responds to hover, keyboard, filtering, sorting and paginat
 
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page.getByRole('status')).toBeFocused();
-  await expect(page.getByRole('status')).toHaveText('Showing 43 itineraries');
+  await expect(page.getByRole('status')).toHaveText(`Showing ${itineraries.length} itineraries`);
   const firstPageTrip = await firstTrip.getAttribute('href');
   const pageTwo = page.getByRole('button', { name: 'Page 2', exact: true });
   await pageTwo.hover();
@@ -486,7 +486,7 @@ test('the safari catalog uses a distinct cover for every itinerary', async ({ pa
     }));
     for (const [href, cover] of entries) covers.set(href, cover);
   }
-  expect(covers.size).toBe(43);
+  expect(covers.size).toBe(itineraries.length);
   expect(new Set(covers.values()).size).toBe(covers.size);
   expect(covers.get('/safaris/8-days-lemosho-route')).toBe('/itinerary/lemosho-camp.webp');
   expect(covers.get('/safaris/7-days-machame-route')).toBe('/figma/card-itinerary-machame-route-7f4a06f276.webp');

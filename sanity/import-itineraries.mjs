@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { basename } from 'node:path';
 import { createClient } from '@sanity/client';
 import { migrationDays } from '../design/migration-days.ts';
 import { itineraryStops } from '../components/itinerary-route.ts';
@@ -14,15 +15,22 @@ const stageDocument = (stage, index) => ({
   _type: 'itineraryStage',
   ...stage,
 });
+const stopDocument = ({ coordinates: [lat, lng], ...stop }, key) => ({
+  _type: 'itineraryStop',
+  _key: key,
+  ...stop,
+  point: { _type: 'geopoint', lat, lng },
+});
 
-const documents = records.map(({ slug, ...record }, catalogOrder) => {
-  const trip = { ...record, slug };
+const documents = records.map(({ slug, routeStops, ...record }, catalogOrder) => {
+  const trip = { ...record, slug, routeStops };
   const base = {
     ...record,
     _id: `itinerary-${slug}`,
     _type: 'itinerary',
     slug: { _type: 'slug', current: slug },
     catalogOrder,
+    routeStops: routeStops?.map((stop, index) => stopDocument(stop, `stop-${index + 1}`)),
     stages: withStageAccommodation(trip, trip).stages.map(stageDocument),
     highlights: itineraryHighlights(trip, slug === maraSlug ? migrationHighlights : undefined).map((item, index) => ({
       _type: 'itineraryHighlight',
@@ -56,18 +64,23 @@ const documents = records.map(({ slug, ...record }, catalogOrder) => {
         },
       }, number - 1),
     ),
-    routeStops: itineraryStops.map(({ id, name, coordinates, ...stop }) => ({
-      _type: 'itineraryStop',
-      _key: id,
-      name,
-      ...stop,
-      point: { _type: 'geopoint', lat: coordinates[0], lng: coordinates[1] },
-    })),
+    routeStops: itineraryStops.map(({ id, ...stop }) => stopDocument(stop, id)),
   };
 });
 
+const arguments_ = process.argv.slice(2);
+const draft = arguments_.includes('--draft');
+const requestedSlugs = arguments_.filter(argument => argument !== '--dry-run' && argument !== '--draft');
+if (draft && !requestedSlugs.length) throw new Error('List itinerary slugs to import as drafts.');
+const selected = requestedSlugs.length
+  ? documents.filter(document => requestedSlugs.includes(document.slug.current))
+  : documents;
+if (requestedSlugs.some(slug => !selected.some(document => document.slug.current === slug))) {
+  throw new Error('One or more requested itinerary slugs are missing from the catalog.');
+}
+
 if (process.argv.includes('--dry-run')) {
-  console.log(`Prepared ${documents.length} itineraries. No changes sent to Sanity.`);
+  console.log(`Prepared ${selected.length} itineraries. No changes sent to Sanity.`);
   process.exit(0);
 }
 
@@ -83,16 +96,31 @@ const allVersions = client.withConfig({ perspective: 'raw' });
 const slugsQuery = '*[_type == "itinerary" && defined(slug.current)][].slug.current';
 const existing = await allVersions.fetch(slugsQuery);
 const existingSlugs = new Set(existing);
-const missing = documents.filter(document => !existingSlugs.has(document.slug.current));
+const missing = selected.filter(document => !existingSlugs.has(document.slug.current));
+
+const publicDirectory = new URL('../public/', import.meta.url);
+async function uploadCover(document) {
+  if (!document.cover) return document;
+  const { src, alt } = document.cover;
+  const imageUrl = new URL(`.${src}`, publicDirectory);
+  if (!src.startsWith('/') || !imageUrl.href.startsWith(publicDirectory.href)) {
+    throw new Error(`Expected a local public cover image for ${document.slug.current}.`);
+  }
+  const asset = await client.assets.upload('image', await readFile(imageUrl), { filename: basename(src) });
+  return { ...document, cover: { _type: 'itineraryPhoto', alt, asset: { _type: 'reference', _ref: asset._id } } };
+}
 
 if (missing.length) {
+  const ready = await Promise.all(missing.map(uploadCover));
   const transaction = client.transaction();
-  for (const document of missing) transaction.createIfNotExists(document);
+  for (const document of ready) {
+    transaction.createIfNotExists(draft ? { ...document, _id: `drafts.${document._id}` } : document);
+  }
   await transaction.commit({ visibility: 'sync' });
 }
 
 const imported = await allVersions.fetch('*[_type == "itinerary" && slug.current in $slugs][].slug.current', {
-  slugs: documents.map(document => document.slug.current),
+  slugs: selected.map(document => document.slug.current),
 });
-if (new Set(imported).size !== documents.length) throw new Error('Some itinerary slugs are missing from the dataset.');
-console.log(`Verified ${documents.length} itinerary URLs in ${projectId}/${dataset}. Added ${missing.length}, kept ${documents.length - missing.length} existing.`);
+if (new Set(imported).size !== selected.length) throw new Error('Some itinerary slugs are missing from the dataset.');
+console.log(`Verified ${selected.length} itinerary URLs in ${projectId}/${dataset}. Added ${missing.length}, kept ${selected.length - missing.length} existing.`);

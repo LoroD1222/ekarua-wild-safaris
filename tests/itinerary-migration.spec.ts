@@ -1,14 +1,16 @@
 import { expect, test } from '@playwright/test';
 import { classicSafariSlug, itineraries, tripUrl } from '../content/itineraries';
 
-test('all 43 published itineraries resolve through their old URLs and appear in the sitemap', async ({ request }) => {
+test('published itineraries appear in the sitemap and legacy URLs redirect', async ({ request }) => {
   test.setTimeout(90_000);
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  expect(itineraries).toHaveLength(43);
+  expect(itineraries.filter(trip => trip.source)).toHaveLength(43);
   for (const trip of itineraries) {
-    const redirect = await request.get(trip.source, { maxRedirects: 0 });
-    expect(redirect.status(), trip.source).toBe(308);
-    expect(new URL(redirect.headers().location, 'http://localhost').pathname).toBe(tripUrl(trip));
+    if (trip.source) {
+      const redirect = await request.get(trip.source, { maxRedirects: 0 });
+      expect(redirect.status(), trip.source).toBe(308);
+      expect(new URL(redirect.headers().location, 'http://localhost').pathname).toBe(tripUrl(trip));
+    }
     const page = await request.get(tripUrl(trip));
     expect(page.status(), trip.slug).toBe(200);
     const html = await page.text();
@@ -61,12 +63,13 @@ test('Lemosho matches the overview composition and opens its own gallery', async
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test('catalog pagination reaches all 43 trips and resets when filters change', async ({ page }) => {
+test('catalog pagination reaches every itinerary and resets when filters change', async ({ page }) => {
   await page.goto('/safaris');
   const cards = page.locator('.catalog-grid a');
   const links = new Set<string>();
-  for (let n = 1; n <= 5; n++) {
-    await page.getByRole('button', { name: 'Page ' + n, exact: true }).click();
+  for (const button of await page.getByRole('button', { name: /^Page \d+$/ }).all()) {
+    await button.click();
+    await expect(button).toHaveAttribute('aria-current', 'page');
     for (const url of await cards.evaluateAll(items => items.map(item => item.getAttribute('href')!))) links.add(url);
   }
   expect([...links].sort()).toEqual(itineraries.map(tripUrl).sort());
