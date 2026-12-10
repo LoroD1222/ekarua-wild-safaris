@@ -8,6 +8,7 @@ import WhyTravel from '../design/why-travel';
 import Destinations from '../design/destinations';
 import Popular from '../design/popular';
 import Testimonials from '../design/testimonials';
+import { CommunityHome } from '../design/community';
 import Contact from '../design/contact-cta';
 import Faq from '../design/faq';
 import { MobileHeroVideo } from '../components/mobile-hero-video';
@@ -45,6 +46,7 @@ export default function Home() {
         <Destinations />
         <Popular />
         <div className="home-reviews-band"><Testimonials /></div>
+        <CommunityHome />
         <Contact />
         <Faq />
         <HomeMotion />

@@ -1,4 +1,4 @@
-import { plannerPath } from '../app/site';
+import { communityPath, plannerPath } from '../app/site';
 import Image from 'next/image';
 
 export default function SectionPageFinish() {
@@ -124,6 +124,9 @@ export default function SectionPageFinish() {
             <div className="h-[4px] relative shrink-0 w-[10px]" data-node-id="122:515" data-name="Frame" />
             <a href={"/about"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               About us
+            </a>
+            <a href={communityPath} className="font-[Poppins] text-[0.875rem] text-[rgba(249,243,232,0.75)]">
+              Return to the community
             </a>
             <a href={"/climbing"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Mount Kilimanjaro
