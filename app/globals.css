@@ -1013,9 +1013,10 @@ button:disabled { cursor: default; opacity: .65; }
   .single-trip .trip-nav-cta > div { width: 36px; height: 36px; }
 }
 @media (max-width: 600px) {
+  .single-trip .trip-nav-actions { gap: 6px; }
   .single-trip .trip-nav-price { flex-direction: column; gap: 0; }
   .single-trip .trip-nav-price p:first-child { font-size: 0.625rem; }
-  .single-trip .trip-nav-price p:last-child { font-size: 1.125rem; }
+  .single-trip .trip-nav-price p:last-child { font-size: clamp(1rem, 5vw, 1.125rem); }
   .single-trip .trip-nav-cta p { font-size: clamp(0.6875rem,3.2vw,0.75rem); }
   .single-trip [data-name="Section/Overview"] > [data-name="Gallery"] { display: flex; height: auto; }
   .single-trip [data-name="Gallery"] > .photo-trigger { height: 250px; }

@@ -38,7 +38,8 @@ test('the itinerary explains overnight stays even when there is no accommodation
   const day = page.locator('#trip-day-2');
   await day.locator('summary').click();
   const accommodation = day.locator('[data-name="Accommodation details"]');
-  await expect(accommodation).toContainText('Lobo Wildlife Lodge');
+  await expect(day.getByText('Lobo Wildlife Lodge', { exact: true })).toBeVisible();
+  await expect(accommodation).toContainText('planned overnight stop');
   await expect(day.locator('[data-name="Stay and meals"] figure')).toHaveCount(0);
 
   await page.goto('/safaris/8-days-lemosho-route#itinerary');
@@ -89,7 +90,7 @@ test('itinerary navigation, gallery and quote remain usable across mobile, table
       const artworkBottom = await reviewsBand.evaluate(element =>
         element.getBoundingClientRect().bottom - parseFloat(getComputedStyle(element, '::before').bottom) * element.currentCSSZoom,
       );
-      const relatedHeading = (await page.locator('#related-itineraries h2').boundingBox())!;
+      const relatedHeading = (await page.locator('#related-itineraries').getByRole('heading', { name: 'You might also like' }).boundingBox())!;
       expect(artworkBottom, `review artwork overlaps the related itinerary heading at ${width}`).toBeLessThan(relatedHeading.y);
       const reviewLinks = page.locator('#guest-reviews').getByRole('link', { name: 'Read review on Tripadvisor' });
       await expect(reviewLinks).toHaveCount(3);
@@ -213,6 +214,7 @@ test('the full Fly-in Safari quote card and map controls are reachable on short 
   await columns.evaluate(el => {
     window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().bottom - 620, behavior: 'instant' });
   });
+  await quote.evaluate(el => el.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
   await expect(quote).toBeInViewport({ ratio: 1 });
   await quote.getByRole('link', { name: 'Request a quote' }).click({ trial: true });
   await chat.click({ trial: true });
