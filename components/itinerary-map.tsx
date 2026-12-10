@@ -59,6 +59,38 @@ function markerOffsets(stops: readonly RouteStop[]) {
   return offsets;
 }
 
+const markerSize = 32;
+const separation = markerSize + 2;
+const placementSteps = [0, separation, -separation, 2 * separation, -2 * separation];
+const placementOptions = placementSteps.flatMap(x => placementSteps.map(y => ({ x, y })))
+  .sort((first, second) => Math.hypot(first.x, first.y) - Math.hypot(second.x, second.y));
+
+function placeMarkers(map: LeafletMap, markers: Marker[], offsets: [number, number][] | undefined) {
+  const size = map.getSize();
+  const radius = markerSize / 2;
+  const placed: { x: number; y: number }[] = [];
+  markers.forEach((marker, index) => {
+    const element = marker.getElement();
+    if (!element) return;
+
+    const anchor = map.latLngToContainerPoint(marker.getLatLng());
+    const [x, y] = offsets?.[index] ?? [0, 0];
+    const visible = anchor.x >= 0 && anchor.x <= size.x && anchor.y >= 0 && anchor.y <= size.y;
+    const option = visible ? placementOptions.find(adjustment => {
+      const left = anchor.x + x + adjustment.x;
+      const top = anchor.y + y + adjustment.y;
+      return left >= radius && left <= size.x - radius && top >= radius && top <= size.y - radius
+        && placed.every(point => Math.abs(point.x - left) >= separation || Math.abs(point.y - top) >= separation);
+    }) : undefined;
+    const horizontal = x + (option?.x ?? 0);
+    const vertical = y + (option?.y ?? 0);
+    if (visible) placed.push({ x: anchor.x + horizontal, y: anchor.y + vertical });
+
+    element.style.marginLeft = `${horizontal - radius}px`;
+    element.style.marginTop = `${vertical - radius}px`;
+  });
+}
+
 function MapCanvas({ focus, stops, route = stops, path, onSelect, expanded = false }: MapProps) {
   const canvas = useRef<HTMLDivElement>(null);
   const instance = useRef<LeafletMap | null>(null);
@@ -132,7 +164,7 @@ function MapCanvas({ focus, stops, route = stops, path, onSelect, expanded = fal
           pin.textContent = String(index + 1);
           const [x, y] = offsets?.[index] ?? [0, 0];
           const marker = L.marker([...stop.coordinates], {
-            icon: L.divIcon({ html: pin, className: 'route-map-marker', iconSize: [32, 32], iconAnchor: [16 - x, 16 - y] }),
+            icon: L.divIcon({ html: pin, className: 'route-map-marker', iconSize: [markerSize, markerSize], iconAnchor: [markerSize / 2 - x, markerSize / 2 - y] }),
             keyboard: true, riseOnHover: true,
           });
           marker.on('add', () => {
@@ -155,12 +187,15 @@ function MapCanvas({ focus, stops, route = stops, path, onSelect, expanded = fal
           const center = map.getCenter();
           element.dataset.center = `${center.lat.toFixed(4)},${center.lng.toFixed(4)}`;
         };
+        const updateMarkers = () => placeMarkers(map, markers.current, offsets);
         let routeIsFitted = true;
         const resetRoute = () => {
           fitRoute(map, route, expanded);
+          updateMarkers();
           routeIsFitted = true;
         };
         restoreFit.current = resetRoute;
+        map.on('zoomend', updateMarkers);
         map.on('moveend', () => {
           routeIsFitted = false;
           recordView();

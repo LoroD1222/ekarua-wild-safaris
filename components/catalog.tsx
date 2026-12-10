@@ -26,12 +26,8 @@ function useCollection() {
 }
 
 const choices: Record<string, string[]> = {
-  'Trip type': ['All trips', 'Wildlife', 'Great Migration', 'Kilimanjaro', 'Honeymoon', 'Cultural', 'Day trips', 'Southern Circuit', 'Mount Meru', 'Zanzibar'],
-  Destination: [
-    'All destinations', 'Serengeti', 'Ngorongoro', 'Tarangire', 'Kilimanjaro', 'Zanzibar', 'Ndutu', 'Arusha',
-    'Lake Eyasi', 'Lake Manyara', 'Lake Chala', 'Longido', 'Mikumi', 'Nyerere', 'Ruaha', 'Mount Meru',
-    'Maasai Mara', 'Lake Nakuru', 'Amboseli', 'Lake Natron', 'Mulala Village', 'Udzungwa', 'Dar es Salaam',
-  ],
+  'Trip type': ['All trips'],
+  Destination: ['All destinations'],
   Duration: ['Any length', '1–4 days', '5–7 days', '8+ days'],
   Budget: ['Any budget', 'Up to $3,000', '$3,001–$5,000', 'Over $5,000', 'Price on request'],
 };
@@ -39,9 +35,8 @@ const choices: Record<string, string[]> = {
 export function FilterCollection({ children, className, initialType = '', initialDestination = '' }: {
   children: ReactNode; className?: string; initialType?: string; initialDestination?: string;
 }) {
-  const safeType = choices['Trip type'].includes(initialType) ? initialType : '';
-  const [active, setActive] = useState(safeType);
-  const [draft, setDraft] = useState<Record<string, string>>({ 'Trip type': safeType, Destination: initialDestination });
+  const [active, setActive] = useState(initialType);
+  const [draft, setDraft] = useState<Record<string, string>>({ 'Trip type': initialType, Destination: initialDestination });
   const [trip, setTrip] = useState<Record<string, string>>({ Destination: initialDestination });
   const [sort, setSort] = useState('Most popular');
   return <Context.Provider value={{ active, setActive, trip, setTrip, draft, setDraft, sort, setSort }}><section className={className}>{children}</section></Context.Provider>;
@@ -58,11 +53,11 @@ export function FilterForm({ children, className }: { children: ReactNode; class
   return <form className={className} data-name="Filter bar" onSubmit={apply}>{children}</form>;
 }
 
-export function FilterField({ name, children, additionalChoices = [] }: {
-  name: string; children: ReactNode; additionalChoices?: string[];
+export function FilterField({ name, children, availableChoices = [] }: {
+  name: string; children: ReactNode; availableChoices?: string[];
 }) {
   const { draft, setDraft } = useCollection();
-  const options = new Set([...choices[name], ...additionalChoices]);
+  const options = new Set([...choices[name], ...availableChoices]);
   const value = options.has(draft[name]) ? draft[name] : '';
   return (
     <label className="catalog-field" data-name={`Filter/${name}`} data-selected={Boolean(value)}>

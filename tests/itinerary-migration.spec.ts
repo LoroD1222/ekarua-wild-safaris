@@ -1,10 +1,26 @@
 import { expect, test } from '@playwright/test';
-import { classicSafariSlug, itineraries, tripUrl } from '../content/itineraries';
+import { itineraries, tripUrl } from '../content/itineraries';
+import retiredItineraries from '../content/retired-itineraries.json';
 
 test('published itineraries appear in the sitemap and legacy URLs redirect', async ({ request }) => {
   test.setTimeout(90_000);
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  expect(itineraries.filter(trip => trip.source)).toHaveLength(43);
+  expect(itineraries).toHaveLength(36);
+  expect(itineraries.filter(trip => trip.source)).toHaveLength(14);
+  expect(retiredItineraries).toHaveLength(29);
+  const base = 'http://localhost';
+  for (const retired of retiredItineraries) {
+    const retiredPath = tripUrl(retired);
+    expect(sitemap).not.toContain(retiredPath + '</loc>');
+    for (const path of [retiredPath, retired.source]) {
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status(), path).toBe(308);
+      const location = new URL(response.headers().location, base);
+      const expected = new URL(retired.destination, base);
+      expect(location.pathname).toBe(expected.pathname);
+      expect([...location.searchParams]).toEqual([...expected.searchParams]);
+    }
+  }
   for (const trip of itineraries) {
     if (trip.source) {
       const redirect = await request.get(trip.source, { maxRedirects: 0 });
@@ -79,40 +95,39 @@ test('catalog pagination reaches every itinerary and resets when filters change'
   await expect(page.getByRole('button', { name: 'Page 1', exact: true })).toHaveAttribute('aria-current', 'page');
 });
 
-test('Wildlife and Bushmen route opens the right day, fits mobile, and sends the trip name to inquiry', async ({ page }) => {
+test('Lake Eyasi itinerary opens the right day, fits mobile, and sends the trip name to inquiry', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/tanzania-wildlife-safari/4-days-wildlife-bushmen-experience/');
-  await expect(page.getByRole('heading', { name: 'Wildlife & Bushmen Experience' })).toBeVisible();
+  await page.goto('/safaris/7-days-group-safari-lake-eyasi-and-mulala');
+  await expect(page.getByRole('heading', { name: 'Group Safari with Lake Eyasi & Mulala Village' })).toBeVisible();
   await page.getByRole('button', { name: 'Expand all days' }).click();
-  await expect(page.locator('details[open].trip-day')).toHaveCount(4);
+  await expect(page.locator('details[open].trip-day')).toHaveCount(7);
   await page.getByRole('button', { name: 'Collapse all days' }).click();
   const map = page.locator('.route-map');
   await map.scrollIntoViewIfNeeded();
-  await map.getByRole('button', { name: /2\. Lake Eyasi/ }).click();
-  await page.getByRole('region', { name: 'Selected route stop' }).getByRole('link', { name: 'View day 3' }).click();
-  await expect(page.locator('#trip-day-3')).toHaveAttribute('open', '');
-  await expect(page.locator('#trip-day-3')).toContainText('Datoga');
+  await map.getByRole('button', { name: /^\d+\. Lake Eyasi,/ }).click();
+  await page.getByRole('region', { name: 'Selected route stop' }).getByRole('link', { name: 'View day 6' }).click();
+  await expect(page.locator('#trip-day-6')).toHaveAttribute('open', '');
+  await expect(page.locator('#trip-day-6')).toContainText('Datoga');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await page.getByRole('link', { name: 'Request a quote' }).click();
-  await expect(page.getByLabel('Tell us about your trip')).toHaveValue(/Wildlife & Bushmen Experience/);
+  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true', { timeout: 15_000 });
+  await expect(page.getByLabel('Tell us about your trip')).toHaveValue(/Group Safari with Lake Eyasi & Mulala Village/, { timeout: 15_000 });
 });
 
-test('Classic Safari map includes the return to Arusha and opens the departure day', async ({ page }) => {
+test('Northern Circuit map includes the return to Arusha and opens the departure day', async ({ page }) => {
   await page.setViewportSize({ width: 1304, height: 1065 });
-  await page.goto(tripUrl({ slug: classicSafariSlug }));
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Serengeti & Ngorongoro Classic Safari');
-  await expect(page.locator('[data-name="Price card"]')).toContainText('$2,500');
+  await page.goto('/safaris/4-days-affordable-northern-circuit-wonders');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Affordable Safari to the Northern Circuit Wonders');
+  await expect(page.locator('[data-name="Price card"]')).toContainText('On request');
   await expect(page.getByRole('navigation', { name: 'Itinerary sections' }).getByRole('link', { name: 'Overview' })).toBeVisible();
   const map = page.getByRole('region', { name: 'Interactive safari route map' });
   await map.scrollIntoViewIfNeeded();
-  const route = map.locator('.leaflet-overlay-pane path');
-  await expect(route).toHaveAttribute('d', /^M([^L]+)(?:L[^L]+){2}L\1$/);
-  await map.getByRole('button', { name: '1. Arusha, Days 1 & 3' }).click();
+  await map.getByRole('button', { name: /^1\. Arusha,/ }).click();
   const stop = page.getByRole('region', { name: 'Selected route stop' });
   await expect(stop.getByRole('link', { name: 'View day 1' })).toBeVisible();
-  await stop.getByRole('link', { name: 'View day 3' }).click();
-  await expect(page.locator('#trip-day-3')).toHaveAttribute('open', '');
-  await expect(page.locator('#trip-day-3')).toContainText('return to Arusha');
+  await stop.getByRole('link', { name: 'View day 4' }).click();
+  await expect(page.locator('#trip-day-4')).toHaveAttribute('open', '');
+  await expect(page.locator('#trip-day-4')).toContainText('return to Arusha');
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

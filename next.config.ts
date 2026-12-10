@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import itineraries from './content/itineraries.json';
+import retiredItineraries from './content/retired-itineraries.json';
 
 const development = process.env.NODE_ENV === 'development';
 const contentSecurityPolicy = [
@@ -32,9 +33,15 @@ const config: NextConfig = {
   agentRules: false,
   devIndicators: false,
   async redirects() {
-    return itineraries.flatMap(trip => trip.source
-      ? [{ source: trip.source, destination: '/safaris/' + trip.slug, permanent: true }]
-      : []);
+    return [
+      ...itineraries.flatMap(trip => trip.source
+        ? [{ source: trip.source, destination: '/safaris/' + trip.slug, permanent: true }]
+        : []),
+      ...retiredItineraries.flatMap(({ slug, source, destination }) => [
+        { source: '/safaris/' + slug, destination, permanent: true },
+        { source, destination, permanent: true },
+      ]),
+    ];
   },
   async headers() {
     return [{

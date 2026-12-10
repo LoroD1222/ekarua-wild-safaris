@@ -38,16 +38,16 @@ test('the itinerary explains overnight stays even when there is no accommodation
   const day = page.locator('#trip-day-2');
   await day.locator('summary').click();
   const accommodation = day.locator('[data-name="Accommodation details"]');
-  await expect(accommodation).toContainText('one night at this tented camp in the central plains');
+  await expect(accommodation).toContainText('Lobo Wildlife Lodge');
   await expect(day.locator('[data-name="Stay and meals"] figure')).toHaveCount(0);
 
   await page.goto('/safaris/8-days-lemosho-route#itinerary');
   await expect(page.locator('#trip-day-1 [data-name="Accommodation details"]')).toContainText('a tent at Big Tree Camp');
 
-  await page.goto('/safaris/3-days-zanzibar-beach-vacation#itinerary');
+  await page.goto('/safaris/3-days-serengeti-fly-in-fly-out-safari#itinerary');
   const lastDay = page.locator('#trip-day-3');
   await lastDay.locator('summary').click();
-  await expect(lastDay.locator('[data-name="Accommodation details"]')).toContainText('Any extra night would be arranged separately');
+  await expect(lastDay.locator('[data-name="Accommodation details"]')).toContainText('The safari ends in Zanzibar after the return flight.');
   await expect(lastDay.getByText('Night 3 · Accommodation')).toHaveCount(0);
 });
 
@@ -203,7 +203,7 @@ test('the full Lemosho sidebar stays under the navigation as the itinerary scrol
 test('the full Fly-in Safari quote card and map controls are reachable on short desktop screens', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 820 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/safaris/7-days-luxury-fly-in-safari');
+  await page.goto('/safaris/4-days-beach-to-bush-luxury-fly-in-safari');
   const columns = page.locator('#itinerary > [data-name="Columns"]');
   const sidebar = columns.locator('[data-name="Sidebar (sticky)"]');
   const quote = sidebar.locator('[data-name="Plan card"]');

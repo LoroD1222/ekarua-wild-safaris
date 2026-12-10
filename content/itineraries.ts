@@ -41,19 +41,21 @@ export type Itinerary = ItineraryCard & {
   highlights?: ItineraryHighlight[];
 };
 
-export const itineraries: Itinerary[] = records.map(({ routeStops, stages, ...trip }) => ({
-  ...trip,
-  routeStops: routeStops?.map(({ coordinates: [latitude, longitude], ...stop }) => ({
-    ...stop,
-    coordinates: [latitude, longitude],
-  })),
-  stages: stages.map(stage => ({
-    ...stage,
-    meals: 'meals' in stage
-      ? stage.meals?.filter((meal): meal is ItineraryMeal => itineraryMeals.some(option => option === meal))
-      : undefined,
-  })),
-}));
+export const itineraries: Itinerary[] = records
+  .toSorted((first, second) => Number(Boolean(first.source)) - Number(Boolean(second.source)))
+  .map(({ routeStops, stages, ...trip }) => ({
+    ...trip,
+    routeStops: routeStops?.map(({ coordinates: [latitude, longitude], ...stop }) => ({
+      ...stop,
+      coordinates: [latitude, longitude],
+    })),
+    stages: stages.map(stage => ({
+      ...stage,
+      meals: 'meals' in stage
+        ? stage.meals?.filter((meal): meal is ItineraryMeal => itineraryMeals.some(option => option === meal))
+        : undefined,
+    })),
+  }));
 export const classicSafariSlug = '3-days-serengeti-ngorongoro-classic-safari';
 export const tripUrl = (trip: Pick<ItineraryCard, 'slug'>) => '/safaris/' + trip.slug;
 export const tripDuration = (trip: Pick<ItineraryCard, 'days'>) => trip.days + (trip.days === 1 ? ' day' : ' days');

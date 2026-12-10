@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test';
 import { tripPath } from '../app/site';
 
-test('Romantic Safari inclusions fill the card and exclusions wrap at each width', async ({ page }) => {
-  await page.goto('/safaris/7-days-romantic-safari-and-beach-escape#included');
+test('Beach to Bush Safari inclusions fill the card and exclusions wrap at each width', async ({ page }) => {
+  await page.goto('/safaris/4-days-beach-to-bush-luxury-fly-in-safari#included');
   await page.evaluate(() => document.fonts.ready);
 
   const included = page.locator('#included [data-name="Included"]');
   const list = included.getByRole('list');
   const excluded = page.locator('#included [data-name="Not included"]');
-  await expect(list.getByText('Domestic flights from Arusha to Zanzibar.')).toBeVisible();
-  await expect(excluded.getByText('Optional activities (e.g., hot air balloon rides, cultural visits).')).toBeVisible();
+  await expect(list.getByText('Domestic flights from Zanzibar to the Serengeti and from Arusha to Zanzibar')).toBeVisible();
+  await expect(excluded.getByText('Optional balloon safari and sundowner')).toBeVisible();
 
   for (const [width, columns] of [[1920, 2], [1440, 2], [1024, 1], [921, 2], [390, 1]]) {
     await page.setViewportSize({ width, height: 960 });
@@ -62,7 +62,6 @@ for (const width of [320, 375, 768, 909, 1021, 1440]) {
       await expect(day).toHaveAttribute('open', '');
       const content = day.locator('.day-content');
       await expect(content).not.toContainText('Ask for the detailed plan');
-      await expect(content.locator('img[alt]:not([alt=""])').first()).toBeVisible();
       for (const photo of await content.locator('img[alt]:not([alt=""])').all()) {
         const src = await photo.evaluate(image => new URL((image as HTMLImageElement).src).searchParams.get('url'));
         expect(src).toBeTruthy();

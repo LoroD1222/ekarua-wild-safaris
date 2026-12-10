@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { classicSafariSlug, itineraries, stagePhotoOptions, tripCover, tripDuration, tripStops, tripUrl } from '../../../content/itineraries';
+import { itineraries, stagePhotoOptions, tripCover, tripDuration, tripStops, tripUrl } from '../../../content/itineraries';
 import { tripOverviewPhotos, uniqueStagePhotos } from '../../../content/itinerary-photos';
 import { itineraryHighlights } from '../../../content/itinerary-highlights';
 import { sanityProjectId } from '../../../sanity/env';
@@ -14,14 +14,14 @@ import Included from '../../../design/trip-included';
 import Reviews from '../../../design/trip-testimonials';
 import Related from '../../../design/trip-related';
 import Faq from '../../../design/faq';
-import { siteUrl, tripPath } from '../../site';
+import { siteUrl } from '../../site';
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const revalidate = 60;
 export function generateStaticParams() {
   if (sanityProjectId) return [];
-  return itineraries.filter(trip => tripUrl(trip) !== tripPath).map(({ slug }) => ({ slug }));
+  return itineraries.map(({ slug }) => ({ slug }));
 }
 
 async function getTrip({ params }: Props) {
@@ -43,9 +43,6 @@ export default async function ItineraryPage(props: Props) {
   const [trip, cards] = await Promise.all([getTrip(props), getItineraryCards().catch(() => [])]);
   const cover = tripCover(trip);
   const stops = tripStops(trip);
-  const mapPath = trip.slug === '4-days-wildlife-bushmen-experience' ? 'open'
-    : trip.slug === classicSafariSlug && stops[0]?.days.includes(trip.days) ? 'loop'
-    : 'markers';
   const inquiry = tripDuration(trip) + ' · ' + trip.title;
   const url = new URL(tripUrl(trip), siteUrl).href;
   const schema = {
@@ -71,16 +68,13 @@ export default async function ItineraryPage(props: Props) {
   const alternatives = cards.filter(card => card.slug !== trip.slug);
   const sameCategory = alternatives.filter(card => card.category === trip.category);
   const related = [...sameCategory, ...alternatives.filter(card => card.category !== trip.category)].slice(0, 3);
-  const note = trip.slug === '4-days-tanzanias-iconic-safari-circuit'
-    ? 'The four-day package also lists a fifth departure day. Your planner will confirm the duration and return transfer in your quote.'
-    : undefined;
   return <div className="stage single-trip">
     <main id="main">
       <Hero trip={trip} />
       <JumpLinks trip={trip} />
-      <Overview trip={trip} managed={Boolean(sanityProjectId)} photos={photos} note={note} />
+      <Overview trip={trip} managed={Boolean(sanityProjectId)} photos={photos} />
       <Highlights items={itineraryHighlights(trip)} />
-      {!!days.length && <Days title={trip.title} days={days} stops={stops.length > 1 ? stops : []} path={mapPath}
+      {!!days.length && <Days title={trip.title} days={days} stops={stops.length > 1 ? stops : []} path="markers"
         migration={false} quoteHref={`/?trip=${encodeURIComponent(inquiry)}#inquiry`} />}
       <Included included={trip.included} excluded={trip.excluded} />
       <Reviews />

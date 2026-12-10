@@ -1,6 +1,5 @@
 import { HeadingScriptTitle } from '../components/section-heading';
 import { Carousel, CarouselProgress, CarouselViewport, CarouselDirection } from '../components/carousel';
-import { safariCouplePhoto } from '../content/couple-photos';
 import Image from 'next/image';
 
 const experienceImageSizes = '(max-width: 479px) 92vw, (max-width: 839px) 46vw, (max-width: 1199px) 30vw, (max-width: 1920px) calc((100vw - 248px) / 3), 558px';
@@ -115,8 +114,8 @@ export default function SectionExperiences() {
               </div>
             </div>
           </a>
-          <a href={"/safaris?type=Honeymoon"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
-            <Image {...safariCouplePhoto} alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full" sizes={experienceImageSizes} />
+          <a href={"/safaris?type=Southern+Circuit"} className={"h-[460px] overflow-clip relative rounded-[28px] shrink-0 w-[397px]"} data-name={"Card/Experience category"} >
+            <Image src="/itinerary/rufiji-river.webp" alt="" width={1656} height={2200} className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full" sizes={experienceImageSizes} />
             <div className="absolute inset-0" data-node-id="I100:475;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I100:475;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I100:475;100:418">
@@ -126,10 +125,10 @@ export default function SectionExperiences() {
             <div className="absolute bottom-[24px] content-stretch flex gap-[16px] items-end left-[24px] overflow-clip right-[24px]" data-node-id="I100:475;100:419" data-name="Content">
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-w-px not-italic overflow-clip relative" data-node-id="I100:475;100:420" data-name="Frame">
                 <h3 className="font-[Sigmar] leading-[1.05] relative shrink-0 text-[2rem] text-white w-full" data-node-id="I100:475;100:421">
-                  Honeymoons
+                  Southern Circuit
                 </h3>
                 <p className="font-[Poppins] font-normal leading-[1.55] relative shrink-0 text-[0.9375rem] text-[rgba(255,255,255,0.88)] w-full" data-node-id="I100:475;100:422">
-                  Romantic safaris and beach escapes.
+                  Boat safaris, wildlife drives and mountain walks.
                 </p>
               </div>
               <div className="bg-[#fe8e01] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="I100:475;100:423" data-name="Arrow">

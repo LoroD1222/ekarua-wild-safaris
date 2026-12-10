@@ -4,7 +4,7 @@ import { createClient } from '@sanity/client';
 import { cache } from 'react';
 import { itineraries, type Itinerary, type ItineraryCard } from '../content/itineraries';
 import { withStageAccommodation } from '../content/itinerary-accommodation';
-import { maraSlug } from '../content/mara-river';
+import retiredItineraries from '../content/retired-itineraries.json';
 import { sanityApiVersion, sanityDataset, sanityProjectId } from './env';
 
 const client = sanityProjectId && createClient({
@@ -16,7 +16,8 @@ const client = sanityProjectId && createClient({
   token: process.env.SANITY_API_READ_TOKEN || undefined,
 });
 
-const documents = '*[_type == "itinerary" && _id in path("*") && defined(slug.current)]';
+const retiredSlugs = retiredItineraries.map(trip => trip.slug);
+const documents = '*[_type == "itinerary" && _id in path("*") && defined(slug.current) && !(slug.current in $retiredSlugs)]';
 const photo = '{"src": asset->url, alt, position}';
 const cardFields = `
   "slug": slug.current, title, category, days, "price": coalesce(price, 0),
@@ -41,8 +42,8 @@ const requestOptions = { next: { revalidate: 60 } };
 export const getItineraryCards = cache(async (): Promise<ItineraryCard[]> => {
   if (!client) return itineraries;
   return client.fetch<ItineraryCard[]>(
-    `${documents} | order(coalesce(catalogOrder, 1000) asc, _createdAt asc){${cardFields}}`,
-    {},
+    `${documents} | order(select(defined(source) => 1, 0) asc, coalesce(catalogOrder, 1000) asc, _createdAt asc){${cardFields}}`,
+    { retiredSlugs },
     requestOptions,
   );
 });
@@ -51,8 +52,8 @@ export const getItineraryBySlug = cache(async (slug: string): Promise<Itinerary 
   const bundled = itineraries.find(trip => trip.slug === slug);
   const trip = client ? await client.fetch<Itinerary | null>(
     `${documents}[slug.current == $slug][0]{${detailFields}}`,
-    { slug },
+    { slug, retiredSlugs },
     requestOptions,
   ) : bundled ?? null;
-  return trip && slug !== maraSlug ? withStageAccommodation(trip, bundled) : trip;
+  return trip && withStageAccommodation(trip, bundled);
 });

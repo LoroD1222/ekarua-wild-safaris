@@ -107,8 +107,8 @@ export default function SectionPageFinish() {
             <a href={"/safaris?type=Southern+Circuit"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Southern Circuit
             </a>
-            <a href={"/safaris?type=Honeymoon"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
-              Honeymoon safaris
+            <a href={"/safaris?type=Zanzibar"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+              Safari and Zanzibar
             </a>
             <a href={"/safaris?type=Cultural"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Culture tours

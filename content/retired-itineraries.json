@@ -1,0 +1,147 @@
+[
+  {
+    "slug": "wildebeest-migration-mara-river-crossing",
+    "source": "/great-migration-safari/7-days-wildbeest-migration-mara-river-crossing",
+    "destination": "/safaris/7-days-private-northern-serengeti-migration-safari"
+  },
+  {
+    "slug": "3-days-serengeti-ngorongoro-classic-safari",
+    "source": "/tanzania-wildlife-safari/3-days-serengeti-ngorongoro-classic-safari",
+    "destination": "/safaris?type=Wildlife"
+  },
+  {
+    "slug": "4-days-tanzanias-iconic-safari-circuit",
+    "source": "/tanzania-wildlife-safari/4-days-tanzanias-iconic-safari-circuit",
+    "destination": "/safaris?type=Wildlife"
+  },
+  {
+    "slug": "7-days-luxury-fly-in-safari",
+    "source": "/tanzania-wildlife-safari/7-days-luxury-fly-in-safari",
+    "destination": "/safaris?type=Wildlife"
+  },
+  {
+    "slug": "8-days-safari-wildebeest-calving-ndutu-area",
+    "source": "/great-migration-safari/8-days-safari-wildebeest-calving-ndutu-area",
+    "destination": "/safaris/3-days-ndutu-wildebeest-calving-safari"
+  },
+  {
+    "slug": "7-days-romantic-safari-and-beach-escape",
+    "source": "/tanzania-honeymoon-safari/7-days-romantic-safari-and-beach-escape",
+    "destination": "/safaris/12-days-northern-tanzania-safari-and-zanzibar"
+  },
+  {
+    "slug": "4-days-wildlife-bushmen-experience",
+    "source": "/tanzania-wildlife-safari/4-days-wildlife-bushmen-experience",
+    "destination": "/safaris?destination=Lake+Eyasi"
+  },
+  {
+    "slug": "3-days-longido-maasai-cultural-tours",
+    "source": "/tanzania-cultural-tours/3-days-longido-maasai-cultural-tours-2",
+    "destination": "/safaris?type=Cultural"
+  },
+  {
+    "slug": "4-days-tanzania-cultural-adventure-tour",
+    "source": "/tanzania-cultural-tours/4-days-tanzania-cultural-adventure-tour-2",
+    "destination": "/safaris?type=Cultural"
+  },
+  {
+    "slug": "5-days-tanzania-cultural-safari-tour",
+    "source": "/tanzania-cultural-tours/5-days-tanzania-cultural-safari-tour",
+    "destination": "/safaris?type=Cultural"
+  },
+  {
+    "slug": "5-days-serengeti-migration-experience",
+    "source": "/great-migration-safari/great-migration-luxury-safari-tanzania-serengeti-vip-experiencme",
+    "destination": "/safaris?type=Great+Migration"
+  },
+  {
+    "slug": "8-days-grumeti-river-migration-safaris-serengeti-great-migration-tanzania",
+    "source": "/great-migration-safari/8-days-grumeti-river-migration-safaris-serengeti-great-migration-tanzania",
+    "destination": "/safaris?type=Great+Migration"
+  },
+  {
+    "slug": "exclusive-9-day-wildebeest-river-crossing-safari",
+    "source": "/great-migration-safari/exclusive-9-day-wildebeest-river-crossing-safari",
+    "destination": "/safaris?type=Great+Migration"
+  },
+  {
+    "slug": "9-days-wildebeest-migration-safari-in-kenya",
+    "source": "/great-migration-safari/9-days-wildebeest-migration-safari-in-kenya",
+    "destination": "/safaris?type=Great+Migration"
+  },
+  {
+    "slug": "5-day-exclusive-honeymoon-safari-experience",
+    "source": "/tanzania-honeymoon-safari/5-day-exclusive-honeymoon-safari-experience",
+    "destination": "/safaris?type=Zanzibar"
+  },
+  {
+    "slug": "6-day-dream-honeymoon-safari",
+    "source": "/tanzania-honeymoon-safari/6-day-dream-honeymoon-safari",
+    "destination": "/safaris?type=Zanzibar"
+  },
+  {
+    "slug": "7-day-honeymoon-safari-adventure",
+    "source": "/tanzania-honeymoon-safari/7-day-honeymoon-safari-adventure",
+    "destination": "/safaris?type=Zanzibar"
+  },
+  {
+    "slug": "3-days-nyerere-national-park",
+    "source": "/southern-circuit-safari/3-days-nyerere-national-park",
+    "destination": "/safaris?type=Southern+Circuit"
+  },
+  {
+    "slug": "4-days-mikumi-np-nyerere-national-park",
+    "source": "/southern-circuit-safari/4-days-mikumi-np-nyerere-national-park",
+    "destination": "/safaris?type=Southern+Circuit"
+  },
+  {
+    "slug": "9-days-southern-safari-circuit-mikumi-ruaha-nyerere-national-parks",
+    "source": "/southern-circuit-safari/9-days-southern-safari-circuit-mikumi-ruaha-nyerere-national-parks",
+    "destination": "/safaris?type=Southern+Circuit"
+  },
+  {
+    "slug": "10-days-southern-tanzania-safari-mikumi-ruaha-selous",
+    "source": "/southern-circuit-safari/10-days-southern-tanzania-safari-mikumi-ruaha-selous",
+    "destination": "/safaris?type=Southern+Circuit"
+  },
+  {
+    "slug": "12-days-southern-tanzania-safari-mikumi-ruaha-selous",
+    "source": "/southern-circuit-safari/12-days-southern-tanzania-safari-mikumi-ruaha-selous",
+    "destination": "/safaris?type=Southern+Circuit"
+  },
+  {
+    "slug": "mikumi-fly-in-day-safari-tanzania",
+    "source": "/tanzania-wildlife-safari/mikumi-fly-in-day-safari-tanzania",
+    "destination": "/safaris?destination=Mikumi"
+  },
+  {
+    "slug": "4-days-tanzania-safari",
+    "source": "/tanzania-wildlife-safari/4-days-tanzania-safari",
+    "destination": "/safaris?type=Wildlife"
+  },
+  {
+    "slug": "6-days-northern-circuit-tanzania-safari",
+    "source": "/tanzania-wildlife-safari/6-days-northern-circuit-tanzania-safari",
+    "destination": "/safaris?type=Wildlife"
+  },
+  {
+    "slug": "7-days-bird-photography-adventure-safari",
+    "source": "/tanzania-wildlife-safari/7-days-bird-photography-adventure-safari",
+    "destination": "/safaris?type=Wildlife"
+  },
+  {
+    "slug": "3-days-zanzibar-beach-vacation",
+    "source": "/zanzibar-beach/3-days-zanzibar-beach-vacation",
+    "destination": "/safaris?type=Zanzibar"
+  },
+  {
+    "slug": "4-days-zanzibar-honeymoon-tour",
+    "source": "/zanzibar-beach/4-days-zanzibar-honeymoon-tour",
+    "destination": "/safaris?type=Zanzibar"
+  },
+  {
+    "slug": "5-days-zanzibar-beach-tour",
+    "source": "/zanzibar-beach/5-days-zanzibar-beach-tour",
+    "destination": "/safaris?type=Zanzibar"
+  }
+]

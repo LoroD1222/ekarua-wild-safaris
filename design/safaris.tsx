@@ -1,4 +1,5 @@
 import type { ItineraryCard } from '../content/itineraries';
+import { itineraryCategories } from '../content/itinerary-options';
 import { CatalogTripCard } from './catalog-trip-card';
 import Contact from './contact-cta';
 import Link from 'next/link';
@@ -7,6 +8,9 @@ import { FilterCollection, FilterForm, FilterField, FilterTab, SortTrips, Catalo
 import Image from 'next/image';
 
 export default function EkaruaItineraries({ trips, type, destination }: { trips: ItineraryCard[]; type?: string; destination?: string }) {
+  const types = new Set(trips.flatMap(trip => [trip.category, ...(trip.alsoListedUnder ?? [])]));
+  const categories = itineraryCategories.filter(category => types.has(category));
+  const destinations = [...new Set(trips.flatMap(trip => trip.destination))].sort();
   return (
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="140:134" data-name="Ekarua – Itineraries">
       <div className="page-hero content-stretch flex flex-col h-[620px] items-start overflow-clip relative shrink-0 w-full" data-node-id="140:135" data-name="Hero">
@@ -39,7 +43,7 @@ export default function EkaruaItineraries({ trips, type, destination }: { trips:
             </h1>
           </div>
           <p className="font-[Poppins] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-[rgba(249,243,232,0.85)] w-[600px]" data-node-id="140:165">
-            Wildlife safaris, the Great Migration, Kilimanjaro climbs and beach escapes. Every trip is private and fully tailor-made around you.
+            Find private and group safaris, Great Migration routes, day trips, mountain climbs and journeys that combine safari with Zanzibar.
           </p>
         </div>
         <div className="absolute flex h-[120px] items-center justify-center left-0 top-[502px] w-[1440px]" data-node-id="140:166">
@@ -50,15 +54,15 @@ export default function EkaruaItineraries({ trips, type, destination }: { trips:
           </div>
         </div>
       </div>
-      <FilterCollection initialType={type} initialDestination={destination} className={"content-stretch flex flex-col gap-[36px] items-start pb-[120px] pt-[40px] px-[100px] relative shrink-0 w-full"} >
+      <FilterCollection initialType={type && types.has(type) ? type : undefined} initialDestination={destination && destinations.includes(destination) ? destination : undefined} className={"content-stretch flex flex-col gap-[36px] items-start pb-[120px] pt-[40px] px-[100px] relative shrink-0 w-full"} >
         <FilterForm className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex gap-[12px] items-center pl-[12px] pr-[10px] py-[10px] relative rounded-[999px] shadow-[0px_16px_40px_-8px_rgba(42,29,19,0.08)] shrink-0 w-full"} >
-          <FilterField name={"Trip type"}><span className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:173" data-name="Frame">
+          <FilterField name="Trip type" availableChoices={categories}><span className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:173" data-name="Frame">
               <span className="relative shrink-0 size-[18px]" data-node-id="140:174" data-name="Frame">
                 <Image src={"/figma/frame2-ced3bb0e9a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
               </span>
             </span></FilterField>
           <div className="bg-[rgba(42,29,19,0.1)] h-[40px] relative shrink-0 w-px" data-node-id="140:181" data-name="Rectangle" />
-          <FilterField name={"Destination"} additionalChoices={trips.flatMap(trip => trip.destination)}><span className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:183" data-name="Frame">
+          <FilterField name="Destination" availableChoices={destinations}><span className="bg-[#efe3cf] border-[#fe8e01] border-[1.2px] border-dashed content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[44px]" data-node-id="140:183" data-name="Frame">
               <span className="relative shrink-0 size-[18px]" data-node-id="140:184" data-name="Frame">
                 <Image src={"/figma/frame4-96e1a5ae6f.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
               </span>
@@ -91,36 +95,11 @@ export default function EkaruaItineraries({ trips, type, destination }: { trips:
                 All
               </p>
             </FilterTab>
-            <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={"Wildlife"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="140:224">
-                Wildlife
-              </p>
-            </FilterTab>
-            <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={"Great Migration"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="140:226">
-                Great Migration
-              </p>
-            </FilterTab>
-            <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={"Kilimanjaro"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="140:228">
-                Kilimanjaro
-              </p>
-            </FilterTab>
-            <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={"Honeymoon"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="140:230">
-                Honeymoon
-              </p>
-            </FilterTab>
-            <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={"Cultural"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="140:232">
-                Cultural
-              </p>
-            </FilterTab>
-            <FilterTab className={"bg-white border border-[rgba(42,29,19,0.1)] border-solid content-stretch flex items-start overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0"} category={"Day trips"}>
-              <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.9375rem] whitespace-nowrap" data-node-id="140:234">
-                Day trips
-              </p>
-            </FilterTab>
+            {categories.map(category => (
+              <FilterTab key={category} className="flex shrink-0 items-center rounded-full border border-[#2a1d13]/10 bg-white px-5 py-3" category={category}>
+                <p className="whitespace-nowrap font-[Sigmar] text-[0.9375rem] text-[#2a1d13]">{category}</p>
+              </FilterTab>
+            ))}
           </div>
           <SortTrips />
         </div>

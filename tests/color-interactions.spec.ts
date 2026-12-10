@@ -213,7 +213,7 @@ test('map day links use brand colors and honor increased contrast in both map vi
   for(const expanded of [false,true]){
     if(expanded)await map.getByRole('button',{name:'Expand map'}).click();
     const canvas=expanded?page.getByRole('region',{name:'Expanded safari route map'}):map.getByRole('region',{name:'Interactive safari route map'});
-    await canvas.getByRole('button',{name:/3\. Northern Serengeti/}).click();
+    await canvas.getByRole('button',{name:/^\d+\. Northern Serengeti,/}).click();
     const day=page.getByRole('link',{name:expanded?'View itinerary day 3':'View day 3',exact:true});
     await expect(day).toHaveCSS('color','rgb(255, 255, 255)');
     await expect(day).toHaveCSS('background-color','rgb(254, 142, 1)');
@@ -240,7 +240,7 @@ test('Zanzibar photo blend and trip link fit on mobile and tablet', async ({ pag
     await expect(photos.locator('img')).toHaveCount(2);
     const banner = (await photos.boundingBox())!;
     const trip = section.getByRole('link', { name: 'View the trip' });
-    await expect(trip).toHaveAttribute('href', '/safaris/7-days-romantic-safari-and-beach-escape');
+    await expect(trip).toHaveAttribute('href', '/safaris/12-days-northern-tanzania-safari-and-zanzibar');
     const button = (await trip.boundingBox())!;
     expect(button.x).toBeGreaterThan(banner.x);
     expect(button.x + button.width).toBeLessThan(banner.x + banner.width);

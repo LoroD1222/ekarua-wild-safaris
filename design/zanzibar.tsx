@@ -5,10 +5,48 @@ import { HeadingScriptTitle } from '../components/section-heading';
 import { Navigation } from '../components/navigation';
 import Image from 'next/image';
 import styles from './zanzibar.module.css';
+import { tripCover, tripDuration, tripPrice, tripUrl, type ItineraryCard } from '../content/itineraries';
+import { getItineraryCards } from '../sanity/itineraries';
 
 const zanzibarBeach = '/figma/card-destination-zanzibar-79f83192b0.webp';
 const imgRectangle52 = "/figma/rectangle52-bf31a583f5.svg";
-export default function EkaruaZanzibarBeachHolidays() {
+const packageSlugs = [
+  '4-days-beach-to-bush-luxury-fly-in-safari',
+  '11-days-zanzibar-and-southern-national-parks',
+  '12-days-northern-tanzania-safari-and-zanzibar',
+];
+
+function ZanzibarPackage({ trip }: { trip: ItineraryCard }) {
+  const cover = tripCover(trip);
+  return (
+    <a href={tripUrl(trip)} data-name={'Card/Package – ' + trip.title}
+      className="flex min-w-0 flex-1 self-stretch flex-col gap-4 overflow-clip rounded-[32px] border border-[#2a1d13]/6 bg-white p-3 pb-6 shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]">
+      <div className="relative flex h-[270px] w-full shrink-0 items-start justify-end overflow-clip rounded-[24px] p-3.5">
+        <Image src={cover.src} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 400px"
+          className="pointer-events-none object-cover" style={{ objectPosition: cover.position }} />
+        <span className="relative rounded-full bg-[#fe8e01] px-3 py-2 text-xs font-semibold text-white">{tripDuration(trip)}</span>
+      </div>
+      <div className="flex flex-1 flex-col gap-2 px-3.5">
+        <h3 className="font-[Sigmar] text-[1.5rem] leading-[1.15] text-[var(--ink)]">{trip.title}</h3>
+        <p className="text-sm leading-relaxed text-[var(--ink-body)]">{trip.destination.join(' · ')}</p>
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-dashed border-[#2a1d13]/15 pt-3">
+          <span className="font-semibold">{tripPrice(trip)}</span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#fe8e01]">
+            <Image src="/figma/frame3-fc3170582e.svg" alt="" width={18} height={18} unoptimized />
+          </span>
+        </div>
+      </div>
+    </a>
+  );
+}
+
+export default async function EkaruaZanzibarBeachHolidays() {
+  const catalog = (await getItineraryCards()).filter(trip => trip.destination.includes('Zanzibar'));
+  const packages = packageSlugs.flatMap(slug => {
+    const trip = catalog.find(item => item.slug === slug);
+    return trip ? [trip] : [];
+  });
+  const combinedTrip = packages.at(-1);
   return (
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="156:231" data-name="Ekarua – Zanzibar beach holidays">
       <div className="page-hero content-stretch flex flex-col gap-[110px] items-start overflow-clip pb-[180px] relative shrink-0 w-full" data-node-id="156:232" data-name="Hero">
@@ -37,7 +75,7 @@ export default function EkaruaZanzibarBeachHolidays() {
             </h1>
           </div>
           <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.1875rem] text-[rgba(249,243,232,0.88)] w-[620px]" data-node-id="156:262">
-            White sand, clear blue water and the streets of Stone Town. The perfect way to unwind after safari, or a holiday on its own.
+            White sand, clear blue water and the streets of Stone Town. Spend time on the coast after safari or fly from Zanzibar to the mainland for game drives.
           </p>
           <div className="content-stretch flex gap-[16px] items-center overflow-clip relative shrink-0" data-node-id="156:263" data-name="Frame">
             <a href={"/#contact"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
@@ -89,14 +127,14 @@ Zanzibar"
         <div className="content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full" data-node-id="156:343" data-name="Frame">
           <HeadingScriptTitle highlight="holidays"
             className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 w-[620px]"
-            script="Beach packages"
+            script="Safari and beach"
             theme="Dark"
             title="Zanzibar
 holidays"
           />
           <div className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0" data-node-id="156:347" data-name="Frame">
             <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.75)] w-[440px]" data-node-id="156:348">
-              Short beach breaks you can book on their own or add to the end of your safari.
+              Compare trips that fly from Zanzibar for safari or finish with time on the island.
             </p>
             <a href={"/safaris?destination=Zanzibar"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
               <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="156:350">
@@ -111,186 +149,7 @@ holidays"
           </div>
         </div>
         <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="156:354" data-name="Frame">
-          <a href={"/safaris/4-days-zanzibar-honeymoon-tour"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Package – Zanzibar Honeymoon Tour"} >
-            <div className="content-stretch flex h-[270px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="156:356" data-name="Photo">
-              <Image src={"/figma/audit-photo-847f59960c.webp"} alt={"Zanzibar Honeymoon Tour"} className={"absolute inset-0 max-w-none object-cover object-bottom pointer-events-none size-full"} width={447} height={447} sizes="(max-width: 760px) 100vw, 660px"  />
-              <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[34px] items-center overflow-clip px-[14px] relative rounded-[999px] shrink-0" data-node-id="156:357" data-name="Package tag">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="156:358">
-                  HONEYMOON
-                </p>
-              </div>
-              <div className="bg-[#fe8e01] content-stretch flex gap-[6px] h-[34px] items-center overflow-clip pl-[12px] pr-[14px] relative rounded-[999px] shrink-0" data-node-id="156:359" data-name="Frame">
-                <div className="relative shrink-0 size-[14px]" data-node-id="156:360" data-name="Frame">
-                  <Image src={"/figma/frame10-aeceb960f4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
-                </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-white whitespace-nowrap" data-node-id="156:363">
-                  4 Days
-                </p>
-              </div>
-            </div>
-            <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pt-[22px] px-[14px] relative shrink-0 w-full" data-node-id="156:364" data-name="Frame">
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.15] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.5rem] w-[min-content]" data-node-id="156:365">
-                Zanzibar Honeymoon Tour
-              </h3>
-              <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0" data-node-id="156:366" data-name="Frame">
-                <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="156:367" data-name="Frame">
-                  <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[20px]" data-node-id="156:368" data-name="Frame">
-                    <div className="relative shrink-0 size-[12px]" data-node-id="156:369" data-name="Frame">
-                      <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
-                    </div>
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:371">
-                    All accommodation
-                  </p>
-                </div>
-                <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="156:372" data-name="Frame">
-                  <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[20px]" data-node-id="156:373" data-name="Frame">
-                    <div className="relative shrink-0 size-[12px]" data-node-id="156:374" data-name="Frame">
-                      <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
-                    </div>
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:376">
-                    24/7 service
-                  </p>
-                </div>
-              </div>
-              <div className="h-0 relative shrink-0 w-full" data-node-id="156:377" data-name="Line">
-                <div className="absolute inset-[-1px_0_0_0]">
-                  <Image src={"/figma/line1-e64fff88b5.svg"} alt={""} className={"block max-w-none size-full"} width={343} height={1} unoptimized  />
-                </div>
-              </div>
-              <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="156:378" data-name="Frame">
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1.125rem] whitespace-nowrap" data-node-id="156:379">
-                  Price on request
-                </p>
-                <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="156:380" data-name="Frame">
-                  <div className="relative shrink-0 size-[18px]" data-node-id="156:381" data-name="Frame">
-                    <Image src={"/figma/frame3-fc3170582e.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a>
-          <a href={"/safaris/5-days-zanzibar-beach-tour"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Package – Zanzibar Beach Tour"} >
-            <div className="content-stretch flex h-[270px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="156:385" data-name="Photo">
-              <Image src={zanzibarBeach} alt="Sailing dhows on a beach in Zanzibar" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" width={2400} height={1507} sizes="(max-width: 760px) 100vw, 660px" />
-              <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[34px] items-center overflow-clip px-[14px] relative rounded-[999px] shrink-0" data-node-id="156:386" data-name="Package tag">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="156:387">
-                  BEACH
-                </p>
-              </div>
-              <div className="bg-[#fe8e01] content-stretch flex gap-[6px] h-[34px] items-center overflow-clip pl-[12px] pr-[14px] relative rounded-[999px] shrink-0" data-node-id="156:388" data-name="Frame">
-                <div className="relative shrink-0 size-[14px]" data-node-id="156:389" data-name="Frame">
-                  <Image src={"/figma/frame10-aeceb960f4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
-                </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-white whitespace-nowrap" data-node-id="156:392">
-                  5 Days
-                </p>
-              </div>
-            </div>
-            <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pt-[22px] px-[14px] relative shrink-0 w-full" data-node-id="156:393" data-name="Frame">
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.15] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.5rem] w-[min-content]" data-node-id="156:394">
-                Zanzibar Beach Tour
-              </h3>
-              <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0" data-node-id="156:395" data-name="Frame">
-                <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="156:396" data-name="Frame">
-                  <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[20px]" data-node-id="156:397" data-name="Frame">
-                    <div className="relative shrink-0 size-[12px]" data-node-id="156:398" data-name="Frame">
-                      <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
-                    </div>
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:400">
-                    All accommodation
-                  </p>
-                </div>
-                <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="156:401" data-name="Frame">
-                  <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[20px]" data-node-id="156:402" data-name="Frame">
-                    <div className="relative shrink-0 size-[12px]" data-node-id="156:403" data-name="Frame">
-                      <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
-                    </div>
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:405">
-                    Breakfast included
-                  </p>
-                </div>
-              </div>
-              <div className="h-0 relative shrink-0 w-full" data-node-id="156:406" data-name="Line">
-                <div className="absolute inset-[-1px_0_0_0]">
-                  <Image src={"/figma/line2-b3e0867f51.svg"} alt={""} className={"block max-w-none size-full"} width={343} height={1} unoptimized  />
-                </div>
-              </div>
-              <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="156:407" data-name="Frame">
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1.125rem] whitespace-nowrap" data-node-id="156:408">
-                  Price on request
-                </p>
-                <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="156:409" data-name="Frame">
-                  <div className="relative shrink-0 size-[18px]" data-node-id="156:410" data-name="Frame">
-                    <Image src={"/figma/frame3-fc3170582e.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a>
-          <a href={"/safaris/3-days-zanzibar-beach-vacation"} className={"bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[24px] pt-[12px] px-[12px] relative rounded-[32px] shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]"} data-name={"Card/Package – Zanzibar Beach Vacation"} >
-            <div className="content-stretch flex h-[270px] items-start justify-between overflow-clip pt-[14px] px-[14px] relative rounded-[24px] shrink-0 w-full" data-node-id="156:414" data-name="Photo">
-              <Image src={"/figma/audit-photo1-388db90bd6.webp"} alt={"Zanzibar Beach Vacation"} className={"absolute inset-0 max-w-none object-cover object-[50%_65%] pointer-events-none size-full"} width={415} height={739} sizes="(max-width: 760px) 100vw, 660px"  />
-              <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[34px] items-center overflow-clip px-[14px] relative rounded-[999px] shrink-0" data-node-id="156:415" data-name="Package tag">
-                <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap" data-node-id="156:416">
-                  SHORT BREAK
-                </p>
-              </div>
-              <div className="bg-[#fe8e01] content-stretch flex gap-[6px] h-[34px] items-center overflow-clip pl-[12px] pr-[14px] relative rounded-[999px] shrink-0" data-node-id="156:417" data-name="Frame">
-                <div className="relative shrink-0 size-[14px]" data-node-id="156:418" data-name="Frame">
-                  <Image src={"/figma/frame10-aeceb960f4.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={14} height={14} unoptimized  />
-                </div>
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-white whitespace-nowrap" data-node-id="156:421">
-                  3 Days
-                </p>
-              </div>
-            </div>
-            <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip pt-[22px] px-[14px] relative shrink-0 w-full" data-node-id="156:422" data-name="Frame">
-              <h3 className="[word-break:break-word] font-[Sigmar] leading-[1.15] min-w-full not-italic relative shrink-0 text-[#2a1d13] text-[1.5rem] w-[min-content]" data-node-id="156:423">
-                Zanzibar Beach Vacation
-              </h3>
-              <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0" data-node-id="156:424" data-name="Frame">
-                <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="156:425" data-name="Frame">
-                  <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[20px]" data-node-id="156:426" data-name="Frame">
-                    <div className="relative shrink-0 size-[12px]" data-node-id="156:427" data-name="Frame">
-                      <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
-                    </div>
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:429">
-                    All accommodation
-                  </p>
-                </div>
-                <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0" data-node-id="156:430" data-name="Frame">
-                  <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[20px]" data-node-id="156:431" data-name="Frame">
-                    <div className="relative shrink-0 size-[12px]" data-node-id="156:432" data-name="Frame">
-                      <Image src={"/figma/frame2-534aeea41a.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={12} height={12} unoptimized  />
-                    </div>
-                  </div>
-                  <p className="[word-break:break-word] font-[Poppins] font-medium leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[0.875rem] whitespace-nowrap" data-node-id="156:434">
-                    Breakfast included
-                  </p>
-                </div>
-              </div>
-              <div className="h-0 relative shrink-0 w-full" data-node-id="156:435" data-name="Line">
-                <div className="absolute inset-[-1px_0_0_0]">
-                  <Image src={"/figma/line2-b3e0867f51.svg"} alt={""} className={"block max-w-none size-full"} width={343} height={1} unoptimized  />
-                </div>
-              </div>
-              <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-node-id="156:436" data-name="Frame">
-                <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[#2a1d13] text-[1.125rem] whitespace-nowrap" data-node-id="156:437">
-                  Price on request
-                </p>
-                <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="156:438" data-name="Frame">
-                  <div className="relative shrink-0 size-[18px]" data-node-id="156:439" data-name="Frame">
-                    <Image src={"/figma/frame3-fc3170582e.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a>
+          {packages.map(trip => <ZanzibarPackage key={trip.slug} trip={trip} />)}
         </div>
       </section>
       <section className="content-stretch flex items-start overflow-clip pb-[110px] px-[100px] relative shrink-0 w-full" data-node-id="156:442" data-name="Section/Safari + beach">
@@ -313,12 +172,12 @@ holidays"
               </h2>
             </div>
             <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] not-italic relative shrink-0 text-[1.0625rem] text-[rgba(249,243,232,0.85)]" data-node-id="156:448">
-              Watch lions in the Serengeti, then put your feet in the sand. Our Romantic Safari and Beach Escape combines both in 7 days.
+              Combine mainland game drives with time on the Zanzibar coast.
             </p>
             <div className="content-stretch flex flex-wrap gap-[16px] items-center relative max-w-full" data-node-id="156:449" data-name="Frame">
-              <a href={"/safaris/7-days-romantic-safari-and-beach-escape"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
+              <a href={combinedTrip ? tripUrl(combinedTrip) : "/safaris?destination=Zanzibar"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
                 <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="156:451">
-                  View the trip
+                  {combinedTrip ? "View the trip" : "View trips"}
                 </p>
                 <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="156:452" data-name="Frame">
                   <div className="relative shrink-0 size-[18px]" data-node-id="156:453" data-name="Frame">
@@ -326,14 +185,9 @@ holidays"
                   </div>
                 </div>
               </a>
-              <div className="[word-break:break-word] content-stretch flex gap-[8px] items-baseline leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="156:455" data-name="Frame">
-                <p className="font-[Poppins] font-normal relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.8)]" data-node-id="156:456">
-                  7 days from
-                </p>
-                <p className="font-[Sigmar] relative shrink-0 text-[1.75rem] text-white" data-node-id="156:457">
-                  $4,800
-                </p>
-              </div>
+              {combinedTrip && <p className="text-sm text-[#f9f3e8]" data-node-id="156:455">
+                {tripDuration(combinedTrip)} · {tripPrice(combinedTrip)}
+              </p>}
             </div>
           </div>
         </div>

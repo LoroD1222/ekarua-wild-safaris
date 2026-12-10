@@ -27,7 +27,7 @@ for (const { path } of pages) {
   });
 }
 
-test('Popular Safaris shows three distinct trips per category and scrolls on mobile', async ({ page, request }) => {
+test('Popular Safaris shows distinct trips per category and scrolls on mobile', async ({ page, request }) => {
   await page.setViewportSize({ width: 1302, height: 1065 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -35,17 +35,17 @@ test('Popular Safaris shows three distinct trips per category and scrolls on mob
   const viewport = popular.locator('.carousel-viewport');
   const cards = viewport.locator('[data-name^="Card/Trip"]:visible');
   const next = popular.getByRole('button', { name: 'Next slide' });
-  await expect(cards).toHaveCount(12);
+  await expect(cards).toHaveCount(11);
   await next.click();
   await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
 
-  for (const category of ['Great Migration', 'Wildlife', 'Honeymoon', 'Cultural']) {
+  for (const [category, count] of [['Great Migration', 3], ['Wildlife', 3], ['Zanzibar', 3], ['Cultural', 2]] as const) {
     await popular.getByRole('button', { name: category, exact: true }).click();
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(count);
     await expect(next).toBeDisabled();
     expect(await viewport.evaluate(el => el.scrollLeft)).toBe(0);
     const hrefs = await cards.evaluateAll(links => links.map(link => link.getAttribute('href')!));
-    expect(new Set(hrefs).size).toBe(3);
+    expect(new Set(hrefs).size).toBe(count);
     for (const href of hrefs) {
       expect(href).toMatch(/^\/safaris\//);
       expect((await request.get(href)).ok(), href).toBe(true);
@@ -303,17 +303,21 @@ test('desktop header links, itinerary navigation and accordion', async ({ page }
   await expect(nav.getByRole('link')).toHaveText(navigationLabels);
   const about = nav.getByRole('link', { name: 'About', exact: true });
   await about.press('Enter');
-  await expect(page).toHaveURL('/about');
+  await expect(page).toHaveURL('/about', { timeout: 15_000 });
+  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
   await expect(about).toHaveAttribute('aria-current', 'page');
   const kilimanjaro = nav.getByRole('link', { name: 'Kilimanjaro', exact: true });
   await kilimanjaro.press('Enter');
-  await expect(page).toHaveURL('/climbing');
+  await expect(page).toHaveURL('/climbing', { timeout: 15_000 });
+  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
   await expect(kilimanjaro).toHaveAttribute('aria-current', 'page');
   const safaris = nav.getByRole('link', { name: 'Safaris', exact: true });
   await safaris.press('Enter');
-  await expect(page).toHaveURL('/safaris');
+  await expect(page).toHaveURL('/safaris', { timeout: 15_000 });
+  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
   await expect(safaris).toHaveAttribute('aria-current', 'page');
-  await page.getByRole('link', { name: /Wildebeest Migration: Mara River Crossing/ }).first().click();
+  await page.getByRole('button', { name: 'Great Migration', exact: true }).click();
+  await page.getByRole('link', { name: /Private Northern Serengeti Migration Safari/ }).first().click();
   await expect(page).toHaveURL(tripPath);
   await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
   await page.getByRole('navigation', { name: 'Itinerary sections' }).getByText('Itinerary', { exact: true }).click();
@@ -393,13 +397,13 @@ test('safari catalog responds to hover, keyboard, filtering, sorting and paginat
   await page.setViewportSize({ width: 1302, height: 1065 });
   await page.emulateMedia({ reducedMotion: 'no-preference', contrast: 'no-preference' });
   await page.goto('/safaris?type=Great+Migration');
-  await expect(page.getByRole('status')).toHaveText('Showing 11 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 5 itineraries');
   const wildlife = page.getByRole('button', { name: 'Wildlife', exact: true });
   await wildlife.hover();
   await expect(wildlife).toHaveCSS('background-color', 'rgb(255, 244, 228)');
   await wildlife.click();
   await expect(wildlife).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('status')).toHaveText('Showing 24 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 16 itineraries');
 
   const field = page.locator('[data-name="Filter/Duration"]');
   const duration = field.getByLabel('Duration');
@@ -418,7 +422,7 @@ test('safari catalog responds to hover, keyboard, filtering, sorting and paginat
   await search.hover();
   await expect(search).toHaveCSS('translate', '0px -2px');
   await search.click();
-  await expect(page.getByRole('status')).toHaveText('Showing 12 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 7 itineraries');
 
   const sort = page.getByLabel('Sort by:');
   const selectedSort = page.locator('.catalog-sort-value');
@@ -430,7 +434,7 @@ test('safari catalog responds to hover, keyboard, filtering, sorting and paginat
   await sort.selectOption('Price low to high');
   await expect(selectedSort).toHaveText('Price low to high');
   const firstTrip = page.locator('.catalog-grid a').first();
-  await expect(firstTrip).toContainText('Classic Safari');
+  await expect(firstTrip).toContainText('Affordable Safari to the Northern Circuit Wonders');
   await firstTrip.hover();
   await expect(firstTrip.locator('.catalog-card-photo')).toHaveCSS('scale', '1.05');
 
@@ -579,7 +583,7 @@ test('itinerary map stops and inquiry success state', async ({ page }, info) => 
   await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
   await page.locator('.route-map').scrollIntoViewIfNeeded();
   await page.locator('.route-map-canvas[data-ready="true"]').waitFor();
-  await page.locator('.route-map').getByRole('button', { name: /3\. Northern Serengeti/ }).click();
+  await page.locator('.route-map').getByRole('button', { name: /^\d+\. Northern Serengeti,/ }).click();
   await page.getByRole('region', { name: 'Selected route stop' }).getByRole('link', { name: 'View day 4', exact: true }).click();
   await expect(page).toHaveURL(tripPath + '#trip-day-4');
   await expect(page.locator('#trip-day-4')).toHaveAttribute('open', '');

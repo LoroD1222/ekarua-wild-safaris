@@ -1,7 +1,10 @@
 import { test, expect, type Locator } from '@playwright/test';
 import fs from 'node:fs/promises';
 import { tripPath } from '../app/site';
-import { itineraryStops, itineraryVisits } from '../components/itinerary-route';
+import { itineraryVisits } from '../components/itinerary-route';
+import { itineraries, tripStops, tripUrl } from '../content/itineraries';
+
+const itineraryStops = tripStops(itineraries.find(trip => tripUrl(trip) === tripPath)!);
 
 for (const method of ['mouse', 'touch', 'keyboard'] as const) {
   test.describe(method, () => {

@@ -163,6 +163,7 @@ for (const route of pages) {
 
 test('all catalog filters, combinations, reset and empty state', async ({ page }) => {
   await page.goto('/safaris');
+  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true', { timeout: 15_000 });
   const form = page.locator('form[data-name="Filter bar"]');
   for (const label of ['Trip type', 'Destination', 'Duration', 'Budget']) {
     const field = page.getByLabel(label, { exact: true });
@@ -181,10 +182,10 @@ test('all catalog filters, combinations, reset and empty state', async ({ page }
   await expect(page.getByLabel('Trip type', { exact: true })).toHaveValue('Wildlife');
   await page.getByLabel('Destination', { exact: true }).selectOption('Serengeti');
   await page.getByLabel('Duration', { exact: true }).selectOption('1–4 days');
-  await page.getByLabel('Budget', { exact: true }).selectOption('Up to $3,000');
+  await page.getByLabel('Budget', { exact: true }).selectOption('Price on request');
   await form.getByRole('button', { name: 'Search' }).click();
-  await expect(page.getByRole('status')).toHaveText('Showing 1 itinerary');
-  await expect(page.locator('.catalog-grid')).toContainText('Classic Safari');
+  await expect(page.getByRole('status')).toHaveText('Showing 4 itineraries');
+  await expect(page.locator('.catalog-grid')).toContainText('Serengeti Fly-In, Fly-Out Safari');
   await page.getByLabel('Destination', { exact: true }).selectOption('Kilimanjaro');
   await form.getByRole('button', { name: 'Search' }).click();
   await expect(page.getByRole('status')).toHaveText('Showing 0 itineraries');
@@ -197,7 +198,7 @@ test('all catalog filters, combinations, reset and empty state', async ({ page }
     await expect(form.getByLabel(label, { exact: true })).toHaveValue('');
   }
   await page.getByRole('button', { name: 'Great Migration', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('Showing 11 itineraries');
+  await expect(page.getByRole('status')).toHaveText('Showing 5 itineraries');
   await page.getByRole('button', { name: 'All', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText(`Showing ${itineraries.length} itineraries`);
 });
@@ -315,17 +316,17 @@ test('all review categories and catalog sort modes show the expected content', a
   await page.getByLabel('Sort by:').selectOption('Most recent');
   await expect(reviews).toHaveCount(9);
   await page.goto('/safaris');
-  for (const [label, count] of [['All', itineraries.length], ['Wildlife', 24], ['Great Migration', 11], ['Kilimanjaro', 6], ['Honeymoon', 4], ['Cultural', 6], ['Day trips', 6]] as const) {
+  for (const [label, count] of [['All', itineraries.length], ['Wildlife', 16], ['Great Migration', 5], ['Kilimanjaro', 6], ['Cultural', 2], ['Day trips', 6], ['Mount Meru', 2], ['Southern Circuit', 1], ['Zanzibar', 5]] as const) {
     await page.getByRole('button', { name: label, exact: true }).click();
-    await expect(page.getByRole('status')).toHaveText(`Showing ${count} itineraries`);
+    await expect(page.getByRole('status')).toHaveText(`Showing ${count} ${count === 1 ? "itinerary" : "itineraries"}`);
   }
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await page.getByLabel('Sort by:').selectOption('Shortest first');
   await expect(page.locator('.catalog-grid a').first()).toContainText('Arusha City Tour');
   await page.getByLabel('Sort by:').selectOption('Price low to high');
-  await expect(page.locator('.catalog-grid a').first()).toContainText('Classic Safari');
+  await expect(page.locator('.catalog-grid a').first()).toContainText('Kilimanjaro Climb via the Machame Route');
   await page.getByLabel('Sort by:').selectOption('Most popular');
-  await expect(page.locator('.catalog-grid a').first()).toContainText('Mara River Crossing');
+  await expect(page.locator('.catalog-grid a').first()).toContainText('Affordable Safari to the Northern Circuit Wonders');
 });
 
 test('mobile menu keyboard dismissal and modal keyboard containment', async ({ page }) => {
