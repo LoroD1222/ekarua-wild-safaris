@@ -1,5 +1,6 @@
 import { communityPath, plannerPath } from '../app/site';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function SectionPageFinish() {
   return (
@@ -86,9 +87,9 @@ export default function SectionPageFinish() {
             <a href={"/safaris?destination=Lake+Manyara"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Lake Manyara National Park
             </a>
-            <a href={"https://ekaruawildsafaris.com/destination/arusha-national-park/"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
-              Arusha National Park
-            </a>
+            <Link href="/safaris?destination=Arusha" className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
+              Arusha
+            </Link>
             <a href={"/zanzibar"} className={"[word-break:break-word] font-[Poppins] font-normal leading-[normal] not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] whitespace-nowrap"} data-name={""} >
               Zanzibar
             </a>

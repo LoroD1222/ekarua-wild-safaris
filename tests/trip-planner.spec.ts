@@ -4,7 +4,7 @@ import { plannerPath } from '../app/site';
 test('planner accents match the primary button and budget controls honor reduced motion', async ({ page }) => {
   await page.emulateMedia({ contrast: 'no-preference', reducedMotion: 'no-preference' });
   await page.goto(plannerPath);
-  const brandOrange = 'rgb(254, 142, 1)';
+  const controlOrange = 'rgb(175, 80, 0)';
   const progress = page.getByRole('progressbar', { name: 'Trip planner progress' });
   const next = page.getByRole('button', { name: 'Next', exact: true });
   await expect(next).toBeDisabled();
@@ -18,15 +18,15 @@ test('planner accents match the primary button and budget controls honor reduced
   }
 
   await expect(progress).toHaveAttribute('value', '6');
-  await expect(progress).toHaveCSS('color', brandOrange);
+  await expect(progress).toHaveCSS('color', controlOrange);
   const budget = page.getByRole('radio', { name: 'Under $2,000' });
   const choice = budget.locator('..');
   await choice.hover();
   await expect(choice).toHaveCSS('translate', '0px -2px');
   await expect(choice).toHaveCSS('background-color', 'rgb(255, 250, 242)');
-  await expect(choice).toHaveCSS('border-color', brandOrange);
+  await expect(choice).toHaveCSS('border-color', controlOrange);
   await budget.check();
-  await expect(choice).toHaveCSS('border-color', brandOrange);
+  await expect(choice).toHaveCSS('border-color', controlOrange);
 
   const back = page.getByRole('button', { name: 'Back', exact: true });
   await back.hover();
@@ -34,7 +34,7 @@ test('planner accents match the primary button and budget controls honor reduced
   await expect(back).toHaveCSS('background-color', 'rgb(255, 246, 233)');
   await next.hover();
   await expect(next).toHaveCSS('translate', '0px -2px');
-  await expect(next).toHaveCSS('background-color', brandOrange);
+  await expect(next).toHaveCSS('background-color', 'rgb(156, 71, 0)');
   await expect(next).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(next).toHaveCSS('translate', 'none');

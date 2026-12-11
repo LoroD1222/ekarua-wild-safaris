@@ -8,8 +8,8 @@
   --ink: #2a1d13;
   --orange: #fe8e01;
   --cta-orange: #af5000;
-  --cta-background: var(--orange);
-  --cta-hover: var(--cta-background);
+  --cta-background: var(--cta-orange);
+  --cta-hover: var(--accent-strong);
   --cta-label: var(--white);
   --button-hover-shadow: 0 5px 12px rgb(26 18 11 / 18%);
   --espresso: #1a120b;
@@ -17,8 +17,8 @@
   --ink-muted: #7a6d5c;
   --ink-soft: rgb(42 29 19 / 66%);
   --ink-body: rgb(42 29 19 / 80%);
-  --accent-heading: var(--cta-background);
-  --accent-small: var(--cta-background);
+  --accent-heading: var(--cta-orange);
+  --accent-small: var(--accent-strong);
   --accent-strong: #9c4700;
   --on-photo: var(--white);
   --photo-chip: rgb(26 18 11 / 78%);
@@ -171,7 +171,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   color: var(--ink);
   font-size: 0.875rem;
 }
-.catalog-sort > span:first-child { color: rgb(42 29 19 / 60%); }
+.catalog-sort > span:first-child { color: var(--ink-muted); }
 .catalog-sort-value { font-weight: 600; }
 .catalog-sort > img { flex: none; }
 .catalog-field::after {
@@ -594,18 +594,13 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 }
 
 @media (prefers-contrast: more) {
-  :root {
-    --cta-background: var(--cta-orange);
-    --cta-hover: var(--accent-strong);
-    --accent-small: var(--accent-strong);
-  }
+  :root { --cta-background: var(--accent-strong); }
   .stage :is([class*="text-[rgba(42,29,19,0.4"],[class*="text-[rgba(42,29,19,0.5"],[class*="text-[rgba(42,29,19,0.6"]) { color: #5b4637; }
   .stage :is([data-name="CTA card"],[data-name="Section/FAQ"],[data-name="Section/Experiences"],[data-name="Section/Destinations"],[data-name="Section/Popular safaris"]) [class*="text-[#fe8e01]"] { color: #914300; }
   .stage :is(a,button,summary):focus-visible { outline-width: 4px; }
 }
 
 @media (min-width: 1200px) {
-  .home [data-name="Section/Destinations"] { margin-left: -14px; }
   .home [data-name="Section/Popular safaris"] { margin-top: -46px; }
   .home .home-reviews-band { margin-top: -24px; }
   .single-trip [data-name="Section/Testimonials"] { padding-bottom: 46px; }
@@ -978,14 +973,12 @@ button:disabled { cursor: default; opacity: .65; }
   .single-trip [data-name="Gallery"] > [data-node-id="143:331"] > .photo-trigger { width: 100%; height: 100%; }
 }
 @media (min-width: 921px) {
-  .single-trip #itinerary [data-name="Sidebar (sticky)"] {
-    --sidebar-top: calc(var(--trip-nav-height, var(--trip-nav-fallback-height)) + 12px);
+  .single-trip #itinerary [data-pinned="sidebar"] { align-self: flex-start; }
+  .single-trip #itinerary [data-pinned="map"] { align-self: stretch; }
+  .single-trip #itinerary [data-pinned="map"] .trip-map-rail { flex: 1; }
+  .single-trip #itinerary :is([data-pinned="sidebar"], [data-pinned="map"] [data-name="Route map card"]) {
     position: sticky;
-    top: var(--sidebar-top);
-    align-self: flex-start;
-    max-height: var(--sidebar-space, calc(100dvh - var(--sidebar-top) - 12px));
-    overflow: auto;
-    scrollbar-width: thin;
+    top: calc(var(--trip-nav-height, var(--trip-nav-fallback-height)) + 12px);
   }
   .single-trip #itinerary [data-name="Sidebar (sticky)"] .route-map {
     height: clamp(220px, var(--sidebar-map-space, 330px), 330px);

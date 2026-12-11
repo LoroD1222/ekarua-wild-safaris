@@ -150,12 +150,12 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
                 Prefer to talk face to face?
               </p>
               <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.55] min-w-full not-italic relative shrink-0 text-[0.875rem] text-[rgba(42,29,19,0.7)] w-[min-content]" data-node-id="117:419">
-                Schedule a video call with our experts to go over your questions, preferences and any concerns.
+                Talk through your plans and questions with one of our experts on a video call.
               </p>
               <div className="relative shrink-0 size-[10px]" data-node-id="117:425" data-name="Frame" />
               <a href={"/?trip=Video%20meeting#inquiry"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
                 <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="117:421">
-                  Book a meeting
+                  Request a call
                 </p>
                 <div className="bg-white content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px]" data-node-id="117:422" data-name="Frame">
                   <div className="relative shrink-0 size-[18px]" data-node-id="117:423" data-name="Frame">

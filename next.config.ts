@@ -34,6 +34,7 @@ const config: NextConfig = {
   devIndicators: false,
   async redirects() {
     return [
+      { source: '/destination/arusha-national-park', destination: '/safaris?destination=Arusha', permanent: true },
       ...itineraries.flatMap(trip => trip.source
         ? [{ source: trip.source, destination: '/safaris/' + trip.slug, permanent: true }]
         : []),

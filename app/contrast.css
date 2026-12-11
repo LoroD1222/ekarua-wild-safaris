@@ -202,10 +202,14 @@
   .island-story::before { background: linear-gradient(180deg, transparent, rgb(26 18 11 / 76%) 38%, rgb(26 18 11 / 89%) 100%); }
 }
 .stage :is([class~="bg-[#fe8e01]"], [data-name="Best for"]) > p { color: var(--cta-label); }
-@media (prefers-contrast: more) {
-  .stage [class~="bg-[#fe8e01]"]:has(> p),
-  .stage [data-name="Best for"] { background-color: var(--cta-background); }
-}
+.stage :is([class~="bg-[#fe8e01]"]:has(> p), [data-name="Best for"]) { background-color: var(--cta-background); }
+.stage :is([class~="bg-[#fe8e01]"]:has(> p), [data-name="Best for"]):is(a,button):hover { background-color: var(--cta-hover); }
+.home #popular :is([data-node-id="110:1858"], [data-node-id="110:1859"] > span:last-child) { color: var(--accent-heading); }
+.stage [data-name="Trip tag"] > p,
+.climbing [data-name="Mountain facts"] p { color: var(--accent-small); }
+.climbing :is([data-node-id="169:256"], [data-node-id="169:261"]) { color: var(--ink-muted); }
+.climbing [data-name^="Tip/"] p[aria-hidden="true"] { color: var(--ink-muted); }
+.stage :is(.home-about-band, [data-name="Section/Why travel with us"], [data-name="Section/Values"]) [class~="text-[rgba(239,227,207,0.2)]"][aria-hidden="true"] { color: #a39587; }
 .climbing [data-name^="Card/Route"] p[data-node-id="154:317"],
 .climbing [data-name^="Card/Route"] p[data-node-id="154:349"] { color: var(--on-photo); }
 @media (max-width: 760px) {

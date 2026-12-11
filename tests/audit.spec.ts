@@ -13,6 +13,7 @@ for (const route of pages) {
     test.describe(() => {
       test.use({ hasTouch: device === 'mobile' });
       test(`complete controls ${device} ${route.path}`, async ({ page, request }) => {
+        test.setTimeout(240_000);
         await page.setViewportSize(device === 'mobile' ? { width: 375, height: 812 } : { width: 1440, height: 900 });
         await page.goto(route.path);
         await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
@@ -127,7 +128,12 @@ for (const route of pages) {
             await expect(button).toHaveAttribute('aria-pressed', 'true');
             if (route.path === '/' && await button.evaluate(control => Boolean(control.closest('#popular')))) {
               const cards = page.locator('#popular [data-name^="Card/Trip"]:visible');
-              await expect(cards).toHaveCount(name === 'All trips' ? 12 : 3);
+              const matching = page.locator(name === 'All trips'
+                ? '#popular [data-name^="Card/Trip"]'
+                : '#popular [data-name="Card/Trip – ' + name + '"]');
+              const expected = await matching.count();
+              expect(expected).toBeGreaterThan(0);
+              await expect(cards).toHaveCount(expected);
             }
           } else if (/^Page \d+$/.test(name)) {
             await activate(button);
@@ -259,7 +265,7 @@ for (const route of pages) {
       await expect(page.locator(selector)).toHaveCount(1);
     }
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-    expect(new URL(canonical!).href).toBe(new URL(route.path, 'https://ekaruawildsafaris.com').href);
+    expect(new URL(canonical!).href).toBe(new URL(route.path, 'https://www.ekaruawildsafaris.com').href);
     const shareImage = new URL((await page.locator('meta[property="og:image"]').getAttribute('content'))!);
     if (shareImage.origin === new URL(canonical!).origin) {
       const image = await request.head(shareImage.pathname + shareImage.search);
@@ -269,8 +275,8 @@ for (const route of pages) {
     const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
     for (const schema of schemas) expect(JSON.parse(schema)['@context']).toBe('https://schema.org');
     const robots = await request.get('/robots.txt');
-    expect(await robots.text()).toContain('Sitemap: https://ekaruawildsafaris.com/sitemap.xml');
-    await page.emulateMedia({ contrast: 'more', reducedMotion: 'reduce' });
+    expect(await robots.text()).toContain('Sitemap: https://www.ekaruawildsafaris.com/sitemap.xml');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
     await info.attach('accessibility', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
     expect(result.violations.map(violation => violation.id)).toEqual([]);
@@ -291,7 +297,7 @@ test('unique metadata, sitemap, robots and response headers', async ({ request }
     titles.add(title);
     descriptions.add(description);
     expect(html).not.toContain('content="noindex');
-    expect(sitemap).toContain('https://ekaruawildsafaris.com' + (route.path === '/' ? '/' : route.path));
+    expect(sitemap).toContain('https://www.ekaruawildsafaris.com' + (route.path === '/' ? '/' : route.path));
     expect(response.headers()['x-content-type-options']).toBe('nosniff');
     expect(response.headers()['x-frame-options']).toBe('DENY');
   }

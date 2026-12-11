@@ -55,12 +55,11 @@ test('desktop stop details keep the entire map and its controls clear while view
   const selected = map.getByRole('button', { name: /^\d+\. Northern Serengeti,/ });
   const stop = page.getByRole('region', { name: 'Selected route stop' });
   const sidebar = page.locator('#itinerary [data-name="Sidebar (sticky)"]');
-  const fittedZoom = await canvas.getAttribute('data-zoom');
+  await page.getByRole('button', { name: 'Expand all days' }).click();
   await selected.click();
   await stop.getByRole('link', { name: 'View day 4' }).click();
   await expect(page.locator('#trip-day-4')).toHaveAttribute('open', '');
   await expect(selected).toHaveAttribute('aria-pressed', 'true');
-  await expect(canvas).toHaveAttribute('data-zoom', fittedZoom!);
   expect(await sidebar.evaluate(el => {
     const mapBounds = el.querySelector('.route-map')!.getBoundingClientRect();
     const stopBounds = el.querySelector('.route-map-selection')!.getBoundingClientRect();
@@ -77,9 +76,10 @@ test('desktop stop details keep the entire map and its controls clear while view
       return element.contains(document.elementFromPoint(x + width / 2, y + height / 2));
     })).toBe(true);
   }
+  const fittedZoom = Number(await canvas.getAttribute('data-zoom'));
   await map.getByRole('button', { name: 'Zoom in', exact: true }).click();
-  const zoomed = await canvas.getAttribute('data-zoom');
-  expect(Number(zoomed)).toBe(Number(fittedZoom) + 1);
+  const zoomed = String(fittedZoom + 1);
+  await expect(canvas).toHaveAttribute('data-zoom', zoomed);
   await stop.getByRole('button', { name: 'Close stop' }).click();
   await expect(stop).toBeHidden();
   await expect(canvas).toHaveAttribute('data-zoom', zoomed!);
@@ -264,6 +264,7 @@ test('desktop itinerary sidebar follows the page without its own scrolling regio
   await page.getByRole('button', { name: 'Expand all days' }).click();
   const sidebar = page.locator('#itinerary [data-name="Sidebar (sticky)"]');
   await expect(sidebar).toHaveCSS('position', 'sticky');
+  await expect(sidebar).toHaveCSS('overflow-y', 'visible');
   expect(await sidebar.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
   await page.locator('#trip-day-4').evaluate(day => day.scrollIntoView({ block: 'start', behavior: 'instant' }));
   const before = await sidebar.boundingBox();
@@ -274,6 +275,32 @@ test('desktop itinerary sidebar follows the page without its own scrolling regio
   await expect(sidebar.getByRole('link', { name: /chat with us/i })).toBeInViewport();
   await page.locator('#included').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
   await expect(sidebar).not.toBeInViewport();
+  await page.setViewportSize({ width: 1163, height: 865 });
+  await expect(sidebar).toHaveCSS('position', 'relative');
+  await expect(sidebar).toHaveCSS('overflow-y', 'visible');
+  expect(await sidebar.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+
+  const mapCard = sidebar.locator('[data-name="Route map card"]');
+  await page.locator('#trip-day-3').evaluate(day => day.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await expect(mapCard).toHaveCSS('position', 'sticky');
+  await mapCard.getByRole('button', { name: /^\d+\. Northern Serengeti,/ }).click();
+  await expect(mapCard.getByRole('region', { name: 'Selected route stop' })).toBeVisible();
+  const mapTop = (await mapCard.boundingBox())!.y;
+  const navigation = (await page.locator('.trip-nav').boundingBox())!;
+  expect(mapTop).toBeGreaterThanOrEqual(navigation.y + navigation.height);
+  await page.evaluate(() => window.scrollBy({ top: 240, behavior: 'instant' }));
+  await expect.poll(async () => (await mapCard.boundingBox())!.y).toBeCloseTo(mapTop, 0);
+  await expect(mapCard).toBeInViewport({ ratio: 1 });
+
+  const chat = sidebar.getByRole('link', { name: /chat with us/i });
+  await chat.scrollIntoViewIfNeeded();
+  await expect(chat).toBeInViewport({ ratio: 1 });
+  expect(await sidebar.evaluate(el => el.scrollTop)).toBe(0);
+  expect((await mapCard.boundingBox())!.y + (await mapCard.boundingBox())!.height)
+    .toBeLessThan((await chat.boundingBox())!.y);
+
   await page.setViewportSize({ width: 375, height: 812 });
-  await expect(sidebar).not.toHaveCSS('position', 'sticky');
+  await expect(sidebar).toHaveCSS('position', 'relative');
+  await expect(sidebar).toHaveCSS('overflow-y', 'visible');
+  await expect(mapCard).toHaveCSS('position', 'relative');
 });

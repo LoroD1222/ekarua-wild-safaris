@@ -210,7 +210,7 @@ test('the full Fly-in Safari quote card and map controls are reachable on short 
   const quote = sidebar.locator('[data-name="Plan card"]');
   const chat = quote.getByRole('link', { name: /chat with us/i });
   await page.getByRole('navigation', { name: 'Itinerary sections' }).getByRole('link', { name: 'Itinerary', exact: true }).click();
-  await expect(sidebar).toHaveCSS('position', 'sticky');
+  await expect(sidebar).toHaveCSS('overflow-y', 'visible');
   await columns.evaluate(el => {
     window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().bottom - 620, behavior: 'instant' });
   });
@@ -223,11 +223,12 @@ test('the full Fly-in Safari quote card and map controls are reachable on short 
   await columns.evaluate(el => {
     window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top + 160, behavior: 'instant' });
   });
-  await expect(sidebar).toHaveCSS('position', 'sticky');
-  expect(await sidebar.evaluate(el => el.scrollHeight)).toBeGreaterThan(await sidebar.evaluate(el => el.clientHeight));
+  await expect(sidebar).toHaveCSS('position', 'relative');
+  await expect(sidebar).toHaveCSS('overflow-y', 'visible');
+  expect(await sidebar.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
   const top = (await sidebar.boundingBox())!.y;
   await page.evaluate(() => window.scrollBy({ top: 150, behavior: 'instant' }));
-  expect((await sidebar.boundingBox())!.y).toBeCloseTo(top, 0);
+  expect((await sidebar.boundingBox())!.y).toBeCloseTo(top - 150, 0);
   await chat.focus();
   await expect(chat).toBeInViewport({ ratio: 1 });
   await chat.click({ trial: true });

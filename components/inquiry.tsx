@@ -73,10 +73,10 @@ export function InquiryDialog() {
   }
 
   return (
-    <dialog className="inquiry-dialog" ref={dialog} onClose={close} onKeyDown={keepDialogFocus} aria-labelledby="inquiry-heading">
+    <dialog id="inquiry" className="inquiry-dialog" ref={dialog} onClose={close} onKeyDown={keepDialogFocus} aria-labelledby="inquiry-heading">
       <button className="inquiry-close" type="button" aria-label="Close inquiry" onClick={() => dialog.current?.close()}>×</button>
       <h2 id="inquiry-heading">Plan Your Trip</h2>
-      <form onSubmit={submit} aria-busy={pending}>
+      <form action="/api/inquiry" method="post" onSubmit={submit} aria-busy={pending}>
         <label>Your name<input name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>
         <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
         <fieldset className="inquiry-destinations">

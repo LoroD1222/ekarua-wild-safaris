@@ -4,21 +4,23 @@ import { communityPath } from '../app/site';
 import { Navigation } from '../components/navigation';
 import { HeadingScriptTitle } from '../components/section-heading';
 import communityGathering from '../public/community/community-gathering.webp';
-import schoolyardGathering from '../public/community/schoolyard-gathering.webp';
 import coveredSpace from '../public/community/covered-gathering-space.webp';
 import outdoors from '../public/community/school-community-outdoors.webp';
 import styles from './community.module.css';
 
 const focusAreas = [
   {
+    shortTitle: 'Essential medicines',
     title: 'Medicines for Children and Older People',
     description: 'Distance and cost can keep families from getting care in time. Working with local clinics, we help fund essential medicines when they are needed, so children and older people can receive treatment on time.',
   },
   {
+    shortTitle: 'Shaded spaces for learning',
     title: 'Shade and Safe Spaces for Rural Schools',
     description: 'Many children learn outdoors or in hot, crowded classrooms. We help build shade structures where children can sit, read, and learn comfortably.',
   },
   {
+    shortTitle: 'School meals and kitchen supplies',
     title: 'Food and Kitchen Supplies',
     description: 'Hungry children struggle to concentrate. We support school meals and provide cooking pots, plates, cups, and other utensils so schools can prepare food safely and consistently.',
   },
@@ -38,13 +40,23 @@ function CommunityLink({ href, children }: { href: string; children: string }) {
 export function CommunityHome() {
   return (
     <section className={styles.home} id="community" aria-label="Return to the community">
-      <div className={styles.homeCard}>
-        <div className={styles.homePhoto}>
-          <Image src={schoolyardGathering} alt="Students and visitors gathered outside a school building" fill sizes="(max-width: 800px) 92vw, 620px" placeholder="blur" />
-        </div>
-        <div className={styles.homeCopy}>
+      <div className={styles.homeLayout}>
+        <div className={styles.homeIntro}>
           <HeadingScriptTitle className={styles.sectionHeading} script="Giving back" title={'Return to the\ncommunity'} highlight="community" />
-          <p className={styles.body}>Through our community programme in Tanzania, we help provide essential medicines, shaded learning spaces, and supplies for school meals.</p>
+          <p className={styles.body}>We work with local clinics and rural schools in Tanzania so families can get care and children have what they need to learn.</p>
+        </div>
+        <div className={styles.homePhotos}>
+          <div className={styles.homePhoto}>
+            <Image src={outdoors} alt="Students and visitors meeting in a rural Tanzanian schoolyard" fill sizes="(max-width: 820px) 88vw, 640px" placeholder="blur" />
+          </div>
+          <div className={styles.homeInset}>
+            <Image src={coveredSpace} alt="People meeting beneath a shaded school shelter" fill sizes="(max-width: 700px) 125px, 240px" placeholder="blur" />
+          </div>
+        </div>
+        <div className={styles.homeActions}>
+          <ul className={styles.homeFocus} role="list">
+            {focusAreas.map(({ shortTitle }) => <li key={shortTitle}>{shortTitle}</li>)}
+          </ul>
           <CommunityLink href={communityPath}>Explore our community work</CommunityLink>
         </div>
       </div>

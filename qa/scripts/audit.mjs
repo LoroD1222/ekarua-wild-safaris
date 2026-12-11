@@ -2,10 +2,12 @@ import { chromium } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { communityPath, plannerPath, tripPath } from '../../app/site.ts';
 
 export const routes = {
-  home: '/', safaris: '/safaris', itinerary: '/safaris/wildebeest-migration-mara-river-crossing',
+  home: '/', safaris: '/safaris', itinerary: tripPath, community: communityPath,
   reviews: '/reviews', about: '/about', climbing: '/climbing', zanzibar: '/zanzibar',
+  planner: plannerPath, privacy: '/privacy', terms: '/terms-conditions',
 };
 const root = process.env.AUDIT_OUTPUT || 'reports/final-production-audit';
 const phase = process.argv[2] || 'baseline';

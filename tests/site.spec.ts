@@ -95,7 +95,7 @@ test('the desktop homepage hero fits above the experiences and keeps its CTA lab
   const headlineOrange = await hero.locator('.home-hero-accent').evaluate(el => getComputedStyle(el).color);
   expect(headlineOrange).toBe('rgb(254, 142, 1)');
   for (const button of [hero.locator('.site-plan'), primary, experiences]) {
-    await expect(button).toHaveCSS('background-color', headlineOrange);
+    await expect(button).toHaveCSS('background-color', 'rgb(175, 80, 0)');
   }
   await expect(hero.locator('.site-plan')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(experiences.locator('p')).toHaveCSS('color', 'rgb(255, 255, 255)');
@@ -103,7 +103,7 @@ test('the desktop homepage hero fits above the experiences and keeps its CTA lab
   await expect(primary).toHaveCSS('outline-style', 'solid');
   await expect(label).toHaveCSS('color', 'rgb(255, 255, 255)');
   await primary.hover();
-  await expect(primary).toHaveCSS('background-color', headlineOrange);
+  await expect(primary).toHaveCSS('background-color', 'rgb(156, 71, 0)');
   await expect(primary).toHaveCSS('filter', 'none');
   await expect(label).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(label).toHaveCSS('text-shadow', 'none');
@@ -139,20 +139,23 @@ test('the team photo has room between its overlays on phones', async ({ page }) 
   }
 });
 
-test('destination labels match the primary button on desktop and mobile', async ({ page }) => {
+test('destination labels and the primary button are readable on desktop and mobile', async ({ page }) => {
   await page.goto('/#destinations');
   const destinations = page.locator('#destinations');
   const labels = destinations.locator('[data-name^="Card/Destination"] > [data-name="Title"] > p');
   await expect(labels).toHaveCount(6);
   const explore = destinations.getByRole('link', { name: 'Explore destinations' });
-  for (const width of [1274, 390]) {
+  for (const width of [1440, 1274, 390]) {
     await page.setViewportSize({ width, height: 1065 });
+    const bounds = (await destinations.boundingBox())!;
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
     for (const contrast of ['no-preference', 'more'] as const) {
       await page.emulateMedia({ contrast, reducedMotion: 'reduce' });
-      const buttonOrange = contrast === 'more' ? 'rgb(175, 80, 0)' : 'rgb(254, 142, 1)';
+      const buttonOrange = contrast === 'more' ? 'rgb(156, 71, 0)' : 'rgb(175, 80, 0)';
       await expect(explore).toHaveCSS('background-color', buttonOrange);
       await expect(explore.locator('p')).toHaveCSS('color', 'rgb(255, 255, 255)');
-      for (const label of await labels.all()) await expect(label).toHaveCSS('color', buttonOrange);
+      for (const label of await labels.all()) await expect(label).toHaveCSS('color', 'rgb(254, 142, 1)');
     }
   }
 });
@@ -163,7 +166,7 @@ test('homepage reviews show credited safari photos and destination hover uses th
   await page.goto('/');
   const reviews = page.locator('#guest-reviews');
   const initial = reviews.locator('[data-name="Guest"] [class~="bg-[#fe8e01]"]').first();
-  await expect(initial).toHaveCSS('background-color', 'rgb(254, 142, 1)');
+  await expect(initial).toHaveCSS('background-color', 'rgb(175, 80, 0)');
   const destination = page.getByRole('link', { name: /Africa's highest peak Kilimanjaro/ });
   await destination.hover();
   await expect(destination.locator('.destination-photo')).toHaveCSS('scale', '1.055');
@@ -343,6 +346,8 @@ test('mobile navigation, FAQ and inquiry feedback', async ({ page }) => {
   await expect(faq).not.toHaveAttribute('open', '');
   await page.goto('/?trip=Tanzania#inquiry');
   const dialog = page.getByRole('dialog');
+  await expect(dialog.locator('form')).toHaveAttribute('method', 'post');
+  await expect(dialog.locator('form')).toHaveAttribute('action', '/api/inquiry');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByLabel('Tell us about your trip')).toHaveValue(/Tanzania/);
   await dialog.getByLabel('Your name').fill('Test Traveler');
@@ -373,7 +378,7 @@ test('the mobile menu fits a short screen and keeps the trip planner visible', a
   await expect(nav.getByRole('link', { name: 'Contact', exact: true })).toBeInViewport({ ratio: 1 });
   await expect(planner).toBeInViewport({ ratio: 1 });
   await expect(planner).toHaveCSS('color', 'rgb(255, 255, 255)');
-  await expect(planner).toHaveCSS('background-color', 'rgb(254, 142, 1)');
+  await expect(planner).toHaveCSS('background-color', 'rgb(175, 80, 0)');
   await expect(page.locator('.home-hero-primary')).toBeHidden();
   await expect(chat).toBeHidden();
 
@@ -507,7 +512,7 @@ test('review filtering and gallery', async ({ page }) => {
   await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
   const list = page.locator('.catalog-grid');
   await expect(page.locator('.catalog-sort-value')).toHaveText('Most recent');
-  await expect(list.getByText('Safari + Zanzibar · 8 days', { exact: true })).toHaveCSS('color', 'rgb(201, 109, 0)');
+  await expect(list.getByText('Safari + Zanzibar · 8 days', { exact: true })).toHaveCSS('color', 'rgb(156, 71, 0)');
   await expect(page.getByRole('link', { name: 'Load more reviews' })).toHaveAttribute('href', /tripadvisor/);
   await expect(list.locator('[data-name^="Card/Review"]')).toHaveCount(9);
   await expect(list.getByRole('button', { name: 'View all photos, enlarge Tanzania safari photo' })).toHaveCount(18);
@@ -539,6 +544,18 @@ test('unmatched pages and missing itineraries show the branded 404', async ({ pa
     await main.getByRole('link', { name: link, exact: true }).click();
     await expect(page).toHaveURL(destination);
   }
+});
+
+test('the old Arusha destination and the footer lead to active Arusha trips', async ({ page, request }) => {
+  const oldDestination = await request.get('/destination/arusha-national-park', { maxRedirects: 0 });
+  expect(oldDestination.status()).toBe(308);
+  expect(new URL(oldDestination.headers().location, 'https://www.ekaruawildsafaris.com').searchParams.get('destination')).toBe('Arusha');
+
+  await page.goto('/community');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Arusha', exact: true }).click();
+  await expect(page).toHaveURL('/safaris?destination=Arusha');
+  await expect(page.getByLabel('Destination', { exact: true })).toHaveValue('Arusha');
+  await expect(page.locator('.catalog-grid a').first()).toBeVisible();
 });
 
 test('server rejects invalid inquiries', async ({ request }) => {

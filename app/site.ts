@@ -1,5 +1,6 @@
 export const name = 'Ekarua Wild Safaris';
-export const siteUrl = new URL(process.env.SITE_URL || 'https://ekaruawildsafaris.com');
+export const siteUrl = new URL(process.env.SITE_URL || 'https://www.ekaruawildsafaris.com');
+if (siteUrl.hostname === 'ekaruawildsafaris.com') siteUrl.hostname = 'www.ekaruawildsafaris.com';
 export const email = 'info@ekaruawildsafaris.com';
 export const phone = '+255741431612';
 export const whatsappNumber = phone.replace(/\D/g, '');

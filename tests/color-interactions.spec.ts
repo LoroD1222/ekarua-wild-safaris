@@ -2,6 +2,7 @@ import { test, expect, type Page, type Locator } from '@playwright/test';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pages, tripPath } from '../app/site';
+import { itineraries } from '../content/itineraries';
 
 test.use({trace:'off'});
 
@@ -129,14 +130,14 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const cta=page.locator('.site-plan').first(); if(await cta.isVisible()){
         await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');
-        await expect(cta).toHaveCSS('background-color','rgb(254, 142, 1)');
+        await expect(cta).toHaveCSS('background-color','rgb(175, 80, 0)');
       }
       for (const accent of await page.locator('[data-name="Heading/Script title"] [style*="--accent-heading"]:visible').all()) {
-        await expect(accent).toHaveCSS('color', 'rgb(254, 142, 1)');
+        await expect(accent).toHaveCSS('color', 'rgb(175, 80, 0)');
       }
       if (url === '/') {
-        await expect(page.locator('#experiences h2 span').getByText('experience', { exact: true })).toHaveCSS('color', 'rgb(254, 142, 1)');
-        await expect(page.locator('#popular h2 span').getByText('safaris', { exact: true })).toHaveCSS('color', 'rgb(254, 142, 1)');
+        await expect(page.locator('#experiences h2 span').getByText('experience', { exact: true })).toHaveCSS('color', 'rgb(175, 80, 0)');
+        await expect(page.locator('#popular h2 span').getByText('safaris', { exact: true })).toHaveCSS('color', 'rgb(175, 80, 0)');
       }
       const labels = page.locator('.stage :is([class~="bg-[#fe8e01]"], [data-name="Best for"]) > p:visible');
       for (const label of await labels.all()) {
@@ -145,7 +146,9 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
     }
     await page.goto('/safaris');
     await activate(page.getByRole('button',{name:'Great Migration',exact:true}),method);
-    await expect(page.getByRole('status')).toHaveText('Showing 6 itineraries');
+    const migrationTrips = itineraries.filter(trip =>
+      trip.category === 'Great Migration' || trip.alsoListedUnder?.some(category => category === 'Great Migration'));
+    await expect(page.getByRole('status')).toHaveText(`Showing ${migrationTrips.length} itineraries`);
     await page.goto(tripPath);
     const day=page.locator('#trip-day-2');await activate(day.locator('summary'),method);
     await expect(day).toHaveAttribute('open','');
@@ -160,7 +163,7 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
     await page.emulateMedia({ contrast: 'more' });
     const cta=page.locator('.site-plan').first();
     if(await cta.isVisible()) {
-      await expect(cta).toHaveCSS('background-color','rgb(175, 80, 0)');
+      await expect(cta).toHaveCSS('background-color','rgb(156, 71, 0)');
       await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');
     }
   }finally{await ctx.close();}
@@ -216,7 +219,7 @@ test('map day links use brand colors and honor increased contrast in both map vi
     await canvas.getByRole('button',{name:/^\d+\. Northern Serengeti,/}).click();
     const day=page.getByRole('link',{name:expanded?'View itinerary day 3':'View day 3',exact:true});
     await expect(day).toHaveCSS('color','rgb(255, 255, 255)');
-    await expect(day).toHaveCSS('background-color','rgb(254, 142, 1)');
+    await expect(day).toHaveCSS('background-color','rgb(175, 80, 0)');
     await page.emulateMedia({ contrast: 'more' });
     const ratio=await day.evaluate(el=>{
       const luminance=(css:string)=>{
