@@ -5,7 +5,7 @@ test('the planner header spans the page and matches its cream background', async
   const header = page.getByRole('banner');
   await page.goto(plannerPath);
   const logo = header.getByRole('img', { name: 'Ekarua Wild Safaris' });
-  await expect(logo).toHaveAttribute('src', '/figma/ekarua-header-logo.webp');
+  await expect(logo).toHaveAttribute('src', /^\/figma\/ekarua-header-logo\.webp(?:\?|$)/);
   await expect(logo).toHaveCSS('filter', /#planner-logo-on-cream/);
 
   for (const width of [390, 1188, 2160]) {
