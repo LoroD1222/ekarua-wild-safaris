@@ -49,7 +49,7 @@ export default function SectionPageFinish() {
             <div className="content-stretch flex items-center overflow-clip relative shrink-0" data-node-id="110:1866" data-name="Logo (placeholder)">
               <div className="h-[68px] relative shrink-0 w-[195px]" data-node-id="110:1867" data-name="image 34">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <Image src={"/figma/image34-8e54cf5cab.webp"} alt={""} className={"absolute h-[161.02%] left-[-0.24%] max-w-none top-[-30.51%] w-[100.48%]"} width={1672} height={941} sizes="(max-width: 760px) 100vw, 660px"  />
+                  <Image src={"/figma/image34-8e54cf5cab.webp"} alt="Ekarua Wild Safaris" className={"absolute h-[161.02%] left-[-0.24%] max-w-none top-[-30.51%] w-[100.48%]"} width={1672} height={941} sizes="(max-width: 760px) 100vw, 660px"  />
                 </div>
               </div>
             </div>

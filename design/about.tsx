@@ -190,7 +190,7 @@ create"
         </div>
         <div className="content-stretch flex gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="151:266" data-name="Cards">
           <a href={"/safaris?type=Wildlife"} className={"flex-[1_0_0] h-[440px] min-w-px overflow-clip relative rounded-[28px]"} data-name={"Card/Experience category"} >
-            <Image src={"/figma/card-experience-category-d6274f9d32.webp"} alt="" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image src={"/figma/card-experience-category-d6274f9d32.webp"} alt="Lions beside a safari vehicle on the grassland" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0" data-node-id="I151:267;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I151:267;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I151:267;100:418">
@@ -214,7 +214,7 @@ create"
             </div>
           </a>
           <a href={"/climbing"} className={"flex-[1_0_0] h-[440px] min-w-px overflow-clip relative rounded-[28px]"} data-name={"Card/Experience category"} >
-            <Image src={"/figma/card-experience-category3-abb56a1e9f.webp"} alt="" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1536} height={2048} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image src={"/figma/card-experience-category3-abb56a1e9f.webp"} alt="Climbers at the summit sign with a Tanzanian flag before sunrise" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1536} height={2048} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0" data-node-id="I151:279;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I151:279;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I151:279;100:418">
@@ -234,7 +234,7 @@ create"
             </div>
           </a>
           <a href={"/safaris?type=Cultural"} className={"flex-[1_0_0] h-[440px] min-w-px overflow-clip relative rounded-[28px]"} data-name={"Card/Experience category"} >
-            <Image src={"/figma/card-experience-category4-f9ccf5c33d.webp"} alt="" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
+            <Image src={"/figma/card-experience-category4-f9ccf5c33d.webp"} alt="A group in red clothing gathered beneath acacia trees" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 100vw, 660px"  />
             <div className="absolute inset-0" data-node-id="I151:291;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I151:291;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I151:291;100:418">
@@ -258,7 +258,7 @@ create"
             </div>
           </a>
           <a href={"/zanzibar"} className={"flex-[1_0_0] h-[440px] min-w-px overflow-clip relative rounded-[28px]"} data-name={"Card/Experience category"} >
-            <Image {...zanzibarCouplePhoto} alt="" className="absolute inset-x-0 bottom-0 h-[135%] w-full max-w-none object-cover object-bottom pointer-events-none" sizes="(max-width: 760px) 100vw, 660px" />
+            <Image {...zanzibarCouplePhoto} alt="A couple watching the sunset from a beach hammock" className="absolute inset-x-0 bottom-0 h-[135%] w-full max-w-none object-cover object-bottom pointer-events-none" sizes="(max-width: 760px) 100vw, 660px" />
             <div className="absolute inset-0" data-node-id="I151:303;100:416" style={{ backgroundImage: "var(--card-photo-shade)" }} data-name="Shade" />
             <div className="absolute backdrop-blur-[6px] bg-[rgba(255,255,255,0.18)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[24px] overflow-clip px-[14px] py-[8px] rounded-[999px] top-[24px]" data-node-id="I151:303;100:417" data-name="Number pill">
               <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.8125rem] text-white whitespace-nowrap" data-node-id="I151:303;100:418">

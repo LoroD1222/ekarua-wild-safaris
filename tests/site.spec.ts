@@ -594,11 +594,14 @@ test('review filtering and gallery', async ({ page }) => {
   await expect(list.getByText('Safari + Zanzibar · 8 days', { exact: true })).toHaveCSS('color', 'rgb(156, 71, 0)');
   await expect(page.getByRole('link', { name: 'Load more reviews' })).toHaveAttribute('href', /tripadvisor/);
   await expect(list.locator('[data-name^="Card/Review"]')).toHaveCount(9);
-  await expect(list.getByRole('button', { name: 'View all photos, enlarge Tanzania safari photo' })).toHaveCount(18);
+  await expect(list.getByRole('button', { name: /^View all photos, enlarge .+/ })).toHaveCount(18);
   await page.getByRole('button', { name: 'Family', exact: true }).click();
-  const photo = list.getByRole('button', { name: 'View all photos, enlarge Tanzania safari photo' }).first();
+  const photo = list.getByRole('button', { name: /^View all photos, enlarge .+/ }).first();
+  const description = await photo.locator('img').getAttribute('alt');
+  expect(description?.trim()).toBeTruthy();
   await photo.click();
-  await expect(page.getByRole('dialog')).toBeVisible();
+  const dialog = page.getByRole('dialog', { name: description!, exact: true });
+  await expect(dialog.getByRole('img', { name: description!, exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
 });
