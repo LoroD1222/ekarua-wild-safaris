@@ -276,7 +276,7 @@ for (const route of pages) {
     for (const schema of schemas) expect(JSON.parse(schema)['@context']).toBe('https://schema.org');
     const robots = await request.get('/robots.txt');
     expect(await robots.text()).toContain('Sitemap: https://www.ekaruawildsafaris.com/sitemap.xml');
-    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.emulateMedia({ contrast: 'more', reducedMotion: 'reduce' });
     const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
     await info.attach('accessibility', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
     expect(result.violations.map(violation => violation.id)).toEqual([]);

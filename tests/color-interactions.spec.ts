@@ -130,7 +130,7 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const cta=page.locator('.site-plan').first(); if(await cta.isVisible()){
         await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');
-        await expect(cta).toHaveCSS('background-color','rgb(175, 80, 0)');
+        await expect(cta).toHaveCSS('background-color','rgb(254, 142, 1)');
       }
       for (const accent of await page.locator('[data-name="Heading/Script title"] [style*="--accent-heading"]:visible').all()) {
         await expect(accent).toHaveCSS('color', 'rgb(175, 80, 0)');
@@ -163,7 +163,7 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
     await page.emulateMedia({ contrast: 'more' });
     const cta=page.locator('.site-plan').first();
     if(await cta.isVisible()) {
-      await expect(cta).toHaveCSS('background-color','rgb(156, 71, 0)');
+      await expect(cta).toHaveCSS('background-color','rgb(175, 80, 0)');
       await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');
     }
   }finally{await ctx.close();}
@@ -219,7 +219,7 @@ test('map day links use brand colors and honor increased contrast in both map vi
     await canvas.getByRole('button',{name:/^\d+\. Northern Serengeti,/}).click();
     const day=page.getByRole('link',{name:expanded?'View itinerary day 3':'View day 3',exact:true});
     await expect(day).toHaveCSS('color','rgb(255, 255, 255)');
-    await expect(day).toHaveCSS('background-color','rgb(175, 80, 0)');
+    await expect(day).toHaveCSS('background-color','rgb(254, 142, 1)');
     await page.emulateMedia({ contrast: 'more' });
     const ratio=await day.evaluate(el=>{
       const luminance=(css:string)=>{

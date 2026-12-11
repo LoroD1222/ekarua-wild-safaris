@@ -24,7 +24,7 @@ function ZanzibarPackage({ trip }: { trip: ItineraryCard }) {
       <div className="relative flex h-[270px] w-full shrink-0 items-start justify-end overflow-clip rounded-[24px] p-3.5">
         <Image src={cover.src} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 400px"
           className="pointer-events-none object-cover" style={{ objectPosition: cover.position }} />
-        <span className="relative rounded-full bg-[var(--cta-background)] px-3 py-2 text-xs font-semibold text-white">{tripDuration(trip)}</span>
+        <span className="relative rounded-full bg-[var(--cta-orange)] px-3 py-2 text-xs font-semibold text-white">{tripDuration(trip)}</span>
       </div>
       <div className="flex flex-1 flex-col gap-2 px-3.5">
         <h3 className="font-[Sigmar] text-[1.5rem] leading-[1.15] text-[var(--ink)]">{trip.title}</h3>

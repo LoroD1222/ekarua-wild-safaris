@@ -202,8 +202,7 @@
   .island-story::before { background: linear-gradient(180deg, transparent, rgb(26 18 11 / 76%) 38%, rgb(26 18 11 / 89%) 100%); }
 }
 .stage :is([class~="bg-[#fe8e01]"], [data-name="Best for"]) > p { color: var(--cta-label); }
-.stage :is([class~="bg-[#fe8e01]"]:has(> p), [data-name="Best for"]) { background-color: var(--cta-background); }
-.stage :is([class~="bg-[#fe8e01]"]:has(> p), [data-name="Best for"]):is(a,button):hover { background-color: var(--cta-hover); }
+.stage :is([class~="bg-[#fe8e01]"]:has(> p), [data-name="Best for"]):not(a,button) { background-color: var(--cta-orange); }
 .home #popular :is([data-node-id="110:1858"], [data-node-id="110:1859"] > span:last-child) { color: var(--accent-heading); }
 .stage [data-name="Trip tag"] > p,
 .climbing [data-name="Mountain facts"] p { color: var(--accent-small); }
