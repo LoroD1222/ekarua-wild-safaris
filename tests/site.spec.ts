@@ -76,15 +76,16 @@ test('the View all safaris button stays fully visible when hovered', async ({ pa
 });
 
 test('the desktop homepage hero fits above the experiences and keeps its CTA labels white', async ({ page }) => {
-  await page.setViewportSize({ width: 1206, height: 1065 });
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
 
   const hero = page.locator('.home-hero');
   const heroHeight = (await hero.boundingBox())!.height;
-  expect(heroHeight).toBeGreaterThan(820);
-  expect(heroHeight).toBeLessThan(950);
-  await expect(hero.locator('.home-hero-poster')).toBeInViewport({ ratio: 1 });
+  expect(heroHeight).toBeCloseTo(824, 0);
+  await expect(hero.locator('.home-hero-media')).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => hero.locator('.home-hero-poster').evaluate((image: HTMLImageElement) => image.currentSrc)).toContain('ekarua-home-safari-vehicle.webp');
+  await expect(page.locator('#community + .home-reviews-band')).toHaveCount(1);
   await expect(hero.locator('.home-hero-primary')).toBeInViewport({ ratio: 1 });
   await expect(hero.locator('.desktop-nav')).toHaveCSS('background-color', 'rgba(255, 255, 255, 0.11)');
   await expect(hero.locator('.desktop-nav')).toHaveCSS('backdrop-filter', 'blur(8px)');
@@ -110,6 +111,17 @@ test('the desktop homepage hero fits above the experiences and keeps its CTA lab
   await expect(label).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(label).toHaveCSS('text-shadow', 'none');
   await expect(label).toHaveCSS('-webkit-text-stroke-width', '0px');
+});
+
+test('a narrow preview pane shows the safari photo and Community photos', async ({ page }) => {
+  await page.setViewportSize({ width: 1188, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+
+  const poster = page.locator('.home-hero-poster');
+  await expect.poll(() => poster.evaluate((image: HTMLImageElement) => image.currentSrc)).toContain('ekarua-home-safari-vehicle.webp');
+  await expect(page.locator('#community').getByRole('img')).toHaveCount(3);
+  await expect(page.locator('#community + .home-reviews-band')).toHaveCount(1);
 });
 
 test('climbing goes directly from the seasons to the contact section', async ({ page }) => {
@@ -214,7 +226,7 @@ test('home navigation has no text shadow and destination titles can render desce
   for (const label of await nav.getByRole('link').all()) {
     await expect(label).toHaveCSS('text-shadow', 'none');
   }
-  const safaris = nav.getByRole('link', { name: 'Safaris', exact: true });
+  const safaris = nav.locator('summary').filter({ hasText: 'Safaris' });
   await safaris.hover();
   await expect(safaris).toHaveCSS('text-shadow', 'none');
 
@@ -253,6 +265,26 @@ test('both dark sections fit the usable width without horizontal scrolling', asy
     }
   } finally {
     await browser.close();
+  }
+});
+
+test('the footer trip and call buttons stay fully visible on hover', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/about');
+  const strip = page.locator('.site-footer [data-name="CTA strip"]');
+
+  for (const width of [1188, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const name of ['Plan your trip', '+255 741 431 612']) {
+      const button = strip.getByRole('link', { name, exact: true });
+      await button.hover();
+      await expect(button).toHaveCSS('translate', '0px -2px');
+      expect(await button.evaluate(el => {
+        const bounds = el.getBoundingClientRect();
+        const center = bounds.left + bounds.width / 2;
+        return el.contains(document.elementFromPoint(center, bounds.top + 0.75));
+      })).toBe(true);
+    }
   }
 });
 
@@ -303,8 +335,19 @@ test('desktop header links, itinerary navigation and accordion', async ({ page }
   await page.setViewportSize({ width: 1210, height: 1065 });
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
-  await expect(nav.locator('details')).toHaveCount(0);
   await expect(page.locator('.site-logo img')).toHaveAttribute('src', '/figma/ekarua-header-logo.webp');
+  await expect(nav.getByRole('link')).toHaveText(['Home', 'Zanzibar', 'Reviews', 'Contact']);
+  const safarisMenu = nav.locator('details');
+  const trigger = safarisMenu.locator('summary');
+  await trigger.press('Enter');
+  await expect(safarisMenu).toHaveAttribute('open', '');
+  await expect(safarisMenu.getByRole('link', { name: 'Destinations' })).toHaveAttribute('href', '/#destinations');
+  await safarisMenu.getByRole('link', { name: 'All safaris' }).press('Escape');
+  await expect(safarisMenu).not.toHaveAttribute('open', '');
+  await expect(trigger).toBeFocused();
+  await trigger.press('Enter');
+  await safarisMenu.getByRole('link', { name: 'Kilimanjaro' }).press('Enter');
+  await expect(page).toHaveURL('/climbing');
   await expect(nav.getByRole('link')).toHaveText(navigationLabels);
   const about = nav.getByRole('link', { name: 'About', exact: true });
   await about.press('Enter');

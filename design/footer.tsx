@@ -6,7 +6,7 @@ export default function SectionPageFinish() {
   return (
     <div className="content-stretch flex flex-col items-start relative size-full" data-node-id="122:341" data-name="Section/Page finish">
       <div className="bg-[#2a1d13] content-stretch flex flex-col gap-[40px] items-start overflow-clip pb-[40px] pt-[64px] px-[100px] relative shrink-0 w-full" data-node-id="122:460" data-name="Footer body">
-        <div className="content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full" data-node-id="122:461" data-name="CTA strip">
+        <div className="content-stretch flex items-end justify-between relative shrink-0 w-full" data-node-id="122:461" data-name="CTA strip">
           <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="122:462" data-name="Frame">
             <p className="font-['Kaushan_Script'] leading-[1.2] mb-[-8px] relative shrink-0 text-[#fe8e01] text-[2.5rem]" data-node-id="122:463">
               Karibu Tanzania!
@@ -16,7 +16,7 @@ export default function SectionPageFinish() {
               <span className="block leading-[1.05] text-[#fe8e01]">starts here</span>
             </h2>
           </div>
-          <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="122:465" data-name="Frame">
+          <div className="content-stretch flex gap-[14px] items-center relative shrink-0" data-node-id="122:465" data-name="Frame">
             <a href={plannerPath} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
               <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="122:467">
                 Plan your trip

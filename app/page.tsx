@@ -45,8 +45,8 @@ export default function Home() {
         <div className="home-about-band"><WhyTravel /></div>
         <Destinations />
         <Popular />
-        <div className="home-reviews-band"><Testimonials /></div>
         <CommunityHome />
+        <div className="home-reviews-band"><Testimonials /></div>
         <Contact />
         <Faq />
         <HomeMotion />

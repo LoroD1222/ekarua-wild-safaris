@@ -1,8 +1,8 @@
-import Image from 'next/image';
+import { DesktopPhoto } from './desktop-photo';
 
 const tripadvisorPhotoListing = 'https://www.tripadvisor.com.ph/Attraction_Review-g23739517-d34311058-Reviews-Ekarua_Wild_Safaris-Arusha_Chini_Kilimanjaro_Region.html';
 
-type ReviewPhoto = { src: string; alt: string; position?: string };
+type ReviewPhoto = { src: string; alt: string; position?: string; desktopSrc?: string };
 
 const reviewPhotos = {
   john: [
@@ -10,7 +10,7 @@ const reviewPhotos = {
     { src: '/figma/photo1-4e4308144c.webp', alt: 'Travelers sharing a picnic lunch on safari' },
   ],
   aaron: [
-    { src: '/reviews/tripadvisor-travelers.webp', alt: 'Travelers beside a branded Ekarua Wild Safaris vehicle', position: 'center 30%' },
+    { src: '/reviews/tripadvisor-travelers.webp', alt: 'Travelers gathered during a safari', position: 'center 30%', desktopSrc: '/figma/photo2-07abf0b5f8.webp' },
     { src: '/figma/photo3-1b40720302.webp', alt: 'Travelers eating at outdoor tables under the trees' },
   ],
   elly: [
@@ -19,13 +19,13 @@ const reviewPhotos = {
   ],
 } satisfies Record<string, ReviewPhoto[]>;
 
-export function ReviewPhotos({ reviewer }: { reviewer: keyof typeof reviewPhotos }) {
+export function ReviewPhotos({ reviewer, homeDesktop = false }: { reviewer: keyof typeof reviewPhotos; homeDesktop?: boolean }) {
   const photos: readonly ReviewPhoto[] = reviewPhotos[reviewer];
   return (
     <div className="grid w-full shrink-0 grid-cols-2 gap-3" data-name="Safari photos">
-      {photos.map(({ src, alt, position }) => (
+      {photos.map(({ src, alt, position, desktopSrc }) => (
         <div key={src} className="relative aspect-square overflow-clip rounded-[22px] sm:aspect-auto sm:h-[180px]">
-          <Image src={src} alt={alt} fill sizes="(max-width: 980px) 45vw, (max-width: 1920px) 14vw, 270px"
+          <DesktopPhoto src={src} desktopSrc={homeDesktop ? desktopSrc : undefined} alt={alt} fill sizes="(max-width: 980px) 45vw, (max-width: 1920px) 14vw, 270px"
             className="object-cover" style={{ objectPosition: position }} />
         </div>
       ))}

@@ -181,7 +181,7 @@ export default function SectionTestimonials() {
           </div>
         </div>
         <div className="bg-[#f9f3e8] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[28px] pt-[16px] px-[16px] relative rounded-[32px] self-stretch" data-node-id="116:444" data-name="Card/Review – Aaron McVay (Tripadvisor)">
-          <ReviewPhotos reviewer="aaron" />
+          <ReviewPhotos reviewer="aaron" homeDesktop />
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pt-[26px] px-[12px] relative w-full" data-node-id="116:448" data-name="Body">
             <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0" data-node-id="116:449" data-name="Guest">
               <div className="bg-[#fe8e01] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="116:450" data-name="Avatar (initial)">

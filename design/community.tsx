@@ -6,6 +6,9 @@ import { HeadingScriptTitle } from '../components/section-heading';
 import communityGathering from '../public/community/community-gathering.webp';
 import coveredSpace from '../public/community/covered-gathering-space.webp';
 import outdoors from '../public/community/school-community-outdoors.webp';
+import schoolyardVisit from '../public/community/schoolyard-visit.webp';
+import shadedInterior from '../public/community/shaded-space-interior.webp';
+import schoolVisitGathering from '../public/community/school-visit-gathering.webp';
 import styles from './community.module.css';
 
 const focusAreas = [
@@ -15,15 +18,23 @@ const focusAreas = [
     description: 'Distance and cost can keep families from getting care in time. Working with local clinics, we help fund essential medicines when they are needed, so children and older people can receive treatment on time.',
   },
   {
-    shortTitle: 'Shaded spaces for learning',
-    title: 'Shade and Safe Spaces for Rural Schools',
-    description: 'Many children learn outdoors or in hot, crowded classrooms. We help build shade structures where children can sit, read, and learn comfortably.',
+    shortTitle: 'Classrooms and shaded learning spaces',
+    title: 'Classrooms and Shade for Rural Schools',
+    description: 'Many children learn outdoors or in hot, crowded classrooms. We help build classrooms and shaded spaces where children can sit, read, and learn comfortably.',
   },
   {
     shortTitle: 'School meals and kitchen supplies',
     title: 'Food and Kitchen Supplies',
     description: 'Hungry children struggle to concentrate. We support school meals and provide cooking pots, plates, cups, and other utensils so schools can prepare food safely and consistently.',
   },
+] as const;
+
+const gallery = [
+  { image: schoolyardVisit, alt: 'Children and visitors outside a classroom building', caption: 'Visiting a rural school' },
+  { image: coveredSpace, alt: 'People sitting on benches beneath a timber roof', caption: 'A gathering in a shaded space' },
+  { image: shadedInterior, alt: 'A wide view of the benches and open sides of a covered gathering space', caption: 'Inside the covered gathering space' },
+  { image: schoolVisitGathering, alt: 'A visitor in the foreground with students and visitors gathered behind him', caption: 'Together in the schoolyard' },
+  { image: outdoors, alt: 'Children and adults standing together in an open schoolyard', caption: 'Outside with the school community' },
 ] as const;
 
 function CommunityLink({ href, children }: { href: string; children: string }) {
@@ -47,10 +58,13 @@ export function CommunityHome() {
         </div>
         <div className={styles.homePhotos}>
           <div className={styles.homePhoto}>
-            <Image src={outdoors} alt="Students and visitors meeting in a rural Tanzanian schoolyard" fill sizes="(max-width: 820px) 88vw, 640px" placeholder="blur" />
+            <Image src={schoolyardVisit} alt="Children and visitors outside a rural school building" fill sizes="(max-width: 820px) 88vw, 640px" placeholder="blur" />
           </div>
           <div className={styles.homeInset}>
             <Image src={coveredSpace} alt="People meeting beneath a shaded school shelter" fill sizes="(max-width: 700px) 125px, 240px" placeholder="blur" />
+          </div>
+          <div className={styles.homeInset}>
+            <Image src={schoolVisitGathering} alt="A visitor and the school community gathered outside" fill sizes="240px" placeholder="blur" />
           </div>
         </div>
         <div className={styles.homeActions}>
@@ -105,18 +119,14 @@ export function CommunityContent() {
       <section className={styles.gallery} aria-labelledby="community-gallery-heading">
         <h2 id="community-gallery-heading">From the community</h2>
         <div className={styles.galleryGrid}>
-          <figure>
-            <div className={styles.galleryPhoto}>
-              <Image src={coveredSpace} alt="People sitting on benches beneath a timber roof" fill sizes="(max-width: 760px) 92vw, 730px" placeholder="blur" />
-            </div>
-            <figcaption>A gathering in a shaded space</figcaption>
-          </figure>
-          <figure>
-            <div className={`${styles.galleryPhoto} ${styles.outdoorPhoto}`}>
-              <Image src={outdoors} alt="Children and adults standing together in an open schoolyard" fill sizes="(max-width: 760px) 92vw, 580px" placeholder="blur" />
-            </div>
-            <figcaption>Outside with the school community</figcaption>
-          </figure>
+          {gallery.map(({ image, alt, caption }) => (
+            <figure key={image.src}>
+              <div className={styles.galleryPhoto}>
+                <Image src={image} alt={alt} fill sizes="(max-width: 760px) 92vw, (max-width: 1199px) 45vw, 620px" placeholder="blur" />
+              </div>
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 

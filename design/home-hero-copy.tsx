@@ -10,7 +10,8 @@ export default function HomeHeroCopy() {
         <span className="home-hero-line"><span>Adventure?</span></span>
       </h1>
       <p className="home-hero-lead" data-node-id="87:1012">
-        Explore Tanzania with our Arusha team, from Great Migration safaris in the Serengeti to Kilimanjaro climbs and Zanzibar beach stays.
+        <span className="home-hero-lead-desktop">Track the Great Migration across the Serengeti with guides who know every trail.</span>
+        <span className="home-hero-lead-compact">Explore Tanzania with our Arusha team, from Great Migration safaris in the Serengeti to Kilimanjaro climbs and Zanzibar beach stays.</span>
       </p>
       <a href={plannerPath} className="home-hero-primary" data-node-id="87:1201" data-name="Button/Plan your trip">
         <span className="home-hero-label" data-node-id="87:1202">Plan Your Trip</span>

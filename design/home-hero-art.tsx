@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-export const homeHeroPoster = '/figma/giraffes-and-zebras-grazing-in-lush-african-landsc20260922143611utc2-a9dc02fd7e.webp';
+export const homeHeroPoster = '/figma/ekarua-home-safari-vehicle.webp';
 
 export default function HomeHeroArt({ mobilePoster }: { mobilePoster?: string }) {
   return (
@@ -10,12 +10,11 @@ export default function HomeHeroArt({ mobilePoster }: { mobilePoster?: string })
         <Image
           src={homeHeroPoster}
           alt=""
-          width={2400}
-          height={1600}
-          preload={!mobilePoster}
-          loading={mobilePoster ? 'eager' : undefined}
-          fetchPriority={mobilePoster ? 'high' : undefined}
-          sizes="100vw"
+          width={1448}
+          height={1086}
+          loading="eager"
+          fetchPriority="high"
+          sizes="(min-width: 1200px) 111vw, 100vw"
           className="home-hero-poster"
           data-node-id="78:963"
         />
