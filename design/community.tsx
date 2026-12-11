@@ -7,6 +7,9 @@ import communityGathering from '../public/community/community-gathering.webp';
 import schoolyardGathering from '../public/community/schoolyard-gathering.webp';
 import coveredSpace from '../public/community/covered-gathering-space.webp';
 import outdoors from '../public/community/school-community-outdoors.webp';
+import schoolyardVisit from '../public/community/schoolyard-visit.webp';
+import shadedInterior from '../public/community/shaded-space-interior.webp';
+import schoolVisitGathering from '../public/community/school-visit-gathering.webp';
 import styles from './community.module.css';
 
 const focusAreas = [
@@ -15,13 +18,21 @@ const focusAreas = [
     description: 'Distance and cost can keep families from getting care in time. Working with local clinics, we help fund essential medicines when they are needed, so children and older people can receive treatment on time.',
   },
   {
-    title: 'Shade and Safe Spaces for Rural Schools',
-    description: 'Many children learn outdoors or in hot, crowded classrooms. We help build shade structures where children can sit, read, and learn comfortably.',
+    title: 'Classrooms and Shade for Rural Schools',
+    description: 'Many children learn outdoors or in hot, crowded classrooms. We help build classrooms and shaded spaces where children can sit, read, and learn comfortably.',
   },
   {
     title: 'Food and Kitchen Supplies',
     description: 'Hungry children struggle to concentrate. We support school meals and provide cooking pots, plates, cups, and other utensils so schools can prepare food safely and consistently.',
   },
+] as const;
+
+const gallery = [
+  { image: schoolyardVisit, alt: 'Children and visitors outside a classroom building', caption: 'Visiting a rural school' },
+  { image: coveredSpace, alt: 'People sitting on benches beneath a timber roof', caption: 'A gathering in a shaded space' },
+  { image: shadedInterior, alt: 'A wide view of the benches and open sides of a covered gathering space', caption: 'Inside the covered gathering space' },
+  { image: schoolVisitGathering, alt: 'A visitor in the foreground with students and visitors gathered behind him', caption: 'Together in the schoolyard' },
+  { image: outdoors, alt: 'Children and adults standing together in an open schoolyard', caption: 'Outside with the school community' },
 ] as const;
 
 function CommunityLink({ href, children }: { href: string; children: string }) {
@@ -39,12 +50,20 @@ export function CommunityHome() {
   return (
     <section className={styles.home} id="community" aria-label="Return to the community">
       <div className={styles.homeCard}>
-        <div className={styles.homePhoto}>
-          <Image src={schoolyardGathering} alt="Students and visitors gathered outside a school building" fill sizes="(max-width: 800px) 92vw, 620px" placeholder="blur" />
+        <div className={styles.homePhotos}>
+          <div className={styles.homePhoto}>
+            <Image src={schoolyardGathering} alt="Students and visitors gathered outside a school building" fill sizes="(max-width: 800px) 92vw, 620px" placeholder="blur" />
+          </div>
+          <div className={styles.homePhotoSmall}>
+            <Image src={coveredSpace} alt="Benches beneath a timber roof at a community gathering" fill sizes="300px" placeholder="blur" />
+          </div>
+          <div className={styles.homePhotoSmall}>
+            <Image src={schoolVisitGathering} alt="A visitor and the school community gathered outside" fill sizes="300px" placeholder="blur" />
+          </div>
         </div>
         <div className={styles.homeCopy}>
           <HeadingScriptTitle className={styles.sectionHeading} script="Giving back" title={'Return to the\ncommunity'} highlight="community" />
-          <p className={styles.body}>Through our community programme in Tanzania, we help provide essential medicines, shaded learning spaces, and supplies for school meals.</p>
+          <p className={styles.body}>Through our community programme in Tanzania, we help build classrooms and shaded learning spaces and provide essential medicines and supplies for school meals.</p>
           <CommunityLink href={communityPath}>Explore our community work</CommunityLink>
         </div>
       </div>
@@ -93,18 +112,14 @@ export function CommunityContent() {
       <section className={styles.gallery} aria-labelledby="community-gallery-heading">
         <h2 id="community-gallery-heading">From the community</h2>
         <div className={styles.galleryGrid}>
-          <figure>
-            <div className={styles.galleryPhoto}>
-              <Image src={coveredSpace} alt="People sitting on benches beneath a timber roof" fill sizes="(max-width: 760px) 92vw, 730px" placeholder="blur" />
-            </div>
-            <figcaption>A gathering in a shaded space</figcaption>
-          </figure>
-          <figure>
-            <div className={`${styles.galleryPhoto} ${styles.outdoorPhoto}`}>
-              <Image src={outdoors} alt="Children and adults standing together in an open schoolyard" fill sizes="(max-width: 760px) 92vw, 580px" placeholder="blur" />
-            </div>
-            <figcaption>Outside with the school community</figcaption>
-          </figure>
+          {gallery.map(({ image, alt, caption }) => (
+            <figure key={image.src}>
+              <div className={styles.galleryPhoto}>
+                <Image src={image} alt={alt} fill sizes="(max-width: 760px) 92vw, (max-width: 1199px) 45vw, 620px" placeholder="blur" />
+              </div>
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 

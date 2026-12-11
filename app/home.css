@@ -2,14 +2,13 @@
   position: relative;
   z-index: 2;
   isolation: isolate;
-  min-height: 48rem;
-  min-height: clamp(48rem, 84svh, 56rem);
+  min-height: 824px;
   color: var(--white);
 }
 
-@supports (min-height: calc(100svh / (100vw / 1440px))) {
+@media (width > 1440px) {
   .home-hero {
-    min-height: clamp(48rem, calc(84svh / var(--stage-scale, 1)), calc(56rem / var(--stage-scale, 1)));
+    min-height: clamp(824px, 57.22vw, 1100px);
   }
 }
 
@@ -100,6 +99,8 @@
   line-height: 1.5;
   text-wrap: pretty;
 }
+
+.home-hero-lead-desktop { display: none; }
 
 .home-hero-primary {
   display: flex;
@@ -247,12 +248,66 @@
   }
 }
 
-@media (width > 1440px) {
+@media (min-width: 1200px) {
+  .home-hero-art { overflow: clip; }
+
   .home-hero-poster {
-    height: 100%;
-    object-fit: cover;
-    object-position: center calc(-.5 * var(--hero-bleed, 0px));
+    position: absolute;
+    inset: -6.3% auto auto -.45%;
+    width: 111%;
+    height: auto;
+    max-width: none;
+    aspect-ratio: 3 / 2;
+    object-fit: fill;
+    transform: scaleX(-1);
   }
+
+  .home-hero-lead { max-width: 519px; text-wrap: wrap; }
+  .home-hero-lead-desktop { display: inline; }
+  .home-hero-lead-compact { display: none; }
+
+  .home-hero .desktop-nav { gap: 4px; padding: 10px; }
+
+  .home-hero .desktop-nav > a,
+  .home-safaris-menu summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .home-hero .desktop-nav > a[aria-current="page"] { font-weight: 600; }
+  .home-hero .site-plan { font-size: .9375rem; }
+  .home-safaris-menu { position: relative; }
+  .home-safaris-menu:is(:hover, [open]) > summary { background: rgb(255 255 255 / 18%); }
+  .home-safaris-menu[open] > summary img { rotate: 180deg; }
+
+  .home-safaris-menu > div {
+    position: absolute;
+    inset: calc(100% + 12px) auto auto 0;
+    display: grid;
+    min-width: 12rem;
+    padding: 6px;
+    border: 1px solid rgb(255 255 255 / 28%);
+    border-radius: 18px;
+    background: var(--espresso);
+  }
+
+  .home-safaris-menu > div a { padding: 10px 14px; border-radius: 12px; }
+  .home-safaris-menu > div a:is(:hover, :focus-visible) { background: rgb(255 255 255 / 16%); }
+
+  .home-hero .home-trust [data-name="Trust signals (reviews)"] > a {
+    background: rgb(255 255 255 / 12%);
+    border-color: rgb(255 255 255 / 40%);
+    text-shadow: none;
+  }
+
+  .home-trust [data-name^="Badge/"] > :last-child { gap: 2px; }
+  .home-trust [data-name^="Badge/"] p { line-height: 1.5; }
 }
 
 @media (max-width: 700px) {
@@ -469,9 +524,15 @@
   }
 
   .home-about-band {
-    padding-block: clamp(7rem, 9.5vw, 9rem);
-    margin-block: 3rem 4rem;
+    padding-block: 159px 158px;
+    margin-block: -18px -27px;
   }
+
+  .home #popular { padding-block-end: 64px; }
+  .home :is(#experiences, #destinations) {
+    --card-photo-shade: linear-gradient(180deg, rgb(42 29 19 / 25%), transparent 35%, rgb(42 29 19 / 45%) 62%, rgb(42 29 19 / 95%));
+  }
+
   .home-about-band::before {
     content: "";
     position: absolute;

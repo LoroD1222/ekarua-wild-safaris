@@ -1,4 +1,5 @@
 import { HeadingScriptTitle } from '../components/section-heading';
+import { DesktopPhoto } from '../components/desktop-photo';
 import Image from 'next/image';
 
 export default function SectionDestinations() {
@@ -114,7 +115,7 @@ wild places"
           </a>
           <a href={"/safaris?destination=Serengeti"} className={"content-stretch flex flex-[1_0_0] flex-col h-[420px] items-start justify-between min-w-px overflow-clip pb-[34px] pt-[28px] px-[36px] relative rounded-[28px]"} data-name={"Card/Destination – Serengeti"} >
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-              <Image src="/itinerary/serengeti-herd-landscape.webp" alt="Wildebeest and zebras on the Serengeti plains" className="destination-photo absolute max-w-none object-cover rounded-[28px] size-full" width={1400} height={933} sizes="(max-width: 760px) 100vw, 660px" />
+              <DesktopPhoto src="/itinerary/serengeti-herd-landscape.webp" desktopSrc="/figma/card-destination-serengeti-b77f6bb0e7.webp" alt="" className="destination-photo absolute max-w-none object-cover rounded-[28px] size-full" width={1400} height={933} sizes="(max-width: 760px) 100vw, 810px" />
               <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
             </div>
             <div className="content-stretch flex items-start justify-end overflow-clip relative shrink-0 w-full" data-node-id="113:340" data-name="Top">

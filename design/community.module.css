@@ -21,6 +21,7 @@
 }
 
 .homePhoto,
+.homePhotoSmall,
 .heroPhoto,
 .galleryPhoto {
   position: relative;
@@ -30,10 +31,24 @@
 }
 
 .homePhoto { min-height: clamp(19rem, 30vw, 29rem); }
+.homePhotoSmall { display: none; }
 .homePhoto img,
+.homePhotoSmall img,
 .heroPhoto img,
 .galleryPhoto img { object-fit: cover; }
 .homePhoto img { object-position: 52% 56%; }
+
+@media (min-width: 1200px) {
+  .home { padding-block: 28px 118px; }
+  .homePhotos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(285px, 2fr) minmax(140px, 1fr);
+    gap: 12px;
+  }
+  .homePhoto { grid-column: 1 / -1; min-height: 0; }
+  .homePhotoSmall { display: block; }
+}
 
 .homeCopy,
 .heroCopy {
@@ -194,10 +209,10 @@
 .gallery h2,
 .closing h2 { font: clamp(1.85rem, 3.5vw, 3.25rem)/1.1 var(--font-sigmar), sans-serif; }
 .gallery h2 { margin-block-end: clamp(1.25rem, 2.5vw, 2rem); }
-.galleryGrid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.galleryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .galleryGrid figure { display: grid; grid-template-rows: 1fr auto; gap: .75rem; min-width: 0; }
 .galleryPhoto { min-height: clamp(16rem, 29vw, 29rem); }
-.outdoorPhoto img { object-position: center 58%; }
+.galleryPhoto img { object-position: center 58%; }
 .galleryGrid figcaption { color: var(--ink-body); font-size: .875rem; }
 
 .closing { padding-block: clamp(3.75rem, 7vw, 6.25rem); }

@@ -1,6 +1,7 @@
 import { plannerPath } from '../app/site';
 import { CarouselDirection, CarouselViewport } from '../components/carousel';
 import { FeaturedTrip, FilterCollection, FilterTab } from '../components/catalog';
+import { DesktopPhoto } from '../components/desktop-photo';
 import Image from 'next/image';
 import { itineraries, tripCover, tripDuration, tripPrice, tripUrl, type ItineraryCard } from '../content/itineraries';
 import { maraSlug } from '../content/mara-river';
@@ -9,7 +10,7 @@ const categories = ['Great Migration', 'Wildlife', 'Honeymoon', 'Cultural'] as c
 
 const featured = [
   { slug: maraSlug, category: 'Great Migration', photo: '/figma/photo-05d389f384.webp', route: ['Arusha', 'Serengeti', 'Mara River'] },
-  { slug: '7-days-luxury-fly-in-safari', category: 'Wildlife', route: ['Arusha', 'Serengeti', 'Ngorongoro'] },
+  { slug: '7-days-luxury-fly-in-safari', category: 'Wildlife', desktopPhoto: '/figma/photo1-64172186c4.webp', route: ['Arusha', 'Serengeti', 'Ngorongoro'] },
   { slug: '7-days-romantic-safari-and-beach-escape', category: 'Honeymoon', photo: '/figma/photo2-c5b548c81a.webp', route: ['Safari', 'Zanzibar'] },
   { slug: '8-days-safari-wildebeest-calving-ndutu-area', category: 'Great Migration', photo: '/figma/card-itinerary-safari-wildebeest-calving-ndutu-area-6ad329f72c.webp' },
   { slug: '5-days-serengeti-migration-experience', category: 'Great Migration' },
@@ -20,10 +21,10 @@ const featured = [
   { slug: '3-days-longido-maasai-cultural-tours', category: 'Cultural' },
   { slug: '4-days-tanzania-cultural-adventure-tour', category: 'Cultural' },
   { slug: '4-days-wildlife-bushmen-experience', category: 'Cultural' },
-] satisfies Array<{ slug: string; category: typeof categories[number]; photo?: string; route?: string[] }>;
+] satisfies Array<{ slug: string; category: typeof categories[number]; photo?: string; desktopPhoto?: string; route?: string[] }>;
 
-function PopularTripCard({ trip, category, photo, route = trip.destination.slice(0, 3) }: {
-  trip: ItineraryCard; category: string; photo?: string; route?: string[];
+function PopularTripCard({ trip, category, photo, desktopPhoto, route = trip.destination.slice(0, 3) }: {
+  trip: ItineraryCard; category: string; photo?: string; desktopPhoto?: string; route?: string[];
 }) {
   const cover = tripCover(trip);
   const price = trip.price;
@@ -31,7 +32,7 @@ function PopularTripCard({ trip, category, photo, route = trip.destination.slice
     <a href={tripUrl(trip)} data-name={`Card/Trip – ${category}`}
       className="relative flex h-full min-w-0 flex-col items-start overflow-clip rounded-[32px] border border-[#2a1d13]/6 bg-white px-3 pt-3 pb-6 shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]">
       <div data-name="Photo" className="relative flex h-[280px] w-full shrink-0 items-start overflow-clip rounded-[24px] p-[14px]">
-        <Image src={photo ?? cover.src} alt="" fill sizes="(max-width: 600px) 92vw, (max-width: 1000px) 48vw, 400px"
+        <DesktopPhoto src={photo ?? cover.src} desktopSrc={desktopPhoto} alt="" fill sizes="(max-width: 600px) 92vw, (max-width: 1000px) 48vw, 400px"
           className="pointer-events-none object-cover" style={{ objectPosition: cover.position }} />
         <div data-name="Days chip" className="relative flex items-center gap-1.5 rounded-full border border-white/50 px-3 py-[7px] text-[0.8125rem] font-semibold text-white backdrop-blur-[6px]">
           <Image src="/figma/frame2-d141db1255.svg" alt="" width={14} height={14} unoptimized />
@@ -106,12 +107,12 @@ export default function SectionPopularSafaris() {
           </div>
         </div>
         <CarouselViewport className="content-stretch flex gap-[24px] h-[574px] items-start relative shrink-0 w-full">
-          {featured.map(({ slug, category, photo, route }) => {
+          {featured.map(({ slug, category, photo, desktopPhoto, route }) => {
             const trip = itineraries.find(item => item.slug === slug);
             if (!trip) return null;
             return (
               <FeaturedTrip key={slug} category={category}>
-                <PopularTripCard trip={trip} category={category} photo={photo} route={route} />
+                <PopularTripCard trip={trip} category={category} photo={photo} desktopPhoto={desktopPhoto} route={route} />
               </FeaturedTrip>
             );
           })}
