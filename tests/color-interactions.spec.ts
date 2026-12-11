@@ -113,20 +113,20 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
       await page.goto(url); await expect(page.locator('.site-header')).toHaveAttribute('data-ready','true',{timeout:20_000});
       const mobile = width < 1200;
       const nav = page.getByRole('navigation', { name: mobile ? 'Mobile navigation' : 'Main navigation' });
-      const go = nav.getByRole('link', { name: mobile ? 'Safaris' : 'All safaris', exact: true });
-      const item = mobile ? page.locator('.mobile-menu > summary') : nav.locator('summary');
+      const go = nav.getByRole('link', { name: 'Safaris', exact: true });
+      const item = mobile ? page.locator('.mobile-menu > summary') : go;
       await page.keyboard.press('Tab'); await item.focus();
       await expect(item).toBeFocused();
       expect(await item.evaluate(e=>getComputedStyle(e).outlineStyle)).toBe('solid');
       if(url==='/') await page.screenshot({path:path.join(dir,'focus.jpg')});
-      await activate(item,method);
+      if (mobile) await activate(item,method);
       await expect(go).toBeVisible();
       await expect(go).toHaveAttribute('href', '/safaris');
       await expect(nav.getByRole('link', { name: 'Kilimanjaro', exact: true })).toHaveAttribute('href', '/climbing');
-      await expect(nav.locator('details')).toHaveCount(mobile ? 0 : 1);
+      await expect(nav.locator('details')).toHaveCount(0);
       expect((await go.boundingBox())!.height).toBeGreaterThanOrEqual(24);
       if (mobile && url === '/') await page.screenshot({path:path.join(dir,'menu-open.jpg')});
-      await page.keyboard.press('Escape');
+      if (mobile) await page.keyboard.press('Escape');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const cta=page.locator('.site-plan').first(); if(await cta.isVisible()){
         await expect(cta).toHaveCSS('color','rgb(255, 255, 255)');

@@ -19,18 +19,13 @@ const routes = {
   Contact: '/#contact',
 } as const;
 
-type Destination = keyof typeof routes;
-const mobileDestinations = Object.keys(routes) as Destination[];
-
 export function Navigation() {
   const pathname = usePathname();
   const header = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
-  const safarisMenu = useRef<HTMLDetailsElement>(null);
 
   function close() {
     if (menu.current) menu.current.open = false;
-    if (safarisMenu.current) safarisMenu.current.open = false;
   }
 
   useEffect(() => {
@@ -40,8 +35,8 @@ export function Navigation() {
 
     function dismiss(event: KeyboardEvent) {
       if (event.key !== 'Escape' || (event.target instanceof Element && event.target.closest('dialog[open]'))) return;
-      const disclosure = [menu.current, safarisMenu.current].find(item => item?.open && item.offsetWidth > 0);
-      if (disclosure) {
+      const disclosure = menu.current;
+      if (disclosure?.open && disclosure.offsetWidth > 0) {
         disclosure.open = false;
         disclosure.querySelector('summary')?.focus();
       }
@@ -49,9 +44,8 @@ export function Navigation() {
     function outside(event: MouseEvent) {
       const target = event.target;
       if (!(target instanceof Element) || target.closest('dialog')) return;
-      for (const disclosure of [menu.current, safarisMenu.current]) {
-        if (disclosure?.open && !disclosure.contains(target)) disclosure.open = false;
-      }
+      const disclosure = menu.current;
+      if (disclosure?.open && !disclosure.contains(target)) disclosure.open = false;
     }
     document.addEventListener('keydown', dismiss);
     document.addEventListener('click', outside);
@@ -61,11 +55,10 @@ export function Navigation() {
     };
   }, []);
 
-  function navLink(destination: Destination, label: string = destination) {
-    const href = routes[destination];
-    const current = pathname === href || (destination === 'Safaris' && pathname.startsWith('/safaris/'));
+  const links = Object.entries(routes).map(([label, href]) => {
+    const current = pathname === href || (href === '/safaris' && pathname.startsWith('/safaris/'));
     return <Link key={href} href={href} aria-current={current ? 'page' : undefined} onClick={close}>{label}</Link>;
-  }
+  });
 
   return (
     <header ref={header} className="site-header">
@@ -73,19 +66,7 @@ export function Navigation() {
         <Image src="/figma/ekarua-header-logo.webp" width={196} height={110} alt="Ekarua Wild Safaris" loading="eager" unoptimized />
       </Link>
       <nav className="desktop-nav" aria-label="Main navigation">
-        {navLink('Home')}
-        <details className="safaris-menu" ref={safarisMenu}>
-          <summary>Safaris</summary>
-          <div>
-            {navLink('Safaris', 'All safaris')}
-            {navLink('Kilimanjaro')}
-            {navLink('Destinations')}
-            {navLink('About')}
-          </div>
-        </details>
-        {navLink('Zanzibar')}
-        {navLink('Reviews')}
-        {navLink('Contact')}
+        {links}
       </nav>
       <div className="site-header-actions">
         <Link className="site-plan" href={plannerPath}>
@@ -102,7 +83,7 @@ export function Navigation() {
           <span className="sr-only">Menu</span>
         </summary>
         <nav aria-label="Mobile navigation">
-          <div className="mobile-menu-links">{mobileDestinations.map(destination => navLink(destination))}</div>
+          <div className="mobile-menu-links">{links}</div>
           <Link className="mobile-plan" href={plannerPath} onClick={close}>Plan Your Trip</Link>
         </nav>
       </details>
