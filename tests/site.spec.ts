@@ -111,6 +111,17 @@ test('the desktop homepage hero fits above the experiences and keeps its CTA lab
   await expect(label).toHaveCSS('-webkit-text-stroke-width', '0px');
 });
 
+test('a narrow preview pane shows the safari photo and Community photos', async ({ page }) => {
+  await page.setViewportSize({ width: 1188, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+
+  const poster = page.locator('.home-hero-poster');
+  await expect.poll(() => poster.evaluate((image: HTMLImageElement) => image.currentSrc)).toContain('ekarua-home-safari-vehicle.webp');
+  await expect(page.locator('#community').getByRole('img')).toHaveCount(3);
+  await expect(page.locator('#community + .home-reviews-band')).toHaveCount(1);
+});
+
 test('climbing goes directly from the seasons to the contact section', async ({ page }) => {
   await page.goto('/climbing#kilimanjaro-routes');
   await expect(page.locator('#booking-process')).toHaveCount(0);

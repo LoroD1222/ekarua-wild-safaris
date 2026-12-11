@@ -33,7 +33,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 58% top;
+  object-position: 38% center;
+  transform: scaleX(-1);
 }
 
 .home-hero-video {
@@ -169,12 +170,6 @@
 
   .home-hero:has(.mobile-menu[open]) .home-hero-primary { visibility: hidden; }
 
-  .home-hero-poster {
-    height: 100%;
-    object-fit: cover;
-    object-position: 63% center;
-  }
-
   .home-hero-shade {
     background:
       linear-gradient(180deg, rgb(0 0 0 / 53%), transparent 160px),
@@ -217,6 +212,7 @@
   .home-hero-art:has(source) .home-hero-poster {
     object-position: 63% 32%;
     filter: sepia(.18);
+    transform: none;
   }
 
   .home-hero-shade {
@@ -259,7 +255,6 @@
     max-width: none;
     aspect-ratio: 3 / 2;
     object-fit: fill;
-    transform: scaleX(-1);
   }
 
   .home-hero-lead { max-width: 519px; text-wrap: wrap; }
