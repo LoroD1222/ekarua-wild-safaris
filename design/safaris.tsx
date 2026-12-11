@@ -13,15 +13,15 @@ export default function EkaruaItineraries({ trips, type, destination }: { trips:
   const destinations = [...new Set(trips.flatMap(trip => trip.destination))].sort();
   return (
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="140:134" data-name="Ekarua – Itineraries">
-      <div className="page-hero content-stretch flex flex-col h-[620px] items-start overflow-clip relative shrink-0 w-full" data-node-id="140:135" data-name="Hero">
+      <div className="page-hero safari-catalog-hero content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="140:135" data-name="Hero">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute inset-0 overflow-hidden">
-            <Image src={"/figma/hero-eddd2038ad.webp"} alt={"Elephant on the Tanzanian savanna"} className={"absolute h-[240.43%] left-[-0.03%] max-w-none top-[-140.4%] w-[127.39%] -scale-x-100"} width={2400} height={1950} sizes="100vw" fetchPriority="high" preload />
+            <Image src={"/figma/hero-eddd2038ad.webp"} alt={"Elephant on the Tanzanian savanna"} className={"absolute bottom-0 left-0 h-full w-[127.39%] max-w-none -scale-x-100 object-cover object-bottom"} width={2400} height={1950} sizes="100vw" fetchPriority="high" preload />
           </div>
           <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.35) 0%, rgba(42, 29, 19, 0.35) 100%)" }} />
         </div>
         <Navigation />
-        <div className="[word-break:break-word] content-stretch flex flex-col gap-[20px] items-start not-italic overflow-clip pt-[90px] px-[100px] relative shrink-0 w-full" data-node-id="140:157" data-name="Hero content">
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[20px] items-start not-italic overflow-clip my-auto min-[1200px]:pb-[105px] px-[100px] relative shrink-0 w-full" data-node-id="140:157" data-name="Hero content">
           <div className="content-stretch flex gap-[10px] items-center leading-[normal] overflow-clip relative shrink-0 text-[0.875rem] whitespace-nowrap" data-node-id="140:158" data-name="Breadcrumb">
             <Link href={"/"} className={"font-[Poppins] font-medium relative shrink-0 text-[rgba(249,243,232,0.75)]"} data-name={""} >
               Home
@@ -46,12 +46,8 @@ export default function EkaruaItineraries({ trips, type, destination }: { trips:
             Find private and group safaris, Great Migration routes, day trips, mountain climbs and journeys that combine safari with Zanzibar.
           </p>
         </div>
-        <div className="absolute flex h-[120px] items-center justify-center left-0 top-[502px] w-[1440px]" data-node-id="140:166">
-          <div className="flex-none rotate-180">
-            <div className="h-[120px] relative w-[1440px]" data-name="Divider/Brush edge">
-              <Image src={"/figma/divider-brush-edge-226fca98d1.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={1440} height={120} unoptimized  />
-            </div>
-          </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] rotate-180" data-node-id="140:166" data-name="Divider/Brush edge">
+          <Image src="/figma/divider-brush-edge-226fca98d1.svg" alt="" className="size-full" width={1440} height={120} unoptimized />
         </div>
       </div>
       <FilterCollection initialType={type && types.has(type) ? type : undefined} initialDestination={destination && destinations.includes(destination) ? destination : undefined} className={"content-stretch flex flex-col gap-[36px] items-start pb-[120px] pt-[40px] px-[100px] relative shrink-0 w-full"} >

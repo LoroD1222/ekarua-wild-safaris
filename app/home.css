@@ -2,14 +2,7 @@
   position: relative;
   z-index: 2;
   isolation: isolate;
-  min-height: 824px;
   color: var(--white);
-}
-
-@media (width > 1440px) {
-  .home-hero {
-    min-height: clamp(824px, 57.22vw, 1100px);
-  }
 }
 
 .home-hero-media,
@@ -159,7 +152,6 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: 730px;
     padding: 120px var(--gutter) 100px;
     gap: 34px;
   }
@@ -199,7 +191,6 @@
 
 @media (max-width: 700px) {
   .home-hero {
-    min-height: clamp(540px, 100svh, 740px);
     padding: 110px var(--gutter) clamp(96px, 15svh, 116px);
     gap: 20px;
   }

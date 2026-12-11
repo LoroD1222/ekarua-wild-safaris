@@ -645,9 +645,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .single-trip [data-name="Hero content"] > [data-name="Left"] { width: 100%; flex: auto; }
   .single-trip [data-name="Hero content"] > [data-name="Price card"] { width: min(100%, 330px); }
   .safaris [data-name="Hero"] img[alt="Elephant on the Tanzanian savanna"] {
-    inset: auto 0 0;
-    height: 150%;
-    object-position: 43% bottom;
+    object-position: 65% bottom;
   }
 }
 
@@ -1284,6 +1282,16 @@ button:disabled { cursor: default; opacity: .65; }
   .island-stories { grid-template-columns: 1fr; gap: 18px; }
   .island-story { padding: 18px; min-height: clamp(410px, 110vw, 510px); }
   .island-story-facts > div { --stamp-size: 40px; }
+}
+
+.stage :is(.home-hero, .safari-catalog-hero) {
+  min-height: clamp(824px, 57.22vw, 1100px);
+}
+@media (max-width: 1199px) {
+  .stage :is(.home-hero, .safari-catalog-hero) { min-height: 730px; }
+}
+@media (max-width: 700px) {
+  .stage :is(.home-hero, .safari-catalog-hero) { min-height: clamp(540px, 100svh, 740px); }
 }
 
 @media (width > 1440px) {
