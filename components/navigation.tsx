@@ -8,12 +8,21 @@ import { plannerPath } from '../app/site';
 
 const arrow = '/figma/frame1-f03e1c299c.svg';
 
-const links = [
-  ['Zanzibar', '/zanzibar'], ['Kilimanjaro', '/climbing'], ['Destinations', '/#destinations'],
-  ['Reviews', '/reviews'], ['About', '/about'], ['Contact', '/#contact'],
-] as const;
+const routes = {
+  Home: '/',
+  Safaris: '/safaris',
+  Zanzibar: '/zanzibar',
+  Kilimanjaro: '/climbing',
+  Destinations: '/#destinations',
+  Reviews: '/reviews',
+  About: '/about',
+  Contact: '/#contact',
+} as const;
 
-export function Navigation({ homeDesktop = false }: { homeDesktop?: boolean } = {}) {
+type Destination = keyof typeof routes;
+const mobileDestinations = Object.keys(routes) as Destination[];
+
+export function Navigation() {
   const pathname = usePathname();
   const header = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
@@ -52,15 +61,11 @@ export function Navigation({ homeDesktop = false }: { homeDesktop?: boolean } = 
     };
   }, []);
 
-  const navigation = (
-    <>
-      <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} onClick={close}>Home</Link>
-      <Link href="/safaris" aria-current={pathname === '/safaris' || pathname.startsWith('/safaris/') ? 'page' : undefined} onClick={close}>Safaris</Link>
-      {links.map(([label, href]) => (
-        <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={close}>{label}</Link>
-      ))}
-    </>
-  );
+  function navLink(destination: Destination, label: string = destination) {
+    const href = routes[destination];
+    const current = pathname === href || (destination === 'Safaris' && pathname.startsWith('/safaris/'));
+    return <Link key={href} href={href} aria-current={current ? 'page' : undefined} onClick={close}>{label}</Link>;
+  }
 
   return (
     <header ref={header} className="site-header">
@@ -68,24 +73,19 @@ export function Navigation({ homeDesktop = false }: { homeDesktop?: boolean } = 
         <Image src="/figma/ekarua-header-logo.webp" width={196} height={110} alt="Ekarua Wild Safaris" loading="eager" unoptimized />
       </Link>
       <nav className="desktop-nav" aria-label="Main navigation">
-        {homeDesktop ? (
-          <>
-            <Link href="/" aria-current="page" onClick={close}>Home</Link>
-            <details className="home-safaris-menu" ref={safarisMenu}>
-              <summary>
-                Safaris <Image src="/figma/frame-99a7e2e4ed.svg" width={12} height={12} alt="" unoptimized />
-              </summary>
-              <div>
-                <Link href="/safaris" onClick={close}>All safaris</Link>
-                <Link href="/climbing" onClick={close}>Kilimanjaro</Link>
-                <Link href="/#destinations" onClick={close}>Destinations</Link>
-              </div>
-            </details>
-            <Link href="/zanzibar" onClick={close}>Zanzibar</Link>
-            <Link href="/reviews" onClick={close}>Reviews</Link>
-            <Link href="/#contact" onClick={close}>Contact</Link>
-          </>
-        ) : navigation}
+        {navLink('Home')}
+        <details className="safaris-menu" ref={safarisMenu}>
+          <summary>Safaris</summary>
+          <div>
+            {navLink('Safaris', 'All safaris')}
+            {navLink('Kilimanjaro')}
+            {navLink('Destinations')}
+            {navLink('About')}
+          </div>
+        </details>
+        {navLink('Zanzibar')}
+        {navLink('Reviews')}
+        {navLink('Contact')}
       </nav>
       <div className="site-header-actions">
         <Link className="site-plan" href={plannerPath}>
@@ -102,7 +102,7 @@ export function Navigation({ homeDesktop = false }: { homeDesktop?: boolean } = 
           <span className="sr-only">Menu</span>
         </summary>
         <nav aria-label="Mobile navigation">
-          <div className="mobile-menu-links">{navigation}</div>
+          <div className="mobile-menu-links">{mobileDestinations.map(destination => navLink(destination))}</div>
           <Link className="mobile-plan" href={plannerPath} onClick={close}>Plan Your Trip</Link>
         </nav>
       </details>

@@ -1,7 +1,7 @@
 import HomeArt, { homeHeroPoster } from '../design/home-hero-art';
 import HomeOverlay from '../design/home-hero-overlay';
 import HomeCopy from '../design/home-hero-copy';
-import HomeNavigation from '../design/home-nav';
+import { Navigation } from '../components/navigation';
 import HomeTrust from '../design/home-trust';
 import Experiences from '../design/experiences';
 import WhyTravel from '../design/why-travel';
@@ -37,7 +37,7 @@ export default function Home() {
             {heroVideo && <MobileHeroVideo src={heroVideo} poster={mobilePoster} />}
             <HomeOverlay />
           </div>
-          <HomeNavigation />
+          <Navigation />
           <div className="home-copy"><HomeCopy /></div>
           <div className="home-trust"><HomeTrust /></div>
         </div>

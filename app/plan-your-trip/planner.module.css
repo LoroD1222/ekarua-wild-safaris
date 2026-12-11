@@ -1,5 +1,5 @@
 :global(.stage).page { overflow: visible; }
-.header { background: var(--cream); }
+.header { background: var(--cream); --nav-hover: var(--sand); }
 .logoFilter { position: absolute; pointer-events: none; }
 .header :global(.site-header) { color: var(--ink); }
 .header :global(.site-logo img) { filter: url('#planner-logo-on-cream'); }
@@ -8,7 +8,6 @@
   background: rgb(255 255 255 / 72%);
   border-color: rgb(42 29 19 / 22%);
 }
-.header :global(.desktop-nav > a:hover),
 .header :global(.mobile-menu > summary:hover),
 .header :global(.mobile-menu[open] > summary) { background: var(--sand); }
 

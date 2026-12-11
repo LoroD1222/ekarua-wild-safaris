@@ -102,25 +102,60 @@ button:disabled { cursor: default; }
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 8px;
+  gap: 4px;
+  padding: 10px;
   border: 1.2px solid rgb(255 255 255 / 45%);
   border-radius: 100px;
   background: rgb(255 255 255 / 11%);
   backdrop-filter: blur(8px);
 }
-.desktop-nav > a {
+.desktop-nav > a, .safaris-menu > summary {
   display: flex;
   align-items: center;
   gap: 6px;
-  border-radius: 100px;
-  padding: 13px 11px;
-  font-size: .875rem;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-size: 1rem;
   font-weight: 500;
+  line-height: 1.5;
   white-space: nowrap;
 }
-.desktop-nav > a:hover { background: rgb(255 255 255 / 18%); }
-.desktop-nav > a[aria-current="page"] { background: white; color: var(--espresso); font-weight: 600; }
+.desktop-nav > a:hover, .safaris-menu > summary:hover, .safaris-menu[open] > summary {
+  background: var(--nav-hover, rgb(255 255 255 / 18%));
+}
+.desktop-nav > a[aria-current="page"], .safaris-menu:has(a[aria-current="page"]) > summary {
+  background: white;
+  color: var(--espresso);
+}
+.safaris-menu { position: relative; }
+.safaris-menu > summary { cursor: pointer; }
+.safaris-menu > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-inline: 2px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.safaris-menu[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.safaris-menu > div {
+  position: absolute;
+  inset: calc(100% + 12px) auto auto 0;
+  display: grid;
+  min-width: 12rem;
+  padding: 6px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 18px;
+  background: var(--espresso);
+  color: white;
+}
+.safaris-menu > div a { padding: 10px 14px; border-radius: 12px; }
+.safaris-menu > div a:is(:hover, :focus-visible, [aria-current="page"]) { background: rgb(255 255 255 / 16%); }
+@media (min-width: 1200px) {
+  .site-header { min-height: 105px; padding-top: 14px; }
+  .site-header .site-plan { font-size: .9375rem; }
+}
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 .site-plan { display: inline-flex; align-items: center; gap: 14px; flex: none; border: 0; border-radius: 999px; background: var(--cta-background); color: var(--cta-label); padding: 6px 6px 6px 22px; font: 1rem/1.2 "Sigmar One", Sigmar, sans-serif; }

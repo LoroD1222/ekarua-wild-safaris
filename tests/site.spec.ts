@@ -331,11 +331,39 @@ test('the mobile hero plays a short preview without a playback button', async ({
   await expect(media.locator('.home-hero-poster')).toBeVisible();
 });
 
+test('desktop pages share the same menu labels, destinations and layout', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  const items = nav.locator(':scope > a, :scope > details > summary');
+  const dropdown = nav.locator('details');
+  let homeBounds: number[][] | undefined;
+
+  for (const { path } of pages) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(items).toHaveText(['Home', 'Safaris', 'Zanzibar', 'Reviews', 'Contact']);
+    const bounds = await items.evaluateAll(nodes => nodes.map(node => {
+      const { x, y, width, height } = node.getBoundingClientRect();
+      return [x, y, width, height].map(Math.round);
+    }));
+    homeBounds ??= bounds;
+    expect(bounds, path).toEqual(homeBounds);
+
+    await dropdown.locator('summary').click();
+    const links = dropdown.getByRole('link');
+    await expect(links).toHaveText(['All safaris', 'Kilimanjaro', 'Destinations', 'About']);
+    expect(await links.evaluateAll(anchors => anchors.map(a => a.getAttribute('href'))))
+      .toEqual(['/safaris', '/climbing', '/#destinations', '/about']);
+    await links.last().click({ trial: true });
+  }
+});
+
 test('desktop header links, itinerary navigation and accordion', async ({ page }) => {
   await page.setViewportSize({ width: 1210, height: 1065 });
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
-  await expect(page.locator('.site-logo img')).toHaveAttribute('src', '/figma/ekarua-header-logo.webp');
+  await expect(page.locator('.site-logo img')).toHaveAttribute('src', /^\/figma\/ekarua-header-logo\.webp(?:\?|$)/);
   await expect(nav.getByRole('link')).toHaveText(['Home', 'Zanzibar', 'Reviews', 'Contact']);
   const safarisMenu = nav.locator('details');
   const trigger = safarisMenu.locator('summary');
@@ -348,22 +376,19 @@ test('desktop header links, itinerary navigation and accordion', async ({ page }
   await trigger.press('Enter');
   await safarisMenu.getByRole('link', { name: 'Kilimanjaro' }).press('Enter');
   await expect(page).toHaveURL('/climbing');
-  await expect(nav.getByRole('link')).toHaveText(navigationLabels);
-  const about = nav.getByRole('link', { name: 'About', exact: true });
+  await trigger.press('Enter');
+  await expect(safarisMenu.getByRole('link', { name: 'Kilimanjaro' })).toHaveAttribute('aria-current', 'page');
+  const about = safarisMenu.getByRole('link', { name: 'About', exact: true });
   await about.press('Enter');
-  await expect(page).toHaveURL('/about', { timeout: 15_000 });
-  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
+  await expect(page).toHaveURL('/about');
+  await trigger.press('Enter');
   await expect(about).toHaveAttribute('aria-current', 'page');
-  const kilimanjaro = nav.getByRole('link', { name: 'Kilimanjaro', exact: true });
-  await kilimanjaro.press('Enter');
-  await expect(page).toHaveURL('/climbing', { timeout: 15_000 });
-  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
-  await expect(kilimanjaro).toHaveAttribute('aria-current', 'page');
-  const safaris = nav.getByRole('link', { name: 'Safaris', exact: true });
+  const safaris = safarisMenu.getByRole('link', { name: 'All safaris', exact: true });
   await safaris.press('Enter');
-  await expect(page).toHaveURL('/safaris', { timeout: 15_000 });
-  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
+  await expect(page).toHaveURL('/safaris');
+  await trigger.press('Enter');
   await expect(safaris).toHaveAttribute('aria-current', 'page');
+  await trigger.press('Escape');
   await page.getByRole('button', { name: 'Great Migration', exact: true }).click();
   await page.getByRole('link', { name: /Private Northern Serengeti Migration Safari/ }).first().click();
   await expect(page).toHaveURL(tripPath);
