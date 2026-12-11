@@ -1,15 +1,38 @@
 import { expect, test } from '@playwright/test';
 import { plannerPath } from '../app/site';
 
+test('the planner header spans the page and matches its cream background', async ({ page }) => {
+  const header = page.getByRole('banner');
+  await page.goto(plannerPath);
+  const logo = header.getByRole('img', { name: 'Ekarua Wild Safaris' });
+  await expect(logo).toHaveAttribute('src', '/figma/ekarua-header-logo.webp');
+  await expect(logo).toHaveCSS('filter', /#planner-logo-on-cream/);
+
+  for (const width of [390, 1188, 2160]) {
+    await page.setViewportSize({ width, height: 900 });
+    const background = await header.evaluate(element => {
+      const outer = element.closest('.stage')!.parentElement!;
+      const { left, right } = outer.getBoundingClientRect();
+      const root = document.documentElement;
+      return {
+        fullWidth: Math.abs(left) < 1 && Math.abs(right - root.clientWidth) < 1,
+        noHorizontalOverflow: root.scrollWidth === root.clientWidth,
+        matchesPage: getComputedStyle(outer).backgroundColor === getComputedStyle(root).backgroundColor,
+      };
+    });
+    expect(background).toEqual({ fullWidth: true, noHorizontalOverflow: true, matchesPage: true });
+  }
+
+  await expect(header.getByRole('navigation', { name: 'Main navigation' })).toHaveCSS('color', 'rgb(42, 29, 19)');
+  await page.setViewportSize({ width: 390, height: 900 });
+  await header.locator('.mobile-menu > summary').click();
+  await expect(header.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Safaris' })).toBeVisible();
+});
+
 test('planner accents match the primary button and budget controls honor reduced motion', async ({ page }) => {
   await page.emulateMedia({ contrast: 'no-preference', reducedMotion: 'no-preference' });
   await page.goto(plannerPath);
   const controlOrange = 'rgb(254, 142, 1)';
-  const header = page.locator('.site-header');
-  const logo = header.getByRole('img', { name: 'Ekarua Wild Safaris' });
-  await expect(logo).toHaveAttribute('src', '/figma/ekarua-header-logo.webp');
-  await expect(logo).toHaveCSS('filter', 'none');
-  await expect(header.locator('..')).toHaveCSS('background-color', 'rgb(26, 18, 11)');
   const progress = page.getByRole('progressbar', { name: 'Trip planner progress' });
   const next = page.getByRole('button', { name: 'Next', exact: true });
   await expect(next).toBeDisabled();
