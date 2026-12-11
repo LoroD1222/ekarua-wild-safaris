@@ -4,7 +4,7 @@ import { HeadingScriptTitle } from '../components/section-heading';
 import { Navigation } from '../components/navigation';
 import Image from 'next/image';
 import { safariBookingsRating } from '../components/review-marks';
-import { phone } from '../app/site';
+import { guideExperienceYears, phone } from '../app/site';
 import { zanzibarCouplePhoto } from '../content/couple-photos';
 
 const imgRectangle52 = "/figma/rectangle52-9ec1122e6f.svg";
@@ -89,8 +89,8 @@ from Arusha"
             <Image src={"/figma/photo2-d18613cf9c.webp"} alt={"Travelers and their safari guide in Tanzania"} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[28px] size-full"} width={2400} height={1803} sizes="(max-width: 760px) 70vw, 380px" fetchPriority="low"  />
           </div>
           <div className="[word-break:break-word] absolute bg-[#fe8e01] border-2 border-dashed border-white content-stretch flex flex-col gap-[2px] items-center justify-center left-[392px] not-italic overflow-clip rounded-[999px] size-[150px] text-center text-white top-[392px] whitespace-nowrap" data-node-id="151:215" data-name="Badge/Guide experience">
-            <p className="font-[Sigmar] leading-none relative shrink-0 text-[2.25rem]" data-node-id="154:894">
-              7–15
+            <p className="font-[Sigmar] leading-none relative shrink-0 text-[1.875rem]" data-node-id="154:894">
+              {guideExperienceYears}
             </p>
             <p className="font-['Kaushan_Script'] leading-none relative shrink-0 text-[1.375rem]" data-node-id="154:895">
               years of
@@ -112,8 +112,8 @@ from Arusha"
               </div>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="151:228" data-name="Frame">
-              <p className="font-[Sigmar] relative shrink-0 text-[#f9f3e8] text-[1.875rem]" data-node-id="151:229">
-                7–15 yrs
+              <p className="font-[Sigmar] max-w-full relative shrink-0 text-[#f9f3e8] text-[clamp(1.25rem,2vw,1.625rem)] whitespace-normal" data-node-id="151:229">
+                <span className="whitespace-nowrap">{guideExperienceYears}</span> years
               </p>
               <p className="font-[Poppins] font-medium relative shrink-0 text-[0.8125rem] text-[rgba(249,243,232,0.7)]" data-node-id="151:230">
                 Guide experience
@@ -314,7 +314,7 @@ create"
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="151:328" data-name="Frame">
                 <p className="font-[Sigmar] relative shrink-0 text-[1.125rem] text-white" data-node-id="151:329">
-                  15 years
+                  {guideExperienceYears} years
                 </p>
                 <p className="font-[Poppins] font-medium relative shrink-0 text-[0.75rem] text-[rgba(255,255,255,0.85)]" data-node-id="151:330">
                   of guiding experience
@@ -342,7 +342,7 @@ create"
                 Expert local guides
               </h3>
               <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] not-italic relative shrink-0 text-[0.9375rem] text-[rgba(239,227,207,0.8)] w-full" data-node-id="151:346">
-                Guides with 7 to 15 years of safari experience who know every track and season.
+                Guides with {guideExperienceYears} years of safari experience who know every track and season.
               </p>
             </div>
             <div className="backdrop-blur-[7px] bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.14)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px overflow-clip pb-[34px] pt-[32px] px-[32px] relative rounded-[28px] self-stretch" data-node-id="151:347" data-name="Card/Why – Best Price Guarantee">

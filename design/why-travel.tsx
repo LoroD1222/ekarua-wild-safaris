@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { guideExperienceYears } from '../app/site';
 
 export default function SectionWhyTravelWithUs() {
   return (
@@ -24,7 +25,7 @@ export default function SectionWhyTravelWithUs() {
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-col items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-node-id="95:347" data-name="Frame">
               <p className="font-[Sigmar] relative shrink-0 text-[1.125rem] text-white" data-node-id="95:348">
-                15 years
+                {guideExperienceYears} years
               </p>
               <p className="font-[Poppins] font-medium relative shrink-0 text-[0.75rem] text-[rgba(255,255,255,0.85)]" data-node-id="95:349">
                 of guiding experience
@@ -52,7 +53,7 @@ export default function SectionWhyTravelWithUs() {
               Expert local guides
             </h3>
             <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.65] not-italic relative shrink-0 text-[0.9375rem] text-[rgba(239,227,207,0.8)] w-full" data-node-id="95:360">
-              Guides with 7 to 15 years of safari experience who know every track and season.
+              Guides with {guideExperienceYears} years of safari experience who know every track and season.
             </p>
           </div>
           <div className="backdrop-blur-[7px] bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.14)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px overflow-clip pb-[34px] pt-[32px] px-[32px] relative rounded-[28px] self-stretch" data-node-id="95:361" data-name="Card/Why – Best Price Guarantee">

@@ -3,6 +3,7 @@ export const siteUrl = new URL(process.env.SITE_URL || 'https://www.ekaruawildsa
 if (siteUrl.hostname === 'ekaruawildsafaris.com') siteUrl.hostname = 'www.ekaruawildsafaris.com';
 export const email = 'info@ekaruawildsafaris.com';
 export const phone = '+255741431612';
+export const guideExperienceYears = '7 to 15';
 export const whatsappNumber = phone.replace(/\D/g, '');
 export const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 export const whatsappMessage = "Hello Ekarua Wild Safaris! I'd like help planning a trip to Tanzania.";
