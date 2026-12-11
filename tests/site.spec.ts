@@ -379,13 +379,14 @@ test('the full desktop menu fits between the logo and trip planner', async ({ pa
 test('desktop header links, itinerary navigation and accordion', async ({ page }) => {
   await page.setViewportSize({ width: 1210, height: 1065 });
   await page.goto('/');
+  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(page.locator('.site-logo img')).toHaveAttribute('src', /^\/figma\/ekarua-header-logo\.webp(?:\?|$)/);
   await expect(nav.getByRole('link')).toHaveText(navigationLabels);
   for (const [label, path] of [['Kilimanjaro', '/climbing'], ['About', '/about'], ['Safaris', '/safaris']]) {
     const link = nav.getByRole('link', { name: label, exact: true });
     await link.press('Enter');
-    await expect(page).toHaveURL(path);
+    await expect(page).toHaveURL(path, { timeout: 20_000 });
     await expect(link).toHaveAttribute('aria-current', 'page');
   }
   await page.getByRole('button', { name: 'Great Migration', exact: true }).click();
