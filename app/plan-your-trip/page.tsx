@@ -10,13 +10,7 @@ export const metadata = pageMetadata(plannerPath, homeHeroPoster);
 export default function PlanYourTripPage() {
   return (
     <div className={`stage ${styles.page}`}>
-      <div className={styles.header}>
-        <svg className={styles.logoFilter} width="0" height="0" aria-hidden="true" focusable="false">
-          <filter id="planner-logo-on-cream" colorInterpolationFilters="sRGB">
-            {/* Turn the white artwork into ink while preserving the logo's orange. */}
-            <feColorMatrix type="matrix" values="1 0 -.835 0 0  0 1 -.886 0 0  0 0 .075 0 0  0 0 0 1 0" />
-          </filter>
-        </svg>
+      <div className="bg-[var(--espresso)]">
         <Navigation />
       </div>
       <main id="main">

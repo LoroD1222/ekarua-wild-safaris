@@ -133,11 +133,11 @@ for(const [width,height] of sizes) test('color, focus, touch targets and disclos
         await expect(cta).toHaveCSS('background-color','rgb(254, 142, 1)');
       }
       for (const accent of await page.locator('[data-name="Heading/Script title"] [style*="--accent-heading"]:visible').all()) {
-        await expect(accent).toHaveCSS('color', 'rgb(175, 80, 0)');
+        await expect(accent).toHaveCSS('color', 'rgb(254, 142, 1)');
       }
       if (url === '/') {
-        await expect(page.locator('#experiences h2 span').getByText('experience', { exact: true })).toHaveCSS('color', 'rgb(175, 80, 0)');
-        await expect(page.locator('#popular h2 span').getByText('safaris', { exact: true })).toHaveCSS('color', 'rgb(175, 80, 0)');
+        await expect(page.locator('#experiences h2 span').getByText('experience', { exact: true })).toHaveCSS('color', 'rgb(254, 142, 1)');
+        await expect(page.locator('#popular h2 span').getByText('safaris', { exact: true })).toHaveCSS('color', 'rgb(254, 142, 1)');
       }
       const labels = page.locator('.stage :is([class~="bg-[#fe8e01]"], [data-name="Best for"]) > p:visible');
       for (const label of await labels.all()) {

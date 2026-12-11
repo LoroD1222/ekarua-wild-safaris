@@ -5,6 +5,11 @@ test('planner accents match the primary button and budget controls honor reduced
   await page.emulateMedia({ contrast: 'no-preference', reducedMotion: 'no-preference' });
   await page.goto(plannerPath);
   const controlOrange = 'rgb(254, 142, 1)';
+  const header = page.locator('.site-header');
+  const logo = header.getByRole('img', { name: 'Ekarua Wild Safaris' });
+  await expect(logo).toHaveAttribute('src', '/figma/ekarua-header-logo.webp');
+  await expect(logo).toHaveCSS('filter', 'none');
+  await expect(header.locator('..')).toHaveCSS('background-color', 'rgb(26, 18, 11)');
   const progress = page.getByRole('progressbar', { name: 'Trip planner progress' });
   const next = page.getByRole('button', { name: 'Next', exact: true });
   await expect(next).toBeDisabled();

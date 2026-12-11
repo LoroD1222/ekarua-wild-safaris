@@ -29,7 +29,7 @@ function PopularTripCard({ trip, category }: { trip: ItineraryCard; category: st
       <div data-name="Photo" className="relative flex h-[280px] w-full shrink-0 items-start overflow-clip rounded-[24px] p-[14px]">
         <Image src={cover.src} alt="" fill sizes="(max-width: 600px) 92vw, (max-width: 1000px) 48vw, 400px"
           className="pointer-events-none object-cover" style={{ objectPosition: cover.position }} />
-        <div data-name="Days chip" className="relative flex items-center gap-1.5 rounded-full border border-white/50 px-3 py-[7px] text-[0.8125rem] font-semibold text-white backdrop-blur-[6px]">
+        <div data-name="Days chip" className="relative flex items-center gap-1.5 rounded-full border border-white/50 bg-white/25 px-3 py-[7px] text-[0.8125rem] font-semibold text-white backdrop-blur-[6px]">
           <Image src="/figma/frame2-d141db1255.svg" alt="" width={14} height={14} unoptimized />
           {tripDuration(trip)}
         </div>

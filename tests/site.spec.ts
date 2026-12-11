@@ -168,7 +168,7 @@ test('homepage reviews show credited safari photos and destination hover uses th
   await page.goto('/');
   const reviews = page.locator('#guest-reviews');
   const initial = reviews.locator('[data-name="Guest"] [class~="bg-[#fe8e01]"]').first();
-  await expect(initial).toHaveCSS('background-color', 'rgb(175, 80, 0)');
+  await expect(initial).toHaveCSS('background-color', 'rgb(254, 142, 1)');
   const destination = page.getByRole('link', { name: /Africa's highest peak Kilimanjaro/ });
   await destination.hover();
   await expect(destination.locator('.destination-photo')).toHaveCSS('scale', '1.055');

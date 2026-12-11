@@ -1,63 +1,65 @@
 /* Targeted contrast corrections from the production accessibility audit. */
-.home .w-\[541px\] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
-.home .w-\[541px\] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.home p[data-node-id="127:369"],
-.home p[data-node-id="127:404"],
-.home p[data-node-id="127:439"],
-.home .\[text-underline-position\:from-font\],
-.home .text-\[2\.3125rem\],
-.home [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
-.home p[data-node-id="117:377"],
-.home .w-full.items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
-.home .w-full.items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.safaris .mb-\[-10px\],
-.safaris [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
-.safaris p[data-node-id="117:377"],
-.single-trip div[data-node-id="143:266"] > .w-full.items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
-.single-trip div[data-node-id="143:266"] > .w-full.items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.single-trip .w-\[500px\] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
-.single-trip .w-\[500px\] > .text-\[3\.5rem\] > span > span,
-.single-trip p[data-node-id="144:292"],
-.single-trip p[data-node-id="144:318"],
-.single-trip p[data-node-id="144:388"],
-.single-trip p[data-node-id="144:414"],
-.single-trip p[data-node-id="144:440"],
-.single-trip p[data-node-id="144:463"],
-.single-trip #included > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
-.single-trip #included > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span > span,
-.single-trip div[data-node-id="145:403"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
-.single-trip div[data-node-id="145:403"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span > span,
-.single-trip .gap-\[28px\] > .w-full.items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
-.single-trip .gap-\[28px\] > .w-full.items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.about .w-full.items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
-.about .w-full.items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.about .w-\[620px\] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
-.about .w-\[620px\] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.about p[data-node-id="151:453"],
-.about .text-\[2\.3125rem\],
-.about [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
-.about p[data-node-id="117:377"],
-.climbing .gap-\[22px\] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
-.climbing .gap-\[22px\] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.climbing div[data-node-id="154:285"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
-.climbing div[data-node-id="154:285"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.climbing .pl-\[52px\] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
-.climbing .pl-\[52px\] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span > span,
-.climbing div[data-node-id="154:634"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
-.climbing div[data-node-id="154:634"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.climbing div[data-node-id="154:550"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.climbing .mb-\[-10px\],
-.climbing [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
-.climbing p[data-node-id="117:377"],
-.zanzibar div[data-node-id="156:279"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
-.zanzibar div[data-node-id="156:279"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > h2 > span:nth-child(2) > span,
-.zanzibar div[data-node-id="156:343"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
-.zanzibar div[data-node-id="156:343"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > h2 > span:nth-child(2) > span,
-.zanzibar div[data-node-id="156:460"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
-.zanzibar div[data-node-id="156:460"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > h2 > span:nth-child(2) > span,
-.zanzibar .mb-\[-10px\],
-.zanzibar [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
-.zanzibar p[data-node-id="117:377"] { color: var(--accent-small); }
+@media (prefers-contrast: more) {
+  .home .w-\[541px\] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
+  .home .w-\[541px\] > .text-\[3\.5rem\] > span:nth-child(2) > span,
+  .home p[data-node-id="127:369"],
+  .home p[data-node-id="127:404"],
+  .home p[data-node-id="127:439"],
+  .home .\[text-underline-position\:from-font\],
+  .home .text-\[2\.3125rem\],
+  .home [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
+  .home p[data-node-id="117:377"],
+  .home .w-full.items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
+  .home .w-full.items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
+  .safaris .mb-\[-10px\],
+  .safaris [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
+  .safaris p[data-node-id="117:377"],
+  .single-trip div[data-node-id="143:266"] > .w-full.items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
+  .single-trip div[data-node-id="143:266"] > .w-full.items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
+  .single-trip .w-\[500px\] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
+  .single-trip .w-\[500px\] > .text-\[3\.5rem\] > span > span,
+  .single-trip p[data-node-id="144:292"],
+  .single-trip p[data-node-id="144:318"],
+  .single-trip p[data-node-id="144:388"],
+  .single-trip p[data-node-id="144:414"],
+  .single-trip p[data-node-id="144:440"],
+  .single-trip p[data-node-id="144:463"],
+  .single-trip #included > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
+  .single-trip #included > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span > span,
+  .single-trip div[data-node-id="145:403"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
+  .single-trip div[data-node-id="145:403"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span > span,
+  .single-trip .gap-\[28px\] > .w-full.items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
+  .single-trip .gap-\[28px\] > .w-full.items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
+  .about .w-full.items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
+  .about .w-full.items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
+  .about .w-\[620px\] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
+  .about .w-\[620px\] > .text-\[3\.5rem\] > span:nth-child(2) > span,
+  .about p[data-node-id="151:453"],
+  .about .text-\[2\.3125rem\],
+  .about [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
+  .about p[data-node-id="117:377"],
+  .climbing .gap-\[22px\] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
+  .climbing .gap-\[22px\] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
+  .climbing div[data-node-id="154:285"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
+  .climbing div[data-node-id="154:285"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
+  .climbing .pl-\[52px\] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
+  .climbing .pl-\[52px\] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span > span,
+  .climbing div[data-node-id="154:634"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
+  .climbing div[data-node-id="154:634"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
+  .climbing div[data-node-id="154:550"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
+  .climbing .mb-\[-10px\],
+  .climbing [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
+  .climbing p[data-node-id="117:377"],
+  .zanzibar div[data-node-id="156:279"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
+  .zanzibar div[data-node-id="156:279"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > h2 > span:nth-child(2) > span,
+  .zanzibar div[data-node-id="156:343"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
+  .zanzibar div[data-node-id="156:343"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > h2 > span:nth-child(2) > span,
+  .zanzibar div[data-node-id="156:460"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
+  .zanzibar div[data-node-id="156:460"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > h2 > span:nth-child(2) > span,
+  .zanzibar .mb-\[-10px\],
+  .zanzibar [data-node-id="I117:362;97:266"] > .leading-\[1\.05\].text-\[\#fe8e01\],
+  .zanzibar p[data-node-id="117:377"] { color: var(--accent-small); }
+}
 
 .safaris .text-\[1rem\],
 .single-trip p[data-node-id="144:243"],
@@ -157,13 +159,6 @@
 .zanzibar p[data-node-id="156:473"],
 .zanzibar p[data-node-id="156:477"] { color: var(--ink); }
 
-.home .min-w-px.flex-\[1_0_0\][data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
-.home .min-w-px.flex-\[1_0_0\][data-name="Heading/Script title"] > .text-\[3\.5rem\] > span > span,
-.climbing div[data-node-id="154:261"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
-.climbing div[data-node-id="154:261"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
-.climbing p[data-node-id="169:247"],
-.climbing div[data-node-id="154:550"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\] { color: var(--accent-small); }
-
 .climbing p[data-node-id="154:403"] { color: var(--ink); }
 
 /* Large accent text follows the site's heading palette. */
@@ -183,32 +178,36 @@
   .climbing [data-name="Hero"],
   .zanzibar [data-name="Hero"] { --hero-copy-shade: none; }
 }
-.stage :is([data-name="Number pill"],[data-name="Days chip"]),
-.stage:not(.climbing) [data-name="Badge/Online"],
-.home [data-name="Photo – guide with guest"] > [class*="backdrop-blur"],
-.stage [data-name="Trust signals (reviews)"] > a,
-.zanzibar [data-name="Package tag"] { background-color: var(--photo-chip); }
+@media (min-width: 1200px) and (prefers-contrast: no-preference) {
+  .stage { --hero-copy-shade: none; }
+}
 @media (prefers-contrast: more) {
+  .home .min-w-px.flex-\[1_0_0\][data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].leading-\[1\.1\],
+  .home .min-w-px.flex-\[1_0_0\][data-name="Heading/Script title"] > .text-\[3\.5rem\] > span > span,
+  .climbing div[data-node-id="154:261"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\],
+  .climbing div[data-node-id="154:261"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .text-\[3\.5rem\] > span:nth-child(2) > span,
+  .climbing p[data-node-id="169:247"],
+  .climbing div[data-node-id="154:550"] > .w-\[620px\].items-start[data-name="Heading/Script title"] > .-mb-\[10px\].text-\[3\.25rem\].font-\[\'Kaushan_Script\'\] { color: var(--accent-small); }
+  .stage :is([data-name="Number pill"], [data-name="Days chip"], [data-name="Badge/Online"]),
+  .home [data-name="Photo – guide with guest"] > [class*="backdrop-blur"],
+  .stage [data-name="Trust signals (reviews)"] > a,
+  .zanzibar [data-name="Package tag"],
   .stage [data-name^="Card/Itinerary"] [data-name="Category chip"] { background-color: var(--photo-chip); }
+  .stage :is([class~="bg-[#fe8e01]"]:has(> p), [data-name="Best for"]):not(a, button) { background-color: var(--cta-background); }
+  .stage [class~="text-[#c96d00]"],
+  .meal-badge.is-included { color: var(--accent-small); }
   .stage :is([data-name="Bottom card"],[data-name="Price card"],[data-name="View photos"]) { background-color: var(--photo-chip); }
   .about [data-node-id="151:320"] { background-color: var(--photo-chip); }
   .single-trip :is([data-node-id="148:166"],[data-node-id="148:192"],[data-node-id="148:212"]) { color: var(--ink-soft); }
-  .reviews [data-name="Trip tag"] > p { color: var(--accent-strong); }
   .climbing :is([data-name^="Peak label/"], [data-name="Hero stats"] > div, [data-name^="Card/Route"] [data-name="Tag"]) { background-color: var(--photo-chip); }
-  .climbing [data-name="Badge/Online"] { background-color: var(--photo-chip); }
-  .climbing [data-name^="Tip/"] p[aria-hidden="true"] { color: var(--ink-soft); }
-  .climbing [data-name="Mountain facts"] p { color: var(--accent-strong); }
+  .climbing [data-name^="Tip/"] p[aria-hidden="true"] { color: var(--ink-muted); }
+  .stage :is(.home-about-band, [data-name="Section/Why travel with us"], [data-name="Section/Values"]) [class~="text-[rgba(239,227,207,0.2)]"][aria-hidden="true"] { color: #a39587; }
   .zanzibar [data-name="Weather chip"] { background-color: var(--photo-chip); }
   .island-story::before { background: linear-gradient(180deg, transparent, rgb(26 18 11 / 76%) 38%, rgb(26 18 11 / 89%) 100%); }
 }
 .stage :is([class~="bg-[#fe8e01]"], [data-name="Best for"]) > p { color: var(--cta-label); }
-.stage :is([class~="bg-[#fe8e01]"]:has(> p), [data-name="Best for"]):not(a,button) { background-color: var(--cta-orange); }
 .home #popular :is([data-node-id="110:1858"], [data-node-id="110:1859"] > span:last-child) { color: var(--accent-heading); }
-.stage [data-name="Trip tag"] > p,
-.climbing [data-name="Mountain facts"] p { color: var(--accent-small); }
 .climbing :is([data-node-id="169:256"], [data-node-id="169:261"]) { color: var(--ink-muted); }
-.climbing [data-name^="Tip/"] p[aria-hidden="true"] { color: var(--ink-muted); }
-.stage :is(.home-about-band, [data-name="Section/Why travel with us"], [data-name="Section/Values"]) [class~="text-[rgba(239,227,207,0.2)]"][aria-hidden="true"] { color: #a39587; }
 .climbing [data-name^="Card/Route"] p[data-node-id="154:317"],
 .climbing [data-name^="Card/Route"] p[data-node-id="154:349"] { color: var(--on-photo); }
 @media (max-width: 760px) {
