@@ -1115,14 +1115,10 @@ button:disabled { cursor: default; opacity: .65; }
   .stage [data-name="Footer body"] [data-name^="Contact/"] > :last-child { min-width: 0; flex-shrink: 1; overflow-wrap: anywhere; }
 }
 
-.site-footer [data-name^="Col/"] > a {
-  text-decoration: underline 1px transparent;
-  text-underline-offset: .38em;
-}
+.site-footer [data-name^="Col/"] > a:is(:hover, :focus-visible) { color: var(--orange); }
 
-.site-footer [data-name^="Col/"] > a:is(:hover, :focus-visible) {
-  color: var(--orange);
-  text-decoration-color: currentColor;
+.site-footer [data-name^="Col/"] > a:focus-visible {
+  text-decoration: underline 1px;
   text-underline-offset: .22em;
 }
 
@@ -1156,7 +1152,7 @@ button:disabled { cursor: default; opacity: .65; }
 
 @media (prefers-reduced-motion: no-preference) {
   .site-footer [data-name^="Col/"] > a {
-    transition: color 160ms ease-out, text-decoration-color 160ms ease-out, text-underline-offset 160ms ease-out;
+    transition: color 160ms ease-out;
   }
   .footer-credit {
     transition: color 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out, translate 160ms ease-out;

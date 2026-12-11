@@ -4,22 +4,22 @@ import { tripCover, tripPrice, tripUrl, type ItineraryCard, type ItineraryPhoto 
 
 export function CatalogTripCard({ trip }: { trip: ItineraryCard }) {
   const cover: ItineraryPhoto = trip.slug === maraSlug ? trip.cover ?? maraCover : tripCover(trip);
-  return (<a href={tripUrl(trip)} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px overflow-clip p-[22px] relative rounded-[28px]"} data-name={'Card/Itinerary – ' + trip.title} >
+  return (<a href={tripUrl(trip)} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px no-underline overflow-clip p-[22px] relative rounded-[28px]"} data-name={'Card/Itinerary – ' + trip.title} >
               <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
                 <Image src={cover.src} alt="" className="catalog-card-photo absolute max-w-none object-cover rounded-[28px] size-full" width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px" style={{ objectPosition: cover.position }} />
                 <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
               </div>
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-name="Frame">
-                <div className="backdrop-blur-[7px] bg-[rgba(42,29,19,0.68)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-name="Category chip">
+                <div className="backdrop-blur-[7px] bg-[rgba(255,255,255,0.2)] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex h-[36px] items-center overflow-clip px-[16px] relative rounded-[999px] shrink-0" data-name="Category chip">
                   <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-white tracking-[0.88px] whitespace-nowrap">
                     {trip.category.toUpperCase()}
                   </p>
                 </div>
-                <div className="bg-[#fe8e01] content-stretch flex gap-[6px] h-[36px] items-center overflow-clip pl-[14px] pr-[16px] relative rounded-[999px] shrink-0" data-name="Days pill">
+                <div className="bg-[var(--cta-background)] content-stretch flex gap-[6px] h-[36px] items-center overflow-clip pl-[14px] pr-[16px] relative rounded-[999px] shrink-0" data-name="Days pill">
                   <div className="relative shrink-0 size-[15px]" data-name="Frame">
                     <Image src={"/figma/frame1-5eacee2a16.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={15} height={15} unoptimized  />
                   </div>
-                  <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-[#2a1d13] whitespace-nowrap">
+                  <p className="[word-break:break-word] font-[Sigmar] leading-[normal] not-italic relative shrink-0 text-[0.9375rem] text-[var(--cta-label)] whitespace-nowrap">
                     {trip.days} {trip.days === 1 ? 'Day' : 'Days'}
                   </p>
                 </div>

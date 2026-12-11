@@ -442,7 +442,16 @@ test('safari catalog responds to hover, keyboard, filtering, sorting and paginat
   await expect(selectedSort).toHaveText('Price low to high');
   const firstTrip = page.locator('.catalog-grid a').first();
   await expect(firstTrip).toContainText('Affordable Safari to the Northern Circuit Wonders');
+  const categoryBadge = firstTrip.locator('[data-name="Category chip"]');
+  const durationBadge = firstTrip.locator('[data-name="Days pill"]');
+  await expect(categoryBadge).toHaveCSS('background-color', 'rgba(255, 255, 255, 0.2)');
+  await expect(categoryBadge).toHaveCSS('backdrop-filter', 'blur(7px)');
+  await expect(durationBadge).toHaveCSS('background-color', 'rgb(254, 142, 1)');
+  await expect(durationBadge.locator('p')).toHaveCSS('color', 'rgb(255, 255, 255)');
+
   await firstTrip.hover();
+  await expect(firstTrip).toHaveCSS('text-decoration-line', 'none');
+  await expect(firstTrip.getByText('VIEW ITINERARY', { exact: true })).toHaveCSS('text-decoration-line', 'none');
   await expect(firstTrip.locator('.catalog-card-photo')).toHaveCSS('scale', '1.05');
 
   await page.getByRole('button', { name: 'Clear filters' }).click();

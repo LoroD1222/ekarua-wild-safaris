@@ -187,9 +187,9 @@
 .stage:not(.climbing) [data-name="Badge/Online"],
 .home [data-name="Photo – guide with guest"] > [class*="backdrop-blur"],
 .stage [data-name="Trust signals (reviews)"] > a,
-.zanzibar [data-name="Package tag"],
-.stage [data-name^="Card/Itinerary"] [data-name="Category chip"] { background-color: var(--photo-chip); }
+.zanzibar [data-name="Package tag"] { background-color: var(--photo-chip); }
 @media (prefers-contrast: more) {
+  .stage [data-name^="Card/Itinerary"] [data-name="Category chip"] { background-color: var(--photo-chip); }
   .stage :is([data-name="Bottom card"],[data-name="Price card"],[data-name="View photos"]) { background-color: var(--photo-chip); }
   .about [data-node-id="151:320"] { background-color: var(--photo-chip); }
   .single-trip :is([data-node-id="148:166"],[data-node-id="148:192"],[data-node-id="148:212"]) { color: var(--ink-soft); }
@@ -223,5 +223,4 @@
 .inquiry-dialog :user-invalid { border: 2px solid var(--accent-strong); }
 .inquiry-dialog button:disabled { color: var(--ink); background: #efe3cf; opacity: 1; }
 .stage :is(a,button,summary,select):focus-visible { outline: 3px solid var(--espresso); outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--white); }
-.stage footer a:hover { text-decoration: underline; }
 .stage :is(.site-plan,[data-name^="Button/"],[data-name^="Tab/"],.expand-days):active:not(:disabled) { box-shadow: inset 0 0 0 2px currentColor; }
