@@ -622,7 +622,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .stage [data-name="Ratings by platform"] { display: grid; }
   .stage [data-name="Ratings by platform"] > a { width: 100%; }
   .stage [data-name="Trust signals (reviews)"] { gap: 8px; }
-  .stage [data-name="Footer body"] [data-name="CTA strip"] { overflow: visible; }
 }
 
 @media (max-width: 1199px) {

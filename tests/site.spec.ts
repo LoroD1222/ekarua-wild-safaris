@@ -263,6 +263,26 @@ test('both dark sections fit the usable width without horizontal scrolling', asy
   }
 });
 
+test('the footer trip and call buttons stay fully visible on hover', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/about');
+  const strip = page.locator('.site-footer [data-name="CTA strip"]');
+
+  for (const width of [1188, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const name of ['Plan your trip', '+255 741 431 612']) {
+      const button = strip.getByRole('link', { name, exact: true });
+      await button.hover();
+      await expect(button).toHaveCSS('translate', '0px -2px');
+      expect(await button.evaluate(el => {
+        const bounds = el.getBoundingClientRect();
+        const center = bounds.left + bounds.width / 2;
+        return el.contains(document.elementFromPoint(center, bounds.top + 0.75));
+      })).toBe(true);
+    }
+  }
+});
+
 test('the shared footer shows the whole illustration at its original proportions', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const [path, width] of [['/plan-your-trip', 390], ['/', 1274], ['/', 2160]] as const) {
