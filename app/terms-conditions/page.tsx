@@ -2,7 +2,7 @@ import terms from '../../content/terms-conditions.json';
 import { PolicyPage } from '../../design/policy-page';
 import { pageMetadata } from '../metadata';
 
-export const metadata = pageMetadata('/terms-conditions', '/figma/hero-028312e08d.webp');
+export const metadata = pageMetadata('/terms-conditions');
 
 export default function TermsPage() {
   return (

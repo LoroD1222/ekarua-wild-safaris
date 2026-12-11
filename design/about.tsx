@@ -1,6 +1,7 @@
 import Contact from './contact-cta';
 import Link from 'next/link';
 import { HeadingScriptTitle } from '../components/section-heading';
+import { pageImages } from '../content/page-images';
 import { Navigation } from '../components/navigation';
 import Image from 'next/image';
 import { safariBookingsRating } from '../components/review-marks';
@@ -13,7 +14,7 @@ export default function EkaruaAboutUs() {
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="151:159" data-name="Ekarua – About us">
       <div className="page-hero content-stretch flex flex-col gap-[120px] items-start overflow-clip pb-[180px] relative shrink-0 w-full" data-node-id="151:160" data-name="Hero">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
-          <Image src={"/figma/hero-028312e08d.webp"} alt={"Tanzanian safari landscape"} className={"absolute max-w-none object-cover size-full"} width={1650} height={2200} quality={65} sizes="100vw" fetchPriority="high" preload />
+          <Image src={"/figma/hero-028312e08d.webp"} alt={pageImages['/about'].alt} className={"absolute max-w-none object-cover size-full"} width={1650} height={2200} quality={65} sizes="100vw" fetchPriority="high" preload />
           <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.4) 0%, rgba(42, 29, 19, 0.4) 100%)" }} />
         </div>
         <Navigation />

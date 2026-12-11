@@ -261,7 +261,7 @@ for (const route of pages) {
   test(`SEO and WCAG ${route.path}`, async ({ page, request }, info) => {
     await page.goto(route.path);
     await expect(page.locator('h1')).toHaveCount(1);
-    for (const selector of ['title', 'meta[name="description"]', 'link[rel="canonical"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:image"]', 'meta[name="twitter:card"]']) {
+    for (const selector of ['title', 'meta[name="description"]', 'link[rel="canonical"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:image"]', 'meta[property="og:image:alt"]', 'meta[name="twitter:image:alt"]', 'meta[name="twitter:card"]']) {
       await expect(page.locator(selector)).toHaveCount(1);
     }
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');

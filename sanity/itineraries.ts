@@ -22,7 +22,7 @@ const photo = '{"src": asset->url, alt, position}';
 const cardFields = `
   "slug": slug.current, title, category, days, "price": coalesce(price, 0),
   "destination": coalesce(destination, []), alsoListedUnder, hero,
-  "cover": select(defined(cover.asset) => cover${photo})
+  "cover": select(defined(cover.asset->url) => cover${photo})
 `;
 const detailFields = `
   ${cardFields}, summary, highlights[]{label, icon},
@@ -31,8 +31,8 @@ const detailFields = `
   "excluded": coalesce(excluded, []),
   "stages": coalesce(stages[]{
     label, name, place, "paragraphs": coalesce(paragraphs, []), meals, note, accommodationNote,
-    "photo": coalesce(select(defined(photo.asset) => photo${photo}), originalPhoto),
-    stay { lodge, area, description, caption, "photo": coalesce(select(defined(photo.asset) => photo${photo}), originalPhoto) }
+    "photo": coalesce(select(defined(photo.asset->url) => photo${photo}), originalPhoto),
+    stay { lodge, area, description, caption, "photo": coalesce(select(defined(photo.asset->url) => photo${photo}), originalPhoto) }
   }, []),
   routeStops[]{name, days, targetDay, dayLabel, "coordinates": [point.lat, point.lng]}
 `;

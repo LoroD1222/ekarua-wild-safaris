@@ -5,6 +5,7 @@ import retiredItineraries from '../content/retired-itineraries.json';
 test('published itineraries appear in the sitemap and legacy URLs redirect', async ({ request }) => {
   test.setTimeout(90_000);
   const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect((sitemap.match(/<image:loc>/g) || []).length).toBe((sitemap.match(/<loc>/g) || []).length);
   expect(itineraries).toHaveLength(36);
   expect(itineraries.filter(trip => trip.source)).toHaveLength(14);
   expect(retiredItineraries).toHaveLength(29);

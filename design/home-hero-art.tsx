@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-export const homeHeroPoster = '/figma/ekarua-home-safari-vehicle.webp';
+import { pageImages } from '../content/page-images';
 
 export default function HomeHeroArt({ mobilePoster }: { mobilePoster?: string }) {
   return (
@@ -8,7 +8,7 @@ export default function HomeHeroArt({ mobilePoster }: { mobilePoster?: string })
       <picture>
         {mobilePoster && <source media="(max-width: 700px)" srcSet={mobilePoster} />}
         <Image
-          src={homeHeroPoster}
+          src={pageImages['/'].url}
           alt=""
           width={1448}
           height={1086}

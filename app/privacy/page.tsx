@@ -2,7 +2,7 @@ import { PolicyPage } from '../../design/policy-page';
 import { pageMetadata } from '../metadata';
 import { email } from '../site';
 
-export const metadata = pageMetadata('/privacy', '/figma/hero-028312e08d.webp');
+export const metadata = pageMetadata('/privacy');
 
 export default function PrivacyPage() {
   return (

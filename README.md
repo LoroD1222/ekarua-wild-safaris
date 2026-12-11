@@ -67,18 +67,20 @@ Keep performance measurements separate from other browser jobs. The repository i
 
 ## Edit itineraries in Sanity
 
-The Ekarua Wild Safaris Studio is a separate workspace in `studio/`, following the Golden Dream setup. It uses project `hi6h17j9` and the `production` dataset. The catalog, itinerary pages and sitemap use published documents when the website is configured for Sanity. The local JSON supports an unconnected preview.
+Editors can sign in to the [Ekarua Wild Safaris Studio](https://ekarua-wild-safaris.sanity.studio/). It uses project `hi6h17j9` and the `production` dataset. The live catalog, itinerary pages and sitemap read published documents. A preview without a Sanity project uses bundled itinerary data.
+
+To run the Studio locally:
 
 ```sh
 npm install
 npm run sanity:dev
 ```
 
-Open [Itinerary Studio](http://localhost:3333) and sign in with the account that owns the project. Open **Itineraries**, select a trip, edit its content and click **Publish**. Covers, prices, overview copy, day plans, accommodation details, map stops and inclusions are editable. Published changes can take about a minute to appear. Imported page URLs are locked in Studio to preserve legacy links.
+Sign in to the hosted Studio or the [local editor](http://localhost:3333) with an account that has editing access. Open **Itineraries**, select a trip, edit its content and click **Publish**. Covers, prices, overview copy, day plans, accommodation details, map stops and inclusions are editable. Add a description of what the photo shows when uploading a cover. Published changes can take about a minute to appear. Imported page URLs are locked in Studio to preserve legacy links.
 
 For another website environment, set `NEXT_PUBLIC_SANITY_PROJECT_ID=hi6h17j9` and `NEXT_PUBLIC_SANITY_DATASET=production` before building. Set the corresponding `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET` in `studio/.env.local` for the editor. The public website reads the published dataset without a token.
 
-The production dataset was seeded from the 43 existing itinerary records. Re-running the importer adds missing slugs and preserves published edits and drafts. For a repeat import, place a write-capable `SANITY_AUTH_TOKEN` in the ignored `studio/.env.local` file.
+The production dataset was seeded from the bundled itinerary records. Re-running the importer adds missing slugs and preserves published edits and drafts. For a repeat import, place a write-capable `SANITY_AUTH_TOKEN` in the ignored `studio/.env.local` file.
 
 ```sh
 npm run sanity:import -- --dry-run
@@ -86,7 +88,7 @@ npm run sanity:import
 npm run schema:check --workspace ekarua-studio
 ```
 
-After claiming the project, an owner can deploy the standalone editor with `npm run deploy --workspace ekarua-studio`. For a local Studio on a different origin, add that origin with credentials enabled in the project's Sanity API settings.
+A project owner can deploy changes to the standalone editor with `npm run deploy --workspace ekarua-studio`. For a local Studio on a different origin, add that origin with credentials enabled in the project's Sanity API settings.
 
 ## Itinerary map and responsive follow-up
 

@@ -2,7 +2,7 @@ import Content from '../../design/safaris';
 import { getItineraryCards } from '../../sanity/itineraries';
 import { pageMetadata } from '../metadata';
 
-export const metadata = pageMetadata('/safaris', "/figma/hero-eddd2038ad.webp");
+export const metadata = pageMetadata('/safaris');
 
 export default async function Page({ searchParams }: {
   searchParams: Promise<{ type?: string | string[]; destination?: string | string[] }>;

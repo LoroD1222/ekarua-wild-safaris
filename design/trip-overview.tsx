@@ -79,11 +79,11 @@ export default function SectionOverview({ trip, managed, photos = maraGallery, n
       </div>
       {cover && <div className="content-stretch flex flex-col gap-[12px] items-start overflow-clip relative shrink-0 w-[520px]" data-node-id="143:329" data-name="Gallery">
         <Photo gallery={photos} className="content-stretch flex flex-col h-[360px] items-start justify-end pb-[16px] pl-[16px] relative rounded-[28px] shrink-0 w-full" src={cover.src} label={migration ? 'Serengeti itinerary photo' : cover.label}>
-          <Image src={cover.src} alt="" className="object-cover pointer-events-none rounded-[28px]" fill sizes="(max-width: 760px) 100vw, 660px" style={{ objectPosition: cover.position }} />
+          <Image src={cover.src} alt={cover.label} className="object-cover pointer-events-none rounded-[28px]" fill sizes="(max-width: 760px) 100vw, 660px" style={{ objectPosition: cover.position }} />
         </Photo>
         {!!thumbnails.length && <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="143:331" data-name="Frame">
           {thumbnails.map((photo, index) => <Photo key={photo.src} gallery={photos} className="content-stretch flex flex-[1_0_0] flex-col h-[220px] items-end justify-end min-w-px overflow-clip pb-[14px] pr-[14px] relative rounded-[24px]" src={photo.src} label={migration ? 'Serengeti itinerary photo' : photo.label}>
-            <Image src={photo.src} alt="" className="object-cover pointer-events-none rounded-[24px]" fill sizes="(max-width: 760px) 100vw, 330px" style={{ objectPosition: photo.position }} />
+            <Image src={photo.src} alt={photo.label} className="object-cover pointer-events-none rounded-[24px]" fill sizes="(max-width: 760px) 100vw, 330px" style={{ objectPosition: photo.position }} />
             {index === thumbnails.length - 1 && <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.25)] border border-[rgba(255,255,255,0.5)] border-solid content-stretch flex gap-[8px] items-center overflow-clip px-[14px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="143:334" data-name="View photos">
               <div className="relative shrink-0 size-[16px]" data-node-id="143:335" data-name="Frame">
                 <Image src={"/figma/frame6-93beab070f.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={16} height={16} unoptimized  />

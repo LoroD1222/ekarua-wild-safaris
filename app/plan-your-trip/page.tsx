@@ -1,11 +1,10 @@
 import { Navigation } from '../../components/navigation';
 import { TripPlanner } from '../../components/trip-planner';
-import { homeHeroPoster } from '../../design/home-hero-art';
 import { pageMetadata } from '../metadata';
 import { plannerPath } from '../site';
 import styles from './planner.module.css';
 
-export const metadata = pageMetadata(plannerPath, homeHeroPoster);
+export const metadata = pageMetadata(plannerPath);
 
 export default function PlanYourTripPage() {
   return (

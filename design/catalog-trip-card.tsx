@@ -6,7 +6,7 @@ export function CatalogTripCard({ trip }: { trip: ItineraryCard }) {
   const cover: ItineraryPhoto = trip.slug === maraSlug ? trip.cover ?? maraCover : tripCover(trip);
   return (<a href={tripUrl(trip)} className={"content-stretch flex flex-[1_0_0] flex-col h-[500px] items-start justify-between min-w-px no-underline overflow-clip p-[22px] relative rounded-[28px]"} data-name={'Card/Itinerary – ' + trip.title} >
               <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
-                <Image src={cover.src} alt="" className="catalog-card-photo absolute max-w-none object-cover rounded-[28px] size-full" width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px" style={{ objectPosition: cover.position }} />
+                <Image src={cover.src} alt={cover.alt} className="catalog-card-photo absolute max-w-none object-cover rounded-[28px] size-full" width={2400} height={1800} sizes="(max-width: 760px) 100vw, 660px" style={{ objectPosition: cover.position }} />
                 <div className="absolute inset-0 rounded-[28px]" style={{ backgroundImage: "var(--card-photo-shade)" }} />
               </div>
               <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-full" data-name="Frame">

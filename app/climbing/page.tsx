@@ -8,7 +8,7 @@ import Seasons from '../../design/climb-seasons';
 import Contact from '../../design/contact-cta';
 import { pageMetadata } from '../metadata';
 
-export const metadata = pageMetadata('/climbing', "/figma/card-destination-kilimanjaro-33a654e97b.webp");
+export const metadata = pageMetadata('/climbing');
 
 export default function Climbing() {
   return (

@@ -1,5 +1,6 @@
 import { SafariBookingsMark, safariBookingsRating } from '../components/review-marks';
 import Link from 'next/link';
+import { pageImages } from '../content/page-images';
 import { Navigation } from '../components/navigation';
 import { FilterCollection, FilterTab, SortTrips, ReviewResults } from '../components/catalog';
 import { Photo } from '../components/photo';
@@ -11,7 +12,7 @@ export default function EkaruaReviews() {
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="149:156" data-name="Ekarua – Reviews">
       <div className="page-hero content-stretch flex flex-col gap-[110px] items-start overflow-clip pb-[170px] relative shrink-0 w-full" data-node-id="149:157" data-name="Hero">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
-          <Image src={"/figma/hero-da866be338.webp"} alt={"Safari landscape in Tanzania"} className={"absolute max-w-none object-cover size-full"} width={2400} height={1800} sizes="100vw" fetchPriority="high" preload />
+          <Image src={"/figma/hero-da866be338.webp"} alt={pageImages['/reviews'].alt} className={"absolute max-w-none object-cover size-full"} width={2400} height={1800} sizes="100vw" fetchPriority="high" preload />
           <div className="absolute inset-0" style={{ backgroundImage: "var(--hero-copy-shade), linear-gradient(180deg, rgba(42, 29, 19, 0.25) 0%, rgba(42, 29, 19, 0) 35%, rgba(42, 29, 19, 0.45) 62%, rgba(42, 29, 19, 0.95) 100%), linear-gradient(90deg, rgba(42, 29, 19, 0.45) 0%, rgba(42, 29, 19, 0.45) 100%)" }} />
         </div>
         <Navigation />
@@ -208,10 +209,10 @@ export default function EkaruaReviews() {
         <ReviewResults moreClass="mx-auto rounded-full bg-white px-7 py-4 font-[Sigmar]" cards={[{categories:["Safaris","Family"],rating:5,content:(<div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] h-[560px] items-start min-w-px overflow-clip p-[12px] relative rounded-[28px]" data-node-id="149:286" data-name="Card/Review – John K">
               <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0 w-full" data-node-id="150:188" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo-8d0fe69398.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo-8d0fe69398.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo-8d0fe69398.webp"} alt="Two safari vehicles parked under a tree" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo1-92f6220992.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo1-92f6220992.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo1-92f6220992.webp"} alt="Travelers gathered beside a safari vehicle under an acacia tree" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
               </div>
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pb-[16px] pt-[8px] px-[16px] relative w-full" data-node-id="150:187" data-name="Body">
@@ -277,10 +278,10 @@ export default function EkaruaReviews() {
 {categories:["Safaris","Honeymoon"],rating:5,content:(<div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] h-[560px] items-start min-w-px overflow-clip p-[12px] relative rounded-[28px]" data-node-id="149:316" data-name="Card/Review – Aaron McVay">
               <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0 w-full" data-node-id="150:192" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={safariCouplePhoto.src} label={"Tanzania safari photo"}>
-                  <Image {...safariCouplePhoto} alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low" />
+                  <Image {...safariCouplePhoto} alt="Two travelers beside a welcome sign" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low" />
                 </Photo>
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={serengetiCouplePhoto.src} label={"Tanzania safari photo"}>
-                  <Image {...serengetiCouplePhoto} alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low" />
+                  <Image {...serengetiCouplePhoto} alt="Two visitors walking under a Serengeti entrance sign" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low" />
                 </Photo>
               </div>
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pb-[16px] pt-[8px] px-[16px] relative w-full" data-node-id="150:191" data-name="Body">
@@ -348,7 +349,7 @@ export default function EkaruaReviews() {
 {categories:["Safaris","Kilimanjaro & Meru"],rating:5,content:(<div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] h-[560px] items-start min-w-px overflow-clip p-[12px] relative rounded-[28px]" data-node-id="149:346" data-name="Card/Review – Sammy L">
               <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0 w-full" data-node-id="150:196" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo4-fc8f1818b6.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo4-fc8f1818b6.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo4-fc8f1818b6.webp"} alt="A guide beside the raised roof of a safari vehicle" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo5-a41c5d2b19.webp"} label={"Tanzania safari photo"}>
                   <Image src={"/figma/photo5-a41c5d2b19.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
@@ -421,10 +422,10 @@ export default function EkaruaReviews() {
 {categories:["Safaris","Zanzibar"],rating:5,content:(<div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] h-[584px] items-start min-w-px overflow-clip p-[12px] relative rounded-[28px]" data-node-id="149:377" data-name="Card/Review – Michael M">
               <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0 w-full" data-node-id="150:200" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo6-a08e55fb30.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo6-a08e55fb30.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo6-a08e55fb30.webp"} alt="Two travelers sitting together on a safari vehicle" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1650} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={zanzibarCouplePhoto.src} label={"Tanzania safari photo"}>
-                  <Image {...zanzibarCouplePhoto} alt="" className="absolute inset-0 max-w-none object-cover object-bottom pointer-events-none rounded-[20px] size-full" sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low" />
+                  <Image {...zanzibarCouplePhoto} alt="A couple watching the sunset from a beach hammock" className="absolute inset-0 max-w-none object-cover object-bottom pointer-events-none rounded-[20px] size-full" sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low" />
                 </Photo>
               </div>
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pb-[16px] pt-[8px] px-[16px] relative w-full" data-node-id="150:199" data-name="Body">
@@ -490,10 +491,10 @@ export default function EkaruaReviews() {
 {categories:["Safaris","Family"],rating:5,content:(<div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] h-[584px] items-start min-w-px overflow-clip p-[12px] relative rounded-[28px]" data-node-id="149:407" data-name="Card/Review – Suzy G">
               <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0 w-full" data-node-id="150:204" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/card-destination-serengeti-b77f6bb0e7.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/card-destination-serengeti-b77f6bb0e7.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/card-destination-serengeti-b77f6bb0e7.webp"} alt="Lions resting beside a safari vehicle on the plains" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo1-4e4308144c.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo1-4e4308144c.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo1-4e4308144c.webp"} alt="Guests having a picnic with hills in the distance" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
               </div>
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pb-[16px] pt-[8px] px-[16px] relative w-full" data-node-id="150:203" data-name="Body">
@@ -563,10 +564,10 @@ export default function EkaruaReviews() {
 {categories:["Safaris"],rating:5,content:(<div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] h-[584px] items-start min-w-px overflow-clip p-[12px] relative rounded-[28px]" data-node-id="149:437" data-name="Card/Review – Biagio F">
               <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0 w-full" data-node-id="150:208" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo1-64172186c4.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo1-64172186c4.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo1-64172186c4.webp"} alt="Lions gathered beside a safari vehicle in the grass" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo11-6dbaf77351.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo11-6dbaf77351.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo11-6dbaf77351.webp"} alt="Rear of a safari vehicle beside lions on open grassland" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
               </div>
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pb-[16px] pt-[8px] px-[16px] relative w-full" data-node-id="150:207" data-name="Body">
@@ -636,10 +637,10 @@ export default function EkaruaReviews() {
 {categories:["Safaris"],rating:5,content:(<div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] h-[584px] items-start min-w-px overflow-clip p-[12px] relative rounded-[28px]" data-node-id="149:468" data-name="Card/Review – Edmund T">
               <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0 w-full" data-node-id="150:212" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/card-itinerary-tanzanias-iconic-safari-circuit-ffbb0317d8.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/card-itinerary-tanzanias-iconic-safari-circuit-ffbb0317d8.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/card-itinerary-tanzanias-iconic-safari-circuit-ffbb0317d8.webp"} alt="A safari vehicle waiting at a park entrance" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo13-85b18b6d4d.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo13-85b18b6d4d.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo13-85b18b6d4d.webp"} alt="A safari vehicle stopped beside a group of lions" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1800} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
               </div>
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pb-[16px] pt-[8px] px-[16px] relative w-full" data-node-id="150:211" data-name="Body">
@@ -707,10 +708,10 @@ export default function EkaruaReviews() {
 {categories:["Safaris","Family"],rating:5,content:(<div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] h-[584px] items-start min-w-px overflow-clip p-[12px] relative rounded-[28px]" data-node-id="149:498" data-name="Card/Review – elly m">
               <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0 w-full" data-node-id="150:216" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo14-0f8834a8d2.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo14-0f8834a8d2.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo14-0f8834a8d2.webp"} alt="Visitors walking together on a dry trail" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo15-02d379d5a2.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo15-02d379d5a2.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo15-02d379d5a2.webp"} alt="Travelers standing together outdoors in the sunshine" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={1656} height={2200} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
               </div>
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pb-[16px] pt-[8px] px-[16px] relative w-full" data-node-id="150:215" data-name="Body">
@@ -780,10 +781,10 @@ export default function EkaruaReviews() {
 {categories:["Safaris"],rating:5,content:(<div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] h-[584px] items-start min-w-px overflow-clip p-[12px] relative rounded-[28px]" data-node-id="149:528" data-name="Card/Review – Keith">
               <div className="content-stretch flex gap-[10px] items-start overflow-clip relative shrink-0 w-full" data-node-id="150:220" data-name="Photos (TEMP – swap for this guest's own photos, with permission)">
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo2-07abf0b5f8.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo2-07abf0b5f8.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo2-07abf0b5f8.webp"} alt="Travelers gathered at an outdoor safari stop" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
                 <Photo className={"flex-[1_0_0] h-[180px] min-w-px relative rounded-[20px]"} src={"/figma/photo3-1b40720302.webp"} label={"Tanzania safari photo"}>
-                  <Image src={"/figma/photo3-1b40720302.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
+                  <Image src={"/figma/photo3-1b40720302.webp"} alt="Guests sharing a meal outdoors under trees" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2400} height={1807} sizes="(max-width: 760px) 44vw, 185px" fetchPriority="low"  />
                 </Photo>
               </div>
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-h-px overflow-clip pb-[16px] pt-[8px] px-[16px] relative w-full" data-node-id="150:219" data-name="Body">

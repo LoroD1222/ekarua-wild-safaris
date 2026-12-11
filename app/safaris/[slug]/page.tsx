@@ -48,7 +48,7 @@ export default async function ItineraryPage(props: Props) {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'TouristTrip', name: inquiry, url, description: trip.overview.join(' '), itinerary: {
+      { '@type': 'TouristTrip', name: inquiry, url, image: new URL(cover.src, siteUrl).href, description: trip.overview.join(' '), itinerary: {
         '@type': 'ItemList', itemListElement: trip.stages.map((stage, i) => ({ '@type': 'ListItem', position: i + 1, name: stage.label + ' · ' + stage.name })),
       } },
       { '@type': 'BreadcrumbList', itemListElement: [

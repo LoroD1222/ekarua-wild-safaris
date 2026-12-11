@@ -1,4 +1,4 @@
-import HomeArt, { homeHeroPoster } from '../design/home-hero-art';
+import HomeArt from '../design/home-hero-art';
 import HomeOverlay from '../design/home-hero-overlay';
 import HomeCopy from '../design/home-hero-copy';
 import { Navigation } from '../components/navigation';
@@ -17,7 +17,7 @@ import { pageMetadata } from './metadata';
 import './home.css';
 import './home-experiences.css';
 
-export const metadata = pageMetadata('/', homeHeroPoster);
+export const metadata = pageMetadata('/');
 
 const bundledVideo = '/videos/ekarua-home-portrait.mp4';
 const bundledPoster = '/videos/ekarua-home-portrait.webp';

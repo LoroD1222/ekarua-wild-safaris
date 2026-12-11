@@ -22,7 +22,7 @@ function ZanzibarPackage({ trip }: { trip: ItineraryCard }) {
     <a href={tripUrl(trip)} data-name={'Card/Package – ' + trip.title}
       className="flex min-w-0 flex-1 self-stretch flex-col gap-4 overflow-clip rounded-[32px] border border-[#2a1d13]/6 bg-white p-3 pb-6 shadow-[0px_20px_44px_-10px_rgba(42,29,19,0.08)]">
       <div className="relative flex h-[270px] w-full shrink-0 items-start justify-end overflow-clip rounded-[24px] p-3.5">
-        <Image src={cover.src} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 400px"
+        <Image src={cover.src} alt={cover.alt} fill sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 400px"
           className="pointer-events-none object-cover" style={{ objectPosition: cover.position }} />
         <span className="relative rounded-full bg-[var(--cta-background)] px-3 py-2 text-xs font-semibold text-white">{tripDuration(trip)}</span>
       </div>
@@ -156,7 +156,7 @@ holidays"
         <div className={styles.safariBeach} data-node-id="156:443">
           <div className={styles.photoBlend} data-node-id="166:221" data-name="Photo blend" aria-hidden="true">
             <div className={styles.beachPhoto} data-node-id="166:222" data-name="Zanzibar photo">
-              <Image src={zanzibarBeach} alt="" className="object-cover" fill sizes="(max-width: 760px) 68vw, 800px" />
+              <Image src={zanzibarBeach} alt="Sailing dhows off a white-sand beach on Zanzibar" className="object-cover" fill sizes="(max-width: 760px) 68vw, 800px" />
             </div>
             <div className={styles.safariPhoto} data-node-id="166:224" data-name="Safari photo">
               <Image src="/figma/audit-safari-photo1-98ae6efefb.webp" alt="" className="object-cover" fill sizes="(max-width: 760px) 70vw, 825px" />
@@ -378,7 +378,7 @@ Zanzibar"
           <div className="content-stretch flex gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="156:556" data-name="Frame">
             <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.14)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[18px] items-start min-w-px overflow-clip pb-[28px] pt-[12px] px-[12px] relative rounded-[28px]" data-node-id="156:557" data-name="Stay/Simple lodges">
               <div className="content-stretch flex h-[230px] items-end overflow-clip pb-[14px] pl-[14px] relative rounded-[20px] shrink-0 w-full" data-node-id="162:223" data-name="PHOTO SLOT – Simple lodges (TEMP – swap for a real Zanzibar stay photo)">
-                <Image src={"/figma/audit-photo-slot-simple-lodges-temp-swap-for-areal-zanzibar-stay-p-aace9d5214.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2399} height={1601} sizes="(max-width: 760px) 100vw, 660px"  />
+                <Image src={"/figma/audit-photo-slot-simple-lodges-temp-swap-for-areal-zanzibar-stay-p-aace9d5214.webp"} alt="Shaded lodge terrace beneath overhanging trees" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2399} height={1601} sizes="(max-width: 760px) 100vw, 660px"  />
                 <div className="bg-white border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[64px]" data-node-id="156:558" data-name="Stamp/Simple lodges">
                   <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="156:559" data-name="Frame">
                     <div className="relative shrink-0 size-[26px]" data-node-id="156:560" data-name="Frame">
@@ -398,7 +398,7 @@ Zanzibar"
             </div>
             <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.14)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[18px] items-start min-w-px overflow-clip pb-[28px] pt-[12px] px-[12px] relative rounded-[28px]" data-node-id="156:564" data-name="Stay/Bed & breakfast">
               <div className="content-stretch flex h-[230px] items-end overflow-clip pb-[14px] pl-[14px] relative rounded-[20px] shrink-0 w-full" data-node-id="162:225" data-name="PHOTO SLOT – Bed & breakfast (TEMP – swap for a real Zanzibar stay photo)">
-                <Image src={"/figma/audit-photo-slot-bed-breakfast-temp-swap-for-areal-zanzibar-stay-p-81fc6faf28.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2048} height={1366} sizes="(max-width: 760px) 100vw, 660px"  />
+                <Image src={"/figma/audit-photo-slot-bed-breakfast-temp-swap-for-areal-zanzibar-stay-p-81fc6faf28.webp"} alt="A guest room with a bed beneath a mosquito net" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={2048} height={1366} sizes="(max-width: 760px) 100vw, 660px"  />
                 <div className="bg-white border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[64px]" data-node-id="156:565" data-name="Stamp/Bed & breakfast">
                   <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="156:566" data-name="Frame">
                     <div className="relative shrink-0 size-[26px]" data-node-id="156:567" data-name="Frame">
@@ -416,7 +416,7 @@ Zanzibar"
             </div>
             <div className="backdrop-blur-[8px] bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.14)] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[18px] items-start min-w-px overflow-clip pb-[28px] pt-[12px] px-[12px] relative rounded-[28px]" data-node-id="156:572" data-name="Stay/Luxury resorts">
               <div className="content-stretch flex h-[230px] items-end overflow-clip pb-[14px] pl-[14px] relative rounded-[20px] shrink-0 w-full" data-node-id="162:227" data-name="PHOTO SLOT – Luxury resorts (TEMP – swap for a real Zanzibar stay photo)">
-                <Image src={"/figma/audit-photo-slot-luxury-resorts-temp-swap-for-areal-zanzibar-stay--743f67accf.webp"} alt={""} className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={887} height={638} sizes="(max-width: 760px) 100vw, 660px"  />
+                <Image src={"/figma/audit-photo-slot-luxury-resorts-temp-swap-for-areal-zanzibar-stay--743f67accf.webp"} alt="Pool and shaded seating beside a palm-lined beach" className={"absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"} width={887} height={638} sizes="(max-width: 760px) 100vw, 660px"  />
                 <div className="bg-white border-[#fe8e01] border-[1.5px] border-dashed content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[64px]" data-node-id="156:573" data-name="Stamp/Luxury resorts">
                   <div className="bg-[#efe3cf] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[52px]" data-node-id="156:574" data-name="Frame">
                     <div className="relative shrink-0 size-[26px]" data-node-id="156:575" data-name="Frame">
