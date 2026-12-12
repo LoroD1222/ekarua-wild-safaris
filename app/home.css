@@ -446,7 +446,7 @@
 @media (max-width: 1199px) {
   .home #popular { padding-bottom: clamp(48px, 8vw, 80px); }
 
-  .home .home-reviews-band { position: relative; }
+  .home .home-reviews-band { position: relative; margin-top: .75rem; }
 
   .home-reviews-band::before {
     content: "";

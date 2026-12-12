@@ -616,7 +616,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 
 @media (min-width: 1200px) {
   .home [data-name="Section/Popular safaris"] { margin-top: -46px; }
-  .home .home-reviews-band { margin-top: -24px; }
   .single-trip [data-name="Section/Testimonials"] { padding-bottom: 46px; }
   .single-trip [data-name="Section/FAQ"] { padding-top: 120px; padding-bottom: 24px; }
 }
