@@ -18,11 +18,10 @@ export default function SectionItinerary({ title, days, stops = itineraryStops, 
 }) {
   return (
     <section className={"content-stretch flex flex-col items-start pb-[100px] pt-[60px] px-[100px] relative w-full"} data-node-id="144:146" data-name="Section/Itinerary" id={"itinerary"}>
-      <div className="content-stretch flex gap-[56px] items-start overflow-clip relative shrink-0 w-full" data-node-id="144:147" data-name="Columns">
+      <div className="content-stretch flex gap-[56px] items-start relative shrink-0 w-full" data-node-id="144:147" data-name="Columns">
         <div className="content-stretch flex flex-col gap-[20px] items-start relative shrink-0 w-[400px]" data-node-id="144:148" data-name="Sidebar (sticky)">
-          {!!stops.length && <div className="trip-map-rail w-full">
-            <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-col gap-[14px] items-start overflow-clip pb-[20px] pt-[14px] px-[14px] relative rounded-[28px] shrink-0 w-full" data-node-id="144:149" data-name="Route map card">
-              <ItineraryMap title={title} stops={stops} path={path} dayDescriptions={days.map(day => day.paragraphs)} />
+          {!!stops.length && <div className="bg-white border border-[rgba(42,29,19,0.06)] border-solid content-stretch flex flex-col gap-[14px] items-start overflow-clip pb-[20px] pt-[14px] px-[14px] relative rounded-[28px] shrink-0 w-full" data-node-id="144:149" data-name="Route map card">
+            <ItineraryMap title={title} stops={stops} path={path} dayDescriptions={days.map(day => day.paragraphs)}>
               <div className="content-stretch flex flex-col gap-[10px] items-start overflow-clip px-[8px] relative shrink-0 w-full" data-node-id="144:190" data-name="Your route">
                 <p className="[word-break:break-word] font-[Poppins] font-semibold leading-[normal] not-italic relative shrink-0 text-[0.6875rem] text-[rgba(42,29,19,0.5)] tracking-[1.32px] whitespace-nowrap" data-node-id="144:191">
                   YOUR ROUTE
@@ -42,7 +41,7 @@ export default function SectionItinerary({ title, days, stops = itineraryStops, 
                   );
                 })}
               </div>
-            </div>
+            </ItineraryMap>
           </div>}
           <div className="bg-[#2a1d13] content-stretch flex flex-col gap-[14px] items-start overflow-clip p-[28px] relative rounded-[28px] shrink-0 w-full" data-node-id="144:216" data-name="Plan card">
             <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic overflow-clip relative shrink-0 text-[1.625rem] w-full" data-node-id="144:217" data-name="Frame">

@@ -276,13 +276,13 @@ test('desktop itinerary sidebar follows the page without its own scrolling regio
   await page.locator('#included').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
   await expect(sidebar).not.toBeInViewport();
   await page.setViewportSize({ width: 1163, height: 865 });
-  await expect(sidebar).toHaveCSS('position', 'relative');
+  await expect(sidebar).toHaveCSS('position', 'sticky');
   await expect(sidebar).toHaveCSS('overflow-y', 'visible');
   expect(await sidebar.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
 
   const mapCard = sidebar.locator('[data-name="Route map card"]');
   await page.locator('#trip-day-3').evaluate(day => day.scrollIntoView({ block: 'start', behavior: 'instant' }));
-  await expect(mapCard).toHaveCSS('position', 'sticky');
+  await expect(sidebar.locator('[data-name="Plan card"]')).toBeInViewport({ ratio: 1 });
   await mapCard.getByRole('button', { name: /^\d+\. Northern Serengeti,/ }).click();
   await expect(mapCard.getByRole('region', { name: 'Selected route stop' })).toBeVisible();
   const mapTop = (await mapCard.boundingBox())!.y;

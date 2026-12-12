@@ -22,6 +22,8 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
     const sidebar = document.querySelector<HTMLElement>('#itinerary [data-name="Sidebar (sticky)"]');
     const mapCard = sidebar?.querySelector<HTMLElement>('[data-name="Route map card"]');
     const map = mapCard?.querySelector<HTMLElement>('.route-map');
+    const details = mapCard?.querySelector<HTMLElement>('.trip-route-details');
+    const routeContent = details?.querySelector<HTMLElement>('.trip-route-content');
     const quote = sidebar?.querySelector<HTMLElement>('[data-name="Plan card"]');
     const desktop = window.matchMedia('(min-width: 921px)');
     let frame = 0;
@@ -30,20 +32,28 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
       if (!desktop.matches) {
         sidebar.removeAttribute('data-pinned');
         sidebar.style.removeProperty('--sidebar-map-space');
+        sidebar.style.removeProperty('--sidebar-stops-space');
         return;
       }
-      // The stage can scale at desktop widths, but its layout sizes and sticky offsets do not.
+      // Convert viewport pixels to the layout units of the scaled desktop stage.
       const scale = sidebar.getBoundingClientRect().width / sidebar.offsetWidth || 1;
       const available = Math.floor((innerHeight - 12) / scale - bar.offsetHeight - 12);
-      const gap = mapCard ? Number.parseFloat(getComputedStyle(sidebar).rowGap) : 0;
-      const quoteSpace = quote.offsetHeight + gap;
-      if (mapCard && map) {
-        const mapSpace = available - quoteSpace - (mapCard.offsetHeight - map.offsetHeight);
-        sidebar.style.setProperty('--sidebar-map-space', `${mapSpace}px`);
+      let fits = quote.offsetHeight <= available;
+      if (mapCard && map && details && routeContent) {
+        const gap = Number.parseFloat(getComputedStyle(sidebar).rowGap);
+        const cardChrome = mapCard.offsetHeight - map.offsetHeight - details.offsetHeight;
+        const space = available - quote.offsetHeight - gap - cardChrome;
+        const minimumMap = 220;
+        const minimumDetails = Math.min(100, routeContent.offsetHeight);
+        fits = space >= minimumMap + minimumDetails;
+        // Shrink the map first. On longer routes, keep the quote visible by scrolling
+        // only the route details. Very short viewports use ordinary page scrolling.
+        const mapHeight = Math.max(minimumMap, Math.min(330, space - routeContent.offsetHeight));
+        sidebar.style.setProperty('--sidebar-map-space', `${mapHeight}px`);
+        if (fits) sidebar.style.setProperty('--sidebar-stops-space', `${space - mapHeight}px`);
+        else sidebar.style.removeProperty('--sidebar-stops-space');
       }
-      const mapHeight = mapCard?.offsetHeight ?? 0;
-      if (mapHeight + quoteSpace <= available) sidebar.dataset.pinned = 'sidebar';
-      else if (mapCard && mapHeight <= available) sidebar.dataset.pinned = 'map';
+      if (fits) sidebar.dataset.pinned = 'sidebar';
       else sidebar.removeAttribute('data-pinned');
     }
     function measure() {
@@ -64,6 +74,7 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
     targets.forEach(el => { if (el) resize.observe(el); });
     resize.observe(nav);
     if (mapCard) resize.observe(mapCard);
+    if (routeContent) resize.observe(routeContent);
     if (quote) resize.observe(quote);
     window.addEventListener('resize', measureLayout);
     window.addEventListener('scroll', schedule, { passive: true });
@@ -74,6 +85,7 @@ export function ItineraryTabs({ hasItinerary }: { hasItinerary: boolean }) {
       cancelAnimationFrame(frame);
       sidebar?.removeAttribute('data-pinned');
       sidebar?.style.removeProperty('--sidebar-map-space');
+      sidebar?.style.removeProperty('--sidebar-stops-space');
       stage?.style.removeProperty('--trip-nav-height');
       window.removeEventListener('resize', measureLayout);
       window.removeEventListener('scroll', schedule);

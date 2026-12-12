@@ -6,7 +6,14 @@ test('the planner header spans the page and matches its cream background', async
   await page.goto(plannerPath);
   const logo = header.getByRole('img', { name: 'Ekarua Wild Safaris' });
   await expect(logo).toHaveAttribute('src', /^\/figma\/ekarua-header-logo\.webp(?:\?|$)/);
-  await expect(logo).toHaveCSS('filter', /#planner-logo-on-cream/);
+  await expect(logo).toHaveCSS('filter', 'none');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const slot = (await header.getByRole('link', { name: 'Ekarua Wild Safaris home' }).boundingBox())!;
+  const artwork = (await logo.boundingBox())!;
+  expect(slot.width).toBe(195);
+  expect(slot.height).toBe(68);
+  expect(artwork.width / slot.width).toBeCloseTo(1.0048, 3);
+  expect((artwork.y - slot.y) / slot.height).toBeCloseTo(-0.3051, 3);
 
   for (const width of [390, 1188, 2160]) {
     await page.setViewportSize({ width, height: 900 });

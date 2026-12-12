@@ -1,5 +1,7 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 import 'leaflet/dist/leaflet.css';
 import Image from 'next/image';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -261,13 +263,14 @@ function MapCanvas({ focus, stops, route = stops, path, onSelect, expanded = fal
   </>;
 }
 
-export function ItineraryMap({ title, dayDescriptions, stops = itineraryStops, path = 'loop' }: {
-  title: string; dayDescriptions: DayDescriptions; stops?: readonly RouteStop[]; path?: MapProps['path'];
+export function ItineraryMap({ title, dayDescriptions, children, stops = itineraryStops, path = 'loop' }: {
+  title: string; dayDescriptions: DayDescriptions; children: ReactNode; stops?: readonly RouteStop[]; path?: MapProps['path'];
 }) {
   const [focus, setFocus] = useState(initialFocus);
   const [expandedFocus, setExpandedFocus] = useState(initialFocus);
   const [expanded, setExpanded] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const details = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const fitButton = useRef<HTMLButtonElement>(null);
   const stopList = useRef<HTMLOListElement>(null);
@@ -278,6 +281,9 @@ export function ItineraryMap({ title, dayDescriptions, stops = itineraryStops, p
   const activeStop = focus.index === null ? undefined : stops[focus.index];
   const activeVisit = expandedFocus.index === null ? undefined : visits[expandedFocus.index];
   const select = useCallback((index: number | null) => setFocus(previous => ({ ...previous, index })), []);
+  useEffect(() => {
+    if (activeStop && details.current) details.current.scrollTop = 0;
+  }, [activeStop]);
   const selectExpanded = useCallback((index: number) => {
     setExpandedFocus(previous => ({ ...previous, index }));
     select(visits[index].stopIndex);
@@ -337,19 +343,24 @@ export function ItineraryMap({ title, dayDescriptions, stops = itineraryStops, p
       </div>
     </div>
     <p className="sr-only" aria-live="polite">{activeStop && `${activeStop.name}, ${activeStop.dayLabel}. Day links below the map.`}</p>
-    {activeStop && <section className="route-map-selection" aria-label="Selected route stop">
-      <div className="route-map-selection-heading">
-        <div><h3>{activeStop.name}</h3><p>{activeStop.dayLabel}</p></div>
-        <button type="button" aria-label="Close stop" onClick={() => {
-          fitButton.current?.focus({ preventScroll: true });
-          select(null);
-        }}><span aria-hidden="true">×</span></button>
+    <div className="trip-route-details" ref={details}>
+      <div className="trip-route-content">
+        {activeStop && <section className="route-map-selection" aria-label="Selected route stop">
+          <div className="route-map-selection-heading">
+            <div><h3>{activeStop.name}</h3><p>{activeStop.dayLabel}</p></div>
+            <button type="button" aria-label="Close stop" onClick={() => {
+              fitButton.current?.focus({ preventScroll: true });
+              select(null);
+            }}><span aria-hidden="true">×</span></button>
+          </div>
+          <div className="route-map-days">
+            {activeStop.days.map(day => <a key={day} className="route-map-day-link" href={`#trip-day-${day}`} aria-label={`View day ${day}`}
+              onClick={() => revealItineraryDay(day, activeStop.name)}>Day {day}</a>)}
+          </div>
+        </section>}
+        {children}
       </div>
-      <div className="route-map-days">
-        {activeStop.days.map(day => <a key={day} className="route-map-day-link" href={`#trip-day-${day}`} aria-label={`View day ${day}`}
-          onClick={() => revealItineraryDay(day, activeStop.name)}>Day {day}</a>)}
-      </div>
-    </section>}
+    </div>
     <dialog ref={dialog} className="route-map-dialog" aria-labelledby={headingId} onKeyDown={keepDialogFocus} onKeyDownCapture={event => {
       if (event.key === 'Escape') {
         event.preventDefault();

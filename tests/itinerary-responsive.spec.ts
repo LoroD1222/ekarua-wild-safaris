@@ -201,6 +201,41 @@ test('the full Lemosho sidebar stays under the navigation as the itinerary scrol
   await expect(sidebar).toHaveCSS('position', 'relative');
 });
 
+test('Northern Serengeti keeps the map and quote together until the itinerary ends', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/safaris/6-days-northern-serengeti-tanzania-safari-experience');
+  const section = page.locator('#itinerary');
+  const sidebar = section.locator('[data-name="Sidebar (sticky)"]');
+  const map = sidebar.locator('[data-name="Route map card"]');
+  const quote = sidebar.locator('[data-name="Plan card"]');
+
+  for (const viewport of [{ width: 1380, height: 1065 }, { width: 1366, height: 768 }]) {
+    await page.setViewportSize(viewport);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(sidebar).toHaveCSS('position', 'sticky');
+    await section.evaluate(el => window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top + 170, behavior: 'instant' }));
+    const bar = (await page.locator('.trip-nav').boundingBox())!;
+    const pinned = (await map.boundingBox())!.y;
+    const quoteTop = (await quote.boundingBox())!.y;
+    expect(pinned).toBeGreaterThan(bar.y + bar.height);
+    await expect(quote).toBeInViewport({ ratio: 1 });
+
+    // Approach the next section with the default accordion state, then reverse scroll.
+    const height = (await sidebar.boundingBox())!.height;
+    await section.locator('[data-name="Columns"]').evaluate((el, distance) => window.scrollTo({
+      top: window.scrollY + el.getBoundingClientRect().bottom - distance, behavior: 'instant',
+    }), height + pinned + 32);
+    expect((await map.boundingBox())!.y).toBeCloseTo(pinned, 0);
+    expect((await quote.boundingBox())!.y).toBeCloseTo(quoteTop, 0);
+    await page.evaluate(() => window.scrollBy({ top: -100, behavior: 'instant' }));
+    expect((await map.boundingBox())!.y).toBeCloseTo(pinned, 0);
+    await quote.getByRole('link', { name: 'Request a quote' }).click({ trial: true });
+    await page.locator('#included').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    const released = (await sidebar.boundingBox())!;
+    expect(released.y + released.height).toBeLessThanOrEqual(bar.y + bar.height);
+  }
+});
+
 test('the full Fly-in Safari quote card and map controls are reachable on short desktop screens', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 820 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
