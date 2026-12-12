@@ -147,6 +147,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 .faq-item[open] { background: white; }
 .faq-item[open] .faq-plus, .faq-item:not([open]) .faq-minus { display: none; }
 .faq-answer { padding-top: 12px; }
+.faq-answer a { text-decoration: underline; text-underline-offset: .16em; }
 .trip-day:not([open]) .day-content { display: none; }
 .trip-day[open] .day-toggle { rotate: 180deg; }
 .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; }
