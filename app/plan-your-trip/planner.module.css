@@ -1,16 +1,8 @@
 :global(.stage).page { overflow: visible; }
-.header { background: var(--cream); --nav-hover: var(--sand); }
-.header :global(.site-header) { color: var(--ink); }
+.header { background: var(--ink); }
 @media (min-width: 1200px) {
   .header :global(.site-logo img) { left: -0.24%; top: -30.51%; width: 100.48%; height: 161.02%; }
 }
-.header :global(.desktop-nav),
-.header :global(.mobile-menu > summary) {
-  background: rgb(255 255 255 / 72%);
-  border-color: rgb(42 29 19 / 22%);
-}
-.header :global(.mobile-menu > summary:hover),
-.header :global(.mobile-menu[open] > summary) { background: var(--sand); }
 
 .planner {
   width: min(100% - 2rem, 65rem);

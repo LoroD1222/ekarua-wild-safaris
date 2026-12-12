@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { plannerPath } from '../app/site';
 
-test('the planner header spans the page and matches its cream background', async ({ page }) => {
+test('the planner header gives the original logo a full-width dark background', async ({ page }) => {
   const header = page.getByRole('banner');
   await page.goto(plannerPath);
   const logo = header.getByRole('img', { name: 'Ekarua Wild Safaris' });
@@ -15,7 +15,7 @@ test('the planner header spans the page and matches its cream background', async
   expect(artwork.width / slot.width).toBeCloseTo(1.0048, 3);
   expect((artwork.y - slot.y) / slot.height).toBeCloseTo(-0.3051, 3);
 
-  for (const width of [390, 1188, 2160]) {
+  for (const width of [390, 1188, 1380, 2160]) {
     await page.setViewportSize({ width, height: 900 });
     const background = await header.evaluate(element => {
       const outer = element.closest('.stage')!.parentElement!;
@@ -24,13 +24,13 @@ test('the planner header spans the page and matches its cream background', async
       return {
         fullWidth: Math.abs(left) < 1 && Math.abs(right - root.clientWidth) < 1,
         noHorizontalOverflow: root.scrollWidth === root.clientWidth,
-        matchesPage: getComputedStyle(outer).backgroundColor === getComputedStyle(root).backgroundColor,
+        headerColor: getComputedStyle(outer).backgroundColor,
       };
     });
-    expect(background).toEqual({ fullWidth: true, noHorizontalOverflow: true, matchesPage: true });
+    expect(background).toEqual({ fullWidth: true, noHorizontalOverflow: true, headerColor: 'rgb(42, 29, 19)' });
   }
 
-  await expect(header.getByRole('navigation', { name: 'Main navigation' })).toHaveCSS('color', 'rgb(42, 29, 19)');
+  await expect(header.getByRole('navigation', { name: 'Main navigation' })).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.setViewportSize({ width: 390, height: 900 });
   await header.locator('.mobile-menu > summary').click();
   await expect(header.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Safaris' })).toBeVisible();
