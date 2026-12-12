@@ -23,6 +23,20 @@ test('the Safaris hero leaves room for the catalog and keeps its text above the 
   }
 });
 
+test('the itinerary brush reaches the bottom of the photograph at each breakpoint', async ({ page }) => {
+  await page.goto('/safaris/6-days-northern-serengeti-tanzania-safari-experience');
+  const hero = page.locator('.page-hero');
+  const brush = hero.locator('[data-name="Divider/Brush edge"] img');
+  await brush.evaluate(image => (image as HTMLImageElement).decode());
+  for (const width of [390, 1199, 1396, 1440, 2160]) {
+    await page.setViewportSize({ width, height: 950 });
+    const bounds = (await hero.boundingBox())!;
+    const edge = (await brush.boundingBox())!;
+    expect(edge.y + edge.height).toBeCloseTo(bounds.y + bounds.height, 0);
+    expect(edge.width).toBeCloseTo(bounds.width, 0);
+  }
+});
+
 test('all three island story photographs, six facts and their icons fit at 320px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/zanzibar');

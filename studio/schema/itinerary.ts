@@ -11,7 +11,7 @@ const itineraryPhoto = defineType({
   type: 'image',
   fields: [
     defineField({
-      name: 'alt', title: 'Image description', type: 'string',
+      name: 'alt', title: 'Alt text', type: 'string',
       description: 'Describe what the image shows for visitors using a screen reader.',
       validation: rule => rule.required(),
     }),
@@ -23,10 +23,28 @@ const originalPhoto = defineType({
   title: 'Imported image',
   type: 'object',
   fields: [
-    defineField({ name: 'src', type: 'string' }),
-    defineField({ name: 'alt', type: 'string' }),
-    defineField({ name: 'position', type: 'string' }),
+    defineField({ name: 'src', type: 'string', hidden: true, readOnly: true }),
+    defineField({
+      name: 'alt', title: 'Alt text', type: 'string',
+      description: 'Describe the imported photo for visitors using a screen reader.',
+      validation: rule => rule.required(),
+    }),
+    defineField({ name: 'position', type: 'string', hidden: true, readOnly: true }),
   ],
+});
+
+const accommodation = defineType({
+  name: 'accommodation',
+  title: 'Accommodation',
+  type: 'document',
+  fields: [
+    defineField({ name: 'lodge', title: 'Accommodation name', type: 'string', validation: rule => rule.required() }),
+    defineField({ name: 'area', title: 'Location', type: 'string' }),
+    defineField({ name: 'description', type: 'text', rows: 3, validation: rule => rule.required() }),
+    defineField({ name: 'photo', type: 'itineraryPhoto' }),
+    defineField({ name: 'caption', title: 'Photo caption', type: 'string' }),
+  ],
+  preview: { select: { title: 'lodge', subtitle: 'area', media: 'photo' } },
 });
 
 const itineraryStage = defineType({
@@ -39,10 +57,17 @@ const itineraryStage = defineType({
     defineField({ name: 'place', title: 'Location', type: 'string' }),
     defineField({ name: 'paragraphs', title: 'Day plan', type: 'array', of: [paragraph], validation: rule => rule.required().min(1) }),
     defineField({ name: 'photo', type: 'itineraryPhoto' }),
-    defineField({ name: 'originalPhoto', type: 'originalItineraryPhoto', hidden: true, readOnly: true }),
+    defineField({
+      name: 'originalPhoto', type: 'originalItineraryPhoto',
+      hidden: ({ parent }) => !parent?.originalPhoto?.src || Boolean(parent?.photo?.asset?._ref),
+    }),
     defineField({ name: 'meals', type: 'array', of: [{ type: 'string' }], options: { list: [...itineraryMeals], layout: 'list' } }),
     defineField({ name: 'note', title: 'Good to know', type: 'text', rows: 2 }),
     defineField({ name: 'accommodationNote', title: 'Accommodation note', type: 'text', rows: 2, description: 'Use for a day trip, departure, or stay arrangements awaiting confirmation.' }),
+    defineField({
+      name: 'accommodation', title: 'Saved accommodation', type: 'reference', to: [{ type: 'accommodation' }],
+      description: 'The selected accommodation supplies the overnight stay details for this day.',
+    }),
     defineField({
       name: 'stay', title: 'Overnight stay', type: 'object',
       fields: [
@@ -51,7 +76,10 @@ const itineraryStage = defineType({
         defineField({ name: 'description', title: 'Accommodation description', type: 'text', rows: 3, description: 'Explain the overnight stay. The description appears even when there is no photo.' }),
         defineField({ name: 'photo', type: 'itineraryPhoto' }),
         defineField({ name: 'caption', title: 'Photo caption', type: 'string' }),
-        defineField({ name: 'originalPhoto', type: 'originalItineraryPhoto', hidden: true, readOnly: true }),
+        defineField({
+          name: 'originalPhoto', type: 'originalItineraryPhoto',
+          hidden: ({ parent }) => !parent?.originalPhoto?.src || Boolean(parent?.photo?.asset?._ref),
+        }),
       ],
     }),
   ],
@@ -143,6 +171,14 @@ const itinerary = defineType({
     }),
     defineField({ name: 'hero', title: 'Imported cover', type: 'string', hidden: true, readOnly: true }),
     defineField({
+      name: 'coverAlt', title: 'Cover alt text', type: 'string', group: 'overview',
+      description: 'Describe the imported cover photo for visitors using a screen reader. Leave blank to use its existing description.',
+      hidden: ({ document }) => {
+        const cover = document?.cover as { asset?: { _ref?: string } } | undefined;
+        return !document?.hero || Boolean(cover?.asset?._ref);
+      },
+    }),
+    defineField({
       name: 'stages', title: 'Day-by-day plan', type: 'array', group: 'program', of: [{ type: 'itineraryStage' }],
       validation: rule => rule.custom((stages, { document }) => {
         const slug = document?.slug as { current?: string } | undefined;
@@ -157,4 +193,4 @@ const itinerary = defineType({
   preview: { select: { title: 'title', subtitle: 'category', media: 'cover' } },
 });
 
-export const schemaTypes = [itineraryPhoto, originalPhoto, itineraryStage, itineraryStop, itineraryHighlight, itinerary];
+export const schemaTypes = [itineraryPhoto, originalPhoto, accommodation, itineraryStage, itineraryStop, itineraryHighlight, itinerary];

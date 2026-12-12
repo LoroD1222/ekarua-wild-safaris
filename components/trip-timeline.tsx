@@ -50,7 +50,9 @@ export function TripTimeline({ days = migrationDays, migration = true }: { days?
       <details id={`trip-day-${day.number}`} className={`trip-day ${styles.card}`} open={day.number === 1 || (migration && day.number === 4)}>
         <summary className={styles.summary}>
           <div className={styles.heading}>
-            <span className="sr-only">{day.label || `Day ${day.number}`}. </span>
+            {day.label && day.label !== `Day ${day.number}`
+              ? <span className={styles.dayLabel}>{day.label}</span>
+              : <span className="sr-only">Day {day.number}. </span>}
             <span className={styles.title}>{day.title}</span>
             {day.place && <span className={styles.place}><Icon file="frame4-af4368018c" />{day.place}</span>}
           </div>

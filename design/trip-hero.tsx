@@ -164,12 +164,8 @@ export default function Hero({ trip }: { trip: Itinerary }) {
           </InquiryLink>
         </div>
       </div>
-      <div className="absolute flex h-[120px] items-center justify-center left-0 top-[717px] w-[1440px]" data-node-id="143:239">
-        <div className="flex-none rotate-180">
-          <div className="h-[120px] relative w-[1440px]" data-name="Divider/Brush edge">
-            <Image src={"/figma/divider-brush-edge-673fa477f5.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={1440} height={120} unoptimized  />
-          </div>
-        </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] rotate-180" data-node-id="143:239" data-name="Divider/Brush edge">
+        <Image src="/figma/divider-brush-edge-673fa477f5.svg" alt="" className="block size-full" width={1440} height={120} unoptimized />
       </div>
     </div>
   );

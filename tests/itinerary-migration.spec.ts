@@ -1,5 +1,6 @@
+import { uniqueStagePhotos } from '../content/itinerary-photos';
 import { expect, test } from '@playwright/test';
-import { itineraries, tripUrl } from '../content/itineraries';
+import { itineraries, tripCover, tripUrl } from '../content/itineraries';
 import retiredItineraries from '../content/retired-itineraries.json';
 
 test('published itineraries appear in the sitemap and legacy URLs redirect', async ({ request }) => {
@@ -131,4 +132,16 @@ test('Northern Circuit map includes the return to Arusha and opens the departure
   await expect(page.locator('#trip-day-4')).toContainText('return to Arusha');
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('published photo choices keep their descriptions across repeated uses', () => {
+  const imported = { ...itineraries[0], cover: undefined, coverAlt: 'Edited description of the imported cover' };
+  expect(tripCover(imported).alt).toBe(imported.coverAlt);
+  const cover = { src: 'https://cdn.sanity.io/images/example/production/photo.jpg', alt: 'Cover description', uploaded: true };
+  expect(tripCover({ ...imported, cover })).toEqual(cover);
+  const day = { ...cover, alt: 'Day description' };
+  const stay = { ...cover, alt: 'Lodge description' };
+  const [stage] = uniqueStagePhotos([{ photo: day, stay: { lodge: 'Lodge', photo: stay } }], [cover.src]);
+  expect(stage.photo).toEqual(day);
+  expect(stage.stay?.photo).toEqual(stay);
 });

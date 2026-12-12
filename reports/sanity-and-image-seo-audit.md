@@ -35,3 +35,22 @@ In the hosted Studio, open **Itineraries**, select a trip, make the edit and cho
 ## Scope limits
 
 Production content was read only. The audit verified delivery of existing published edits on the live domain and used an isolated simulation for a new publish and an outage. An individual editor’s ability to complete sign-in and press **Publish** remains unverified. Search Console indexing, rankings and image-search traffic require separate evidence from the site's Search Console property.
+
+## Field-by-field verification on 12 December 2026
+
+The public Studio manifest identifies the Ekarua production workspace. Its complete schema matches the schema generated from the updated repository. The hosted editor exposes **Itineraries** and **Accommodations**. Validation of 65 production documents reported zero errors and warnings. [Hosted Studio manifest](https://ekarua-wild-safaris.sanity.studio/static/create-manifest.json)
+
+| Studio fields | Verified website behavior |
+| --- | --- |
+| Title, slug, category, secondary categories, destinations, duration and starting price | The live catalog contained all 36 itineraries in the expected order. All eight populated category filters and all 19 destination filters returned the expected trips. Detail pages showed the published title, duration and price or “On request”. Imported URLs retain their existing redirects. |
+| Summary, overview, cover, cover description and imported cover alt text | All 36 overviews and 22 uploaded covers matched production. An isolated itinerary demonstrated a custom summary in the hero and search metadata, and an imported cover description in the hero and social metadata. |
+| Highlight labels and icons, inclusions and exclusions | The live pages contained all 107 published highlight labels, 259 inclusions and 180 exclusions. The preview showed the selected highlight icon and updated list text. |
+| Day label, heading, place, paragraphs, meals, visitor note and accommodation note | The comparison covered 183 published day entries. A custom day label appeared visibly in the preview. Meal badges and both kinds of notes followed their edited values. |
+| Day image, overnight image, imported image descriptions and positions | The preview displayed the selected image even when an editor reused the same asset for the cover, day and lodge. Each use retained its own description. Imported day and lodge photos retained their alt text and positioning. |
+| Saved accommodation reference and inline overnight stay | The preview followed the reference to the saved lodge name, area, description, image and caption. It used the inline stay when a saved reference was unavailable. A photo caption appears with its photo. Production had no published saved lodges at the time of this check. |
+| Stop name, coordinates, display label, day numbers and target day | All 121 published stop names and display labels matched their live itineraries. An isolated single-stop route displayed its marker at the supplied coordinates and opened the selected itinerary day. |
+| Source URL, catalog order and imported image sources | These are import-managed values. The catalog order and legacy redirects were checked separately from editor inputs. |
+
+The field audit found that the website had omitted saved accommodation references and imported cover alt text that were already present in the hosted editor. It also found that a single map stop or a deliberately reused uploaded photo could disappear. The website now respects those selections. Editable categories also carry through to the featured homepage cards.
+
+The live comparison was read-only. Unused fields were exercised through the website's actual query and rendering code with isolated records. A separate authenticated production API dry run accepted draft creation, editing and publishing without saving a document. A real publish under an individual editor's account remains untested.

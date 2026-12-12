@@ -85,7 +85,7 @@ export function uniqueStagePhotos<T extends StageMedia>(
   function take(photo?: ItineraryPhoto) {
     if (!photo?.src) return;
     const key = photoKey(photo.src);
-    if (used.has(key)) return;
+    if (used.has(key) && !photo.uploaded) return;
     used.add(key);
     return photo;
   }

@@ -36,7 +36,7 @@ export default function SectionItinerary({ title, days, stops = itineraryStops, 
                       </div>
                       <p className="flex-[1_0_0] font-[Poppins] font-medium leading-[normal] min-w-px relative text-[#2a1d13] text-[0.875rem]" data-node-id={node && `144:${node + 2}`}>{stop.name}</p>
                       <div className="bg-[rgba(254,142,1,0.12)] content-stretch flex items-start overflow-clip px-[10px] py-[4px] relative rounded-[999px] shrink-0" data-node-id={node && `144:${node + 3}`} data-name="Frame">
-                        <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#c96d00] text-[0.6875rem] whitespace-nowrap" data-node-id={node && `144:${node + 4}`}>{stop.dayLabel === 'Days 1 & 7' ? 'Day 1 & 7' : stop.dayLabel}</p>
+                        <p className="font-[Poppins] font-semibold leading-[normal] relative shrink-0 text-[#c96d00] text-[0.6875rem] whitespace-nowrap" data-node-id={node && `144:${node + 4}`}>{stop.dayLabel}</p>
                       </div>
                     </ItineraryStop>
                   );

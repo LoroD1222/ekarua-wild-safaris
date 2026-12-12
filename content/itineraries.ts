@@ -12,7 +12,7 @@ export const photoLicenses = {
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
 } as const;
 type PhotoCredit = { author: string; source: string; license: keyof typeof photoLicenses };
-export type ItineraryPhoto = { src: string; alt: string; position?: string; credit?: PhotoCredit };
+export type ItineraryPhoto = { src: string; alt: string; position?: string; uploaded?: boolean; credit?: PhotoCredit };
 export type ItineraryMeal = typeof itineraryMeals[number];
 export type ItineraryStay = { lodge: string; area?: string; description?: string; photo?: ItineraryPhoto; caption?: string };
 export type ItineraryStage = {
@@ -28,6 +28,7 @@ export type ItineraryStage = {
 };
 export type ItineraryCard = Pick<(typeof records)[number], 'slug' | 'title' | 'category' | 'days' | 'destination' | 'price' | 'alsoListedUnder'> & {
   hero?: string;
+  coverAlt?: string;
   cover?: ItineraryPhoto;
 };
 export type Itinerary = ItineraryCard & {
@@ -142,8 +143,11 @@ const routeCovers: Record<string, ItineraryPhoto> = {
 };
 
 export function tripCover(trip: ItineraryCard): ItineraryPhoto {
+  if (trip.cover) return trip.cover;
   const key = trip.hero || 'serengeti-herd-landscape';
-  return trip.cover ?? routeCovers[trip.slug] ?? { src: photoUrl(key), alt: photoLabels[key] || trip.title };
+  const imported = routeCovers[trip.slug] ?? { src: photoUrl(key), alt: photoLabels[key] || trip.title };
+  const alt = trip.coverAlt?.trim();
+  return alt ? { ...imported, alt } : imported;
 }
 
 const locations: [string, RegExp, [number, number]][] = [

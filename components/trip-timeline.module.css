@@ -11,6 +11,7 @@
 .summary::-webkit-details-marker { display: none; }
 .summary:focus-visible { outline: 3px solid #006b98; outline-offset: -4px; }
 .heading { min-width: 0; }
+.dayLabel { display: block; margin-bottom: 4px; color: var(--ink-soft); font-size: 0.875rem; font-weight: 600; }
 .title,.lodge { display: block; color: #2a1d13; font: 1.3125rem/1.18 var(--font-sigmar), sans-serif; }
 .place,.kicker,.meals,.note { display: flex; align-items: center; gap: 7px; }
 .place { margin-top: 5px; color: var(--ink-soft); font-size: 0.8125rem; font-weight: 600; line-height: 1.4; }

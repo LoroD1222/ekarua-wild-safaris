@@ -10,6 +10,7 @@ export default defineConfig({
   plugins: [structureTool({
     structure: S => S.list().title('Ekarua Wild Safaris').items([
       S.documentTypeListItem('itinerary').title('Itineraries'),
+      S.documentTypeListItem('accommodation').title('Accommodations'),
     ]),
   })],
   schema: { types: schemaTypes },

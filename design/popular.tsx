@@ -69,7 +69,8 @@ export default async function SectionPopularSafaris() {
   const catalog = new Map((await getItineraryCards()).map(trip => [trip.slug, trip]));
   const trips = featured.flatMap(({ slug, category }) => {
     const trip = catalog.get(slug);
-    return trip ? [{ trip, category }] : [];
+    if (!trip) return [];
+    return [{ trip, category: trip.alsoListedUnder?.includes(category) ? category : trip.category }];
   });
   if (!trips.length) return null;
   const categories = [...new Set(trips.map(({ category }) => category))];

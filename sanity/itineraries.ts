@@ -18,10 +18,12 @@ const client = sanityProjectId && createClient({
 
 const retiredSlugs = retiredItineraries.map(trip => trip.slug);
 const documents = '*[_type == "itinerary" && _id in path("*") && defined(slug.current) && !(slug.current in $retiredSlugs)]';
-const photo = '{"src": asset->url, alt, position}';
+const photo = '{"src": asset->url, alt, position, "uploaded": true}';
+const stagePhoto = `coalesce(select(defined(photo.asset->url) => photo${photo}), originalPhoto)`;
+const stayFields = `{lodge, area, description, caption, "photo": ${stagePhoto}}`;
 const cardFields = `
   "slug": slug.current, title, category, days, "price": coalesce(price, 0),
-  "destination": coalesce(destination, []), alsoListedUnder, hero,
+  "destination": coalesce(destination, []), alsoListedUnder, hero, coverAlt,
   "cover": select(defined(cover.asset->url) => cover${photo})
 `;
 const detailFields = `
@@ -31,8 +33,8 @@ const detailFields = `
   "excluded": coalesce(excluded, []),
   "stages": coalesce(stages[]{
     label, name, place, "paragraphs": coalesce(paragraphs, []), meals, note, accommodationNote,
-    "photo": coalesce(select(defined(photo.asset->url) => photo${photo}), originalPhoto),
-    stay { lodge, area, description, caption, "photo": coalesce(select(defined(photo.asset->url) => photo${photo}), originalPhoto) }
+    "photo": ${stagePhoto},
+    "stay": coalesce(accommodation->${stayFields}, stay${stayFields})
   }, []),
   routeStops[]{name, days, targetDay, dayLabel, "coordinates": [point.lat, point.lng]}
 `;
