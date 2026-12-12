@@ -1,22 +1,25 @@
 import { test, expect } from '@playwright/test';
 import { tripPath } from '../app/site';
 
-test('the Safaris hero matches the homepage height and ends above the filters', async ({ page, context }) => {
-  const home = await context.newPage();
-  await Promise.all([home.emulateMedia({ reducedMotion: 'reduce' }), page.emulateMedia({ reducedMotion: 'reduce' })]);
-  await Promise.all([home.goto('/'), page.goto('/safaris')]);
+test('the Safaris hero leaves room for the catalog and keeps its text above the divider', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/safaris');
+  await page.evaluate(() => document.fonts.ready);
   const hero = page.locator('.safari-catalog-hero');
-  for (const viewport of [{ width: 1362, height: 1065 }, { width: 2160, height: 1200 }, { width: 820, height: 1024 }, { width: 390, height: 844 }]) {
-    await Promise.all([home.setViewportSize(viewport), page.setViewportSize(viewport)]);
-    const reference = (await home.locator('.home-hero').boundingBox())!;
+  for (const viewport of [{ width: 1380, height: 1065 }, { width: 1366, height: 768 }, { width: 2160, height: 1200 }, { width: 820, height: 1024 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
+    await page.setViewportSize(viewport);
     const box = (await hero.boundingBox())!;
     const divider = (await hero.locator('[data-name="Divider/Brush edge"]').boundingBox())!;
     const copy = (await hero.locator('[data-name="Hero content"] > p').boundingBox())!;
     const filters = (await page.locator('form[data-name="Filter bar"]').boundingBox())!;
-    expect(box.height).toBeCloseTo(reference.height, 0);
+    expect(box.height).toBeLessThanOrEqual(viewport.width < 1200 ? 600 : 660);
     expect(divider.y + divider.height).toBeCloseTo(box.y + box.height, 0);
     expect(copy.y + copy.height).toBeLessThan(divider.y);
     expect(filters.y).toBeGreaterThanOrEqual(box.y + box.height);
+    if (viewport.width === 1380) {
+      const firstCard = (await page.locator('.catalog-card-photo').first().boundingBox())!;
+      expect(firstCard.y).toBeLessThan(viewport.height);
+    }
   }
 });
 

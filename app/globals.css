@@ -1284,14 +1284,22 @@ button:disabled { cursor: default; opacity: .65; }
   .island-story-facts > div { --stamp-size: 40px; }
 }
 
-.stage :is(.home-hero, .safari-catalog-hero) {
+.stage .home-hero {
   min-height: clamp(824px, 57.22vw, 1100px);
 }
+.stage .safari-catalog-hero {
+  min-height: clamp(550px, 64svh, 660px);
+}
 @media (max-width: 1199px) {
-  .stage :is(.home-hero, .safari-catalog-hero) { min-height: 730px; }
+  .stage .home-hero { min-height: 730px; }
+  .stage .safari-catalog-hero {
+    min-height: clamp(460px, 60svh, 600px);
+    gap: clamp(32px, 4vw, 48px);
+    padding-bottom: 136px;
+  }
 }
 @media (max-width: 700px) {
-  .stage :is(.home-hero, .safari-catalog-hero) { min-height: clamp(540px, 100svh, 740px); }
+  .stage .home-hero { min-height: clamp(540px, 100svh, 740px); }
 }
 
 @media (width > 1440px) {
