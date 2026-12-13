@@ -4,7 +4,6 @@ import { useRef, useState, useSyncExternalStore } from 'react';
 
 const playbackQuery = '(max-width: 700px) and (prefers-reduced-motion: no-preference)';
 const dataSaverQuery = '(prefers-reduced-data: reduce)';
-const previewSeconds = 4.5;
 
 function networkConnection() {
   return (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
@@ -64,12 +63,10 @@ function HeroVideo({ src, poster }: { src: string; poster?: string }) {
       poster={poster}
       muted
       autoPlay
+      loop
       playsInline
       preload="none"
       onPlaying={event => revealFirstFrame(event.currentTarget)}
-      onTimeUpdate={({ currentTarget: clip }) => {
-        if (!clip.paused && clip.currentTime >= previewSeconds) clip.pause();
-      }}
       onError={() => setFailed(true)}
     />
   );

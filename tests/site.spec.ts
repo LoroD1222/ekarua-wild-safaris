@@ -306,28 +306,35 @@ test('the shared footer shows the whole illustration at its original proportions
   }
 });
 
-test('the mobile hero plays a short preview without a playback button', async ({ page }) => {
+test('the mobile hero video loops and respects reduced motion and desktop layouts', async ({ page }) => {
   await page.setViewportSize({ width: 537, height: 1065 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
 
   const media = page.locator('.home-hero-media');
-  const preview = media.locator('video');
-  await expect(preview).toHaveJSProperty('paused', false);
-  await expect(preview).toHaveAttribute('data-has-frame', 'true');
+  const video = media.locator('video');
+  await expect(video).toHaveJSProperty('paused', false);
+  await expect(video).toHaveAttribute('data-has-frame', 'true');
   await expect(media.locator('button')).toHaveCount(0);
-  await expect(preview).toHaveJSProperty('loop', false);
-  await expect(preview).toHaveJSProperty('paused', true, { timeout: 8_000 });
-  const stoppedAt = await preview.evaluate(clip => (clip as HTMLVideoElement).currentTime);
-  expect(stoppedAt).toBeGreaterThan(0);
-  expect(stoppedAt).toBeLessThanOrEqual(5);
+  await expect(video).toHaveJSProperty('loop', true);
+  await expect(video).toHaveJSProperty('muted', true);
+  await expect(video).toHaveJSProperty('playsInline', true);
+
+  // Let the browser cross the end of the clip and start the next pass itself.
+  const duration = await video.evaluate((clip: HTMLVideoElement) => {
+    clip.currentTime = clip.duration - 1;
+    return clip.duration;
+  });
+  await expect.poll(() => video.evaluate((clip: HTMLVideoElement) => clip.currentTime))
+    .toBeLessThan(duration / 2);
+  await expect(video).toHaveJSProperty('paused', false);
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(preview).toHaveCount(0);
+  await expect(video).toHaveCount(0);
   await expect(media.locator('.home-hero-poster')).toBeVisible();
   await page.setViewportSize({ width: 1307, height: 1065 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(preview).toHaveCount(0);
+  await expect(video).toHaveCount(0);
   await expect(media.locator('.home-hero-poster')).toBeVisible();
 });
 
