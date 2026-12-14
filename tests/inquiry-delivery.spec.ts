@@ -1,14 +1,16 @@
 import { expect, test } from '@playwright/test';
 import { POST } from '../app/api/inquiry/route';
 
-const settings = ['RESEND_API_KEY', 'INQUIRY_FROM', 'INQUIRY_TO', 'VERCEL'] as const;
+const settings = ['RESEND_API_KEY', 'INQUIRY_FROM', 'INQUIRY_TO', 'PORTAL_FORM_KEY', 'VERCEL'] as const;
 const originalSettings = Object.fromEntries(settings.map(key => [key, process.env[key]]));
 const originalFetch = globalThis.fetch;
 const endpoint = 'https://ekarua.example/api/inquiry';
+const portalEndpoint = 'https://safari-digital-portal.vercel.app/api/inquiries';
 const key = 'ff20df0e-57f1-4749-ac0d-7256e037471e';
 const form = { name: 'A', email: 'traveller@example.com', message: 'Please help me plan a Tanzania safari.' };
 const outbound: { url: string; method: string | undefined; headers: Headers; body: Record<string, unknown> }[] = [];
 let providerResponse: () => Response;
+let portalResponse: () => Response;
 
 function request(fields: Record<string, string> = form, headers?: HeadersInit) {
   return new Request(endpoint, { method: 'POST', headers, body: new URLSearchParams(fields) });
@@ -18,12 +20,14 @@ test.beforeEach(() => {
   process.env.RESEND_API_KEY = 'test-key';
   process.env.INQUIRY_FROM = 'Ekarua <safaris@example.com>';
   process.env.INQUIRY_TO = 'delivered@resend.dev';
+  delete process.env.PORTAL_FORM_KEY;
   delete process.env.VERCEL;
   outbound.length = 0;
   providerResponse = () => Response.json({ id: 'simulated-email-id' });
+  portalResponse = () => Response.json({ ok: true });
   globalThis.fetch = async (url, init) => {
     outbound.push({ url: String(url), method: init?.method, headers: new Headers(init?.headers), body: JSON.parse(String(init?.body)) });
-    return providerResponse();
+    return String(url) === portalEndpoint ? portalResponse() : providerResponse();
   };
 });
 
@@ -70,6 +74,70 @@ test('trip planner sends the entire trip brief and only uses the configured reci
     subject: 'New Ekarua trip planner request', tags: [{ name: 'form', value: 'planner' }],
     text: `From: A\nEmail: ${form.email}\n\n${message}`,
   });
+});
+
+test('the enquiry dialog supplies the tour, preferences and request attribution to the portal', async () => {
+  process.env.PORTAL_FORM_KEY = 'test-portal-key';
+  process.env.VERCEL = '1';
+  const response = await POST(request({ ...form, source: 'inquiry', travellers: '4', month: '2027-07' }, {
+    Referer: 'https://ekarua.example/?trip=Serengeti+Safari&utm_source=search&utm_medium=cpc&utm_campaign=summer&fbclid=click-id',
+    Cookie: '_fbc=fb.1.test; _fbp=fb.1.browser; unrelated=discard-me',
+    'User-Agent': 'Portal test browser',
+    'X-Vercel-Forwarded-For': '192.0.2.30',
+    'X-Forwarded-For': '192.0.2.31',
+    'Idempotency-Key': key,
+  }));
+  expect(response.status).toBe(200);
+  expect(outbound.map(send => send.url)).toEqual(['https://api.resend.com/emails', portalEndpoint]);
+  expect(outbound[1].method).toBe('POST');
+  expect(outbound[1].headers.get('X-Portal-Key')).toBe('test-portal-key');
+  expect(outbound[1].headers.get('Idempotency-Key')).toBe(key);
+  expect(outbound[1].body).toEqual({
+    ...form, interested_in: 'Serengeti Safari', travellers: '4', travel_dates: '2027-07',
+    utm_source: 'search', utm_medium: 'cpc', utm_campaign: 'summer', fbclid: 'click-id',
+    fbc: 'fb.1.test', fbp: 'fb.1.browser',
+    client_ip_address: '192.0.2.30', client_user_agent: 'Portal test browser',
+  });
+});
+
+test('the planner forwards its contact and travel fields and omits absent data', async () => {
+  process.env.PORTAL_FORM_KEY = 'test-portal-key';
+  const details = {
+    phone: '+254712345678', country: 'Kenya', interested_in: 'Wildlife safari, Zanzibar beach',
+    travel_dates: 'August 2027', travellers: 'With family · 2 adults, 1 child',
+  };
+  expect((await POST(request({ ...form, ...details, source: 'planner' }, {
+    Referer: 'https://unrelated.example/?utm_source=foreign',
+    Cookie: '_fbc=%ZZ',
+    'X-Forwarded-For': 'not an IP address',
+  }))).status).toBe(200);
+  expect(outbound[1].body).toEqual({ ...form, ...details });
+  expect(outbound[0].body.text).toBe(`From: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
+});
+
+test('a portal error leaves the existing email and guest confirmation intact', async () => {
+  process.env.PORTAL_FORM_KEY = 'test-portal-key';
+  for (const failure of [
+    () => new Response('Internal portal detail', { status: 500 }),
+    () => { throw new DOMException('Portal timeout', 'TimeoutError'); },
+  ]) {
+    portalResponse = failure;
+    const response = await POST(request());
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ message: 'Your inquiry was sent.' });
+  }
+  expect(outbound.map(send => send.url)).toEqual([
+    'https://api.resend.com/emails', portalEndpoint, 'https://api.resend.com/emails', portalEndpoint,
+  ]);
+});
+
+test('unaccepted emails and honeypot submissions are not forwarded to the portal', async () => {
+  process.env.PORTAL_FORM_KEY = 'test-portal-key';
+  expect((await POST(request({ company: 'filled' }))).status).toBe(200);
+  expect(outbound).toHaveLength(0);
+  providerResponse = () => new Response(null, { status: 500 });
+  expect((await POST(request())).status).toBe(502);
+  expect(outbound.map(send => send.url)).toEqual(['https://api.resend.com/emails']);
 });
 
 test('missing configuration and rejected sends never claim success', async () => {

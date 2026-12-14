@@ -220,6 +220,12 @@ export function TripPlanner() {
     body.set('name', firstName);
     body.set('email', contact.email.trim());
     body.set('message', message);
+    body.set('country', country.name);
+    if (number) body.set('phone', number);
+    const details = new Map(summary.map(({ label, value }) => [label, value]));
+    body.set('interested_in', details.get('Experiences') ?? '');
+    body.set('travel_dates', details.get('Dates') ?? '');
+    body.set('travellers', details.get('Travellers') ?? '');
     body.set('company', String(new FormData(event.currentTarget).get('company') ?? ''));
     const signature = JSON.stringify([...body]);
     if (lastRequest.current?.signature !== signature) lastRequest.current = { signature, key: crypto.randomUUID() };

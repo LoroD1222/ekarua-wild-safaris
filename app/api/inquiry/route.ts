@@ -1,6 +1,7 @@
 import { isIP } from 'node:net';
 import { NextResponse } from 'next/server';
 import { email } from '../../site';
+import { inquiryPage, optionalText, sendPortalInquiry } from './portal';
 
 const maxBodyBytes = 16_384;
 const sendWindowMs = 10 * 60_000;
@@ -106,12 +107,13 @@ export async function POST(request: Request) {
   const travellers = read('travellers');
   const lodge = read('lodge');
   const month = read('month');
+  const travelMonth = /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? month : undefined;
   const preferences = [
     destinations.length ? `Destinations: ${destinations.join(', ')}` : '',
     /^[1-9]\d{0,2}$/.test(days) && Number(days) <= 365 ? `Days: ${days}` : '',
     /^[1-9]\d{0,2}$/.test(travellers) ? `Travellers: ${travellers}` : '',
     ['Budget', 'Mid-range', 'Luxury'].includes(lodge) ? `Lodge style: ${lodge}` : '',
-    /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? `Travel month: ${month}` : '',
+    travelMonth ? `Travel month: ${travelMonth}` : '',
   ].filter(Boolean).join('\n');
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
@@ -136,7 +138,23 @@ export async function POST(request: Request) {
     });
     if (response.ok) {
       const receipt = await response.json();
-      if (typeof receipt?.id === 'string' && receipt.id) return result('Your inquiry was sent.', 200);
+      if (typeof receipt?.id === 'string' && receipt.id) {
+        const page = inquiryPage(request, url.origin, browserOrigin);
+        const phone = read('phone');
+        const details = source === 'planner' ? {
+          phone: /^\+[1-9]\d{1,14}$/.test(phone) ? phone : undefined,
+          country: optionalText(read('country'), 100),
+          interested_in: optionalText(read('interested_in'), 300),
+          travel_dates: optionalText(read('travel_dates'), 200),
+          travellers: optionalText(travellers, 200),
+        } : {
+          interested_in: optionalText(page?.searchParams.get('trip'), 300),
+          travel_dates: travelMonth,
+          travellers: /^[1-9]\d{0,2}$/.test(travellers) ? travellers : undefined,
+        };
+        await sendPortalInquiry({ name, email: replyTo, message, ...details }, request, page, requestId);
+        return result('Your inquiry was sent.', 200);
+      }
       console.warn('Resend returned no email ID.');
     } else {
       await response.body?.cancel();

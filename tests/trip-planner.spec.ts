@@ -150,6 +150,14 @@ test('planner combines experiences and sends a retryable inquiry with country an
   const requests: string[] = [];
   await page.route('**/api/inquiry', async route => {
     const payload = route.request().postData() || '';
+    const fields = await new Response(payload, {
+      headers: { 'Content-Type': route.request().headers()['content-type'] },
+    }).formData();
+    expect(fields.get('country')).toBe('Kenya');
+    expect(fields.get('phone')).toBe('+255700000000');
+    expect(fields.get('interested_in')).toBe('Wildlife safari, Kilimanjaro trek');
+    expect(fields.get('travel_dates')).toBe(`${year}-08-07 to ${year}-08-21 · ± 2 days`);
+    expect(fields.get('travellers')).toBe('With a group · 3 adults, 1 child');
     expect(payload).toMatch(/name="name"\r?\n\r?\nTravel\r?\n/);
     expect(payload).toMatch(/name="source"\r?\n\r?\nplanner\r?\n/);
     expect(payload).toContain('Wildlife safari: 7–9 days');
