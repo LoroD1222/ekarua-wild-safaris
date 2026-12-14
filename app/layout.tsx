@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { poppins, sigmar, sigmarOne, kaushan } from './fonts';
 import { email, name, phone, siteUrl } from './site';
 import { StandardFooter } from '../design/standard-footer';
@@ -23,6 +24,7 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
+        <Analytics />
         <StandardFooter />
         <InquiryDialog />
         <WhatsAppChat />
