@@ -9,7 +9,6 @@ import { tripCover, tripDuration, tripPrice, tripUrl, type ItineraryCard } from 
 import { getItineraryCards } from '../sanity/itineraries';
 
 const zanzibarBeach = '/figma/card-destination-zanzibar-79f83192b0.webp';
-const imgRectangle52 = "/figma/rectangle52-bf31a583f5.svg";
 const packageSlugs = [
   '4-days-beach-to-bush-luxury-fly-in-safari',
   '11-days-zanzibar-and-southern-national-parks',
@@ -354,17 +353,7 @@ Zanzibar"
           </div>
         </div>
       </section>
-      <div className="island-stays-band relative w-full">
-        <div className="absolute contents left-[-39px] top-[3701px]" data-node-id="161:292" data-name="Dark band (giraffe) – Section/Where you'll stay">
-          <div className="absolute contents left-[-39px] top-[3701px]" data-node-id="161:293" data-name="Mask group">
-            <div className="absolute contents left-[22px] top-[-70.17px]" data-node-id="161:297">
-              <div className="absolute bg-[#1a120b] h-[1000px] left-0 mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-22px_70.167px] mask-size-[1517px_947.217px] top-0 w-[1537px]" data-node-id="161:298" style={{ maskImage: `url("${imgRectangle52}")` }} />
-              <div className="absolute h-[907.091px] left-[9px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-31px_-12.095px] mask-size-[1517px_947.217px] top-[82.26px] w-[1452px]" data-node-id="161:299" style={{ maskImage: `url("${imgRectangle52}")` }} data-name="Group">
-                <Image src={"/figma/group-67045b8caa.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={1452} height={907} unoptimized  />
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className={styles.staysBand}>
         <section className="content-stretch flex flex-col gap-[48px] items-start overflow-clip px-[100px] py-[90px] relative shrink-0 w-full" data-node-id="156:550" data-name="Section/Where you'll stay">
           <div className="content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full" data-node-id="156:551" data-name="Frame">
             <HeadingScriptTitle highlight="stay" theme="Light"

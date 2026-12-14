@@ -334,7 +334,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .stage :is(h2,p)[class*="text-[3.5rem]"] { font-size: clamp(2rem, 5vw, 3.5rem); }
   .stage p[class*="text-[3.25rem]"] { font-size: clamp(1.8125rem, 4.5vw, 3.25rem); }
   .home-about-band { margin: 0; background: #1a120b; }
-  .home-reviews-band, .stage [data-name="Section/Where you'll stay"] { background: #1a120b; }
+  .home-reviews-band { background: #1a120b; }
   .stage [data-name^="Dark band"] { display: none; }
   .stage :is([data-name="Tabs"],[data-name="Hero stats"],[data-name="Trust signals (reviews)"]) { flex-wrap: wrap; }
   .stage :is([data-name="Filter bar"],[data-name="Tabs row"],[data-name="Filters"]) { flex-wrap: wrap; border-radius: 24px; }
@@ -410,7 +410,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .single-trip [data-name="Section/FAQ"] { padding-block: 72px; }
   .climbing [data-name="Section/Best time to climb"] { min-height: 688px; }
   .zanzibar [data-name="Section/Zanzibar packages"] { min-height: 841px; }
-  .zanzibar [data-name="Section/Where you'll stay"] { min-height: 777px; }
 }
 @media (max-width: 1199px) {
   .climb-finder-band::before {
@@ -428,8 +427,6 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 @media (min-width: 1200px) {
   .about [data-node-id="151:387"] { top: 2528px; left: -11px; }
   .about [data-node-id="151:388"] { top: 2610px; left: -2px; }
-  .island-stays-band [data-node-id="161:298"] { top: -155px; left: -17px; }
-  .island-stays-band [data-node-id="161:299"] { top: -73px; left: -8px; }
 }
 
 @media (max-width: 1199px) {
@@ -1375,12 +1372,12 @@ button:disabled { cursor: default; opacity: .65; }
     display: none;
   }
 
-  .stage :is(.island-stays-band, .about [data-name="Section/Why travel with us"]) {
+  .stage.about [data-name="Section/Why travel with us"] {
     position: relative;
     isolation: isolate;
   }
 
-  .stage :is(.island-stays-band, .about [data-name="Section/Why travel with us"])::before {
+  .stage.about [data-name="Section/Why travel with us"]::before {
     content: "";
     position: absolute;
     inset: var(--band-inset, -5rem 0);
@@ -1394,11 +1391,6 @@ button:disabled { cursor: default; opacity: .65; }
     --band-inset: 0;
     --band-mask: url('/figma/rectangle52-9ec1122e6f.svg');
     --band-texture: url('/figma/group-fe55393659.svg');
-  }
-
-  .island-stays-band {
-    --band-mask: url('/figma/rectangle52-bf31a583f5.svg');
-    --band-texture: url('/figma/group-67045b8caa.svg');
   }
 
   .climbing [data-name="Section/Intro"] > :first-child,

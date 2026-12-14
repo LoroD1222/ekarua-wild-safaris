@@ -1,3 +1,43 @@
+.staysBand {
+  width: 100%;
+  background: var(--espresso);
+}
+
+@media (width >= 1200px) {
+  .staysBand {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+  }
+
+  .staysBand > section {
+    min-height: 777px;
+  }
+
+  .staysBand::before {
+    content: "";
+    position: absolute;
+    inset: -5rem 0;
+    z-index: -1;
+    background: var(--espresso) url('/figma/group-67045b8caa.svg') center / 100% 100% no-repeat;
+    /* The brush artwork has transparent margins on both sides. */
+    mask: url('/figma/rectangle52-bf31a583f5.svg') center / 106% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  @container (width > 120rem) {
+    .staysBand {
+      width: 100cqw;
+      margin-inline: calc((120rem - 100cqw) / 2);
+    }
+
+    .staysBand > section {
+      max-width: 120rem;
+      margin-inline: auto;
+    }
+  }
+}
+
 .safariBeach {
   position: relative;
   isolation: isolate;
