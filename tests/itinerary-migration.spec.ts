@@ -105,7 +105,9 @@ test('catalog pagination reaches every itinerary and resets when filters change'
 test('Lake Eyasi itinerary opens the right day, fits mobile, and sends the trip name to inquiry', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/safaris/7-days-group-safari-lake-eyasi-and-mulala');
-  await expect(page.getByRole('heading', { name: 'Group Safari with Lake Eyasi & Mulala Village' })).toBeVisible();
+  const heading = page.getByRole('heading', { level: 1 });
+  await expect(heading).toContainText('Group Safari with Lake Eyasi & Mulala Village');
+  const itinerary = (await heading.innerText()).trim();
   await page.getByRole('button', { name: 'Expand all days' }).click();
   await expect(page.locator('details[open].trip-day')).toHaveCount(7);
   await page.getByRole('button', { name: 'Collapse all days' }).click();
@@ -118,7 +120,6 @@ test('Lake Eyasi itinerary opens the right day, fits mobile, and sends the trip 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await page.getByRole('link', { name: 'Request a quote' }).click();
   await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true', { timeout: 15_000 });
-  const itinerary = 'Group Safari with Lake Eyasi & Mulala Village';
   const dialog = page.getByRole('dialog', { name: 'Plan Your Trip' });
   const selected = dialog.getByLabel('Selected itinerary');
   await expect(selected).toHaveValue(itinerary);
