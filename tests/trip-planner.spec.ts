@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { plannerPath } from '../app/site';
 
@@ -191,8 +192,14 @@ test('planner combines experiences and sends a retryable inquiry with country an
   expect(requests[0]).toBeTruthy();
   expect(requests[0]).toBe(requests[1]);
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download your trip summary' }).click();
-  expect((await download).suggestedFilename()).toBe('ekarua-trip-request.txt');
+  await page.getByRole('button', { name: 'Download your trip summary PDF' }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe('ekarua-trip-summary.pdf');
+  const path = test.info().outputPath('ekarua-trip-summary.pdf');
+  await file.saveAs(path);
+  const pdf = await readFile(path, 'latin1');
+  expect(pdf).toMatch(/^%PDF-/);
+  expect(pdf).toContain('/Subtype /Image');
 });
 
 test('the mobile planner restores a draft and keeps the card grid within the screen', async ({ page }) => {

@@ -103,6 +103,8 @@ export function TripPlanner() {
   const [unsent, setUnsent] = useState('');
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   const sending = useRef(false);
   const lastRequest = useRef<{ key: string; signature: string } | null>(null);
@@ -256,13 +258,17 @@ export function TripPlanner() {
     }
   }
 
-  function downloadSummary() {
-    const contents = ['Ekarua Wild Safaris trip request', ...summary.map(row => `${row.label}: ${row.value}`)].join('\n');
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([contents], { type: 'text/plain' }));
-    link.download = 'ekarua-trip-request.txt';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  async function downloadSummary() {
+    setDownloading(true);
+    setDownloadError('');
+    try {
+      const { downloadTripSummary } = await import('./trip-summary-pdf');
+      await downloadTripSummary(summary);
+    } catch {
+      setDownloadError('The PDF could not be downloaded. Please try again.');
+    } finally {
+      setDownloading(false);
+    }
   }
 
   function renderStep() {
@@ -364,7 +370,11 @@ export function TripPlanner() {
       <dl className={styles.summary}>
         {summary.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
       </dl>
-      <button type="button" className={styles.primary} onClick={downloadSummary}>Download your trip summary</button>
+      <button type="button" className={`${styles.primary} ${styles.pdfDownload}`} onClick={downloadSummary} disabled={downloading}>
+        {downloading ? 'Preparing your PDF…' : 'Download your trip summary'}
+        <span className={styles.pdfBadge}>PDF</span>
+      </button>
+      {downloadError && <p className={styles.error} role="alert">{downloadError}</p>}
     </section>
   );
 

@@ -115,6 +115,15 @@
 .primary { background: var(--cta-background); color: var(--cta-label); }
 .primary:hover:enabled { background: var(--cta-hover); }
 .primary:disabled { background: #e0d3c1; color: #594b3d; }
+.pdfDownload { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; }
+.pdfBadge {
+  padding: .18rem .45rem;
+  border-radius: .35rem;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: .6875rem;
+  letter-spacing: .06em;
+}
 .secondary { border: 1px solid #a99a89; background: var(--white); color: var(--ink); }
 .error { max-width: 42rem; margin: 1.5rem auto 0; padding: .8rem 1rem; border: 1px solid #ad4d32; border-radius: .75rem; background: #fff4eb; color: #7d2b16; }
 .error a { display: inline-block; margin-top: .4rem; font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
