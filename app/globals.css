@@ -258,6 +258,7 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
 .inquiry-dialog form, .inquiry-dialog label:not([hidden]) { display: grid; gap: 8px; }
 .inquiry-dialog form { gap: 16px; margin-top: 24px; }
 .inquiry-dialog :is(input:not([type="checkbox"]), textarea, select) { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #927e6d; border-radius: 10px; background: white; }
+.inquiry-dialog textarea[readonly] { background: #f0e5d4; resize: none; }
 .inquiry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 12px; }
 .inquiry-grid label { min-width: 0; }
 .inquiry-destinations legend { margin-bottom: 8px; }

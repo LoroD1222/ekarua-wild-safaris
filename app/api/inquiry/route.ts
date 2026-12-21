@@ -101,6 +101,9 @@ export async function POST(request: Request) {
   const source = read('source');
   if (source && source !== 'inquiry' && source !== 'planner') return result('Use the inquiry form to send your message.', 400);
 
+  const page = inquiryPage(request, url.origin, browserOrigin);
+  const itinerary = source === 'planner' ? undefined
+    : optionalText(page?.searchParams.get('itinerary'), 300) ?? optionalText(read('interested_in'), 300);
   const destinations = [...new Set(fields.getAll('destination'))].filter(value =>
     typeof value === 'string' && ['Serengeti', 'Ngorongoro', 'Tarangire', 'Zanzibar'].includes(value));
   const days = read('days');
@@ -109,6 +112,7 @@ export async function POST(request: Request) {
   const month = read('month');
   const travelMonth = /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? month : undefined;
   const preferences = [
+    itinerary ? `Itinerary: ${itinerary}` : '',
     destinations.length ? `Destinations: ${destinations.join(', ')}` : '',
     /^[1-9]\d{0,2}$/.test(days) && Number(days) <= 365 ? `Days: ${days}` : '',
     /^[1-9]\d{0,2}$/.test(travellers) ? `Travellers: ${travellers}` : '',
@@ -139,7 +143,6 @@ export async function POST(request: Request) {
     if (response.ok) {
       const receipt = await response.json();
       if (typeof receipt?.id === 'string' && receipt.id) {
-        const page = inquiryPage(request, url.origin, browserOrigin);
         const phone = read('phone');
         const details = source === 'planner' ? {
           phone: /^\+[1-9]\d{1,14}$/.test(phone) ? phone : undefined,
@@ -148,7 +151,7 @@ export async function POST(request: Request) {
           travel_dates: optionalText(read('travel_dates'), 200),
           travellers: optionalText(travellers, 200),
         } : {
-          interested_in: optionalText(page?.searchParams.get('trip'), 300),
+          interested_in: itinerary ?? optionalText(page?.searchParams.get('trip'), 300),
           travel_dates: travelMonth,
           travellers: /^[1-9]\d{0,2}$/.test(travellers) ? travellers : undefined,
         };

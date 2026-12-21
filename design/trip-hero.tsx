@@ -152,7 +152,7 @@ export default function Hero({ trip }: { trip: Itinerary }) {
               </p>
             </div></>}
           </div>
-          <InquiryLink className={"bg-[#fe8e01] content-stretch flex items-center justify-between overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0 w-full"} trip={heading}>
+          <InquiryLink className={"bg-[#fe8e01] content-stretch flex items-center justify-between overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0 w-full"} itinerary={trip.title}>
             <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="143:235">
               Start planning
             </p>

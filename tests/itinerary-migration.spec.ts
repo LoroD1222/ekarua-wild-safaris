@@ -35,6 +35,11 @@ test('published itineraries appear in the sitemap and legacy URLs redirect', asy
     expect(html).toContain('rel="canonical"');
     expect(html, trip.slug).toContain('data-name="Price card"');
     expect(html, trip.slug).toContain('aria-label="Itinerary sections"');
+    const quoteLinks = [...html.matchAll(/href="([^"]*\?itinerary=[^"]+#inquiry)"/g)];
+    expect(quoteLinks, trip.slug).toHaveLength(trip.stages.length ? 3 : 2);
+    for (const [, href] of quoteLinks) {
+      expect(new URL(href, base).searchParams.get('itinerary'), trip.slug).toBe(trip.title);
+    }
     const overview = html.split('id="overview"')[1]?.split('</section>')[0] || '';
     expect(overview.match(/data-name="Fact\//g), trip.slug).toHaveLength(6);
     expect(overview.match(/class="photo-trigger /g), trip.slug).toHaveLength(3);
@@ -113,7 +118,24 @@ test('Lake Eyasi itinerary opens the right day, fits mobile, and sends the trip 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await page.getByRole('link', { name: 'Request a quote' }).click();
   await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true', { timeout: 15_000 });
-  await expect(page.getByLabel('Tell us about your trip')).toHaveValue(/Group Safari with Lake Eyasi & Mulala Village/, { timeout: 15_000 });
+  const itinerary = 'Group Safari with Lake Eyasi & Mulala Village';
+  const dialog = page.getByRole('dialog', { name: 'Plan Your Trip' });
+  const selected = dialog.getByLabel('Selected itinerary');
+  await expect(selected).toHaveValue(itinerary);
+  await expect(selected).not.toBeEditable();
+  await dialog.getByLabel('Your name').fill('Quote test');
+  await dialog.getByLabel('Email').fill('quote@example.com');
+  await dialog.getByLabel('Tell us about your trip').fill('Please tell us the price for two travellers.');
+  await page.route('**/api/inquiry', async route => {
+    const payload = await new Response(route.request().postData(), {
+      headers: { 'Content-Type': route.request().headers()['content-type'] },
+    }).formData();
+    expect(payload.get('interested_in')).toBe(itinerary);
+    expect(payload.get('message')).toBe('Please tell us the price for two travellers.');
+    await route.fulfill({ status: 200, json: { message: 'Your inquiry was sent.' } });
+  });
+  await dialog.getByRole('button', { name: 'Send inquiry' }).click();
+  await expect(dialog.getByRole('status')).toHaveText('Your inquiry was sent.');
 });
 
 test('Northern Circuit map includes the return to Arusha and opens the departure day', async ({ page }) => {

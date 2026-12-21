@@ -2,7 +2,6 @@ import { ItineraryTabs } from '../components/itinerary-tabs';
 import { InquiryLink } from '../components/inquiry';
 import Image from 'next/image';
 import type { Itinerary } from '../content/itineraries';
-import { maraHeading, maraSlug } from '../content/mara-river';
 
 export default function AnchorBarSticky({ trip }: { trip: Itinerary }) {
   return (
@@ -18,7 +17,7 @@ export default function AnchorBarSticky({ trip }: { trip: Itinerary }) {
               {trip.price ? '$' + trip.price.toLocaleString('en-US') : 'On request'}
             </p>
           </div>
-          <InquiryLink className={"trip-nav-cta bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} trip={trip.slug === maraSlug ? maraHeading(trip) : trip.title}>
+          <InquiryLink className={"trip-nav-cta bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} itinerary={trip.title}>
             <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="143:261">
               Start planning
             </p>

@@ -1,4 +1,5 @@
 import { ItineraryMap } from '../components/itinerary-map';
+import { InquiryLink } from '../components/inquiry';
 import { TripTimeline } from '../components/trip-timeline';
 import { itineraryStops, type RouteStop } from '../components/itinerary-route';
 import type { MigrationDay } from './migration-days';
@@ -8,12 +9,11 @@ import { whatsappUrl } from '../app/site';
 import Image from 'next/image';
 import type { ComponentProps } from 'react';
 
-export default function SectionItinerary({ title, days, stops = itineraryStops, path, quoteHref = '/#contact', migration = true }: {
+export default function SectionItinerary({ title, days, stops = itineraryStops, path, migration = true }: {
   title: string;
   days: MigrationDay[];
   stops?: readonly RouteStop[];
   path?: ComponentProps<typeof ItineraryMap>['path'];
-  quoteHref?: string;
   migration?: boolean;
 }) {
   return (
@@ -55,7 +55,7 @@ export default function SectionItinerary({ title, days, stops = itineraryStops, 
             <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.6] min-w-full not-italic relative shrink-0 text-[0.875rem] text-[rgba(249,243,232,0.75)] w-[min-content]" data-node-id="144:220">
               Change the days, the lodges or the pace. A planner in Arusha will send you a first proposal.
             </p>
-            <a href={quoteHref} className={"bg-[#fe8e01] content-stretch flex items-center justify-between overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0 w-full"} data-name={"Button/Plan your trip"} >
+            <InquiryLink itinerary={title} className={"bg-[#fe8e01] content-stretch flex items-center justify-between overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0 w-full"} dataName="Button/Plan your trip">
               <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="144:222">
                 Request a quote
               </p>
@@ -64,7 +64,7 @@ export default function SectionItinerary({ title, days, stops = itineraryStops, 
                   <Image src={"/figma/frame-94bd66e3a9.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />
                 </div>
               </div>
-            </a>
+            </InquiryLink>
             <a href={whatsappUrl} className="content-stretch flex gap-[8px] items-center overflow-clip relative shrink-0 min-h-[44px]" data-node-id="144:226" data-name="WhatsApp link">
               <div className="relative shrink-0 size-[18px]" data-node-id="144:227" data-name="Frame">
                 <Image src={"/figma/frame2-e2013a9b23.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={18} height={18} unoptimized  />

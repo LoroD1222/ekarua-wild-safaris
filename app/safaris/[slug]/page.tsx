@@ -74,8 +74,7 @@ export default async function ItineraryPage(props: Props) {
       <JumpLinks trip={trip} />
       <Overview trip={trip} managed={Boolean(sanityProjectId)} photos={photos} />
       <Highlights items={itineraryHighlights(trip)} />
-      {!!days.length && <Days title={trip.title} days={days} stops={stops} path="markers"
-        migration={false} quoteHref={`/?trip=${encodeURIComponent(inquiry)}#inquiry`} />}
+      {!!days.length && <Days title={trip.title} days={days} stops={stops} path="markers" migration={false} />}
       <Included included={trip.included} excluded={trip.excluded} />
       <Reviews />
       <Related trips={related} />

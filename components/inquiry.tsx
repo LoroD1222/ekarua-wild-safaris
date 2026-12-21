@@ -4,10 +4,14 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { email } from '../app/site';
 import { keepDialogFocus } from './dialog-keyboard';
 
-export function InquiryLink({ children, className, trip, dataName, local }: {
-  children: ReactNode; className?: string; trip?: string; dataName?: string; local?: boolean;
+export function InquiryLink({ children, className, trip, itinerary, dataName, local }: {
+  children: ReactNode; className?: string; trip?: string; itinerary?: string; dataName?: string; local?: boolean;
 }) {
-  return <a className={className} data-name={dataName} href={trip ? `/?trip=${encodeURIComponent(trip)}#inquiry` : local ? '#inquiry' : '/#inquiry'}>{children}</a>;
+  const params = new URLSearchParams();
+  if (itinerary) params.set('itinerary', itinerary);
+  else if (trip) params.set('trip', trip);
+  const href = params.size ? `/?${params}#inquiry` : local ? '#inquiry' : '/#inquiry';
+  return <a className={className} data-name={dataName} href={href}>{children}</a>;
 }
 
 export function InquiryDialog() {
@@ -18,13 +22,17 @@ export function InquiryDialog() {
   const [status, setStatus] = useState('');
   const [pending, setPending] = useState(false);
   const [trip, setTrip] = useState('');
+  const [itinerary, setItinerary] = useState('');
 
   useEffect(() => {
     function sync() {
       const panel = dialog.current;
       if (!panel) return;
       if (window.location.hash === '#inquiry' && !panel.open) {
-        setTrip(new URLSearchParams(window.location.search).get('trip') || '');
+        const params = new URLSearchParams(window.location.search);
+        const selected = params.get('itinerary')?.trim().slice(0, 300) ?? '';
+        setItinerary(selected);
+        setTrip(selected || params.get('trip') || '');
         previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         setStatus('');
         panel.showModal();
@@ -42,6 +50,7 @@ export function InquiryDialog() {
     if (window.location.hash === '#inquiry') {
       const url = new URL(window.location.href);
       url.searchParams.delete('trip');
+      url.searchParams.delete('itinerary');
       url.hash = document.getElementById('contact') ? 'contact' : '';
       window.history.replaceState(null, '', url);
     }
@@ -77,6 +86,7 @@ export function InquiryDialog() {
       <button className="inquiry-close" type="button" aria-label="Close inquiry" onClick={() => dialog.current?.close()}>×</button>
       <h2 id="inquiry-heading">Plan Your Trip</h2>
       <form action="/api/inquiry" method="post" onSubmit={submit} aria-busy={pending}>
+        {itinerary && <label>Selected itinerary<textarea name="interested_in" value={itinerary} rows={2} readOnly /></label>}
         <label>Your name<input name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>
         <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
         <fieldset className="inquiry-destinations">

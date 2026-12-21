@@ -115,6 +115,15 @@ test('the planner forwards its contact and travel fields and omits absent data',
   expect(outbound[0].body.text).toBe(`From: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
 });
 
+test('the selected itinerary is sent to email and the portal independently of the message', async () => {
+  process.env.PORTAL_FORM_KEY = 'test-portal-key';
+  const itinerary = 'Group Safari with Lake Eyasi & Mulala Village';
+  const response = await POST(request({ ...form, source: 'inquiry', interested_in: itinerary }));
+  expect(response.status).toBe(200);
+  expect(outbound[0].body.text).toContain(`Itinerary: ${itinerary}\n\n${form.message}`);
+  expect(outbound[1].body).toEqual({ ...form, interested_in: itinerary });
+});
+
 test('a portal error leaves the existing email and guest confirmation intact', async () => {
   process.env.PORTAL_FORM_KEY = 'test-portal-key';
   for (const failure of [
