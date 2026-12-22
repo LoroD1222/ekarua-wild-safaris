@@ -402,10 +402,11 @@ test('desktop header links, itinerary navigation and accordion', async ({ page }
   await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true');
   await page.getByRole('navigation', { name: 'Itinerary sections' }).getByText('Itinerary', { exact: true }).click();
   await expect(page).toHaveURL(tripPath + '#itinerary');
-  await page.getByRole('button', { name: 'Expand all days' }).click();
   await expect(page.locator('details.trip-day[open]')).toHaveCount(7);
   await page.getByRole('button', { name: 'Collapse all days' }).click();
   await expect(page.locator('details.trip-day[open]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Expand all days' }).click();
+  await expect(page.locator('details.trip-day[open]')).toHaveCount(7);
 });
 
 test('mobile navigation, FAQ and inquiry feedback', async ({ page }) => {

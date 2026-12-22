@@ -426,8 +426,19 @@ a[data-name^="Card/"]:hover, a[data-name^="CTA"]:hover, a[data-name^="Option/"]:
   .safaris [data-name="Hero"] img[alt="Elephant on the Tanzanian savanna"] { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 }
 @media (min-width: 1200px) {
-  .about [data-node-id="151:387"] { top: 2528px; left: -11px; }
-  .about [data-node-id="151:388"] { top: 2610px; left: -2px; }
+  .stage.about [data-name="Section/Why travel with us"] {
+    isolation: isolate;
+  }
+
+  .stage.about [data-name="Section/Why travel with us"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--espresso) url('/figma/group-fe55393659.svg') center / 100% 100% no-repeat;
+    mask: url('/figma/rectangle52-9ec1122e6f.svg') center / 106% 100% no-repeat;
+    pointer-events: none;
+  }
 }
 
 @media (max-width: 1199px) {
@@ -1371,27 +1382,6 @@ button:disabled { cursor: default; opacity: .65; }
   /* Anchor wide artwork to its section so it follows the content. */
   .stage [data-name^="Dark band"] {
     display: none;
-  }
-
-  .stage.about [data-name="Section/Why travel with us"] {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .stage.about [data-name="Section/Why travel with us"]::before {
-    content: "";
-    position: absolute;
-    inset: var(--band-inset, -5rem 0);
-    z-index: -1;
-    background: var(--band-color, var(--espresso)) var(--band-texture, none) center / 100% 100% no-repeat;
-    mask: var(--band-mask) center / 100% 100% no-repeat;
-    pointer-events: none;
-  }
-
-  .about [data-name="Section/Why travel with us"] {
-    --band-inset: 0;
-    --band-mask: url('/figma/rectangle52-9ec1122e6f.svg');
-    --band-texture: url('/figma/group-fe55393659.svg');
   }
 
   .climbing [data-name="Section/Intro"] > :first-child,

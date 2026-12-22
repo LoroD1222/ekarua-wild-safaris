@@ -4,14 +4,23 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { email } from '../app/site';
 import { keepDialogFocus } from './dialog-keyboard';
 
+const itineraryInquiryEvent = 'ekarua:itinerary-inquiry';
+type ItineraryInquiry = { itinerary: string; trigger: HTMLElement };
+
 export function InquiryLink({ children, className, trip, itinerary, dataName, local }: {
   children: ReactNode; className?: string; trip?: string; itinerary?: string; dataName?: string; local?: boolean;
 }) {
   const params = new URLSearchParams();
   if (itinerary) params.set('itinerary', itinerary);
   else if (trip) params.set('trip', trip);
-  const href = params.size ? `/?${params}#inquiry` : local ? '#inquiry' : '/#inquiry';
-  return <a className={className} data-name={dataName} href={href}>{children}</a>;
+  const href = itinerary ? `?${params}#inquiry` : trip ? `/?${params}#inquiry` : local ? '#inquiry' : '/#inquiry';
+  return <a className={className} data-name={dataName} href={href} onClick={itinerary ? event => {
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    window.dispatchEvent(new CustomEvent<ItineraryInquiry>(itineraryInquiryEvent, {
+      detail: { itinerary, trigger: event.currentTarget },
+    }));
+  } : undefined}>{children}</a>;
 }
 
 export function InquiryDialog() {
@@ -25,25 +34,40 @@ export function InquiryDialog() {
   const [itinerary, setItinerary] = useState('');
 
   useEffect(() => {
+    function open(selected: string, messageTrip: string, trigger: Element | null) {
+      const panel = dialog.current;
+      if (!panel || panel.open) return;
+      setItinerary(selected);
+      setTrip(selected || messageTrip);
+      previousFocus.current = trigger instanceof HTMLElement ? trigger : null;
+      setStatus('');
+      panel.showModal();
+    }
+
     function sync() {
       const panel = dialog.current;
       if (!panel) return;
       if (window.location.hash === '#inquiry' && !panel.open) {
         const params = new URLSearchParams(window.location.search);
         const selected = params.get('itinerary')?.trim().slice(0, 300) ?? '';
-        setItinerary(selected);
-        setTrip(selected || params.get('trip') || '');
-        previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        setStatus('');
-        panel.showModal();
+        open(selected, params.get('trip') || '', document.activeElement);
       } else if (window.location.hash !== '#inquiry' && panel.open) {
         panel.close();
       }
     }
 
+    function openFromItinerary(event: Event) {
+      const { itinerary, trigger } = (event as CustomEvent<ItineraryInquiry>).detail;
+      open(itinerary.trim().slice(0, 300), '', trigger);
+    }
+
     window.addEventListener('hashchange', sync);
+    window.addEventListener(itineraryInquiryEvent, openFromItinerary);
     sync();
-    return () => window.removeEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener(itineraryInquiryEvent, openFromItinerary);
+    };
   }, []);
 
   function close() {
@@ -54,7 +78,7 @@ export function InquiryDialog() {
       url.hash = document.getElementById('contact') ? 'contact' : '';
       window.history.replaceState(null, '', url);
     }
-    previousFocus.current?.focus();
+    previousFocus.current?.focus({ preventScroll: true });
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {

@@ -23,6 +23,7 @@ async function loadMap(page: Page) {
 test('a mobile route-list tap previews the stop without opening an itinerary day', async ({ page }) => {
   await page.setViewportSize({ width: 516, height: 1065 });
   const map = await loadMap(page);
+  await page.getByRole('button', { name: 'Collapse all days' }).click();
   const routeList = page.locator('[data-name="Your route"]');
   const stop = page.getByRole('region', { name: 'Selected route stop' });
   await routeList.getByTitle('Northern Serengeti', { exact: true }).click();
@@ -55,7 +56,7 @@ test('desktop stop details keep the entire map and its controls clear while view
   const selected = map.getByRole('button', { name: /^\d+\. Northern Serengeti,/ });
   const stop = page.getByRole('region', { name: 'Selected route stop' });
   const sidebar = page.locator('#itinerary [data-name="Sidebar (sticky)"]');
-  await page.getByRole('button', { name: 'Expand all days' }).click();
+  await expect(page.getByRole('button', { name: 'Collapse all days' })).toBeVisible();
   await selected.click();
   await stop.getByRole('link', { name: 'View day 4' }).click();
   await expect(page.locator('#trip-day-4')).toHaveAttribute('open', '');
@@ -261,7 +262,7 @@ test('route controls and stops remain available if map tiles are unavailable', a
 test('desktop itinerary sidebar follows the page without its own scrolling region', async ({ page }) => {
   await page.setViewportSize({ width: 1146, height: 1100 });
   await loadMap(page);
-  await page.getByRole('button', { name: 'Expand all days' }).click();
+  await expect(page.getByRole('button', { name: 'Collapse all days' })).toBeVisible();
   const sidebar = page.locator('#itinerary [data-name="Sidebar (sticky)"]');
   await expect(sidebar).toHaveCSS('position', 'sticky');
   await expect(sidebar).toHaveCSS('overflow-y', 'visible');

@@ -174,7 +174,7 @@ test('the full Lemosho sidebar stays under the navigation as the itinerary scrol
   const quote = sidebar.locator('[data-name="Plan card"]');
   const navigation = page.getByRole('navigation', { name: 'Itinerary sections' });
   await expect(sidebar).toHaveCSS('position', 'sticky');
-  await page.getByRole('button', { name: 'Expand all days' }).click();
+  await expect(page.getByRole('button', { name: 'Collapse all days' })).toBeVisible();
 
   await columns.evaluate(el => {
     window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top + 120, behavior: 'instant' });

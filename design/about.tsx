@@ -8,7 +8,14 @@ import { safariBookingsRating } from '../components/review-marks';
 import { guideExperienceYears, phone } from '../app/site';
 import { zanzibarCouplePhoto } from '../content/couple-photos';
 
-const imgRectangle52 = "/figma/rectangle52-9ec1122e6f.svg";
+const aboutCopy = [
+  'At Ekarua Wild Safaris, our team is led by Victor Godfrey, Founder & CEO, and Brigitha Joseph, Manager, supported by experienced Tanzanian travel specialists who share a passion for showcasing the beauty, wildlife, and cultural heritage of our country.',
+  'We specialize in thoughtfully designed private safaris that combine authentic African adventures with personalized service, exceptional comfort, and expert local guidance. Every journey is carefully crafted to reflect your individual preferences, ensuring an experience that goes beyond the ordinary.',
+  "From the endless plains of the Serengeti and the wildlife-rich Ngorongoro Crater to the scenic landscapes of Tarangire National Park and the towering heights of Mount Kilimanjaro, we bring you closer to Tanzania's most extraordinary destinations.",
+  'We partner with carefully selected accommodations, from intimate safari camps to luxurious wilderness lodges, and provide comfortable, safari-equipped 4x4 vehicles operated by experienced professional guides.',
+  'With Ekarua Wild Safaris, you are more than a traveler. You are our guest, and every detail of your journey matters.',
+];
+
 export default function EkaruaAboutUs() {
   return (
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="151:159" data-name="Ekarua – About us">
@@ -58,9 +65,9 @@ export default function EkaruaAboutUs() {
             title="Safari specialists
 from Arusha"
           />
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.7] min-w-full not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.8)] w-[min-content]" data-node-id="151:200">{`We're a Tanzania safari company based in Arusha. Every trip starts with you: we listen to what you'd love to see and do, then tailor the itinerary to fit, so your safari feels personal from the first game drive to the last sunset.`}</p>
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.7] min-w-full not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.8)] w-[min-content]" data-node-id="151:201">{`Our expert guides and travel designers build custom journeys that balance adventure and relaxation. From the Serengeti and Kilimanjaro to Zanzibar's beaches, we arrange wildlife safaris, cultural tours and adventure experiences.`}</p>
-          <p className="[word-break:break-word] font-[Poppins] font-normal leading-[1.7] min-w-full not-italic relative shrink-0 text-[1.0625rem] text-[rgba(42,29,19,0.8)] w-[min-content]" data-node-id="151:202">{`Whether it's a romantic getaway, a family holiday or a once-in-a-lifetime climb, we offer good prices and options from luxury lodges to budget-friendly camps.`}</p>
+          {aboutCopy.map(paragraph => (
+            <p key={paragraph} className="font-[Poppins] leading-[1.7] text-[1.0625rem] text-[rgba(42,29,19,0.8)] w-full">{paragraph}</p>
+          ))}
           <div className="content-stretch flex gap-[16px] items-center overflow-clip relative shrink-0" data-node-id="151:203" data-name="Frame">
             <a href={"/#contact"} className={"bg-[#fe8e01] content-stretch flex gap-[18px] items-center overflow-clip pl-[30px] pr-[8px] py-[8px] relative rounded-[999px] shrink-0"} data-name={"Button/Plan your trip"} >
               <p className="[word-break:break-word] font-['Sigmar_One'] leading-[normal] not-italic relative shrink-0 text-[1.125rem] text-white whitespace-nowrap" data-node-id="151:205">
@@ -283,16 +290,6 @@ create"
           </a>
         </div>
       </section>
-      <div className="absolute contents left-[-33px] top-[2598px]" data-node-id="151:381" data-name="Dark band (giraffe)">
-        <div className="absolute contents left-[-33px] top-[2598px]" data-node-id="151:382" data-name="Mask group">
-          <div className="absolute contents left-[22px] top-[-70.17px]" data-node-id="151:386">
-            <div className="absolute bg-[#1a120b] h-[976px] left-0 mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-22px_70.167px] mask-size-[1517px_923.217px] top-0 w-[1537px]" data-node-id="151:387" style={{ maskImage: `url("${imgRectangle52}")` }} />
-            <div className="absolute h-[907.091px] left-[9px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-31px_-12.095px] mask-size-[1517px_923.217px] top-[82.26px] w-[1452px]" data-node-id="151:388" style={{ maskImage: `url("${imgRectangle52}")` }} data-name="Group">
-              <Image src={"/figma/group-fe55393659.svg"} alt={""} className={"absolute block inset-0 max-w-none size-full"} width={1452} height={907} unoptimized  />
-            </div>
-          </div>
-        </div>
-      </div>
       <section className="content-stretch flex gap-[64px] items-center overflow-clip p-[100px] relative shrink-0 w-full" data-node-id="151:315" data-name="Section/Why travel with us">
         <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-[480px]" data-node-id="151:316" data-name="Frame">
           <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 w-full" data-node-id="151:317" data-name="Heading/Script title">

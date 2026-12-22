@@ -18,12 +18,12 @@ export function Finder({ choice, children, className }: { choice: keyof typeof r
 
 export function ExpandDays({ children, className }: { children?: ReactNode; className?: string }) {
   const button = useRef<HTMLButtonElement>(null);
-  const [allOpen, setAllOpen] = useState(false);
+  const [allOpen, setAllOpen] = useState(true);
 
   useEffect(() => {
     const timeline = document.getElementById('trip-timeline');
     if (!timeline) return;
-    const update = () => setAllOpen(!timeline.querySelector('details:not([open])'));
+    const update = () => setAllOpen(!timeline.querySelector('details.trip-day:not([open])'));
     update();
     timeline.addEventListener('toggle', update, true);
     return () => timeline.removeEventListener('toggle', update, true);

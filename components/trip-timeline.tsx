@@ -47,7 +47,7 @@ export function TripTimeline({ days = migrationDays, migration = true }: { days?
   return <div id="trip-timeline" className={styles.timeline} data-name="Days (timeline)" data-node-id="144:239">
     {days.map(day => <div key={day.number} className={styles.row}>
       <div className={styles.rail} aria-hidden="true"><span className={styles.number}><small>Day</small>{day.number}</span></div>
-      <details id={`trip-day-${day.number}`} className={`trip-day ${styles.card}`} open={day.number === 1 || (migration && day.number === 4)}>
+      <details id={`trip-day-${day.number}`} className={`trip-day ${styles.card}`} open>
         <summary className={styles.summary}>
           <div className={styles.heading}>
             {day.label && day.label !== `Day ${day.number}`

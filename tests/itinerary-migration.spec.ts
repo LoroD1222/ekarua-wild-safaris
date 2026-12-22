@@ -38,8 +38,11 @@ test('published itineraries appear in the sitemap and legacy URLs redirect', asy
     const quoteLinks = [...html.matchAll(/href="([^"]*\?itinerary=[^"]+#inquiry)"/g)];
     expect(quoteLinks, trip.slug).toHaveLength(trip.stages.length ? 3 : 2);
     for (const [, href] of quoteLinks) {
-      expect(new URL(href, base).searchParams.get('itinerary'), trip.slug).toBe(trip.title);
+      const quote = new URL(href, new URL(tripUrl(trip), base));
+      expect(quote.pathname, trip.slug).toBe(tripUrl(trip));
+      expect(quote.searchParams.get('itinerary'), trip.slug).toBe(trip.title);
     }
+    expect(html.match(/<details id="trip-day-\d+"[^>]* open=""/g) ?? [], trip.slug).toHaveLength(trip.stages.length);
     const overview = html.split('id="overview"')[1]?.split('</section>')[0] || '';
     expect(overview.match(/data-name="Fact\//g), trip.slug).toHaveLength(6);
     expect(overview.match(/class="photo-trigger /g), trip.slug).toHaveLength(3);
@@ -108,9 +111,9 @@ test('Lake Eyasi itinerary opens the right day, fits mobile, and sends the trip 
   const heading = page.getByRole('heading', { level: 1 });
   await expect(heading).toContainText('Group Safari with Lake Eyasi & Mulala Village');
   const itinerary = (await heading.innerText()).trim();
-  await page.getByRole('button', { name: 'Expand all days' }).click();
   await expect(page.locator('details[open].trip-day')).toHaveCount(7);
   await page.getByRole('button', { name: 'Collapse all days' }).click();
+  await expect(page.locator('details[open].trip-day')).toHaveCount(0);
   const map = page.locator('.route-map');
   await map.scrollIntoViewIfNeeded();
   await map.getByRole('button', { name: /^\d+\. Lake Eyasi,/ }).click();
@@ -118,12 +121,22 @@ test('Lake Eyasi itinerary opens the right day, fits mobile, and sends the trip 
   await expect(page.locator('#trip-day-6')).toHaveAttribute('open', '');
   await expect(page.locator('#trip-day-6')).toContainText('Datoga');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
-  await page.getByRole('link', { name: 'Request a quote' }).click();
-  await expect(page.locator('.site-header')).toHaveAttribute('data-ready', 'true', { timeout: 15_000 });
+  const quote = page.getByRole('link', { name: 'Request a quote' });
+  await quote.scrollIntoViewIfNeeded();
+  const url = page.url();
+  const timeOrigin = await page.evaluate(() => performance.timeOrigin);
+  await quote.click();
   const dialog = page.getByRole('dialog', { name: 'Plan Your Trip' });
   const selected = dialog.getByLabel('Selected itinerary');
   await expect(selected).toHaveValue(itinerary);
   await expect(selected).not.toBeEditable();
+  await expect(page).toHaveURL(url);
+  expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(quote).toBeFocused();
+  await quote.press('Enter');
+  await expect(selected).toHaveValue(itinerary);
   await dialog.getByLabel('Your name').fill('Quote test');
   await dialog.getByLabel('Email').fill('quote@example.com');
   await dialog.getByLabel('Tell us about your trip').fill('Please tell us the price for two travellers.');
