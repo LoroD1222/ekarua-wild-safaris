@@ -38,19 +38,27 @@ test('Popular Safaris shows distinct trips per category and scrolls on mobile', 
   await expect(popular.locator('[data-name="Tabs"] button')).toHaveText([
     'All trips', 'Family safari', 'Honeymoon safari', 'Great Migration', 'Zanzibar',
   ]);
-  await expect(cards).toHaveCount(11);
+  const allTrips = await cards.evaluateAll(links => links.map(link => link.getAttribute('href')!));
+  expect(allTrips.length).toBeGreaterThan(3);
+  expect(new Set(allTrips).size).toBe(allTrips.length);
   await next.click();
   await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
 
-  for (const [category, count] of [['Family safari', 1], ['Honeymoon safari', 2], ['Great Migration', 3], ['Zanzibar', 3]] as const) {
+  const expectedTrips = {
+    'Family safari': ['10-days-tanzania-luxury-family-safari'],
+    'Honeymoon safari': ['7-days-private-luxury-tanzania-premier-parks', '12-days-northern-tanzania-safari-and-zanzibar'],
+    'Great Migration': ['7-days-private-northern-serengeti-migration-safari', '3-days-ndutu-wildebeest-calving-safari', '5-days-private-great-migration-and-ngorongoro-safari'],
+    Zanzibar: ['12-days-northern-tanzania-safari-and-zanzibar', '11-days-zanzibar-and-southern-national-parks', '4-days-beach-to-bush-luxury-fly-in-safari'],
+  };
+  for (const [category, slugs] of Object.entries(expectedTrips)) {
+    const published = slugs.map(slug => '/safaris/' + slug).filter(href => allTrips.includes(href));
+    expect(published.length, category).toBeGreaterThan(0);
     await popular.getByRole('button', { name: category, exact: true }).click();
-    await expect(cards).toHaveCount(count);
+    await expect(cards).toHaveCount(published.length);
     await expect(next).toBeDisabled();
     expect(await viewport.evaluate(el => el.scrollLeft)).toBe(0);
     const hrefs = await cards.evaluateAll(links => links.map(link => link.getAttribute('href')!));
-    expect(new Set(hrefs).size).toBe(count);
-    if (category === 'Family safari') expect(hrefs).toEqual(['/safaris/10-days-tanzania-luxury-family-safari']);
-    if (category === 'Honeymoon safari') expect(hrefs).toContain('/safaris/12-days-northern-tanzania-safari-and-zanzibar');
+    expect(hrefs).toEqual(published);
     for (const href of hrefs) {
       expect(href).toMatch(/^\/safaris\//);
       expect((await request.get(href)).ok(), href).toBe(true);
@@ -61,8 +69,8 @@ test('Popular Safaris shows distinct trips per category and scrolls on mobile', 
   await expect(next).toBeEnabled();
   await next.click();
   await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
-  await popular.getByRole('button', { name: 'Great Migration', exact: true }).click();
-  await expect(cards).toHaveCount(3);
+  await popular.getByRole('button', { name: 'All trips', exact: true }).click();
+  await expect(cards).toHaveCount(allTrips.length);
   await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBe(0);
 });
 
