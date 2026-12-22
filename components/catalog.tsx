@@ -185,7 +185,7 @@ export function ReviewResults({ cards, moreClass }: {
   );
 }
 
-export function FeaturedTrip({ category, children }: { category: string; children: ReactNode }) {
+export function FeaturedTrip({ categories, children }: { categories: string[]; children: ReactNode }) {
   const { active } = useCollection();
-  return <div className="contents" hidden={Boolean(active && active !== category)}>{children}</div>;
+  return <div className="contents" data-featured-categories={categories.join('|')} hidden={Boolean(active && !categories.includes(active))}>{children}</div>;
 }

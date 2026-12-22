@@ -35,17 +35,22 @@ test('Popular Safaris shows distinct trips per category and scrolls on mobile', 
   const viewport = popular.locator('.carousel-viewport');
   const cards = viewport.locator('[data-name^="Card/Trip"]:visible');
   const next = popular.getByRole('button', { name: 'Next slide' });
+  await expect(popular.locator('[data-name="Tabs"] button')).toHaveText([
+    'All trips', 'Family safari', 'Honeymoon safari', 'Great Migration', 'Zanzibar',
+  ]);
   await expect(cards).toHaveCount(11);
   await next.click();
   await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
 
-  for (const [category, count] of [['Great Migration', 3], ['Wildlife', 3], ['Zanzibar', 3], ['Cultural', 2]] as const) {
+  for (const [category, count] of [['Family safari', 1], ['Honeymoon safari', 2], ['Great Migration', 3], ['Zanzibar', 3]] as const) {
     await popular.getByRole('button', { name: category, exact: true }).click();
     await expect(cards).toHaveCount(count);
     await expect(next).toBeDisabled();
     expect(await viewport.evaluate(el => el.scrollLeft)).toBe(0);
     const hrefs = await cards.evaluateAll(links => links.map(link => link.getAttribute('href')!));
     expect(new Set(hrefs).size).toBe(count);
+    if (category === 'Family safari') expect(hrefs).toEqual(['/safaris/10-days-tanzania-luxury-family-safari']);
+    if (category === 'Honeymoon safari') expect(hrefs).toContain('/safaris/12-days-northern-tanzania-safari-and-zanzibar');
     for (const href of hrefs) {
       expect(href).toMatch(/^\/safaris\//);
       expect((await request.get(href)).ok(), href).toBe(true);
@@ -56,7 +61,7 @@ test('Popular Safaris shows distinct trips per category and scrolls on mobile', 
   await expect(next).toBeEnabled();
   await next.click();
   await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
-  await popular.getByRole('button', { name: 'Wildlife', exact: true }).click();
+  await popular.getByRole('button', { name: 'Great Migration', exact: true }).click();
   await expect(cards).toHaveCount(3);
   await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBe(0);
 });

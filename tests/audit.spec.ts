@@ -128,10 +128,10 @@ for (const route of pages) {
             await expect(button).toHaveAttribute('aria-pressed', 'true');
             if (route.path === '/' && await button.evaluate(control => Boolean(control.closest('#popular')))) {
               const cards = page.locator('#popular [data-name^="Card/Trip"]:visible');
-              const matching = page.locator(name === 'All trips'
-                ? '#popular [data-name^="Card/Trip"]'
-                : '#popular [data-name="Card/Trip – ' + name + '"]');
-              const expected = await matching.count();
+              const expected = await page.locator('#popular [data-featured-categories]').evaluateAll(
+                (items, category) => items.filter(item => category === 'All trips'
+                  || item.getAttribute('data-featured-categories')?.split('|').includes(category)).length, name,
+              );
               expect(expected).toBeGreaterThan(0);
               await expect(cards).toHaveCount(expected);
             }

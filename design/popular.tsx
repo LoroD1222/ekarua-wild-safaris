@@ -5,14 +5,16 @@ import Image from 'next/image';
 import { tripCover, tripDuration, tripPrice, tripUrl, type ItineraryCard } from '../content/itineraries';
 import { getItineraryCards } from '../sanity/itineraries';
 
-const featured = [
+const categoryOrder = ['Family safari', 'Honeymoon safari', 'Great Migration', 'Zanzibar'];
+
+const featured: { slug: string; category: string; alsoFeaturedUnder?: string[] }[] = [
   { slug: '7-days-private-northern-serengeti-migration-safari', category: 'Great Migration' },
-  { slug: '7-days-private-luxury-tanzania-premier-parks', category: 'Wildlife' },
-  { slug: '12-days-northern-tanzania-safari-and-zanzibar', category: 'Zanzibar' },
+  { slug: '7-days-private-luxury-tanzania-premier-parks', category: 'Wildlife', alsoFeaturedUnder: ['Honeymoon safari'] },
+  { slug: '12-days-northern-tanzania-safari-and-zanzibar', category: 'Zanzibar', alsoFeaturedUnder: ['Honeymoon safari'] },
   { slug: '3-days-ndutu-wildebeest-calving-safari', category: 'Great Migration' },
   { slug: '5-days-private-great-migration-and-ngorongoro-safari', category: 'Great Migration' },
   { slug: '4-days-affordable-northern-circuit-wonders', category: 'Wildlife' },
-  { slug: '10-days-tanzania-luxury-family-safari', category: 'Wildlife' },
+  { slug: '10-days-tanzania-luxury-family-safari', category: 'Family safari' },
   { slug: '11-days-zanzibar-and-southern-national-parks', category: 'Zanzibar' },
   { slug: '4-days-beach-to-bush-luxury-fly-in-safari', category: 'Zanzibar' },
   { slug: '7-days-group-safari-lake-eyasi-and-mulala', category: 'Cultural' },
@@ -67,13 +69,14 @@ function PopularTripCard({ trip, category }: { trip: ItineraryCard; category: st
 
 export default async function SectionPopularSafaris() {
   const catalog = new Map((await getItineraryCards()).map(trip => [trip.slug, trip]));
-  const trips = featured.flatMap(({ slug, category }) => {
+  const trips = featured.flatMap(({ slug, category, alsoFeaturedUnder = [] }) => {
     const trip = catalog.get(slug);
     if (!trip) return [];
-    return [{ trip, category: trip.alsoListedUnder?.includes(category) ? category : trip.category }];
+    return [{ trip, category, alsoFeaturedUnder }];
   });
   if (!trips.length) return null;
-  const categories = [...new Set(trips.map(({ category }) => category))];
+  const categories = categoryOrder.filter(name => trips.some(({ category, alsoFeaturedUnder }) =>
+    category === name || alsoFeaturedUnder.includes(name)));
   return (
     <section className={"content-stretch flex flex-col gap-[48px] items-start pb-[200px] pt-[40px] px-[100px] relative w-full"} data-node-id="124:339" data-name="Section/Popular safaris" id={"popular"}>
       <div className="content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full" data-node-id="124:340" data-name="Header">
@@ -110,8 +113,8 @@ export default async function SectionPopularSafaris() {
           </div>
         </div>
         <CarouselViewport className="content-stretch flex gap-[24px] h-[574px] items-start relative shrink-0 w-full">
-          {trips.map(({ trip, category }) => (
-            <FeaturedTrip key={trip.slug} category={category}>
+          {trips.map(({ trip, category, alsoFeaturedUnder }) => (
+            <FeaturedTrip key={trip.slug} categories={[category, ...alsoFeaturedUnder]}>
               <PopularTripCard trip={trip} category={category} />
             </FeaturedTrip>
           ))}
