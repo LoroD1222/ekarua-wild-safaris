@@ -1,7 +1,20 @@
 .timeline { width: 100%; container-type: inline-size; text-align: left; }
 .row { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 16px; align-items: stretch; }
 .rail { display: flex; flex-direction: column; align-items: center; }
-.row:not(:last-child) .rail::after { content: ''; width: 2px; background: #f4c891; flex: 1; }
+.row:not(:last-child) .rail::after {
+  --trail-dot: #bba688;
+  --trail-hoof: #a17c52;
+  content: '';
+  width: min(36px, 100%);
+  flex: 1;
+  /* Repeat a cloven print on each side of the dotted trail. */
+  background:
+    radial-gradient(ellipse 1.5px 2.7px at center 6px, var(--trail-dot) 76%, transparent) center top / 100% 12px repeat-y,
+    radial-gradient(ellipse 2.2px 4.8px at calc(50% + 8px) 25px, var(--trail-hoof) 78%, transparent) center top / 100% 96px repeat-y,
+    radial-gradient(ellipse 2.2px 4.8px at calc(50% + 13px) 25px, var(--trail-hoof) 78%, transparent) center top / 100% 96px repeat-y,
+    radial-gradient(ellipse 2.2px 4.8px at calc(50% - 8px) 73px, var(--trail-hoof) 78%, transparent) center top / 100% 96px repeat-y,
+    radial-gradient(ellipse 2.2px 4.8px at calc(50% - 13px) 73px, var(--trail-hoof) 78%, transparent) center top / 100% 96px repeat-y;
+}
 .number { display: grid; place-content: center; justify-items: center; width: 54px; height: 54px; color: #392311; border: 1.5px dashed #e78005; border-radius: 50%; background: white; font: 1.25rem/1.05 var(--font-sigmar), sans-serif; }
 .number small { font: 600 0.5625rem/1.3 var(--font-poppins), sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .row:has(details[open]) .number { background: var(--cta-background); color: var(--cta-label); border-style: solid; }
