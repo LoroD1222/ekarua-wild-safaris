@@ -379,7 +379,7 @@ export function TripPlanner() {
   );
 
   return (
-    <section className={styles.planner} aria-label="Trip planner">
+    <section className={styles.planner} aria-label="Trip planner" data-trip-planner>
       <div className={styles.progressLabel}>
         <p className={styles.kicker}>Plan your trip</p>
         <p>Step {step} of {stepTitles.length}</p>
