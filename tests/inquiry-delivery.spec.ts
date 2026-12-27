@@ -60,7 +60,7 @@ test('inquiry sends structured trip preferences to Resend and reuses its retry k
   expect(outbound.map(send => send.headers.get('Idempotency-Key'))).toEqual([key, key]);
   expect(outbound[0].body).toMatchObject({
     from: 'Ekarua <safaris@example.com>', to: ['delivered@resend.dev'], reply_to: form.email,
-    subject: 'New Ekarua safari inquiry', tags: [{ name: 'form', value: 'inquiry' }],
+    subject: 'New inquiry — A', tags: [{ name: 'form', value: 'inquiry' }],
     text: expect.stringContaining('Destinations: Serengeti, Zanzibar\nDays: 7\nTravellers: 3\nLodge style: Mid-range'),
   });
 });
@@ -71,8 +71,9 @@ test('trip planner sends the entire trip brief and only uses the configured reci
   expect(response.status).toBe(200);
   expect(outbound[0].body).toMatchObject({
     to: ['delivered@resend.dev'], reply_to: form.email,
-    subject: 'New Ekarua trip planner request', tags: [{ name: 'form', value: 'planner' }],
-    text: `From: A\nEmail: ${form.email}\n\n${message}`,
+    subject: 'New trip request — A', tags: [{ name: 'form', value: 'planner' }],
+    text: `From: A\nEmail: ${form.email}\n\nCame from: Website · Trip planner\n\n${message}`,
+    html: expect.stringContaining('Trip brief'),
   });
 });
 
@@ -112,7 +113,9 @@ test('the planner forwards its contact and travel fields and omits absent data',
     'X-Forwarded-For': 'not an IP address',
   }))).status).toBe(200);
   expect(outbound[1].body).toEqual({ ...form, ...details });
-  expect(outbound[0].body.text).toBe(`From: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
+  expect(outbound[0].body.text).toContain(`Interested in: ${details.interested_in}`);
+  expect(outbound[0].body.text).toContain(`Travel dates: ${details.travel_dates}`);
+  expect(outbound[0].body.text).toContain(form.message);
 });
 
 test('the selected itinerary is sent to email and the portal independently of the message', async () => {
@@ -120,7 +123,9 @@ test('the selected itinerary is sent to email and the portal independently of th
   const itinerary = 'Group Safari with Lake Eyasi & Mulala Village';
   const response = await POST(request({ ...form, source: 'inquiry', interested_in: itinerary }));
   expect(response.status).toBe(200);
-  expect(outbound[0].body.text).toContain(`Itinerary: ${itinerary}\n\n${form.message}`);
+  expect(outbound[0].body.subject).toBe(`New inquiry — ${form.name} · ${itinerary}`);
+  expect(outbound[0].body.text).toContain(`Interested in: ${itinerary}`);
+  expect(outbound[0].body.text).toContain(form.message);
   expect(outbound[1].body).toEqual({ ...form, interested_in: itinerary });
 });
 
@@ -147,6 +152,28 @@ test('unaccepted emails and honeypot submissions are not forwarded to the portal
   providerResponse = () => new Response(null, { status: 500 });
   expect((await POST(request())).status).toBe(502);
   expect(outbound.map(send => send.url)).toEqual(['https://api.resend.com/emails']);
+});
+
+test('the branded email escapes guest text and links directly to the guest and the portal', async () => {
+  const response = await POST(request({
+    ...form,
+    name: 'A & <Guest>',
+    email: 'guest+quote?extra#tag@example.com',
+    interested_in: 'Private <Safari>',
+    message: 'Hello Ekarua.\n<second line>',
+  }));
+  expect(response.status).toBe(200);
+  const { html, text, reply_to: replyTo } = outbound[0].body;
+  expect(replyTo).toBe('guest+quote?extra#tag@example.com');
+  expect(html).toContain('Ekarua Wild Safaris');
+  expect(html).toContain('New inquiry from A &amp; &lt;Guest&gt;');
+  expect(html).toContain('Private &lt;Safari&gt;');
+  expect(html).toContain('Hello Ekarua.<br>&lt;second line&gt;');
+  expect(html).toContain('href="mailto:guest%2Bquote%3Fextra%23tag@example.com"');
+  expect(html).toContain('Reply by email');
+  expect(html).toContain('href="https://safari-digital-portal.vercel.app/"');
+  expect(html).not.toContain('Travel dates');
+  expect(text).toContain('Hello Ekarua.\n<second line>');
 });
 
 test('missing configuration and rejected sends never claim success', async () => {

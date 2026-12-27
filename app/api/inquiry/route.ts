@@ -1,6 +1,7 @@
 import { isIP } from 'node:net';
 import { NextResponse } from 'next/server';
 import { email } from '../../site';
+import { buildInquiryEmail } from './email';
 import { inquiryPage, optionalText, sendPortalInquiry } from './portal';
 
 const maxBodyBytes = 16_384;
@@ -101,8 +102,9 @@ export async function POST(request: Request) {
   const source = read('source');
   if (source && source !== 'inquiry' && source !== 'planner') return result('Use the inquiry form to send your message.', 400);
 
+  const planner = source === 'planner';
   const page = inquiryPage(request, url.origin, browserOrigin);
-  const itinerary = source === 'planner' ? undefined
+  const itinerary = planner ? undefined
     : optionalText(page?.searchParams.get('itinerary'), 300) ?? optionalText(read('interested_in'), 300);
   const destinations = [...new Set(fields.getAll('destination'))].filter(value =>
     typeof value === 'string' && ['Serengeti', 'Ngorongoro', 'Tarangire', 'Zanzibar'].includes(value));
@@ -110,15 +112,18 @@ export async function POST(request: Request) {
   const travellers = read('travellers');
   const lodge = read('lodge');
   const month = read('month');
-  const travelMonth = /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? month : undefined;
-  const preferences = [
-    itinerary ? `Itinerary: ${itinerary}` : '',
-    destinations.length ? `Destinations: ${destinations.join(', ')}` : '',
-    /^[1-9]\d{0,2}$/.test(days) && Number(days) <= 365 ? `Days: ${days}` : '',
-    /^[1-9]\d{0,2}$/.test(travellers) ? `Travellers: ${travellers}` : '',
-    ['Budget', 'Mid-range', 'Luxury'].includes(lodge) ? `Lodge style: ${lodge}` : '',
-    travelMonth ? `Travel month: ${travelMonth}` : '',
-  ].filter(Boolean).join('\n');
+  const phone = read('phone');
+  const details = planner ? {
+    phone: /^\+[1-9]\d{1,14}$/.test(phone) ? phone : undefined,
+    country: optionalText(read('country'), 100),
+    interested_in: optionalText(read('interested_in'), 300),
+    travel_dates: optionalText(read('travel_dates'), 200),
+    travellers: optionalText(travellers, 200),
+  } : {
+    interested_in: itinerary ?? optionalText(page?.searchParams.get('trip'), 300),
+    travel_dates: /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? month : undefined,
+    travellers: /^[1-9]\d{0,2}$/.test(travellers) ? travellers : undefined,
+  };
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.INQUIRY_FROM?.trim();
@@ -128,33 +133,34 @@ export async function POST(request: Request) {
   const retryAfter = secondsUntilRetry(request);
   if (retryAfter) return result('You’ve sent several requests. Please wait a few minutes or email our team.', 429, retryAfter);
 
+  const notification = buildInquiryEmail({
+    guest: name, replyTo, message, planner, interest: details.interested_in,
+    fields: [
+      ['Interested in', details.interested_in],
+      ['Destinations', destinations.join(', ')],
+      ['Days', /^[1-9]\d{0,2}$/.test(days) && Number(days) <= 365 ? days : undefined],
+      ['Travellers', details.travellers],
+      ['Lodge style', ['Budget', 'Mid-range', 'Luxury'].includes(lodge) ? lodge : undefined],
+      ['Travel dates', details.travel_dates],
+      ['Phone', details.phone],
+      ['Country', details.country],
+    ],
+  });
+
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', ...(requestId ? { 'Idempotency-Key': requestId } : {}) },
       body: JSON.stringify({
         from, to: [to], reply_to: replyTo,
-        subject: source === 'planner' ? 'New Ekarua trip planner request' : 'New Ekarua safari inquiry',
         tags: [{ name: 'form', value: source || 'inquiry' }],
-        text: `From: ${name}\nEmail: ${replyTo}\n\n${[preferences, message].filter(Boolean).join('\n\n')}`,
+        ...notification,
       }),
       signal: AbortSignal.timeout(8000),
     });
     if (response.ok) {
       const receipt = await response.json();
       if (typeof receipt?.id === 'string' && receipt.id) {
-        const phone = read('phone');
-        const details = source === 'planner' ? {
-          phone: /^\+[1-9]\d{1,14}$/.test(phone) ? phone : undefined,
-          country: optionalText(read('country'), 100),
-          interested_in: optionalText(read('interested_in'), 300),
-          travel_dates: optionalText(read('travel_dates'), 200),
-          travellers: optionalText(travellers, 200),
-        } : {
-          interested_in: itinerary ?? optionalText(page?.searchParams.get('trip'), 300),
-          travel_dates: travelMonth,
-          travellers: /^[1-9]\d{0,2}$/.test(travellers) ? travellers : undefined,
-        };
         await sendPortalInquiry({ name, email: replyTo, message, ...details }, request, page, requestId);
         return result('Your inquiry was sent.', 200);
       }
