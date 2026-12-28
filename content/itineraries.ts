@@ -59,6 +59,11 @@ export const itineraries: Itinerary[] = records
   }));
 export const classicSafariSlug = '3-days-serengeti-ngorongoro-classic-safari';
 export const tripUrl = (trip: Pick<ItineraryCard, 'slug'>) => '/safaris/' + trip.slug;
+export function isZanzibarTrip(trip: ItineraryCard) {
+  return trip.category === 'Zanzibar'
+    || (trip.alsoListedUnder ?? []).includes('Zanzibar')
+    || trip.destination.includes('Zanzibar');
+}
 export const tripDuration = (trip: Pick<ItineraryCard, 'days'>) => trip.days + (trip.days === 1 ? ' day' : ' days');
 export const tripPrice = (trip: Pick<ItineraryCard, 'price'>) => trip.price ? 'From $' + trip.price.toLocaleString('en-US') + ' pp' : 'Price on request';
 const operatorPhotos: Record<string, string> = {

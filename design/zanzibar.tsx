@@ -5,7 +5,7 @@ import { HeadingScriptTitle } from '../components/section-heading';
 import { Navigation } from '../components/navigation';
 import Image from 'next/image';
 import styles from './zanzibar.module.css';
-import { tripCover, tripDuration, tripPrice, tripUrl, type ItineraryCard } from '../content/itineraries';
+import { isZanzibarTrip, tripCover, tripDuration, tripPrice, tripUrl, type ItineraryCard } from '../content/itineraries';
 import { getItineraryCards } from '../sanity/itineraries';
 
 const zanzibarBeach = '/figma/card-destination-zanzibar-79f83192b0.webp';
@@ -26,7 +26,7 @@ function ZanzibarPackage({ trip }: { trip: ItineraryCard }) {
         <span className="relative rounded-full bg-[var(--cta-background)] px-3 py-2 text-xs font-semibold text-white">{tripDuration(trip)}</span>
       </div>
       <div className="flex flex-1 flex-col gap-2 px-3.5">
-        <h3 className="font-[Sigmar] text-[1.5rem] leading-[1.15] text-[var(--ink)]">{trip.title}</h3>
+        <h3 className="font-[Sigmar] text-[1.5rem] leading-[1.15] text-[var(--ink)] [overflow-wrap:anywhere]">{trip.title}</h3>
         <p className="text-sm leading-relaxed text-[var(--ink-body)]">{trip.destination.join(' · ')}</p>
         <div className="mt-auto flex items-center justify-between gap-2 border-t border-dashed border-[#2a1d13]/15 pt-3">
           <span className="font-semibold">{tripPrice(trip)}</span>
@@ -40,12 +40,14 @@ function ZanzibarPackage({ trip }: { trip: ItineraryCard }) {
 }
 
 export default async function EkaruaZanzibarBeachHolidays() {
-  const catalog = (await getItineraryCards()).filter(trip => trip.destination.includes('Zanzibar'));
-  const packages = packageSlugs.flatMap(slug => {
+  const catalog = (await getItineraryCards()).filter(isZanzibarTrip);
+  const preferred = packageSlugs.flatMap(slug => {
     const trip = catalog.find(item => item.slug === slug);
     return trip ? [trip] : [];
   });
-  const combinedTrip = packages.at(-1);
+  const packages = [...preferred, ...catalog.filter(trip => !packageSlugs.includes(trip.slug))];
+  const combinedTrip = preferred.at(-1) ?? catalog.find(trip =>
+    trip.destination.includes('Zanzibar') && trip.destination.some(destination => destination !== 'Zanzibar'));
   return (
     <div className="bg-[#f9f3e8] content-stretch flex flex-col items-start relative size-full" data-node-id="156:231" data-name="Ekarua – Zanzibar beach holidays">
       <div className="page-hero content-stretch flex flex-col gap-[110px] items-start overflow-clip pb-[180px] relative shrink-0 w-full" data-node-id="156:232" data-name="Hero">
@@ -147,7 +149,7 @@ holidays"
             </a>
           </div>
         </div>
-        <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="156:354" data-name="Frame">
+        <div className="grid w-full shrink-0 grid-cols-1 gap-6 min-[761px]:grid-cols-2 min-[1200px]:grid-cols-3" data-node-id="156:354" data-name="Frame">
           {packages.map(trip => <ZanzibarPackage key={trip.slug} trip={trip} />)}
         </div>
       </section>

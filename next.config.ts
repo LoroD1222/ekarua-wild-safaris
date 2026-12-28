@@ -38,6 +38,10 @@ const config: NextConfig = {
       ...itineraries.flatMap(trip => trip.source
         ? [{ source: trip.source, destination: '/safaris/' + trip.slug, permanent: true }]
         : []),
+      { source: '/tanzania-honeymoon-safari/6-day-dream-honeymoon-safari', destination: '/safaris/6-day-dream-honeymoon-safari', permanent: true },
+      { source: '/tanzania-honeymoon-safari/7-day-honeymoon-safari-adventure', destination: '/safaris/7-day-honeymoon-safari-adventure', permanent: true },
+      { source: '/zanzibar-beach/4-days-zanzibar-honeymoon-tour', destination: '/safaris/4-days-zanzibar-honeymoon-tour', permanent: true },
+      { source: '/zanzibar-beach/5-days-zanzibar-beach-tour', destination: '/safaris/5-days-zanzibar-beach-tour', permanent: true },
       ...retiredItineraries.flatMap(({ slug, source, destination }) => [
         { source: '/safaris/' + slug, destination, permanent: true },
         { source, destination, permanent: true },

@@ -9,7 +9,7 @@ test('published itineraries appear in the sitemap and legacy URLs redirect', asy
   expect((sitemap.match(/<image:loc>/g) || []).length).toBe((sitemap.match(/<loc>/g) || []).length);
   expect(itineraries).toHaveLength(36);
   expect(itineraries.filter(trip => trip.source)).toHaveLength(14);
-  expect(retiredItineraries).toHaveLength(29);
+  expect(retiredItineraries).toHaveLength(25);
   const base = 'http://localhost';
   for (const retired of retiredItineraries) {
     const retiredPath = tripUrl(retired);

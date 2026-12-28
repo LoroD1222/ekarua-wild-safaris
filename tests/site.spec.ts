@@ -54,11 +54,13 @@ test('Popular Safaris shows distinct trips per category and scrolls on mobile', 
     const published = slugs.map(slug => '/safaris/' + slug).filter(href => allTrips.includes(href));
     expect(published.length, category).toBeGreaterThan(0);
     await popular.getByRole('button', { name: category, exact: true }).click();
-    await expect(cards).toHaveCount(published.length);
-    await expect(next).toBeDisabled();
-    expect(await viewport.evaluate(el => el.scrollLeft)).toBe(0);
+    await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBe(0);
     const hrefs = await cards.evaluateAll(links => links.map(link => link.getAttribute('href')!));
-    expect(hrefs).toEqual(published);
+    expect(hrefs).toEqual(expect.arrayContaining(published));
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    const canScroll = await viewport.evaluate(el => el.scrollWidth > el.clientWidth + 2);
+    if (canScroll) await expect(next).toBeEnabled();
+    else await expect(next).toBeDisabled();
     for (const href of hrefs) {
       expect(href).toMatch(/^\/safaris\//);
       expect((await request.get(href)).ok(), href).toBe(true);

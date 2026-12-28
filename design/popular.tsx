@@ -2,7 +2,7 @@ import { plannerPath } from '../app/site';
 import { CarouselDirection, CarouselViewport } from '../components/carousel';
 import { FeaturedTrip, FilterCollection, FilterTab } from '../components/catalog';
 import Image from 'next/image';
-import { tripCover, tripDuration, tripPrice, tripUrl, type ItineraryCard } from '../content/itineraries';
+import { isZanzibarTrip, tripCover, tripDuration, tripPrice, tripUrl, type ItineraryCard } from '../content/itineraries';
 import { getItineraryCards } from '../sanity/itineraries';
 
 const categoryOrder = ['Family safari', 'Honeymoon safari', 'Great Migration', 'Zanzibar'];
@@ -39,7 +39,7 @@ function PopularTripCard({ trip, category }: { trip: ItineraryCard; category: st
       <div data-name="Body" className="flex min-h-0 w-full flex-1 flex-col gap-4 px-[14px] pt-[22px]">
         <div>
           <p className="mb-[-2px] font-['Kaushan_Script'] text-[1.625rem] leading-[1.2] text-[var(--accent-heading)]">{category}</p>
-          <h3 className="font-[Sigmar] text-[1.5rem] leading-[1.15] text-[var(--ink)]">{trip.title}</h3>
+          <h3 className="font-[Sigmar] text-[1.5rem] leading-[1.15] text-[var(--ink)] [overflow-wrap:anywhere]">{trip.title}</h3>
         </div>
         <div data-name="Spacer" className="flex-1" />
         <div data-name="Route" className="flex flex-wrap items-center gap-1.5 text-[0.8125rem] font-medium text-[var(--ink-body)]">
@@ -68,15 +68,25 @@ function PopularTripCard({ trip, category }: { trip: ItineraryCard; category: st
 }
 
 export default async function SectionPopularSafaris() {
-  const catalog = new Map((await getItineraryCards()).map(trip => [trip.slug, trip]));
-  const trips = featured.flatMap(({ slug, category, alsoFeaturedUnder = [] }) => {
-    const trip = catalog.get(slug);
-    if (!trip) return [];
-    return [{ trip, category, alsoFeaturedUnder }];
-  });
+  const catalog = await getItineraryCards();
+  const featuredOrder = new Map(featured.map((entry, index) => [entry.slug, index]));
+  const trips = catalog.flatMap(trip => {
+    const index = featuredOrder.get(trip.slug);
+    const curated = index === undefined ? undefined : featured[index];
+    const listedUnder = [trip.category, ...(trip.alsoListedUnder ?? [])];
+    const matchingTabs = categoryOrder.filter(tab => {
+      if (tab === 'Zanzibar') return isZanzibarTrip(trip);
+      return listedUnder.includes(tab === 'Honeymoon safari' ? 'Honeymoon' : tab);
+    });
+    const category = curated?.category ?? matchingTabs[0];
+    if (!category) return [];
+    return [{
+      trip, category, order: index ?? featured.length,
+      categories: [...new Set([category, ...(curated?.alsoFeaturedUnder ?? []), ...matchingTabs])],
+    }];
+  }).sort((first, second) => first.order - second.order);
   if (!trips.length) return null;
-  const categories = categoryOrder.filter(name => trips.some(({ category, alsoFeaturedUnder }) =>
-    category === name || alsoFeaturedUnder.includes(name)));
+  const categories = categoryOrder.filter(name => trips.some(trip => trip.categories.includes(name)));
   return (
     <section className={"content-stretch flex flex-col gap-[48px] items-start pb-[200px] pt-[40px] px-[100px] relative w-full"} data-node-id="124:339" data-name="Section/Popular safaris" id={"popular"}>
       <div className="content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full" data-node-id="124:340" data-name="Header">
@@ -113,8 +123,8 @@ export default async function SectionPopularSafaris() {
           </div>
         </div>
         <CarouselViewport className="content-stretch flex gap-[24px] h-[574px] items-start relative shrink-0 w-full">
-          {trips.map(({ trip, category, alsoFeaturedUnder }) => (
-            <FeaturedTrip key={trip.slug} categories={[category, ...alsoFeaturedUnder]}>
+          {trips.map(({ trip, category, categories }) => (
+            <FeaturedTrip key={trip.slug} categories={categories}>
               <PopularTripCard trip={trip} category={category} />
             </FeaturedTrip>
           ))}
