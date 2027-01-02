@@ -1,4 +1,5 @@
 import Contact from './contact-cta';
+import { OurGuides } from './our-guides';
 import Link from 'next/link';
 import { HeadingScriptTitle } from '../components/section-heading';
 import { pageImages } from '../content/page-images';
@@ -182,6 +183,7 @@ from Arusha"
           </div>
         </div>
       </section>
+      <OurGuides />
       <section className="content-stretch flex flex-col gap-[48px] items-start overflow-clip pb-[240px] px-[100px] relative shrink-0 w-full" data-node-id="151:260" data-name="Section/What we offer">
         <div className="relative grid w-full shrink-0 grid-cols-[minmax(0,440px)] items-end gap-6 min-[921px]:grid-cols-[minmax(0,1fr)_min(46%,440px)]" data-node-id="151:261" data-name="Frame">
           <HeadingScriptTitle highlight="create"
