@@ -16,7 +16,7 @@ export default function SectionPlanYourTripCta({ variant = 'home' }: { variant?:
         <div className="content-stretch flex flex-col items-start justify-between overflow-clip p-[24px] relative rounded-[28px] self-stretch shrink-0 w-[500px]" data-node-id="117:341" data-name="Photo side">
           <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[28px]">
             <Image
-              src="/figma/photo-side-57236f3975.webp"
+              src="/figma/photo1-259b23b925.webp"
               alt=""
               className="absolute max-w-none object-cover rounded-[28px] size-full"
               width={1650}
